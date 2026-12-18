@@ -1,5 +1,7 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
+Open `#epb-exhaust` for [the installed H6 finishes](documentation/thermal.md#installed-h6-finishes). Select a pipe, chamber, muffler or heat shield to see its finish and supporting reference.
+
 Open `#epb-wrap` to try [woven exhaust wrap and embossed heat shielding](documentation/thermal.md) in close-up or installed view.
 
 Open `#epb-exhaust` for the [H6 exhaust and tank fit study](documentation/epb.md#tank-size-and-capacity). Choose any numbered mount under Tank to locate its contact and drawing. The [sweep](dist/epb-sweep.csv) includes cable bend radii. Treat all contact coordinates and cold clearances as estimates.

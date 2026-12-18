@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 04 installed exhaust finishes
+
+[Component table and sources](documentation/thermal.md#installed-h6-finishes) include EX-2/3, EI-25, BS-28, FU-58, body and exhaust catalogs, 2011 and 2013 H6 undercarriage photographs and a removed right muffler. Photographs inform appearance only.
+
 ## 2026-12-18 UTC · Phase 04 thermal materials
 
 [Thermal material references](documentation/thermal.md) guide appearance only. Both textures were generated procedurally.

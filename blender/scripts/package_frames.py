@@ -36,6 +36,9 @@ for name,holes in openings.items():
 print('PASS thirteen closed panels, aperture counts and six shield surface interference checks')
 for other in list(bpy.data.scenes):
     if other!=s:bpy.data.scenes.remove(other)
+# Keep the optional thermal library out of installed packages.
+for mat in bpy.data.materials:
+    if mat.get('surface_sample') and mat.asset_data:mat.asset_clear()
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 assert len(bpy.data.objects)==906
 c.name='02 | Subframes'
@@ -44,6 +47,10 @@ for o in c.objects:
     o.name=o['occurrence']
     o.data.name=o.name
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'blender/systems/Subframes.blend'),compress=True)
+import sys
+if '--frames-only' in sys.argv:
+    print('Finished isolated subframes')
+    raise SystemExit(0)
 master=root/'blender/master/Subaru_Outback_2010_Master.blend'
 bpy.ops.wm.open_mainfile(filepath=str(master))
 s=bpy.context.scene

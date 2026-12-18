@@ -132,7 +132,15 @@ console.log(
 );
 
 // Check the modeled coordinate system and references, not physical fit.
+function finishCheck(obj, kind) {
+  assert.equal(obj.material.userData.h6Surface, kind);
+  assert.ok(obj.geometry.attributes.uv);
+  for (const t of ["map", "roughnessMap", "metalnessMap", "normalMap"])
+    assert.equal(obj.material[t].image.width, 512);
+}
 const structural = await load("frames", 906);
+for (const part of ["tunnel", "muffler.LH", "muffler.RH"])
+  finishCheck(structural.get("structure.ub." + part), "Press");
 const register = JSON.parse(fs.readFileSync("frame-parts.json"));
 const covered = new Set();
 let anchorCount = 0;
@@ -661,6 +669,23 @@ console.log(
 
 {
   const meshes = await load("epb", 324);
+  const exhaust = [...meshes.values()].filter(
+    (o) => o.userData.groupID === "exhaust",
+  );
+  assert.equal(exhaust.length, 42);
+  for (const obj of [...meshes.values(), ...structural.values()])
+    assert.ok(!obj.material.userData.surface_sample);
+  for (const obj of exhaust) {
+    assert.ok(obj.userData.finish);
+    const family = { Chamber: "Chamber", Silencer: "Case", Tube: "Pipe" }[
+      obj.userData.finish
+    ];
+    if (family) finishCheck(obj, family);
+  }
+  finishCheck(meshes.get("epb.Fuel.tunnel.heat.shield"), "Press");
+  console.log(
+    "H6 · four installed heat shields and 42 exhaust occurrences passed.",
+  );
   const evidence = JSON.parse(fs.readFileSync("epb-report.json"));
   const linked = JSON.parse(fs.readFileSync("linked-report.json"));
   const csv = fs

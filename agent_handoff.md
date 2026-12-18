@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 installed exhaust finishes
+
+Start at `#epb-exhaust` and read [the installed material table](documentation/thermal.md#installed-h6-finishes). Keep optional samples distinct. Reapply the material pass after a geometry rebuild. The existing chamber has a simplified section with normal-mapped ribs. Verify its stamped profile, both rear covers, the tank shield surface and the 4.969 mm gap on registered references. The upstream catalytic converter covers still need a separate study. Stay in Phase 04.
+
 ## 2026-12-18 UTC · Phase 04 thermal materials
 
 `#epb-wrap` shows the [optional finishes](documentation/thermal.md). Preserve the stock material options. Keep the engineering checks below open. Regenerate the UV samples if the chamber or tunnel shield geometry changes.

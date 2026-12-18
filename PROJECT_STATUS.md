@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 installed exhaust finishes
+
+**Phase 04 remains open.** The [installed appearance study](documentation/thermal.md#installed-h6-finishes) covers all four heat shields and 42 rear exhaust parts in `#epb-exhaust`. Converter geometry is upstream of this study. Both optional samples remain separate. Exact alloys and vehicle condition are estimates.
+
+The initial and revised meshes matched triangle for triangle on 1,230 components. Linked and ABS checks passed 552 poses, 1,296 axle combinations and 72,864 rotation samples overall. The parking study rechecked 32 rear poses and 4,224 of these rotation samples. Minimum cold exhaust to structure remains 4.969 mm. Confirm actual hanger and thermal motion. The isolated Blender packages, browser checks at 390, 1,024 and 1,350 px and automated regressions passed.
+
 ## 2026-12-18 UTC · Phase 04 thermal materials
 
 [Thermal finishes](documentation/thermal.md) are optional appearance studies in `#epb-wrap`. Verified two packed Blender materials, three GLB samples, six texture maps, the regression suite and Chrome at 390, 1,024 and 1,350 px. Phase 04 mounting, cable and exhaust measurements remain open.

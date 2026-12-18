@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 04 installed exhaust finishes
+
+Applied four new PBR finishes plus distinct hardware, collar, weld and rolled edge surfaces. Added seven inspection views, references and a shield toggle. [Material decisions](documentation/thermal.md#installed-h6-finishes) record direct photo matches and inferences.
+
 ## 2026-12-18 UTC · Phase 04 thermal materials
 
 Added optional basalt twill and embossed alloy samples with GLB download. The [materials](documentation/thermal.md) load on demand. Engineering geometry is unchanged.

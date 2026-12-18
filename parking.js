@@ -29,9 +29,9 @@ export function parkingStudy({ scene, side, frame, draw }) {
   panel.innerHTML = `<div class="ref-title"><strong>Electronic parking brake</strong><span>Phase 04 · Preview</span></div>
  <div class="ref-row"><button data-view="drive">Actuator</button><button data-view="mount">Brackets</button><button data-view="tank">Tank</button><button data-view="route">Cables</button><button data-view="drum">Drum</button></div>
  <div class="ref-row frame-actions"><button data-trace>Trace</button><button data-parts>Hardware</button><button data-flip>Reverse</button></div>
- <div class="ref-row frame-actions" data-tank hidden><select aria-label="Tank clearance"><option value="">Tank and protectors</option><option value="pipes">Rear exhaust layout</option><optgroup label="Thermal finishes"><option value="surface.wrap">Woven exhaust wrap</option><option value="surface.foil">Embossed heat shield</option><option value="surface.shield">Tunnel shield sample</option></optgroup><optgroup label="Exhaust gaps"><option value="exhaust.vessel">Exhaust to tank</option><option value="exhaust.shield">Exhaust to heat shield</option><option value="exhaust.structure">Exhaust to structure</option><option value="LH.exhaust">Left cable to exhaust</option><option value="drive.exhaust">Actuator to exhaust</option></optgroup><option value="drive.vessel">Actuator to tank</option><option value="LH.shield">Left cable to heat shield</option><option value="LH.vessel">Left cable to tank</option><option value="RH.vessel">Right cable to tank</option><option value="drive.shield">Actuator to heat shield</option></select><button data-layer>Lift guards</button></div>
+ <div class="ref-row frame-actions" data-tank hidden><select aria-label="Tank clearance"><option value="">Tank and protectors</option><option value="pipes">Rear exhaust layout</option><optgroup label="Installed finishes"><option value="part.chamber">Ribbed chamber</option><option value="part.tube">Y-pipe and flanges</option><option value="part.silencer">Right muffler</option><option value="part.front">Front tunnel shield</option><option value="part.center">Tank heat shield</option><option value="part.LH">Left muffler shield</option><option value="part.RH">Right muffler shield</option></optgroup><optgroup label="Optional samples"><option value="surface.wrap">Woven exhaust wrap</option><option value="surface.foil">Embossed heat shield</option><option value="surface.shield">Tunnel shield sample</option></optgroup><optgroup label="Exhaust gaps"><option value="exhaust.vessel">Exhaust to tank</option><option value="exhaust.shield">Exhaust to heat shield</option><option value="exhaust.structure">Exhaust to structure</option><option value="LH.exhaust">Left cable to exhaust</option><option value="drive.exhaust">Actuator to exhaust</option></optgroup><option value="drive.vessel">Actuator to tank</option><option value="LH.shield">Left cable to heat shield</option><option value="LH.vessel">Left cable to tank</option><option value="RH.vessel">Right cable to tank</option><option value="drive.shield">Actuator to heat shield</option></select><button data-layer>Lift guards</button></div>
  <div class="ref-row frame-actions" data-motion hidden><select aria-label="Rear side"><option value="LH">Rear left</option><option value="RH">Rear right</option></select><select aria-label="Rear travel"></select><button data-min>Closest</button></div>
- <div class="frame-info" aria-live="polite"><div><strong></strong><a data-sheet target="_blank" rel="noopener"></a><a href="${catalog}" target="_blank" rel="noopener">Parts ↗</a></div><span></span></div>
+ <div class="frame-info" aria-live="polite"><div><strong></strong><a data-sheet target="_blank" rel="noopener"></a><a data-photo href="${catalog}" target="_blank" rel="noopener">Parts ↗</a></div><span></span></div>
  <div class="ref-row" style="font-size:13px"><a href="#abs">ABS</a><a href="#linked">Travel</a><a href="./assets/epb.glb" download>GLB ↓</a><a href="./epb-mounts.csv" download>Mounts ↓</a><a href="./epb-fixed.csv" download>Gaps ↓</a><a href="./epb-sweep.csv" download>Sweep ↓</a></div>`;
   const get = (s) => panel.querySelector(s),
     which = get("[aria-label='Rear side']"),
@@ -48,6 +48,72 @@ export function parkingStudy({ scene, side, frame, draw }) {
       }),
     );
   clearance.append(positions);
+  const bodyManual =
+    "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/10.%20Body%20Section%20%28Book%202%29.pdf#page=280";
+  const exhaustPhoto =
+    "https://bringatrailer.com/listing/2013-subaru-outback-3/";
+  const installed = {
+    chamber: [
+      [0, 1584, 334],
+      0.64,
+      0.32,
+      "Ribbed chamber",
+      "Pressed metal with heat tint. Rib relief is simulated on the existing chamber.",
+      "https://bringatrailer.com/listing/2011-subaru-outback-4/",
+    ],
+    tube: [
+      [0, 3010, 277],
+      1.24,
+      1.16,
+      "Rear exhaust pipe",
+      "Exposed metal with a darker finish at the welds and flanges. Surface age is estimated.",
+      exhaustPhoto,
+    ],
+    silencer: [
+      [-485, 3340, 358],
+      0.56,
+      0.38,
+      "Right muffler",
+      "Rolled metal shell, crimped edges and a brighter outlet collar. Both sides use this finish.",
+      "https://www.ebay.com/itm/276816619612",
+    ],
+    front: [
+      [0, 1045, 410],
+      1.21,
+      0.85,
+      "Front tunnel shield",
+      "Formed sheet above the exhaust. The photo shows a smooth pressing. Alloy is estimated.",
+      exhaustPhoto,
+    ],
+    center: [
+      [0, 2260, 331],
+      0.58,
+      0.44,
+      "Tank heat shield",
+      "Non-turbo cover between the tank protectors. Smooth sheet finish inferred from adjacent covers.",
+      exhaustPhoto,
+    ],
+    LH: [
+      [496, 3340, 492],
+      0.51,
+      0.43,
+      "Left muffler shield",
+      "Separate formed sheet above the muffler. Surface texture is inferred from the front cover.",
+      null,
+    ],
+    RH: [
+      [-496, 3340, 492],
+      0.51,
+      0.43,
+      "Right muffler shield",
+      "Separate formed sheet above the muffler. Surface texture is inferred from the front cover.",
+      null,
+    ],
+  };
+  const chosen = () =>
+    view === "tank" && clearance.value.startsWith("part.")
+      ? clearance.value.split(".")[1]
+      : null;
   const finish = () =>
     view === "tank" && clearance.value.startsWith("surface.")
       ? clearance.value.split(".")[1]
@@ -81,7 +147,7 @@ export function parkingStudy({ scene, side, frame, draw }) {
     if (finish()) update(true);
   }
   function measured() {
-    if (finish()) return null;
+    if (finish() || chosen()) return null;
     if (!clearance.value || clearance.value === "pipes" || view !== "tank")
       return null;
     const [k, name] = clearance.value.split(".");
@@ -212,6 +278,7 @@ export function parkingStudy({ scene, side, frame, draw }) {
     for (const [key, o] of all) {
       if (replaced.has(key)) continue;
       const fixed =
+        ["heat", "heatL", "heatR"].includes(o.userData.part) ||
         mounts.some((m) => m.target === key) ||
         key === contacts.exhaust.structure.target ||
         key === "structure.ub.heelPan" ||
@@ -253,55 +320,68 @@ export function parkingStudy({ scene, side, frame, draw }) {
       (s) => s.z === Number(travel.value),
     );
     const test = measured();
-    const [center, w, h, angle] = finish()
+    const detail = installed[chosen()];
+    const [center, w, h, angle] = detail
       ? [
-          finish() === "shield" ? [0, 2260, 340] : [0, 1584, 334],
-          hardware ? 0.76 : 0.245,
-          hardware ? 0.38 : 0.169,
-          [0.8 * flip, -0.5 * flip, 0.22],
+          detail[0],
+          detail[1],
+          detail[2],
+          chosen() === "tube" ? [0.44, -flip, 0.03] : [0.49, -flip, 0.085],
         ]
-      : test?.point
-        ? [test.center, 0.195, 0.157, [-0.48, -flip, 0.6]]
-        : view === "tank" && clearance.value === "pipes"
-          ? [[0, 2380, 345], 2.87, 1.63, [0.95, -flip, 0.03]]
-          : view === "tank" && test && clearance.value.includes("exhaust")
-            ? clearance.value === "exhaust.structure"
-              ? [test.points[0], 0.18, 0.145, [flip, 0, 0.03]]
-              : [test.points[0], 0.42, 0.31, [flip, 0.17, 0.21]]
-            : view === "tank"
-              ? test
-                ? [
-                    test.points[0],
-                    0.225,
-                    0.185,
-                    clearance.value.endsWith("vessel")
-                      ? clearance.value.startsWith("drive")
-                        ? [0.59 * flip, 0.13, 1 * flip]
-                        : [0.1, flip, 0.39]
-                      : [0.06 * flip, 0.64 * flip, flip],
-                  ]
-                : [[0, 2250, 375], 1.37, 0.92, [0.12, -flip, 0.33]]
-              : view === "gap"
-                ? [
-                    sample.points[0],
-                    0.155,
-                    0.135,
-                    sample.obstacle.endsWith("knuckle")
-                      ? [-sign * flip, 0.28, 0.13]
-                      : [sign * 0.38 * flip, flip, 0.84 * flip],
-                  ]
-                : view === "route"
-                  ? [[0, 2405, 381], 1.97, 1.14, [0, flip, 0.19]]
-                  : view === "drum"
-                    ? [
-                        [776 * sign, 2740, 351 + Number(travel.value)],
-                        0.345,
-                        0.32,
-                        [-sign * flip, 0.13, 0.16],
-                      ]
-                    : view === "mount"
-                      ? [[-242, 2060, 404], 0.437, 0.345, [0.42, flip, 0.78]]
-                      : [[-242, 2054, 379], 0.412, 0.297, [0.32, -flip, 0.74]];
+      : finish()
+        ? [
+            finish() === "shield" ? [0, 2260, 340] : [0, 1584, 334],
+            hardware ? 0.76 : 0.245,
+            hardware ? 0.38 : 0.169,
+            [0.8 * flip, -0.5 * flip, 0.22],
+          ]
+        : test?.point
+          ? [test.center, 0.195, 0.157, [-0.48, -flip, 0.6]]
+          : view === "tank" && clearance.value === "pipes"
+            ? [[0, 2060, 345], 3.49, 1.63, [0.95, -flip, 0.03]]
+            : view === "tank" && test && clearance.value.includes("exhaust")
+              ? clearance.value === "exhaust.structure"
+                ? [test.points[0], 0.18, 0.145, [flip, 0, 0.03]]
+                : [test.points[0], 0.42, 0.31, [flip, 0.17, 0.21]]
+              : view === "tank"
+                ? test
+                  ? [
+                      test.points[0],
+                      0.225,
+                      0.185,
+                      clearance.value.endsWith("vessel")
+                        ? clearance.value.startsWith("drive")
+                          ? [0.59 * flip, 0.13, 1 * flip]
+                          : [0.1, flip, 0.39]
+                        : [0.06 * flip, 0.64 * flip, flip],
+                    ]
+                  : [[0, 2250, 375], 1.37, 0.92, [0.12, -flip, 0.33]]
+                : view === "gap"
+                  ? [
+                      sample.points[0],
+                      0.155,
+                      0.135,
+                      sample.obstacle.endsWith("knuckle")
+                        ? [-sign * flip, 0.28, 0.13]
+                        : [sign * 0.38 * flip, flip, 0.84 * flip],
+                    ]
+                  : view === "route"
+                    ? [[0, 2405, 381], 1.97, 1.14, [0, flip, 0.19]]
+                    : view === "drum"
+                      ? [
+                          [776 * sign, 2740, 351 + Number(travel.value)],
+                          0.345,
+                          0.32,
+                          [-sign * flip, 0.13, 0.16],
+                        ]
+                      : view === "mount"
+                        ? [[-242, 2060, 404], 0.437, 0.345, [0.42, flip, 0.78]]
+                        : [
+                            [-242, 2054, 379],
+                            0.412,
+                            0.297,
+                            [0.32, -flip, 0.74],
+                          ];
     height = h * 10;
     frame(
       xyz(center).multiplyScalar(10),
@@ -336,7 +416,8 @@ export function parkingStudy({ scene, side, frame, draw }) {
         b.sub(a).normalize(),
       );
     }
-    const sampleId = finish();
+    const sampleId = finish(),
+      focus = chosen();
     if (sampleId && !failed) fetchSurfaces();
     for (const [key, o] of surfaces) o.visible = key === sampleId;
     const pipes = tank && clearance.value === "pipes";
@@ -371,7 +452,8 @@ export function parkingStudy({ scene, side, frame, draw }) {
               ? k === id && (g === "drum" || role === "flex")
               : g === "drive");
       if (
-        (tank && lifted && typeID === "guard") ||
+        (pipes && lifted && typeID === "shield") ||
+        (tank && !pipes && lifted && typeID === "guard") ||
         (g === "exhaust" && route && !hardware)
       )
         o.visible = false;
@@ -386,6 +468,31 @@ export function parkingStudy({ scene, side, frame, draw }) {
           (test.source.endsWith("chafe.sleeve") &&
             k === test.source.split(".")[1] &&
             part === "Bowden casing"));
+      if (focus) {
+        const close =
+          focus === "center"
+            ? typeID === "shield"
+            : focus === "chamber"
+              ? ["Chamber", "Weld", "Rolled edge"].includes(
+                  o.userData.finish,
+                ) && !part.includes("roll")
+              : focus === "tube"
+                ? g === "exhaust" &&
+                  (part === "Centre pipe" ||
+                    part === "Collector" ||
+                    /branch|flange|joint fastener|hex |tab /.test(part))
+                : focus === "silencer"
+                  ? g === "exhaust" &&
+                    part.startsWith("Right") &&
+                    !part.includes("lug") &&
+                    !part.includes("stud") &&
+                    !part.includes("head")
+                  : false;
+        o.visible =
+          close ||
+          (hardware &&
+            (g === "exhaust" || (focus === "center" && g === "tank")));
+      }
       if (sampleId)
         o.visible =
           hardware &&
@@ -400,7 +507,7 @@ export function parkingStudy({ scene, side, frame, draw }) {
       o.material =
         test?.point && test.source === o.userData.occurrence
           ? gold
-          : (pipes && g === "tank" && trace) ||
+          : (pipes && g === "tank" && typeID !== "shield" && trace) ||
               (test &&
                 !neighbor &&
                 ![test.source, test.target].includes(o.userData.occurrence)) ||
@@ -431,6 +538,17 @@ export function parkingStudy({ scene, side, frame, draw }) {
       }
     }
     for (const { o, base, part, role, channel, shoe, fixed } of gear) {
+      const cover = ["heat", "heatL", "heatR"].includes(o.userData.part);
+      if (cover && (pipes || focus || !test)) {
+        o.visible = pipes
+          ? !lifted
+          : !!focus &&
+            ({ front: "heat", LH: "heatL", RH: "heatR" }[focus] ===
+              o.userData.part ||
+              hardware);
+        o.material = part;
+        continue;
+      }
       o.visible = test
         ? o.userData.occurrence === test.target
         : gap
@@ -454,18 +572,28 @@ export function parkingStudy({ scene, side, frame, draw }) {
       }
     }
     get("[data-tank]").hidden = !tank;
-    get("[data-layer]").hidden = !!test || pipes || !!sampleId;
-    get("[data-layer]").textContent = lifted ? "Fit guards" : "Lift guards";
+    get("[data-layer]").hidden = !!test || !!focus || !!sampleId;
+    get("[data-layer]").textContent = pipes
+      ? lifted
+        ? "Fit shields"
+        : "Lift shields"
+      : lifted
+        ? "Fit guards"
+        : "Lift guards";
     get("[data-motion]").hidden = !(drum || route || gap);
     get("[data-parts]").hidden =
-      view === "drive" || (tank && !test && !sampleId);
-    get("[data-parts]").textContent = sampleId
+      view === "drive" || (tank && !test && !sampleId && !focus);
+    get("[data-parts]").textContent = focus
       ? hardware
-        ? "Close-up"
-        : "Installed view"
-      : hardware
         ? "Isolate"
-        : "Hardware";
+        : "Show context"
+      : sampleId
+        ? hardware
+          ? "Close-up"
+          : "Installed view"
+        : hardware
+          ? "Isolate"
+          : "Hardware";
     get("[data-trace]").textContent = trace ? "Real finish" : "Trace";
     get("[data-flip]").textContent = reverse ? "Return" : "Reverse";
     const page = drum ? 375 : route ? 378 : 376;
@@ -510,7 +638,7 @@ export function parkingStudy({ scene, side, frame, draw }) {
         test.center.map((a) => Math.round(a)).join(" / ") +
         " mm. Yellow shows modeled contact."
       : pipes
-        ? "Chamber, Y-pipe and two mufflers. Estimated cold geometry. Choose a gap for a close-up."
+        ? "Select an installed finish to inspect the chamber, pipes, mufflers or shields. Colors are estimated."
         : tank
           ? test
             ? clearance.selectedOptions[0].text +
@@ -540,8 +668,28 @@ export function parkingStudy({ scene, side, frame, draw }) {
                 : "The actuator pulls both rear shoe levers. Select a part or reverse the view to inspect it. Estimated housing.";
     const glb = get("a[download]");
     glb.href = sampleId ? "./assets/thermal.glb" : "./assets/epb.glb";
-    get("[data-trace]").hidden = !!sampleId;
-    get('a[href="' + catalog + '"]').hidden = !!sampleId;
+    get("[data-trace]").hidden = !!sampleId || !!focus;
+    const secondary = get("[data-photo]");
+    secondary.hidden = !!sampleId;
+    if (focus || pipes) {
+      const record = installed[focus];
+      const isCover = ["front", "center", "LH", "RH"].includes(focus);
+      get("[data-sheet]").href = isCover ? bodyManual : fuel + "#page=238";
+      get("[data-sheet]").textContent = isCover ? "EI-25 ↗" : "EX-3 ↗";
+
+      secondary.href = focus
+        ? record[5] ||
+          "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/under_cover_exhaust_cover.html"
+        : exhaustPhoto;
+      secondary.textContent = focus && !record[5] ? "Catalog ↗" : "Photos ↗";
+      if (focus) {
+        get(".frame-info strong").textContent = tip || record[3];
+        get(".frame-info span").textContent = record[4];
+      }
+    } else {
+      secondary.href = catalog;
+      secondary.textContent = "Parts ↗";
+    }
     if (sampleId) {
       const woven = sampleId === "wrap";
       get("[data-sheet]").href = woven
@@ -646,7 +794,7 @@ export function parkingStudy({ scene, side, frame, draw }) {
       }
       if (gear === "epb-exhaust") {
         clearance.value = "pipes";
-        update(true);
+        clearance.onchange();
       }
     },
     pick(ray) {

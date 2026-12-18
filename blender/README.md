@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 04 installed exhaust finishes
+
+After rebuilding either study, follow [the installed finishes procedure](../documentation/thermal.md#reproduce-the-installed-materials). Subframes and ParkingBrake contain the packed installed PBR surfaces. The separate Thermal library contains optional samples.
+
 ## 2026-12-18 UTC · Phase 04 thermal materials
 
 [Thermal.blend](materials/Thermal.blend) contains two reusable materials and three UV examples. [Generation and assignment](../documentation/thermal.md) use a separate sample scene.

@@ -19,10 +19,15 @@ for ob in s.objects:
 if path==src:
     for scene in list(bpy.data.scenes):
         if scene!=s:bpy.data.scenes.remove(scene)
+    # Keep the optional thermal library out of installed packages.
+    for mat in bpy.data.materials:
+        if mat.get('surface_sample') and mat.asset_data:mat.asset_clear()
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     for o in s.objects:
         o.data.name=o.name
     bpy.ops.wm.save_as_mainfile(filepath=str(dst),compress=True)
 else:
     assert len(bpy.data.scenes)==1
+assert not any(m.get('surface_sample') for m in bpy.data.materials)
+assert sum('finish' in o for o in s.objects)==61
 print('Checked',path.name,len(s.objects))
