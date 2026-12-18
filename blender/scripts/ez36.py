@@ -3,7 +3,9 @@ import bpy,bmesh,math
 from math import cos,sin,tau,radians
 from mathutils import Matrix,Vector as V
 R='D:/3D/jesses_subaru_outback_3d/'
-title='BR | EZ36 exterior'
+import sys
+mountStudy='--front-mount' in sys.argv
+title='BR | EZ36 front mount' if mountStudy else 'BR | EZ36 exterior'
 S=bpy.data.scenes.get(title) or bpy.data.scenes.new(title)
 bpy.context.window.scene=S
 S.unit_settings.system='METRIC'
@@ -149,495 +151,554 @@ def setgroup(g,ref,m):
     return g,ref,m,g
 def perimeter(x,y):
     return [(-x+21,-y),(x-21,-y),(x,-y+21),(x,y-21),(x-21,y),(-x+21,y),(-x,y-21),(-x,-y+21)]
-for k,channel in [(1,'LH'),(-1,'RH')]:
-    u=X*k
-    # ME-110 block and ME-92 head. Pitch is a secondary EZ36 reference.
-    offset=k*9
-    stations=[-98.4+offset,offset,98.4+offset]
-    group,drawing,shift,kind=setgroup('case','ME-04494',u*64)
-    # Boxer's common crankcase seam, webs and side decks
-    profile=[(0,-106),(125,-106),(146,-94),(192,-74),(192,69),(149,81),(134,94),(65,94),(52,106),(0,106)]
-    block=outline('Crankcase',V((0,0,0)),u,Z,profile,362,'Alloy',4)
-    deck=[(-180,-57),(-165,-75),(-70,-75),(-49,-67),(-27,-75),(32,-75),(56,-67),(73,-75),(167,-75),(180,-51),(180,44),(158,73),(-154,73),(-180,46)]
-    face=outline('Deck',point(197,0,0),Y,Z,deck,10,'Cut',1)
-    for j,y in enumerate(stations):
-        drill(block,point(124,y,0),u,49,176)
-        drill(face,point(197,y,0),u,49,25)
-        cyl('Cylinder liner '+str(j+1),point(119,y,0),u,49,166,'liner',bore=46,n=96)['boreMM']=92.
-    for j,y in enumerate([offset+t for t in [-150,-49.2,49.2,150]]):
-        for z in [-46.45,46.45]:
-            drill(face,point(197,y,z),u,5.55,37)
-            drill(block,point(184,y,z),u,5.55,35)
-        box('Valley web '+str(j),point(92,y,98),(76,7,12),'Alloy',2)
-        bridge('Shoulder rib '+str(j),point(131,y,96),point(175,y,65),4)
-    box('Crankcase joint',point(6,0,108),(12,347,6),'Alloy',1.8)
-    for j,y in enumerate([-151,-59,40,136]):
-        cyl('Main boss '+str(j),point(30,y,105),Z,13,9,'Alloy')
-        bolt('Main cap '+str(j),point(30,y,109),Z,7)
-    group,drawing,shift,kind=setgroup('gasket','ME-03338',u*127)
-    gasket=outline('Head gasket',point(202.6,0,0),Y,Z,deck,1.2,'gasket',0)
-    for j,y in enumerate(stations):
-        drill(gasket,point(202,y,0),u,46.8,15)
-        cyl('Fire ring '+str(j+1),point(202.6,y,0),u,46.8,1.23,'ferrule',bore=46.15,n=96)
-    for y in [offset+t for t in [-150,-49.2,49.2,150]]:
-        for z in [-46.45,46.45]:drill(gasket,point(202,y,z),u,5.55,15)
-    group,drawing,shift,kind=setgroup('head','ME-03338',u*187)
-    headshape=[(-181,-74),(-161,-87),(-140,-87),(-128,-98),(131,-98),(146,-85),(179,-85),(185,-65),(185,86),(150,86),(138,99),(-145,99),(-165,89),(-181,89)]
-    head=outline('Cylinder head',point(265.2,0,0),Y,Z,headshape,124,'Alloy',4)
-    seat=box('Exhaust mounting face',point(254,0,-105.5),(86,252,15),'Cut',2)
-    for j,y in enumerate([-82,0,82]):
-        drill(seat,point(254,y,-105),Z,18,33)
-        drill(head,point(254,y,-96),Z,18,68)
-        for sign in [-1,1]:
-            drill(seat,point(254+31*sign,y+22*sign,-106),Z,5.6,40)
-            drill(head,point(254+31*sign,y+22*sign,-94),Z,5.6,44)
-    for j,y in enumerate(stations):
-        flange=box('Intake seat '+str(j),point(234,y,104),(61,88,12),'Cut',4)
-        drill(flange,point(234,y,101),Z,24,40)
-        drill(head,point(234,y,95),Z,24,68)
-        for l in [-1,1]:
-            box('Cam web '+str(j)+' '+str(l),point(283,y+30*l,101),(24,5,10),'Alloy',2)
-    for j,y in enumerate([-120,-60,59,120]):
-        for sign in [-1,1]:
-            bolt('Cam carrier '+str(j)+' '+str(sign),point(306,y,98.94 if sign==1 else -97.8),Z*sign,5.5)
-    # Rear casting with the gridded relief visible in take-out photos.
-    box('Rear carrier',point(276,188,1),(94,9,128),'Alloy',4)
-    for j in range(11):box('Rear vertical rib '+str(j),point(234+j*8,193,1),(2.2,2.5,117),'Cam',.38)
-    for j in range(15):box('Rear cross rib '+str(j),point(276,193,-55+j*8),(86,2.7,2),'Cam',.6)
-    group,drawing,shift,kind=setgroup('valve','ME-03338',u*260)
-    def outboard(x,y,z):return point(x+11.2,y,z)
-    coverform=[(-180,-56),(-171,-83),(-133,-91),(154,-91),(186,-68),(186,61),(165,91),(-150,91),(-180,74)]
-    seal=loft('Cover seal',[[outboard(x,y*f,z*g) for y,z in coverform] for x,f,g in [(316,1,1),(318,1,1),(318,.969,.937),(316,.969,.937)]],'rubber',loop=True)
-    flange=outline('Cover flange',outboard(321,0,0),Y,Z,coverform,6,'Cam',1.5)
-    skin=loft('Valve cover',[[outboard(x,y*f,z*g) for y,z in coverform] for x,f,g in [(324,.99,.96),(352,.96,.93),(363,.9,.85)]],'Cam',edge=6)
-    for j,y in enumerate(stations):
-        for part in [skin,flange]:drill(part,outboard(343,y,0),u,18,99)
-        cyl('Plug seal '+str(j),outboard(357,y,0),u,19,13,'rubber',bore=12)
-        cyl('Coil boot '+str(j),outboard(343,y,0),u,11.95,53,'rubber')
-        box('Ignition coil '+str(j),outboard(374,y,0),(20,51,40),'socket',5)
-        box('Coil connector '+str(j),outboard(376,y,27),(14,27,17),'Plenum',2)
-        box('Coil lug '+str(j),outboard(368,y+30,0),(12,19,17),'socket',3)
-        for l in range(3):box('Socket rib '+str(j)+' '+str(l),outboard(383,y,23+4*l),(2,22,1.6),'socket',.5)
-        bolt('Coil fastener '+str(j),outboard(373.9,y+33,0),u,5)
-    for j,y in enumerate([-150,-52,52,150]):
-        for sign in [-1,1]:
-            cyl('Cover lug '+str(j)+' '+str(sign),outboard(344,y,77*sign),u,11,43,'Cam')
-            bolt('Cover bolt '+str(j)+' '+str(sign),outboard(365.45,y,77*sign),u)
-    for sign in [-1,1]:
-        box('Cam gallery '+str(sign),outboard(363,0,sign*52),(5,304,6),'Cam',2)
-channel='centre'
-group,drawing,shift,kind=setgroup('oil','LU-02508',-Z*92)
-upper=[(-156,-181),(158,-181),(164,-135),(128,-91),(118,93),(139,136),(166,154),(166,181),(-165,181),(-165,146),(-119,95),(-118,-76),(-158,-124)]
-outline('Upper pan flange',(0,0,-112),X,Y,upper,12,'Cut',2)
-loft('Upper oil pan',[[V((x*f,y*g,z)) for x,y in upper] for f,g,z in [(.97,.99,-117),(.94,.95,-144),(.83,.89,-187),(.79,.89,-196)]],'Alloy',edge=4)
-for side in [-1,1]:
-    for i,y in enumerate([-105,-78,-43,1,75,109,157]):
-        x=side*[146,130,121,121,120,129 if side==1 else 138,164][i]
-        cyl('Sump lug '+str(side)+' '+str(i),(x,y,-133),Z,10,42,'Alloy')
-        bolt('Flange '+str(side)+' '+str(i),V((x,y,-154)),-Z,6)
-    for i in range(5):
-        y=[-64,-32,17,62,86][i]
-        bridge('Pan rib '+str(side)+' '+str(i),V((side*115,y,-117)),V((side*94,y,-193)),5)
-# LU-02562 underside. Fit the sump nose, exhaust studs and cooler in one frame.
-lower=[(-65,-133),(65,-133),(90,-119),(104,-92),(104,9),(72,101),(60,128),(49,133),(-49,133),(-60,128),(-72,101),(-104,9),(-104,-92),(-90,-119)]
-sy=-56
-outline('Lower pan land',(0,sy,-193),X,Y,lower,6,'Alloy',0)
-loft('Sump seal',[[V((x*f,sy+y*f,z)) for x,y in lower] for f,z in [(1,-196),(1,-197),(.943,-197),(.943,-196)]],'gasket',loop=True)
-group,drawing,shift,kind=setgroup('sump','LU-02508',-Z*166)
-outline('Stamped lip',(0,sy,-199),X,Y,lower,4,'Enamel',1)
-loft('Lower oil pan',[[V((x*f,y*g+sy,z)) for x,y in lower] for f,g,z in [(.842,.86,-201),(.84,.86,-214),(.82,.85,-244),(.815,.844,-248),(.804,.834,-252),(.783,.819,-255),(.75,.79,-256)]],'Enamel')
-for i,x in enumerate([-45,0,45]):box('Sump pressing '+str(i),(x,sy-23,-256),(14,117,5),'Enamel',2.4)
-positions=[(s*x,y) for s in [-1,1] for x,y in [(43,-125),(95,-86),(95,-42),(95,10),(75,71),(45,124)]]+[(0,124)]
-for j,(x,y) in enumerate(positions):
-    bolt('Sump '+str(j),V((x,sy+y,-201)),-Z,5)
-cyl('Drain boss',(-39,sy+78,-256),Z,14,6,'Enamel')
-bolt('Drain plug',V((-39,sy+78,-259)),-Z,10)
-group,drawing,shift,kind=setgroup('cooling','LU-02384',V((-55,-104,-93)))
-center=V((-148,sy-96,-171))
-cyl('Cooler mount',center,X,39,38,'Alloy',bore=9)
-cyl('Cooler O ring',center-X*20,X,35,2,'rubber',bore=31)
-cyl('Heat exchanger',center-X*44,X,36,46,'Cam',bore=10)
-for j in range(8):cyl('Oil cooler plate '+str(j),center-X*(24+j*5.6),X,38,2,'plate',bore=35.75)
-spin('Cooler connector',center,-X,[(14,9.95),(67,9.95),(68,9.9),(79,9.9),(80,9)],'Cut',bore=6.3)
-group,drawing,shift,kind=setgroup('filter','LU-02561',V((-160,-104,-93)))
-cyl('Filter gasket',center-X*68,X,34,2,'rubber',bore=29,n=90)
-base=cyl('Filter base',center-X*71,X,38,4,'plate',bore=10,n=90)
-for j in range(8):
-    a=tau*j/8+.08
-    drill(base,center-X*71+22*(cos(a)*Y+sin(a)*Z),X,3.7,20)
-cyl('Threaded insert',center-X*76,X,14,9,'Cut',bore=10)
-# Rounded transition from rolled can to the 80 mm class 15-flat cup.
-rows=[]
-for h,r,w in [(70.5,37,0),(72,40.7,0),(117,40.7,0),(123,40.7,1),(139,40.7,1),(142,39,1),(145,36,1),(147,31,0),(148,22,0),(148.4,12,0)]:
-    row=[]
-    for j in range(180):
-        a=tau*j/180
-        radius=r*((1-w)+w*cos(tau/30)/cos(a%(tau/15)-tau/30))
-        row.append(center-X*h+radius*(Y*cos(a)+Z*sin(a)))
-    rows.append(row)
-# Extend the closed shell to the mounting plate with a recessed base.
-rows=rows[::-1]
-for h,r in [(70.5,36.5),(74,36.5),(81,30),(82,15)]:
-    rows.append([center-X*h+r*(Y*cos(tau*j/180)+Z*sin(tau*j/180)) for j in range(180)])
-shell=loft('Spin on filter',rows,'Enamel')
-shell['catalogue']='15208AA031'
-shell['flats']=15
-cyl('Filter rolled edge',center-X*72,X,41.7,4.6,'Enamel',bore=37.8,n=90)
-group,drawing,shift,kind=setgroup('cooling','LU-02384',V((-55,-104,-93)))
-tube('Cooler supply',[(-192,-182,-164),(-192,-226,-164),(-147,-226,-164),(-147,-163,-164)],7,'rubber')
-tube('Cooler return',[(-192,-132,-186),(-192,-121,-224),(-192,-168,-238),(-138,-208,-225),(-88,-244,-189)],7,'rubber')
-tube('Cooler crossover',[(-88,-244,-189),(-76,-244,-160),(-47,-244,-160),(104,-244,-160),(143,-241,-153),(145,-183,-153)],6,'Cam',1.5)
-for j,x in enumerate([-46,65]):
-    cyl('Pipe clamp '+str(j),(x,-244,-160),X,8,8,'plate',bore=5.95)
-    bridge('Pipe foot '+str(j),V((x,-244,-160)),V((x,-209,-152)),4,'Cam')
-for j,(x,y,z) in enumerate([(-192,-212,-164),(-147,-208,-164)]):
-    cyl('Cooler clip '+str(j),(x,y,z),Y,9,7,'ferrule',bore=6.9)
-group,drawing,shift,kind=setgroup('service','LU-02560',V((-54,-55,0)))
-bridge('Pressure port',V((-138,-216,-131)),V((-135,-165,-127)),7,'Alloy')
-cyl('Pressure boss',(-144,-216,-131),X,10,30,'Alloy')
-cyl('Oil pressure switch',(-170,-216,-131),X,10,22,'zinc',n=6)
-cyl('Pressure connector',(-188,-216,-131),X,7,15,'socket')
-cyl('Pressure terminal',(-199,-216,-131),X,2,9,'zinc')
-group,drawing,shift,kind=setgroup('service','LU-02593',V((74,0,-42)))
-cyl('Level switch',(119,38,-164),X,14,30,'socket')
-cyl('Level switch lip',(126,38,-164),X,16,4,'plate')
-for j,x in enumerate([-1,1]):
-    box('Level ear '+str(j),(125,38+20*x,-164),(12,14,14),'Alloy',2)
-    bolt('Level switch '+str(j),V((131,38+20*x,-164)),X,5)
-tube('Switch tail',[(133,38,-164),(150,38,-164),(150,-20,-164),(150,-77,-152)],3.3,'rubber')
-group,drawing,shift,kind=setgroup('rear','ME-04494',V((0,105,0)))
-cyl('Rear crank seal',(0,182,0),Y,52,10,'rubber',bore=38)
-cyl('Crank outlet',(0,183,0),Y,38,12,'Cut')
+def export_parts(asset):
+    for ob in parts:
+        mesh=ob.data
+        bm=bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
+        bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        assert all(e.is_manifold for e in bm.edges) and bm.calc_volume()>0,ob.name
+        for face in bm.faces:face.smooth=True
+        for e in bm.edges:e.smooth=e.calc_face_angle(0)<.64
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.update()
+        ob['confidence']='E'
+        mat=ob.active_material
+        ob['finish']=mat.name
+        if not mat.get('ezSurface'):continue
+        uv=mesh.uv_layers.new(name='Engine surface')
+        pitch={'rubber':.073,'socket':.062,'red':.056,'gasket':.074,'plate':.127,'zinc':.062,'copper':.06,'liner':.105,'ferrule':.087,'GoldPoly':.056,'OilMark':.036,'Cam':.168,'Plenum':.108,'Cut':.155,'Enamel':.204,'Alloy':.142}[mat['ezSurface']]
+        for f in mesh.polygons:
+            w=[abs(c) for c in f.normal]
+            axis=w.index(max(w))
+            for i in f.loop_indices:
+                p=mesh.vertices[mesh.loops[i].vertex_index].co
+                if mat==mats['OilMark']:
+                    q=p-V((.307,-.206,.149))
+                    uv.data[i].uv=(.5+q.x/pitch,.5+q.y/pitch) if axis==2 else (.02+q[1-axis]/2,.018+q.z*6)
+                else:
+                    uv.data[i].uv=(p[(axis+1)%3]/pitch,p[(axis+2)%3]/pitch)
+        mesh.update()
+    bpy.context.view_layer.update()
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in parts:o.select_set(True)
+    assert len(parts)==len({o['occurrence'] for o in parts})
+    bpy.ops.export_scene.gltf(filepath=R+'dist/assets/'+asset+'.glb',use_selection=True,use_active_scene=True,export_extras=True,export_yup=True,export_format='GLB')
+    bpy.ops.object.select_all(action='DESELECT')
 
-# Rear pattern inferred from the take-out photo. Plate hole count per ME-03958.
-c=V((0,182,0))
-spin('Rear main housing',c,Y,[(-4,69),(1,67),(4,58)],'Cam',bore=51)
-spin('Bellhousing flange',c,Y,[(-10,142),(4,144),(9,141)],'Alloy',bore=131,n=96)
-spin('Machined bell face',c,Y,[(9,141),(10,140)],'Cut',bore=131,n=96)
-for j in range(12):
-    a=tau*(j+.5)/12
-    e=V((cos(a),0,sin(a)))
-    p=c+e*141
-    cyl('Bell seat '+str(j),p,Y,10,22,'Alloy',bore=5.2)
-    bridge('Rear rib '+str(j),c-Y*2+e*61,c-Y*2+e*134,4,'Cam')
-group,drawing,shift,kind=setgroup('plate','ME-03958',V((0,189,0)))
-spin('Signal disc',c,Y,[(7,54),(9,56),(11,56)],'liner',bore=19)
-for j in range(36):
-    a=tau*j/36
-    box('Reluctor tab '+str(j),c+Y*9+V((58*cos(a),0,58*sin(a))),(6,4,6),'liner',.35,angle=-j*10,axis='Y')
-plate=cyl('Drive plate',c+Y*13,Y,115,4,'plate',bore=18,n=101)
-ring=cyl('Reinforcement',c+Y*17,Y,47,4,'Cut',bore=19,n=96)
-spin('Drive plate rim',c,Y,[(11,114),(13,124),(19,126),(21,124),(16,112)],'plate',bore=110,n=112)
-for j in range(8):
-    a=tau*j/8+.074
-    e=X*cos(a)+Z*sin(a)
-    drill(plate,c+e*83,Y,22 if j%2==0 else 17,64)
-    hole=c+e*34
-    for part in [plate,ring]:drill(part,hole,Y,5,58)
-    bolt('Drive plate '+str(j),hole+Y*19,Y,7)
-    if j%2==0:
-        lug=box('Converter tab '+str(j),c+e*115+Y*22,(19,6,26),'Cut',2,angle=-45*j-4.24,axis='Y')
-        drill(lug,c+e*115,Y,4.5,70)
+# Independent fit study in vehicle mm. The old cradle center guide is
+# replaced in this view. BS-86/87 locates two nut seats only.
+def build_mount():
+    global group, drawing, shift, kind, channel
+    channel='centre'
+    group,drawing,shift,kind=setgroup('bracket','ME-04442',-Z*80)
+    xR=-(462.5-math.sqrt(422**2-49**2-58**2))
+    xL=462.5-math.sqrt(420**2-49**2-58**2)
+    pin=V((0,-621,410))
+    # Estimated extension of the cradle lip from the existing bow to BS-93.
+    foot=outline('Cradle flange',(1,0,0),Y,Z,[(-657,347),(-618,333),(-560,333),(-560,340),(-596,355),(-657,355)],121,'plate',1.6)
+    base=box('Cradle saddle',(1,-624,361),(117,57,12),'Alloy',5)
+    for x,side in [(xL,'LH'),(xR,'RH')]:
+        channel=side
+        for j,(u,y,h) in enumerate([(x,-605,13),(x*.9,-642,4)]):
+            c=V((u,y,355))
+            drill(foot,c,Z,5.6,80)
+            drill(base,c,Z,5.6,42)
+            boss=cyl('Saddle boss '+str(j),c+(12+h/2)*Z,Z,11,h,'Cut',bore=5.6)
+            if j==0:
+                boss['bsPoint']=93
+                boss['anchorMM']=list(c)
+            bolt('Saddle bolt '+str(j),c+(12+h)*Z,Z,8)
+        ear=outline('Clevis ear',(24*math.copysign(1,x),-621,410),Y,Z,
+             [(-24,-44),(21,-44),(13,2),(10,9),(6,12),(-6,12),(-12,7)],7,'Alloy',1.5)
+        drill(ear,pin,X,6.3,80)
+    channel='centre'
+    cyl('Through pin',pin,X,5.94,82,'zinc')
+    bolt('Clevis',pin+27.5*X,X,9)
+    nut('Clevis nut',pin-33*X,-X,10,8,5.4)
+    cyl('Inner sleeve',pin,X,9,41,'Cut',bore=5.96)
+    group,drawing,shift,kind=setgroup('isolator','ME-04443',-Y*60)
+    cyl('Bonded cushion',pin,X,21.1,29,'rubber',bore=8.98)
+    cyl('Isolator shell',pin,X,25,30,'Alloy',bore=21)
+    # Estimated link between pin and existing pad. Its length is a result
+    # of the proposed engine registration, not independent confirmation.
+    outline('Tapered arm',pin,Y,Z,[(19,-9),(78,23),(114.2,40),(114.2,69),(70,48),(16,15)],27,'Alloy',2.4)
+    for x in (-11,0,11):
+        outline('Cast rib '+str(x),pin+X*x,Y,Z,[(10,20),(22,12),(76,45),(110,62),(110,69),(68,52)],4,'Cam',.65)
+    # Use the existing pad and fasteners of the chain case at y=-507.
+    for o in parts:
+        o['occurrence']=o['occurrence'].replace('ez.','fit.',1)
+        o['catalogue']='41032AJ010' if o['groupID']=='bracket' else '41022AJ01A'
+    export_parts('front-mount')
+    print('Mount registration',len(parts),xR,xL)
 
-group,drawing,shift,kind=setgroup('timing','ME-04256',-Y*120)
-chain=[(-345,-70),(-330,-102),(-288,-107),(-244,-108),(-166,-105),(-128,-101),(-123,-171),(-106,-192),(100,-192),(123,-174),(124,-111),(162,-103),(258,-104),(303,-109),(334,-98),(348,-65),(348,58),(330,92),(297,101),(253,89),(222,70),(111,80),(73,107),(-122,107),(-168,81),(-226,66),(-265,94),(-328,94),(-345,72)]
-loft('Chain case seal',[[V((x*f,y,z*g)) for x,z in chain] for y,f,g in [(-181,1,1),(-185,1,1),(-185,.977,.942),(-181,.977,.942)]],'gasket',loop=True)
-timing=outline('Timing cover',(0,-199,0),X,Z,chain,29,'Alloy',7)
-drill(timing,V((0,-194,0)),Y,35,72)
-drill(timing,V((307,-206,92)),Z,17,89)
-G=V((.32,0,1)).normalized()
-D=V((194,-206,7))
-drill(timing,D+G*67,G,4.8,61)
-cyl('Oil seal',(0,-215,0),Y,38,10,'rubber',bore=29)
-for k,channel in [(1,'LH'),(-1,'RH')]:
-    for j,z in enumerate([-53,50]):
-        camDome=spin('Cam boss '+str(j),point(291,-214,z),-Y,[(-4,50.5),(3,50),(10,48),(17,42),(22,35),(25,24),(26,11)],'Cam')
-        if j==1 and k==1:drill(camDome,V((307,-206,91)),Z,17,69)
-        cyl('Cam centre '+str(j),point(291,-240,z),Y,8,2,'Cam')
-        bridge('Diagonal web '+str(j),point(244,-215,z),point(62,-214,z-22*k),4,'Alloy')
-    if k<0:
-        box('Chain tower',point(211,-209,68),(27,32,46),'Alloy',6)
-        cyl('Cam sensor',point(211,-210,103),Z,12,26,'socket')
-        box('Sensor plug',point(211,-210,117),(29,19,13),'socket',2)
-channel='centre'
-# Perimeter pattern from ME-04264. Positions fitted to estimated front casting.
-group,drawing,shift,kind=setgroup('timing','ME-04264',-Y*120)
-stations=[(-346,-54),(-346,46),(-324,92),(-250,84),(-154,73),(-229,10),(-146,-55),(-74,-32),
-    (-68,24),(-320,-99),(-244,-89),(-191,-89),(-161,-90),(-138,-101),
-    (-115,-178),(-78,-186),(-32,-186),(25,-186),(65,-186),(103,-184),(120,-166),(136,-106),
-    (164,-89),(194,-89),(245,-90),(313,-103),(346,-50),(346,51),(333,88),
-    (243,73),(235,3),(187,-63),(120,-82),(76,-32),(73,37),(190,65),(-11,95),(20,93),(113,74)]
-assert len(stations)==39
-for j,(x,z) in enumerate(stations):
-    p=V((x,-217,z))
-    cyl('Chain lug '+str(j),p,Y,8.4,22,'Alloy',bore=3.3)
-    bolt('Cover screw '+str(j),p-Y*11,-Y,5.5)
+if mountStudy:
+    build_mount()
+else:
+    for k,channel in [(1,'LH'),(-1,'RH')]:
+        u=X*k
+        # ME-110 block and ME-92 head. Pitch is a secondary EZ36 reference.
+        offset=k*9
+        stations=[-98.4+offset,offset,98.4+offset]
+        group,drawing,shift,kind=setgroup('case','ME-04494',u*64)
+        # Boxer's common crankcase seam, webs and side decks
+        profile=[(0,-106),(125,-106),(146,-94),(192,-74),(192,69),(149,81),(134,94),(65,94),(52,106),(0,106)]
+        block=outline('Crankcase',V((0,0,0)),u,Z,profile,362,'Alloy',4)
+        deck=[(-180,-57),(-165,-75),(-70,-75),(-49,-67),(-27,-75),(32,-75),(56,-67),(73,-75),(167,-75),(180,-51),(180,44),(158,73),(-154,73),(-180,46)]
+        face=outline('Deck',point(197,0,0),Y,Z,deck,10,'Cut',1)
+        for j,y in enumerate(stations):
+            drill(block,point(124,y,0),u,49,176)
+            drill(face,point(197,y,0),u,49,25)
+            cyl('Cylinder liner '+str(j+1),point(119,y,0),u,49,166,'liner',bore=46,n=96)['boreMM']=92.
+        for j,y in enumerate([offset+t for t in [-150,-49.2,49.2,150]]):
+            for z in [-46.45,46.45]:
+                drill(face,point(197,y,z),u,5.55,37)
+                drill(block,point(184,y,z),u,5.55,35)
+            box('Valley web '+str(j),point(92,y,98),(76,7,12),'Alloy',2)
+            bridge('Shoulder rib '+str(j),point(131,y,96),point(175,y,65),4)
+        box('Crankcase joint',point(6,0,108),(12,347,6),'Alloy',1.8)
+        for j,y in enumerate([-151,-59,40,136]):
+            cyl('Main boss '+str(j),point(30,y,105),Z,13,9,'Alloy')
+            bolt('Main cap '+str(j),point(30,y,109),Z,7)
+        group,drawing,shift,kind=setgroup('gasket','ME-03338',u*127)
+        gasket=outline('Head gasket',point(202.6,0,0),Y,Z,deck,1.2,'gasket',0)
+        for j,y in enumerate(stations):
+            drill(gasket,point(202,y,0),u,46.8,15)
+            cyl('Fire ring '+str(j+1),point(202.6,y,0),u,46.8,1.23,'ferrule',bore=46.15,n=96)
+        for y in [offset+t for t in [-150,-49.2,49.2,150]]:
+            for z in [-46.45,46.45]:drill(gasket,point(202,y,z),u,5.55,15)
+        group,drawing,shift,kind=setgroup('head','ME-03338',u*187)
+        headshape=[(-181,-74),(-161,-87),(-140,-87),(-128,-98),(131,-98),(146,-85),(179,-85),(185,-65),(185,86),(150,86),(138,99),(-145,99),(-165,89),(-181,89)]
+        head=outline('Cylinder head',point(265.2,0,0),Y,Z,headshape,124,'Alloy',4)
+        seat=box('Exhaust mounting face',point(254,0,-105.5),(86,252,15),'Cut',2)
+        for j,y in enumerate([-82,0,82]):
+            drill(seat,point(254,y,-105),Z,18,33)
+            drill(head,point(254,y,-96),Z,18,68)
+            for sign in [-1,1]:
+                drill(seat,point(254+31*sign,y+22*sign,-106),Z,5.6,40)
+                drill(head,point(254+31*sign,y+22*sign,-94),Z,5.6,44)
+        for j,y in enumerate(stations):
+            flange=box('Intake seat '+str(j),point(234,y,104),(61,88,12),'Cut',4)
+            drill(flange,point(234,y,101),Z,24,40)
+            drill(head,point(234,y,95),Z,24,68)
+            for l in [-1,1]:
+                box('Cam web '+str(j)+' '+str(l),point(283,y+30*l,101),(24,5,10),'Alloy',2)
+        for j,y in enumerate([-120,-60,59,120]):
+            for sign in [-1,1]:
+                bolt('Cam carrier '+str(j)+' '+str(sign),point(306,y,98.94 if sign==1 else -97.8),Z*sign,5.5)
+        # Rear casting with the gridded relief visible in take-out photos.
+        box('Rear carrier',point(276,188,1),(94,9,128),'Alloy',4)
+        for j in range(11):box('Rear vertical rib '+str(j),point(234+j*8,193,1),(2.2,2.5,117),'Cam',.38)
+        for j in range(15):box('Rear cross rib '+str(j),point(276,193,-55+j*8),(86,2.7,2),'Cam',.6)
+        group,drawing,shift,kind=setgroup('valve','ME-03338',u*260)
+        def outboard(x,y,z):return point(x+11.2,y,z)
+        coverform=[(-180,-56),(-171,-83),(-133,-91),(154,-91),(186,-68),(186,61),(165,91),(-150,91),(-180,74)]
+        seal=loft('Cover seal',[[outboard(x,y*f,z*g) for y,z in coverform] for x,f,g in [(316,1,1),(318,1,1),(318,.969,.937),(316,.969,.937)]],'rubber',loop=True)
+        flange=outline('Cover flange',outboard(321,0,0),Y,Z,coverform,6,'Cam',1.5)
+        skin=loft('Valve cover',[[outboard(x,y*f,z*g) for y,z in coverform] for x,f,g in [(324,.99,.96),(352,.96,.93),(363,.9,.85)]],'Cam',edge=6)
+        for j,y in enumerate(stations):
+            for part in [skin,flange]:drill(part,outboard(343,y,0),u,18,99)
+            cyl('Plug seal '+str(j),outboard(357,y,0),u,19,13,'rubber',bore=12)
+            cyl('Coil boot '+str(j),outboard(343,y,0),u,11.95,53,'rubber')
+            box('Ignition coil '+str(j),outboard(374,y,0),(20,51,40),'socket',5)
+            box('Coil connector '+str(j),outboard(376,y,27),(14,27,17),'Plenum',2)
+            box('Coil lug '+str(j),outboard(368,y+30,0),(12,19,17),'socket',3)
+            for l in range(3):box('Socket rib '+str(j)+' '+str(l),outboard(383,y,23+4*l),(2,22,1.6),'socket',.5)
+            bolt('Coil fastener '+str(j),outboard(373.9,y+33,0),u,5)
+        for j,y in enumerate([-150,-52,52,150]):
+            for sign in [-1,1]:
+                cyl('Cover lug '+str(j)+' '+str(sign),outboard(344,y,77*sign),u,11,43,'Cam')
+                bolt('Cover bolt '+str(j)+' '+str(sign),outboard(365.45,y,77*sign),u)
+        for sign in [-1,1]:
+            box('Cam gallery '+str(sign),outboard(363,0,sign*52),(5,304,6),'Cam',2)
+    channel='centre'
+    group,drawing,shift,kind=setgroup('oil','LU-02508',-Z*92)
+    upper=[(-156,-181),(158,-181),(164,-135),(128,-91),(118,93),(139,136),(166,154),(166,181),(-165,181),(-165,146),(-119,95),(-118,-76),(-158,-124)]
+    outline('Upper pan flange',(0,0,-112),X,Y,upper,12,'Cut',2)
+    loft('Upper oil pan',[[V((x*f,y*g,z)) for x,y in upper] for f,g,z in [(.97,.99,-117),(.94,.95,-144),(.83,.89,-187),(.79,.89,-196)]],'Alloy',edge=4)
+    for side in [-1,1]:
+        for i,y in enumerate([-105,-78,-43,1,75,109,157]):
+            x=side*[146,130,121,121,120,129 if side==1 else 138,164][i]
+            cyl('Sump lug '+str(side)+' '+str(i),(x,y,-133),Z,10,42,'Alloy')
+            bolt('Flange '+str(side)+' '+str(i),V((x,y,-154)),-Z,6)
+        for i in range(5):
+            y=[-64,-32,17,62,86][i]
+            bridge('Pan rib '+str(side)+' '+str(i),V((side*115,y,-117)),V((side*94,y,-193)),5)
+    # LU-02562 underside. Fit the sump nose, exhaust studs and cooler in one frame.
+    lower=[(-65,-133),(65,-133),(90,-119),(104,-92),(104,9),(72,101),(60,128),(49,133),(-49,133),(-60,128),(-72,101),(-104,9),(-104,-92),(-90,-119)]
+    sy=-56
+    outline('Lower pan land',(0,sy,-193),X,Y,lower,6,'Alloy',0)
+    loft('Sump seal',[[V((x*f,sy+y*f,z)) for x,y in lower] for f,z in [(1,-196),(1,-197),(.943,-197),(.943,-196)]],'gasket',loop=True)
+    group,drawing,shift,kind=setgroup('sump','LU-02508',-Z*166)
+    outline('Stamped lip',(0,sy,-199),X,Y,lower,4,'Enamel',1)
+    loft('Lower oil pan',[[V((x*f,y*g+sy,z)) for x,y in lower] for f,g,z in [(.842,.86,-201),(.84,.86,-214),(.82,.85,-244),(.815,.844,-248),(.804,.834,-252),(.783,.819,-255),(.75,.79,-256)]],'Enamel')
+    for i,x in enumerate([-45,0,45]):box('Sump pressing '+str(i),(x,sy-23,-256),(14,117,5),'Enamel',2.4)
+    positions=[(s*x,y) for s in [-1,1] for x,y in [(43,-125),(95,-86),(95,-42),(95,10),(75,71),(45,124)]]+[(0,124)]
+    for j,(x,y) in enumerate(positions):
+        bolt('Sump '+str(j),V((x,sy+y,-201)),-Z,5)
+    cyl('Drain boss',(-39,sy+78,-256),Z,14,6,'Enamel')
+    bolt('Drain plug',V((-39,sy+78,-259)),-Z,10)
+    group,drawing,shift,kind=setgroup('cooling','LU-02384',V((-55,-104,-93)))
+    center=V((-148,sy-96,-171))
+    cyl('Cooler mount',center,X,39,38,'Alloy',bore=9)
+    cyl('Cooler O ring',center-X*20,X,35,2,'rubber',bore=31)
+    cyl('Heat exchanger',center-X*44,X,36,46,'Cam',bore=10)
+    for j in range(8):cyl('Oil cooler plate '+str(j),center-X*(24+j*5.6),X,38,2,'plate',bore=35.75)
+    spin('Cooler connector',center,-X,[(14,9.95),(67,9.95),(68,9.9),(79,9.9),(80,9)],'Cut',bore=6.3)
+    group,drawing,shift,kind=setgroup('filter','LU-02561',V((-160,-104,-93)))
+    cyl('Filter gasket',center-X*68,X,34,2,'rubber',bore=29,n=90)
+    base=cyl('Filter base',center-X*71,X,38,4,'plate',bore=10,n=90)
+    for j in range(8):
+        a=tau*j/8+.08
+        drill(base,center-X*71+22*(cos(a)*Y+sin(a)*Z),X,3.7,20)
+    cyl('Threaded insert',center-X*76,X,14,9,'Cut',bore=10)
+    # Rounded transition from rolled can to the 80 mm class 15-flat cup.
+    rows=[]
+    for h,r,w in [(70.5,37,0),(72,40.7,0),(117,40.7,0),(123,40.7,1),(139,40.7,1),(142,39,1),(145,36,1),(147,31,0),(148,22,0),(148.4,12,0)]:
+        row=[]
+        for j in range(180):
+            a=tau*j/180
+            radius=r*((1-w)+w*cos(tau/30)/cos(a%(tau/15)-tau/30))
+            row.append(center-X*h+radius*(Y*cos(a)+Z*sin(a)))
+        rows.append(row)
+    # Extend the closed shell to the mounting plate with a recessed base.
+    rows=rows[::-1]
+    for h,r in [(70.5,36.5),(74,36.5),(81,30),(82,15)]:
+        rows.append([center-X*h+r*(Y*cos(tau*j/180)+Z*sin(tau*j/180)) for j in range(180)])
+    shell=loft('Spin on filter',rows,'Enamel')
+    shell['catalogue']='15208AA031'
+    shell['flats']=15
+    cyl('Filter rolled edge',center-X*72,X,41.7,4.6,'Enamel',bore=37.8,n=90)
+    group,drawing,shift,kind=setgroup('cooling','LU-02384',V((-55,-104,-93)))
+    tube('Cooler supply',[(-192,-182,-164),(-192,-226,-164),(-147,-226,-164),(-147,-163,-164)],7,'rubber')
+    tube('Cooler return',[(-192,-132,-186),(-192,-121,-224),(-192,-168,-238),(-138,-208,-225),(-88,-244,-189)],7,'rubber')
+    tube('Cooler crossover',[(-88,-244,-189),(-76,-244,-160),(-47,-244,-160),(104,-244,-160),(143,-241,-153),(145,-183,-153)],6,'Cam',1.5)
+    for j,x in enumerate([-46,65]):
+        cyl('Pipe clamp '+str(j),(x,-244,-160),X,8,8,'plate',bore=5.95)
+        bridge('Pipe foot '+str(j),V((x,-244,-160)),V((x,-209,-152)),4,'Cam')
+    for j,(x,y,z) in enumerate([(-192,-212,-164),(-147,-208,-164)]):
+        cyl('Cooler clip '+str(j),(x,y,z),Y,9,7,'ferrule',bore=6.9)
+    group,drawing,shift,kind=setgroup('service','LU-02560',V((-54,-55,0)))
+    bridge('Pressure port',V((-138,-216,-131)),V((-135,-165,-127)),7,'Alloy')
+    cyl('Pressure boss',(-144,-216,-131),X,10,30,'Alloy')
+    cyl('Oil pressure switch',(-170,-216,-131),X,10,22,'zinc',n=6)
+    cyl('Pressure connector',(-188,-216,-131),X,7,15,'socket')
+    cyl('Pressure terminal',(-199,-216,-131),X,2,9,'zinc')
+    group,drawing,shift,kind=setgroup('service','LU-02593',V((74,0,-42)))
+    cyl('Level switch',(119,38,-164),X,14,30,'socket')
+    cyl('Level switch lip',(126,38,-164),X,16,4,'plate')
+    for j,x in enumerate([-1,1]):
+        box('Level ear '+str(j),(125,38+20*x,-164),(12,14,14),'Alloy',2)
+        bolt('Level switch '+str(j),V((131,38+20*x,-164)),X,5)
+    tube('Switch tail',[(133,38,-164),(150,38,-164),(150,-20,-164),(150,-77,-152)],3.3,'rubber')
+    group,drawing,shift,kind=setgroup('rear','ME-04494',V((0,105,0)))
+    cyl('Rear crank seal',(0,182,0),Y,52,10,'rubber',bore=38)
+    cyl('Crank outlet',(0,183,0),Y,38,12,'Cut')
 
-# Shared six-pulley reference path, coordinates from model.js shifted to crank origin.
-group,drawing,shift,kind=setgroup('hardware','ME-04411',V((0,-137,0)))
-box('Front mount',(0,-225,-126),(116,30,35),'Alloy',7)
-for x in [-32.5,32.5]:bolt('Front mount '+str(x),V((x,-240,-126)),-Y,8)
-for j,(x,z,xx,zz) in enumerate([(-178,60,-164,115),(-133,61,-116,149),(136,43,110,119),(167,59,166,115),(-40,92,-28,125)]):
-    cyl('Accessory mount '+str(j),(x,-226,z),Y,12,32,'Cut',bore=4.8)
-    bridge('Bracket '+str(j),V((x,-236,z)),V((xx,-236,zz)),4.8)
-    cyl('Bracket eye '+str(j),(xx,-228,zz),Y,11,26,'Alloy',bore=5)
-    bolt('Bracket bolt '+str(j),V((xx,-241,zz)),-Y,7)
-    bolt('Mount stud '+str(j),V((x,-242, z)),-Y,7)
-group,drawing,shift,kind=setgroup('drive','ME-04411',-Y*182)
-wheels=[(-164.087,164.087,58.114),(34.185,121.926,-38.743),(-25.069,189.156,31.906),(142.437,165.226,63.812),(0,0,63.812),(-74.067,72.928,-38.743)]
-names=['Steering pump','Idler','Alternator','AC clutch','Crank','Tensioner']
-angles=[]
-for i,(x,z,r) in enumerate(wheels):
-    q,h,t=wheels[(i+1)%6]
-    angles.append(math.atan2(h-z,q-x)+math.acos((r-t)/math.hypot(q-x,h-z)))
-belt=[]
-for i,(x,z,pitchR) in enumerate(wheels):
-    c=V((x,-268,z))
-    label=names[i]
-    radius=abs(pitchR)-2.15
-    delta=angles[i]-angles[i-1]
-    if pitchR>0:
-        while delta>0:delta-=tau
-    else:
-        while delta<0:delta+=tau
-    for j in range(81):
-        a=angles[i-1]+delta*j/80
+    # Rear pattern inferred from the take-out photo. Plate hole count per ME-03958.
+    c=V((0,182,0))
+    spin('Rear main housing',c,Y,[(-4,69),(1,67),(4,58)],'Cam',bore=51)
+    spin('Bellhousing flange',c,Y,[(-10,142),(4,144),(9,141)],'Alloy',bore=131,n=96)
+    spin('Machined bell face',c,Y,[(9,141),(10,140)],'Cut',bore=131,n=96)
+    for j in range(12):
+        a=tau*(j+.5)/12
         e=V((cos(a),0,sin(a)))
-        belt.append([c+e*(pitchR+dr)+Y*y for dr,y in [(-2.16,-10.6),(2.16,-10.6),(2.16,10.6),(-2.16,10.6)]])
-    cyl(label+' rim',c,Y,radius,25,'Enamel',bore=radius-6,n=96)
-    web=cyl(label+' pulley',c+Y*4,Y,radius-5.92,7,'Enamel',bore=min(radius*.54,25)-.1,n=96)
-    if i in [0,3,4]:
-        for j in range(4 if i!=3 else 3):
-            a=tau*j/(4 if i!=3 else 3)+.72
-            drill(web,c+V((radius*.61*cos(a),0,radius*.61*sin(a))),Y,8 if i!=4 else 9,36)
-    cyl(label+' lip',c-Y*12.7,Y,radius,.96,'plate',bore=radius-4,n=96)
-    cyl(label+' hub',c,Y,min(radius*.54,25),29,'liner' if i!=2 else 'Cut',bore=8,n=48)
-    bolt(label+' nut',c-Y*14.5,-Y,13 if i==4 else 9)
-    if i!=4:
-        cyl(label+' shaft',c+Y*28,Y,7.99,38,'Cut')
-    else:
-        spin('Crank snout',c,Y,[(-13,7.99),(14.5,7.99),(14.5,28.5),(15,28.99),(54,28.99)],'Cut',bore=7)
-        cyl('Damper edge',c-Y*6,Y,47,5,'rubber',bore=42)
-        cyl('Damper plate',c-Y*1.5,Y,52,4,'liner',bore=25,n=96)
-loft('Serpentine belt',belt,'rubber',loop=True)['route']='3-2-1-5-6-4-3'
-group,drawing,shift,kind=setgroup('accessories','ME-04411',V((0,-123,94)))
-for i in [0,2,3]:
-    x,z,_=wheels[i]
-    c=V((x,-226,z))
-    if i==2:
-        cyl('Stator winding',c+Y*43,Y,58,61,'copper')
-        for a in range(28):
-            t=tau*a/28
-            e=X*cos(t)+Z*sin(t)
-            bridge('Stator bar '+str(a),c+e*60+Y*6,c+e*60+Y*79,3.7,'Cam')
-            bridge('Vent spoke '+str(a),c+e*31,c+e*61+Y*6,3,'Cam')
-        for j,b in enumerate([6,32,53,79]):
-            cyl('Alternator band '+str(j),c+Y*b,Y,64,6,'Alloy',bore=56)
-        cyl('Generator face',c,Y,35,14,'Alloy',bore=7.99)
-        cyl('Generator back',c+Y*81,Y,59,8,'Alloy')
-        box('Insulator boot',c+V((0,46,64)),(32,33,24),'red',6)
-        tube('Alternator lead',[c+V((0,46,68)),c+V((32,47,66)),c+V((64,39,48)),c+V((94,37,8)),c+V((110,32,-13))],5,'rubber')
-    elif i==0:
-        cyl('Hydraulic pump',c+Y*39,Y,44,75,'Alloy',n=24)
-        for j,b in enumerate([8,21,69]):
-            cyl('Pump land '+str(j),c+Y*b,Y,47,5,'Cam',n=24)
-        for j in range(4):
-            t=tau*j/4+.78
-            p=c+44*(X*cos(t)+Z*sin(t))
-            cyl('Pump lug '+str(j),p+Y*37,Y,9,76,'Alloy')
-            bolt('Pump bolt '+str(j),p-Y,-Y)
-        cyl('Pump fitting',c+V((0,32,51)),Z,13,18,'zinc',n=6)
-        tube('Pump inlet',[c+V((-24,63,22)),c+V((-45,59,49)),c+V((-78,61,58))],9,'Enamel',2)
-    else:
-        cyl('Compressor shell',c+Y*40,Y,52,78,'Alloy',n=48)
-        for j in range(10):
-            t=tau*j/10
-            p=c+51*(X*cos(t)+Z*sin(t))
-            cyl('Compressor web '+str(j),p+Y*43,Y,4,64,'Cam',n=16)
-        for j,b in enumerate([9,65,76]):cyl('Compressor land '+str(j),c+Y*b,Y,55,7,'Cam')
-        for j,offset in enumerate([-12,15]):
-            p=c+V((offset,31+29*j,46))
-            cyl('AC port '+str(j),p+Z*9,Z,12,24,'Cut',bore=6)
-            tube('AC stub '+str(j),[p+V((20-20*cos(a),0,20+20*sin(a))) for a in [tau*j/64 for j in range(17)]]+[p+V((50,0,40)),p+V((91,0,18))],8,'Cam',2,formed=True)
-for j,x in enumerate([-96,52]):
-    p=V((x,-213,181))
-    bridge('Upper stay '+str(j),p,V((x,-214,226)),8)
-    bridge('Upper gusset '+str(j),p,V((x+(-26 if x<0 else 44),-211,177)),9)
-    bridge('Upper ear '+str(j),p,V((x+(17 if x<0 else -24),-213,181)),10)
-    bolt('Upper mount '+str(j),p-Y*10,-Y)
-box('Top harness stay',(-22,-240,225),(162,6,12),'Cut',2)
-for j,x in enumerate([-96,52]):
-    bridge('Stay tab '+str(j),V((x,-240,225)),V((x,-214,225)),6,'Cut')
-    bolt('Harness fixing '+str(j),V((x,-243,225)),-Y,5)
-bridge('Idler carrier',V((34,-228,122)),V((88,-228,58)),12)
-bridge('Tension arm',V((-74,-228,73)),V((-92,-228,104)),13)
-for j,(x,z) in enumerate([(88,58),(-92,104)]):
-    cyl('Lever pivot '+str(j),(x,-223,z),Y,13,36,'Cam')
-    bolt('Pivot fixing '+str(j),V((x,-241,z)),-Y,7)
+        p=c+e*141
+        cyl('Bell seat '+str(j),p,Y,10,22,'Alloy',bore=5.2)
+        bridge('Rear rib '+str(j),c-Y*2+e*61,c-Y*2+e*134,4,'Cam')
+    group,drawing,shift,kind=setgroup('plate','ME-03958',V((0,189,0)))
+    spin('Signal disc',c,Y,[(7,54),(9,56),(11,56)],'liner',bore=19)
+    for j in range(36):
+        a=tau*j/36
+        box('Reluctor tab '+str(j),c+Y*9+V((58*cos(a),0,58*sin(a))),(6,4,6),'liner',.35,angle=-j*10,axis='Y')
+    plate=cyl('Drive plate',c+Y*13,Y,115,4,'plate',bore=18,n=101)
+    ring=cyl('Reinforcement',c+Y*17,Y,47,4,'Cut',bore=19,n=96)
+    spin('Drive plate rim',c,Y,[(11,114),(13,124),(19,126),(21,124),(16,112)],'plate',bore=110,n=112)
+    for j in range(8):
+        a=tau*j/8+.074
+        e=X*cos(a)+Z*sin(a)
+        drill(plate,c+e*83,Y,22 if j%2==0 else 17,64)
+        hole=c+e*34
+        for part in [plate,ring]:drill(part,hole,Y,5,58)
+        bolt('Drive plate '+str(j),hole+Y*19,Y,7)
+        if j%2==0:
+            lug=box('Converter tab '+str(j),c+e*115+Y*22,(19,6,26),'Cut',2,angle=-45*j-4.24,axis='Y')
+            drill(lug,c+e*115,Y,4.5,70)
 
-group,drawing,shift,kind=setgroup('cooling','CO-02609',V((0,80,65)))
-tube('Water outlet',[(99,104,102)]+[(99,128-24*cos(a),111+24*sin(a)) for a in [tau*j/72 for j in range(19)]]+[(99,219,135)],14,'Cam',2.8,formed=True)
-cyl('Hose bead',(99,212,135),Y,15.6,5,'Cut',bore=11.2)
-box('Water gallery',(99,104,105),(51,42,26),'Alloy',5)
-cyl('Coolant sender',(127,104,106),X,9,18,'zinc',n=6)
-cyl('Sender plug',(141,104,106),X,8,15,'socket')
-tube('Heater return',[(99,182,136),(135,180,133),(147,198,128),(147,240,128)],8,'Cam',1.4)
-cyl('Heater bead',(147,234,128),Y,9,4,'Cut',bore=6.6)
-group,drawing,shift,kind=setgroup('cooling','CO-02659',V((68,-49,-26)))
-cyl('Thermostat seat',(149,-164,-159),X,29,33,'Alloy',bore=16)
-cyl('Thermostat housing',(170,-164,-159),X,28,10,'Cut',bore=16)
-tube('Lower water neck',[(174+28*sin(a),-164-28*(1-cos(a)),-159) for a in [tau*j/72 for j in range(19)]]+[(202,-229,-159)],18,'Cam',2.7,formed=True)
-cyl('Radiator bead',(202,-223,-159),Y,19.6,5,'Cut',bore=15.3)
-for j,t in enumerate([-1,1]):
-    p=V((165,-164,-159+27*t))
-    cyl('Thermostat ear '+str(j),p,X,9,20,'Alloy')
-    bolt('Thermostat '+str(j),p+10*X,X,5)
+    group,drawing,shift,kind=setgroup('timing','ME-04256',-Y*120)
+    chain=[(-345,-70),(-330,-102),(-288,-107),(-244,-108),(-166,-105),(-128,-101),(-123,-171),(-106,-192),(100,-192),(123,-174),(124,-111),(162,-103),(258,-104),(303,-109),(334,-98),(348,-65),(348,58),(330,92),(297,101),(253,89),(222,70),(111,80),(73,107),(-122,107),(-168,81),(-226,66),(-265,94),(-328,94),(-345,72)]
+    loft('Chain case seal',[[V((x*f,y,z*g)) for x,z in chain] for y,f,g in [(-181,1,1),(-185,1,1),(-185,.977,.942),(-181,.977,.942)]],'gasket',loop=True)
+    timing=outline('Timing cover',(0,-199,0),X,Z,chain,29,'Alloy',7)
+    drill(timing,V((0,-194,0)),Y,35,72)
+    drill(timing,V((307,-206,92)),Z,17,89)
+    G=V((.32,0,1)).normalized()
+    D=V((194,-206,7))
+    drill(timing,D+G*67,G,4.8,61)
+    cyl('Oil seal',(0,-215,0),Y,38,10,'rubber',bore=29)
+    for k,channel in [(1,'LH'),(-1,'RH')]:
+        for j,z in enumerate([-53,50]):
+            camDome=spin('Cam boss '+str(j),point(291,-214,z),-Y,[(-4,50.5),(3,50),(10,48),(17,42),(22,35),(25,24),(26,11)],'Cam')
+            if j==1 and k==1:drill(camDome,V((307,-206,91)),Z,17,69)
+            cyl('Cam centre '+str(j),point(291,-240,z),Y,8,2,'Cam')
+            bridge('Diagonal web '+str(j),point(244,-215,z),point(62,-214,z-22*k),4,'Alloy')
+        if k<0:
+            box('Chain tower',point(211,-209,68),(27,32,46),'Alloy',6)
+            cyl('Cam sensor',point(211,-210,103),Z,12,26,'socket')
+            box('Sensor plug',point(211,-210,117),(29,19,13),'socket',2)
+    channel='centre'
+    # Perimeter pattern from ME-04264. Positions fitted to estimated front casting.
+    group,drawing,shift,kind=setgroup('timing','ME-04264',-Y*120)
+    stations=[(-346,-54),(-346,46),(-324,92),(-250,84),(-154,73),(-229,10),(-146,-55),(-74,-32),
+        (-68,24),(-320,-99),(-244,-89),(-191,-89),(-161,-90),(-138,-101),
+        (-115,-178),(-78,-186),(-32,-186),(25,-186),(65,-186),(103,-184),(120,-166),(136,-106),
+        (164,-89),(194,-89),(245,-90),(313,-103),(346,-50),(346,51),(333,88),
+        (243,73),(235,3),(187,-63),(120,-82),(76,-32),(73,37),(190,65),(-11,95),(20,93),(113,74)]
+    assert len(stations)==39
+    for j,(x,z) in enumerate(stations):
+        p=V((x,-217,z))
+        cyl('Chain lug '+str(j),p,Y,8.4,22,'Alloy',bore=3.3)
+        bolt('Cover screw '+str(j),p-Y*11,-Y,5.5)
 
-# LU-02555 and the 36D oil filler catalogue place both controls on LH chain cover.
-group,drawing,shift,kind=setgroup('filler','LU-02555',-Y*120)
-P=V((307,-206,0))
-spin('Filler neck',P,Z,[(84,20),(93,20),(105,20),(123,21),(125,23),(131,23),(132,22)],'Alloy',bore=17,n=96)
-cyl('Filler seat',P+Z*132.45,Z,22,.95,'Cut',bore=17,n=96)
-bridge('Neck buttress',P+V((-19,0,107)),V((262,-207,85)),4,'Alloy')
-group,drawing,shift,kind=setgroup('cap','LU-02555',V((0,-120,70)))
-# Lobed perimeter with radiused roots, tapered mould release and a recessed pad.
-rows=[]
-for z,r,f in [(134.9,23.2,2.5),(135.3,23.9,3.15),(136.2,24.4,3.55),(145.7,24.2,3.55),(147.4,23.8,3.25),(148.4,23,2.5),(149,21.7,1.4),(149.2,19.7,0),(149.05,18.4,0),(148.7,18.05,0),(148.54,17.9,0)]:
-    row=[]
-    for j in range(192):
-        a=tau*j/192
-        radius=r+f*(.5+.5*math.tanh(2.35*cos(a*8)))
-        row.append(P+V((cos(a)*radius,sin(a)*radius,z)))
-    rows.append(row)
-cap=loft('Oil filler cap',rows,'GoldPoly')
-cap['catalogue']='15255AA100'
-cap['replacesWith']='15255AA170'
-cyl('Cap legend',P+148.63*Z,Z,17.87,.20,'OilMark',n=96)
-spin('Cap spigot',P,Z,[(120.5,14.5),(121.5,15.45),(131.8,15.45),(132.2,16.2),(134.95,16.2)],'GoldPoly',bore=12.8,n=80)
-# Indicative thread, uncalibrated pitch. Bottom of skirt is hollow.
-rows=[]
-for j in range(151):
-    a=tau*j/80
-    h=121.8+j*.061
-    depth=min(1,.13+j*.16,.13+(150-j)*.16)
-    rows.append([P+V((r*cos(a),r*sin(a),z)) for r,z in [(15.38,h-.88),(15.4+1.16*depth,h-.34),(15.4+1.16*depth,h+.35),(15.38,h+.89)]])
-loft('Cap thread',rows,'GoldPoly')
-group,drawing,shift,kind=setgroup('oring','LU-02555',V((0,-120,31)))
-loft('Filler gasket',[[P+V(((19+1.58*cos(b))*cos(a),(19+1.58*cos(b))*sin(a),133.91+1.02*sin(b))) for a in [tau*j/96 for j in range(96)]] for b in [tau*i/16 for i in range(16)]],'rubber',loop=True)
-group,drawing,shift,kind=setgroup('filler','LU-02555',-Y*120)
-spin('Gauge boss',D,G,[(53,13),(74,11),(89,8.6)],'Alloy',bore=4.8)
-cyl('Dipstick guide',D+G*109,G,6.4,44,'plate',bore=4.25)
-cyl('Guide lip',D+G*131,G,7.3,4,'Cut',bore=4.25)
-group,drawing,shift,kind=setgroup('gauge','LU-02555',-Y*120+G*64)
-cyl('Gauge stem',D+G*106,G,4.18,56,'liner')
-cyl('Gauge O ring',D+G*133.4,G,6.8,1.5,'rubber',bore=4)
-spin('Gauge plug',D,G,[(134,7.6),(136,9),(143,8.5),(146,10)],'GoldPoly')
-box('Dipstick grip',D+G*150,(30,17,10),'GoldPoly',4,angle=12,axis='Z')
-for j in [-1,0,1]:
-    box('Grip rib '+str(j),D+G*150+V((-j*.7,j*3.2,5)),(21,1.2,.95),'GoldPoly',.3,angle=12,axis='Z')
+    # Shared six-pulley reference path, coordinates from model.js shifted to crank origin.
+    group,drawing,shift,kind=setgroup('hardware','ME-04411',V((0,-137,0)))
+    box('Front mount',(0,-225,-126),(116,30,35),'Alloy',7)
+    for x in [-32.5,32.5]:bolt('Front mount '+str(x),V((x,-240,-126)),-Y,8)
+    for j,(x,z,xx,zz) in enumerate([(-178,60,-164,115),(-133,61,-116,149),(136,43,110,119),(167,59,166,115),(-40,92,-28,125)]):
+        cyl('Accessory mount '+str(j),(x,-226,z),Y,12,32,'Cut',bore=4.8)
+        bridge('Bracket '+str(j),V((x,-236,z)),V((xx,-236,zz)),4.8)
+        cyl('Bracket eye '+str(j),(xx,-228,zz),Y,11,26,'Alloy',bore=5)
+        bolt('Bracket bolt '+str(j),V((xx,-241,zz)),-Y,7)
+        bolt('Mount stud '+str(j),V((x,-242, z)),-Y,7)
+    group,drawing,shift,kind=setgroup('drive','ME-04411',-Y*182)
+    wheels=[(-164.087,164.087,58.114),(34.185,121.926,-38.743),(-25.069,189.156,31.906),(142.437,165.226,63.812),(0,0,63.812),(-74.067,72.928,-38.743)]
+    names=['Steering pump','Idler','Alternator','AC clutch','Crank','Tensioner']
+    angles=[]
+    for i,(x,z,r) in enumerate(wheels):
+        q,h,t=wheels[(i+1)%6]
+        angles.append(math.atan2(h-z,q-x)+math.acos((r-t)/math.hypot(q-x,h-z)))
+    belt=[]
+    for i,(x,z,pitchR) in enumerate(wheels):
+        c=V((x,-268,z))
+        label=names[i]
+        radius=abs(pitchR)-2.15
+        delta=angles[i]-angles[i-1]
+        if pitchR>0:
+            while delta>0:delta-=tau
+        else:
+            while delta<0:delta+=tau
+        for j in range(81):
+            a=angles[i-1]+delta*j/80
+            e=V((cos(a),0,sin(a)))
+            belt.append([c+e*(pitchR+dr)+Y*y for dr,y in [(-2.16,-10.6),(2.16,-10.6),(2.16,10.6),(-2.16,10.6)]])
+        cyl(label+' rim',c,Y,radius,25,'Enamel',bore=radius-6,n=96)
+        web=cyl(label+' pulley',c+Y*4,Y,radius-5.92,7,'Enamel',bore=min(radius*.54,25)-.1,n=96)
+        if i in [0,3,4]:
+            for j in range(4 if i!=3 else 3):
+                a=tau*j/(4 if i!=3 else 3)+.72
+                drill(web,c+V((radius*.61*cos(a),0,radius*.61*sin(a))),Y,8 if i!=4 else 9,36)
+        cyl(label+' lip',c-Y*12.7,Y,radius,.96,'plate',bore=radius-4,n=96)
+        cyl(label+' hub',c,Y,min(radius*.54,25),29,'liner' if i!=2 else 'Cut',bore=8,n=48)
+        bolt(label+' nut',c-Y*14.5,-Y,13 if i==4 else 9)
+        if i!=4:
+            cyl(label+' shaft',c+Y*28,Y,7.99,38,'Cut')
+        else:
+            spin('Crank snout',c,Y,[(-13,7.99),(14.5,7.99),(14.5,28.5),(15,28.99),(54,28.99)],'Cut',bore=7)
+            cyl('Damper edge',c-Y*6,Y,47,5,'rubber',bore=42)
+            cyl('Damper plate',c-Y*1.5,Y,52,4,'liner',bore=25,n=96)
+    loft('Serpentine belt',belt,'rubber',loop=True)['route']='3-2-1-5-6-4-3'
+    group,drawing,shift,kind=setgroup('accessories','ME-04411',V((0,-123,94)))
+    for i in [0,2,3]:
+        x,z,_=wheels[i]
+        c=V((x,-226,z))
+        if i==2:
+            cyl('Stator winding',c+Y*43,Y,58,61,'copper')
+            for a in range(28):
+                t=tau*a/28
+                e=X*cos(t)+Z*sin(t)
+                bridge('Stator bar '+str(a),c+e*60+Y*6,c+e*60+Y*79,3.7,'Cam')
+                bridge('Vent spoke '+str(a),c+e*31,c+e*61+Y*6,3,'Cam')
+            for j,b in enumerate([6,32,53,79]):
+                cyl('Alternator band '+str(j),c+Y*b,Y,64,6,'Alloy',bore=56)
+            cyl('Generator face',c,Y,35,14,'Alloy',bore=7.99)
+            cyl('Generator back',c+Y*81,Y,59,8,'Alloy')
+            box('Insulator boot',c+V((0,46,64)),(32,33,24),'red',6)
+            tube('Alternator lead',[c+V((0,46,68)),c+V((32,47,66)),c+V((64,39,48)),c+V((94,37,8)),c+V((110,32,-13))],5,'rubber')
+        elif i==0:
+            cyl('Hydraulic pump',c+Y*39,Y,44,75,'Alloy',n=24)
+            for j,b in enumerate([8,21,69]):
+                cyl('Pump land '+str(j),c+Y*b,Y,47,5,'Cam',n=24)
+            for j in range(4):
+                t=tau*j/4+.78
+                p=c+44*(X*cos(t)+Z*sin(t))
+                cyl('Pump lug '+str(j),p+Y*37,Y,9,76,'Alloy')
+                bolt('Pump bolt '+str(j),p-Y,-Y)
+            cyl('Pump fitting',c+V((0,32,51)),Z,13,18,'zinc',n=6)
+            tube('Pump inlet',[c+V((-24,63,22)),c+V((-45,59,49)),c+V((-78,61,58))],9,'Enamel',2)
+        else:
+            cyl('Compressor shell',c+Y*40,Y,52,78,'Alloy',n=48)
+            for j in range(10):
+                t=tau*j/10
+                p=c+51*(X*cos(t)+Z*sin(t))
+                cyl('Compressor web '+str(j),p+Y*43,Y,4,64,'Cam',n=16)
+            for j,b in enumerate([9,65,76]):cyl('Compressor land '+str(j),c+Y*b,Y,55,7,'Cam')
+            for j,offset in enumerate([-12,15]):
+                p=c+V((offset,31+29*j,46))
+                cyl('AC port '+str(j),p+Z*9,Z,12,24,'Cut',bore=6)
+                tube('AC stub '+str(j),[p+V((20-20*cos(a),0,20+20*sin(a))) for a in [tau*j/64 for j in range(17)]]+[p+V((50,0,40)),p+V((91,0,18))],8,'Cam',2,formed=True)
+    for j,x in enumerate([-96,52]):
+        p=V((x,-213,181))
+        bridge('Upper stay '+str(j),p,V((x,-214,226)),8)
+        bridge('Upper gusset '+str(j),p,V((x+(-26 if x<0 else 44),-211,177)),9)
+        bridge('Upper ear '+str(j),p,V((x+(17 if x<0 else -24),-213,181)),10)
+        bolt('Upper mount '+str(j),p-Y*10,-Y)
+    box('Top harness stay',(-22,-240,225),(162,6,12),'Cut',2)
+    for j,x in enumerate([-96,52]):
+        bridge('Stay tab '+str(j),V((x,-240,225)),V((x,-214,225)),6,'Cut')
+        bolt('Harness fixing '+str(j),V((x,-243,225)),-Y,5)
+    bridge('Idler carrier',V((34,-228,122)),V((88,-228,58)),12)
+    bridge('Tension arm',V((-74,-228,73)),V((-92,-228,104)),13)
+    for j,(x,z) in enumerate([(88,58),(-92,104)]):
+        cyl('Lever pivot '+str(j),(x,-223,z),Y,13,36,'Cam')
+        bolt('Pivot fixing '+str(j),V((x,-241,z)),-Y,7)
 
-group,drawing,shift,kind=setgroup('intake','FU-04653',Z*155)
-box('Intake plenum',(0,36,196),(164,274,97),'Plenum',30)
-box('Resonator',(0,37,245),(137,184,21),'Plenum',9)
-for j,y in enumerate([-54,115]):box('Plenum seam '+str(j),(0,y,198),(166,4,91),'Plenum',1.4)
-for k,channel in [(1,'LH'),(-1,'RH')]:
-    for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
-        cyl('Intake gasket '+str(j),point(234,y,111),Z,32,2,'rubber',bore=24)
-        cyl('Runner base '+str(j),point(234,y,119),Z,33,14,'Plenum',bore=24)
-        tube('Intake runner '+str(j),[point(234,y,125),point(220,y,174),point(183,y,206),point(138,y+7,215),point(56,y+10,211)],29,'Plenum',4)
-        for i,x in enumerate([96,154]):cyl('Runner bead '+str(j)+' '+str(i),point(x,y+7,213),X,30.5,5,'Plenum',bore=26)
-        for side in [-1,1]:
-            box('Intake ear '+str(j)+' '+str(side),point(234,y+side*34,118),(23,21,14),'Plenum',3)
-            bolt('Intake '+str(j)+' '+str(side),point(234,y+side*34,125),Z,5)
-    box('Fuel rail',point(277,0,126),(15,290,17),'plate',4)
-    for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
-        bridge('Injector '+str(j),point(277,y,126),point(262,y,98),5,'socket')
-    for j,y in enumerate([-83.4+9*k,83.4+9*k]):
-        box('Rail bracket '+str(j),point(282,y,108),(31,12,21),'plate',2)
-        bolt('Rail '+str(j),point(292,y,118),Z,5)
-channel='centre'
-throttle=box('Throttle flange',(0,171,196),(106,18,95),'Cut',6)
-drill(throttle,V((0,171,196)),Y,34,51)
-cyl('Throttle body',(0,205,196),Y,43,52,'Alloy',bore=34)
-cyl('Intake bell',(0,235,196),Y,39,11,'Cut',bore=34)
-cyl('Butterfly',(0,207,196),Y,33.7,2,'zinc')
-bridge('Butterfly shaft',V((-44,210,196)),V((44,210,196)),4,'ferrule')
-box('Throttle actuator',(-60,208,196),(43,46,56),'socket',9)
-for j in range(4):
-    a=tau*j/4+tau/8
-    bolt('Throttle '+str(j),V((54*cos(a),180,196+54*sin(a))),Y)
+    group,drawing,shift,kind=setgroup('cooling','CO-02609',V((0,80,65)))
+    tube('Water outlet',[(99,104,102)]+[(99,128-24*cos(a),111+24*sin(a)) for a in [tau*j/72 for j in range(19)]]+[(99,219,135)],14,'Cam',2.8,formed=True)
+    cyl('Hose bead',(99,212,135),Y,15.6,5,'Cut',bore=11.2)
+    box('Water gallery',(99,104,105),(51,42,26),'Alloy',5)
+    cyl('Coolant sender',(127,104,106),X,9,18,'zinc',n=6)
+    cyl('Sender plug',(141,104,106),X,8,15,'socket')
+    tube('Heater return',[(99,182,136),(135,180,133),(147,198,128),(147,240,128)],8,'Cam',1.4)
+    cyl('Heater bead',(147,234,128),Y,9,4,'Cut',bore=6.6)
+    group,drawing,shift,kind=setgroup('cooling','CO-02659',V((68,-49,-26)))
+    cyl('Thermostat seat',(149,-164,-159),X,29,33,'Alloy',bore=16)
+    cyl('Thermostat housing',(170,-164,-159),X,28,10,'Cut',bore=16)
+    tube('Lower water neck',[(174+28*sin(a),-164-28*(1-cos(a)),-159) for a in [tau*j/72 for j in range(19)]]+[(202,-229,-159)],18,'Cam',2.7,formed=True)
+    cyl('Radiator bead',(202,-223,-159),Y,19.6,5,'Cut',bore=15.3)
+    for j,t in enumerate([-1,1]):
+        p=V((165,-164,-159+27*t))
+        cyl('Thermostat ear '+str(j),p,X,9,20,'Alloy')
+        bolt('Thermostat '+str(j),p+10*X,X,5)
 
-# Visible upper harness. Schematic branches stop at the engine-side connectors.
-group,drawing,shift,kind=setgroup('loom','ME-03338',V((0,26,113)))
-for k,channel in [(1,'LH'),(-1,'RH')]:
-    cyl('Harness trunk',point(312,6,122),Y,8.5,296,'rubber')
-    for j in range(49):
-        cyl('Conduit rib '+str(j),point(312,-138+j*6,122),Y,9.7,2.5,'socket',bore=8.4,n=20)
-    for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
-        tube('Coil tail '+str(j),[point(312,y,122),point(375.2,y,122),point(390.2,y,102),point(387.2,y,32)],4.4,'rubber')
-        box('Harness plug '+str(j),point(387.2,y,41),(14,21,15),'socket',2)
-        box('Lock tab '+str(j),point(395.2,y,40),(4,10,9),'zinc',1)
-        for t in range(5):
-            cyl('Sleeve rib '+str(j)+' '+str(t),point(387.2+(t+1)*.13,y,51+3*t),Z,5.6,1.6,'socket',bore=4.2,n=20)
-    for j,y in enumerate([-37,37]):
-        box('Loom support '+str(j),point(311,y,107),(9,12,22),'Cam',2)
-        cyl('Loom clamp '+str(j),point(312,y,122),Y,12.4,10,'socket',bore=9.15)
-        box('Clip tang '+str(j),point(313,y,134),(7,8,5),'socket',1)
-    tube('Wiring bend',[point(312,153,122),point(312,185,122),point(277,207,150),point(186,207,164)],8,'rubber')
-    box('Engine coupler',point(178,207,164),(29,27,26),'socket',3)
-    box('Coupler lock',point(175,207,178),(14,18,4),'zinc',1)
-channel='centre'
-group,drawing,shift,kind=setgroup('intake','FU-04653',Z*155)
-box('Resonator lip',(0,36,249),(140,188,5),'Plenum',2)
-for k,channel in [(1,'LH'),(-1,'RH')]:
-    for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
-        tube('Runner mould seam '+str(j),[point(260,y,131),point(244,y,188),point(191,y,232),point(138,y+7,243),point(81,y+9,240)],1.55,'Plenum')
-        cyl('Runner collar '+str(j),point(234,y,138),Z,30.5,4,'Plenum',bore=28)
-channel='centre'
-box('Throttle stay',(0,174,249),(272,17,8),'Cam',3)
-for j,x in enumerate([-125,125]):
-    bolt('Stay fastener '+str(j),V((x,174,253)),Z,6)
-    bridge('Plenum tab '+str(j),V((x,174,247)),V((x,118 if x>0 else 100,230)),7,'Cam')
-for ob in parts:
-    mesh=ob.data
-    bm=bmesh.new()
-    bm.from_mesh(mesh)
-    bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
-    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
-    assert all(e.is_manifold for e in bm.edges) and bm.calc_volume()>0,ob.name
-    for face in bm.faces:face.smooth=True
-    for e in bm.edges:e.smooth=e.calc_face_angle(0)<.64
-    bm.to_mesh(mesh)
-    bm.free()
-    mesh.update()
-    ob['confidence']='E'
-    mat=ob.active_material
-    ob['finish']=mat.name
-    if not mat.get('ezSurface'):continue
-    uv=mesh.uv_layers.new(name='Engine surface')
-    pitch={'rubber':.073,'socket':.062,'red':.056,'gasket':.074,'plate':.127,'zinc':.062,'copper':.06,'liner':.105,'ferrule':.087,'GoldPoly':.056,'OilMark':.036,'Cam':.168,'Plenum':.108,'Cut':.155,'Enamel':.204,'Alloy':.142}[mat['ezSurface']]
-    for f in mesh.polygons:
-        w=[abs(c) for c in f.normal]
-        axis=w.index(max(w))
-        for i in f.loop_indices:
-            p=mesh.vertices[mesh.loops[i].vertex_index].co
-            if mat==mats['OilMark']:
-                q=p-V((.307,-.206,.149))
-                uv.data[i].uv=(.5+q.x/pitch,.5+q.y/pitch) if axis==2 else (.02+q[1-axis]/2,.018+q.z*6)
-            else:
-                uv.data[i].uv=(p[(axis+1)%3]/pitch,p[(axis+2)%3]/pitch)
-    mesh.update()
-bpy.context.view_layer.update()
-bpy.ops.object.select_all(action='DESELECT')
-for o in parts:o.select_set(True)
-assert len(parts)==len({o['occurrence'] for o in parts})
-bpy.ops.export_scene.gltf(filepath=R+'dist/assets/ez36.glb',use_selection=True,use_active_scene=True,export_extras=True,export_yup=True,export_format='GLB')
-bpy.ops.object.select_all(action='DESELECT')
-for area in bpy.context.screen.areas:
-    if area.type=='VIEW_3D':
-        rv=area.spaces.active.region_3d
-        rv.view_location=V((0,0,0))
-        rv.view_distance=1.54
-        rv.view_rotation=V((.28,-.1,1)).to_track_quat('-Z','Y')
-bpy.ops.wm.save_as_mainfile(filepath=R+'.work/ez36-source.blend',copy=True,compress=True)
-print('Exported EZ36 study',len(parts))
+    # LU-02555 and the 36D oil filler catalogue place both controls on LH chain cover.
+    group,drawing,shift,kind=setgroup('filler','LU-02555',-Y*120)
+    P=V((307,-206,0))
+    spin('Filler neck',P,Z,[(84,20),(93,20),(105,20),(123,21),(125,23),(131,23),(132,22)],'Alloy',bore=17,n=96)
+    cyl('Filler seat',P+Z*132.45,Z,22,.95,'Cut',bore=17,n=96)
+    bridge('Neck buttress',P+V((-19,0,107)),V((262,-207,85)),4,'Alloy')
+    group,drawing,shift,kind=setgroup('cap','LU-02555',V((0,-120,70)))
+    # Lobed perimeter with radiused roots, tapered mould release and a recessed pad.
+    rows=[]
+    for z,r,f in [(134.9,23.2,2.5),(135.3,23.9,3.15),(136.2,24.4,3.55),(145.7,24.2,3.55),(147.4,23.8,3.25),(148.4,23,2.5),(149,21.7,1.4),(149.2,19.7,0),(149.05,18.4,0),(148.7,18.05,0),(148.54,17.9,0)]:
+        row=[]
+        for j in range(192):
+            a=tau*j/192
+            radius=r+f*(.5+.5*math.tanh(2.35*cos(a*8)))
+            row.append(P+V((cos(a)*radius,sin(a)*radius,z)))
+        rows.append(row)
+    cap=loft('Oil filler cap',rows,'GoldPoly')
+    cap['catalogue']='15255AA100'
+    cap['replacesWith']='15255AA170'
+    cyl('Cap legend',P+148.63*Z,Z,17.87,.20,'OilMark',n=96)
+    spin('Cap spigot',P,Z,[(120.5,14.5),(121.5,15.45),(131.8,15.45),(132.2,16.2),(134.95,16.2)],'GoldPoly',bore=12.8,n=80)
+    # Indicative thread, uncalibrated pitch. Bottom of skirt is hollow.
+    rows=[]
+    for j in range(151):
+        a=tau*j/80
+        h=121.8+j*.061
+        depth=min(1,.13+j*.16,.13+(150-j)*.16)
+        rows.append([P+V((r*cos(a),r*sin(a),z)) for r,z in [(15.38,h-.88),(15.4+1.16*depth,h-.34),(15.4+1.16*depth,h+.35),(15.38,h+.89)]])
+    loft('Cap thread',rows,'GoldPoly')
+    group,drawing,shift,kind=setgroup('oring','LU-02555',V((0,-120,31)))
+    loft('Filler gasket',[[P+V(((19+1.58*cos(b))*cos(a),(19+1.58*cos(b))*sin(a),133.91+1.02*sin(b))) for a in [tau*j/96 for j in range(96)]] for b in [tau*i/16 for i in range(16)]],'rubber',loop=True)
+    group,drawing,shift,kind=setgroup('filler','LU-02555',-Y*120)
+    spin('Gauge boss',D,G,[(53,13),(74,11),(89,8.6)],'Alloy',bore=4.8)
+    cyl('Dipstick guide',D+G*109,G,6.4,44,'plate',bore=4.25)
+    cyl('Guide lip',D+G*131,G,7.3,4,'Cut',bore=4.25)
+    group,drawing,shift,kind=setgroup('gauge','LU-02555',-Y*120+G*64)
+    cyl('Gauge stem',D+G*106,G,4.18,56,'liner')
+    cyl('Gauge O ring',D+G*133.4,G,6.8,1.5,'rubber',bore=4)
+    spin('Gauge plug',D,G,[(134,7.6),(136,9),(143,8.5),(146,10)],'GoldPoly')
+    box('Dipstick grip',D+G*150,(30,17,10),'GoldPoly',4,angle=12,axis='Z')
+    for j in [-1,0,1]:
+        box('Grip rib '+str(j),D+G*150+V((-j*.7,j*3.2,5)),(21,1.2,.95),'GoldPoly',.3,angle=12,axis='Z')
+
+    group,drawing,shift,kind=setgroup('intake','FU-04653',Z*155)
+    box('Intake plenum',(0,36,196),(164,274,97),'Plenum',30)
+    box('Resonator',(0,37,245),(137,184,21),'Plenum',9)
+    for j,y in enumerate([-54,115]):box('Plenum seam '+str(j),(0,y,198),(166,4,91),'Plenum',1.4)
+    for k,channel in [(1,'LH'),(-1,'RH')]:
+        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+            cyl('Intake gasket '+str(j),point(234,y,111),Z,32,2,'rubber',bore=24)
+            cyl('Runner base '+str(j),point(234,y,119),Z,33,14,'Plenum',bore=24)
+            tube('Intake runner '+str(j),[point(234,y,125),point(220,y,174),point(183,y,206),point(138,y+7,215),point(56,y+10,211)],29,'Plenum',4)
+            for i,x in enumerate([96,154]):cyl('Runner bead '+str(j)+' '+str(i),point(x,y+7,213),X,30.5,5,'Plenum',bore=26)
+            for side in [-1,1]:
+                box('Intake ear '+str(j)+' '+str(side),point(234,y+side*34,118),(23,21,14),'Plenum',3)
+                bolt('Intake '+str(j)+' '+str(side),point(234,y+side*34,125),Z,5)
+        box('Fuel rail',point(277,0,126),(15,290,17),'plate',4)
+        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+            bridge('Injector '+str(j),point(277,y,126),point(262,y,98),5,'socket')
+        for j,y in enumerate([-83.4+9*k,83.4+9*k]):
+            box('Rail bracket '+str(j),point(282,y,108),(31,12,21),'plate',2)
+            bolt('Rail '+str(j),point(292,y,118),Z,5)
+    channel='centre'
+    throttle=box('Throttle flange',(0,171,196),(106,18,95),'Cut',6)
+    drill(throttle,V((0,171,196)),Y,34,51)
+    cyl('Throttle body',(0,205,196),Y,43,52,'Alloy',bore=34)
+    cyl('Intake bell',(0,235,196),Y,39,11,'Cut',bore=34)
+    cyl('Butterfly',(0,207,196),Y,33.7,2,'zinc')
+    bridge('Butterfly shaft',V((-44,210,196)),V((44,210,196)),4,'ferrule')
+    box('Throttle actuator',(-60,208,196),(43,46,56),'socket',9)
+    for j in range(4):
+        a=tau*j/4+tau/8
+        bolt('Throttle '+str(j),V((54*cos(a),180,196+54*sin(a))),Y)
+
+    # FU(H6DO)-8/9/10. Upper clips attach to the rail stays, with a separate
+    # return across each coil bank. Stations inferred from injector pitch and
+    # donor photographs. Engine-side endpoints only.
+    group,drawing,shift,kind=setgroup('loom','ME-04534',V((0,26,113)))
+    for k,channel in [(1,'LH'),(-1,'RH')]:
+        drawing='ME-04534'
+        cyl('Harness trunk',point(277,6,149),Y,7,296,'rubber')
+        for j in range(49):
+            cyl('Conduit rib '+str(j),point(277,-138+j*6,149),Y,7.8,2.5,'socket',bore=6.9,n=20)
+        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+            tube('Injector lead '+str(j),[point(277,y-16,149),point(262,y-12,141),point(261,y,116),point(270,y,112)],2.9,'rubber')
+        for j,y in enumerate([9*k,98.4+9*k]):
+            box('Loom support '+str(j),point(277,y,137),(10,10,7),'plate',1)
+            cyl('Loom clamp '+str(j),point(277,y,149),Y,10,10,'socket',bore=7.6)
+            box('Clip tang '+str(j),point(279,y,159),(7,8,4),'socket',1)
+        tube('Wiring bend',[point(277,153,149),point(277,181,149),point(249,207,156),point(186,207,164)],7,'rubber')
+        box('Engine coupler',point(178,207,164),(29,27,26),'socket',3)
+        box('Coupler lock',point(175,207,178),(14,18,4),'zinc',1)
+        drawing='ME-04149'
+        tube('Coil feed',[point(277,143,149),point(294,163,114),point(339,126,105),point(366,101,99),point(389,99,85),point(388,106,56),point(388,60,56),point(388,-133,56)],5.1,'rubber')
+        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+            tube('Coil tail '+str(j),[point(388,min(y,86),56),point(387.2,y,45)],4.4,'rubber')
+            box('Harness plug '+str(j),point(387.2,y,41),(14,21,15),'socket',2)
+            box('Lock tab '+str(j),point(395.2,y,40),(4,10,9),'zinc',1)
+            for t in range(5):
+                cyl('Sleeve rib '+str(j)+' '+str(t),point(388,min(y,84)+3*t-18,56),Y,5.8,1.6,'socket',bore=5,n=20)
+    channel='centre'
+    group,drawing,shift,kind=setgroup('intake','FU-04653',Z*155)
+    box('Resonator lip',(0,36,249),(140,188,5),'Plenum',2)
+    for k,channel in [(1,'LH'),(-1,'RH')]:
+        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+            tube('Runner mould seam '+str(j),[point(260,y,131),point(244,y,188),point(191,y,232),point(138,y+7,243),point(81,y+9,240)],1.55,'Plenum')
+            cyl('Runner collar '+str(j),point(234,y,138),Z,30.5,4,'Plenum',bore=28)
+    channel='centre'
+    box('Throttle stay',(0,174,249),(272,17,8),'Cam',3)
+    for j,x in enumerate([-125,125]):
+        bolt('Stay fastener '+str(j),V((x,174,253)),Z,6)
+        bridge('Plenum tab '+str(j),V((x,174,247)),V((x,118 if x>0 else 100,230)),7,'Cam')
+    export_parts('ez36')
+    for area in bpy.context.screen.areas:
+        if area.type=='VIEW_3D':
+            rv=area.spaces.active.region_3d
+            rv.view_location=V((0,0,0))
+            rv.view_distance=1.54
+            rv.view_rotation=V((.28,-.1,1)).to_track_quat('-Z','Y')
+    bpy.ops.wm.save_as_mainfile(filepath=R+'.work/ez36-source.blend',copy=True,compress=True)
+    print('Exported EZ36 study',len(parts))

@@ -1,5 +1,7 @@
 # Evidence for the 2010 Outback 3.6R
 
+[Phase 05 mounting and wiring sources](documentation/phase05-handoff.md) include BS-86/87, ME-44/45, FU-8/9/10, FS-3, 5AT-18/44, parts photos, diagrams and an EZ36 donor. Measurements inferred from photos remain estimates.
+
 ## 2026-12-18 UTC · Engine dimensions and cover fit
 
 The [inspection register](documentation/phase05-fit.md) links the 2010 US factory ME and EI drawings, 56410AJ00B photos, H6 training material, model-specific parts listing and secondary pitch reference.

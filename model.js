@@ -62,6 +62,7 @@ if (renderer.isWebGLRenderer) {
     studio = new RoomEnvironment();
   scene.environment = pm.fromScene(studio, 0.045).texture;
   scene.environmentIntensity = 0.82;
+  renderer.localClippingEnabled = true;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
   pm.dispose();
@@ -710,7 +711,7 @@ hose(
   blue,
 );
 let data = [
-  ["Full assembly", V(0.5, 2.55, -1.85), 16.8, ""],
+  ["Steering assembly", V(0.5, 2.55, -1.85), 16.8, ""],
   [
     "Steering wheel",
     W,
@@ -769,7 +770,7 @@ let selected = 0,
 function fit() {
   const a = cam.right / -cam.bottom;
   ctrl.maxZoom = document.querySelector(
-    ".gear-panel [data-review]:not([hidden])",
+    ".anatomy-panel,.gear-panel [data-review]:not([hidden])",
   )
     ? 300
     : 16;
@@ -1045,7 +1046,7 @@ for (let [url, label] of new Map(
 }
 data.forEach(([name, p], i) => {
   let group = [
-    "MODEL VIEW",
+    "SYSTEM STUDIES",
     "STEERING INPUT",
     "",
     "ACCESSORY DRIVE",
@@ -1305,6 +1306,7 @@ function openMilestone() {
       "#epb-exhaust",
       "#epb-wrap",
       "#front-exhaust",
+      "#anatomy",
       "#engine",
     ].includes(window.location.hash)
   )
@@ -1314,10 +1316,11 @@ function openMilestone() {
   else if (window.location.hash === "#datums") structure.open(true, true, true);
   else if (window.location.hash === "#underbody") structure.open(true, true);
   else if (window.location.hash === "#frames") structure.open(true);
-  else if (!window.location.hash) view(0);
+  else if (!window.location.hash)
+    structure.open(false, false, false, "anatomy");
 }
 window.addEventListener("hashchange", openMilestone);
-if (window.location.hash) openMilestone();
+if (window.location.hash || renderer.isWebGLRenderer) openMilestone();
 
 export {
   B,

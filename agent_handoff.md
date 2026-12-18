@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 · Phase 05 digital exterior closeout
+
+[Full model on private Sites](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/) opens the 5,035-part assembly. [Read the Phase 05 handoff first](documentation/phase05-handoff.md). Version 34 replaces the earlier 1.7549 mm result. The revised clamp minimum is 22.6246 mm across the crank-axis samples. Moving corners clear 3,640 tests. Both assumed axes expose separate fixed interference risks. Installed geometry and physical checks remain with [Phase 16](documentation/phase16.md). Stop here. Phase 06 internals are next when Jesse resumes. Earlier status entries below are historical.
+
 ## 2026-12-18 UTC · Phase 05 reopened
 
 [Engine and front cover](documentation/phase05-fit.md) supersedes the previous 26-contact watch item. All 26 were reproduced on the old wall and resolved with the open-backed cover. Phase 05 remains open. Check the brake pipe and loom clamp first, then the rail and mounts. The +3° sensitivity sample leaves 1.7549 mm to the pipe. Verify actual motion and physical fit. Phase 06 remains paused.

@@ -71,6 +71,9 @@ server.listen(8325, "127.0.0.1");
         if (width === 1350) await snap(angle);
       }
       for (const key of [
+        "mount",
+        "mounts",
+        "clamp",
         "rail",
         "pipe",
         "apron",
@@ -95,9 +98,12 @@ server.listen(8325, "127.0.0.1");
         "fit",
       ]) {
         await sel.selectOption(key);
-        if (["rail", "pipe"].includes(key)) {
+        if (["rail", "pipe", "clamp"].includes(key)) {
           const input = panel.locator("input");
-          assert.match(await panel.innerText(), /clearance · [0-9.]+ mm/);
+          assert.match(
+            await panel.innerText(),
+            /(clearance|RR pipe) · [0-9.]+ mm/,
+          );
           for (let d = -3; d <= 3; d++) {
             await input.fill(String(d));
             assert.equal(await panel.locator("output").innerText(), d + "°");
@@ -129,12 +135,21 @@ server.listen(8325, "127.0.0.1");
           ].includes(key)
         )
           await snap(key);
-        if (["apron", "dimensions", "pipe", "rail"].includes(key)) {
+        if (
+          ["apron", "dimensions", "pipe", "rail", "mount", "clamp"].includes(
+            key,
+          )
+        ) {
           const dl = p.waitForEvent("download");
           await panel.locator("[data-review]").click();
-          const file = ["pipe", "rail"].includes(key)
-            ? "engine-roll.json"
-            : "engine-" + key + ".csv";
+          const file =
+            key === "mount"
+              ? "engine-mounts.json"
+              : key === "clamp"
+                ? "engine-motion.json"
+                : ["pipe", "rail"].includes(key)
+                  ? "engine-roll.json"
+                  : "engine-" + key + ".csv";
           const download = await dl,
             fs = require("node:fs");
           assert.equal(download.suggestedFilename(), file);

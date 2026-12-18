@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>2010 Subaru Outback • Power steering</title>
+  /><title>2010 Subaru Outback • Full model</title>
   <style>
     * {
       box-sizing: border-box;
@@ -547,7 +547,28 @@
       #inlet .in-row button,#inlet select {padding:9px 5px}
       .in-links span {margin-left:0}
     }
-    article.studying {background:linear-gradient(180deg,#75808e 0%,#ccd3db 31%,#e6e9ed 47%,#abb4be 83%,#929da9)}
+    article,article.studying,article.inspecting{background:linear-gradient(180deg,#75808e 0%,#ccd3db 31%,#e6e9ed 47%,#abb4be 83%,#929da9)}
+    .assembling::after{content:"Assembling full model…";position:absolute;inset:0;display:grid;place-items:center;color:#18283c;font-size:17px;font-weight:600;background:inherit;z-index:3}
+    .anatomy-home:not(.active){position:sticky;top:0;background:#192735;border:1px solid #526478;z-index:2}.anatomy-home{font-weight:650;font-size:16px}
+    .anatomy-home span{font-size:18px}
+    .anatomy-tree{padding-top:9px;border-bottom:1px solid #3e4d5f;padding-bottom:12px;flex-shrink:0}
+    .anatomy-tree input{padding:10px 12px;width:100%;box-sizing:border-box;background:#101925;border:1px solid #42546a;border-radius:7px;color:white;font-size:16px;margin-bottom:8px}
+    .anatomy-tree input::placeholder{color:#a6b7cc}
+    .anatomy-tree div>div{display:flex;align-items:center}
+    .anatomy-tree button{font-size:14px;min-width:0;padding:9px 10px;text-align:left;margin:1px 0}
+    .anatomy-tree button+button{width:40px;flex-shrink:0;color:#a7bdd3}
+    .anatomy-tree button+button.off{color:#74859a}
+    .anatomy-tree button+button svg{margin:0;width:18px}
+    .at-hits{max-height:33vh;overflow:auto}
+    .anatomy-panel strong{color:#fff;overflow-wrap:anywhere;font-size:16px}
+    .anatomy-panel .at-note{font-size:13px;line-height:1.35;margin-top:5px;color:#b8c9da}
+    .anatomy-panel [data-all]{flex-shrink:0;color:#ffb161;border:1px solid #855128;padding:7px 9px;font-size:13px}
+    .anatomy-panel [hidden]{display:none!important}
+    .anatomy-panel select{background:#202d3d;color:white;border:1px solid #526478;padding:7px 4px;border-radius:5px}
+    .anatomy-panel input{min-width:44px;flex:2;accent-color:#ff973f}
+    .anatomy-panel .ref-row button{padding:10px 2px}
+    @media(max-width:800px){.anatomy-tree button{min-height:40px}.anatomy-panel .ref-row{gap:4px}}
+
     .ref-light {display:flex;align-items:center;font-size:13px;gap:16px;color:#c6d2df;margin:8px 0 0}
     .ref-light select {color:#edf1f6; background:#243343; border:1px solid #53657b; border-radius:6px; padding:5px 7px; font-size:14px}
     @media(max-width:440px){.studying .ref-title + .ref-row{gap:3px}.studying .ref-title + .ref-row button{padding:9px 0; font-size:12px}.studying .ref-light{gap:8px}}
@@ -607,7 +628,7 @@
     <button id="parts" title="Parts list" data-i="menu"></button>
     <div class="logo" data-i="aperture"></div>
     <div>
-      <h1>Power steering system</h1>
+      <h1>Outback · Full model</h1>
       <small>2010 SUBARU OUTBACK <b>3.6R LIMITED</b></small>
     </div>
     <button id="shop">Buy parts</button

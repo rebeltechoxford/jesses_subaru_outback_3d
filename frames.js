@@ -358,7 +358,10 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
         .filter(
           (m) =>
             m.userData.occurrence.startsWith("structure.ub.apron") ||
-            ids.has(m.userData.occurrence),
+            ids.has(m.userData.occurrence) ||
+            ["mount", "h6", "cross"].includes(m.userData.part) ||
+            m.userData.occurrence.startsWith("structure.bow") ||
+            /structure\.(LH|RH)\.transmission/.test(m.userData.occurrence),
         )
         .map((m) => {
           const copy = m.clone();

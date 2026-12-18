@@ -1068,7 +1068,7 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-const engine = await load("ez36", 1176);
+const engine = await load("ez36", 1184);
 const finishes = new Set();
 for (const [id, mesh] of engine) {
   const data = mesh.userData;
@@ -1166,7 +1166,7 @@ for (const name of [
 ])
   assert.ok(engine.has("ez.centre." + name), name);
 console.log(
-  "Phase 05 · 1176 exterior parts, six 92 mm bores, 16 mapped finishes.",
+  "Phase 05 · 1184 exterior parts, six 92 mm bores, 16 mapped finishes.",
 );
 
 const contacts = fs
@@ -1175,7 +1175,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2209);
+assert.equal(contacts.length, 2223);
 assert.ok(contacts.every(([a, b]) => engine.has(a) && engine.has(b)));
 assert.equal(engine.get("ez.centre.spin.on.filter").userData.flats, 15);
 const engineFit = JSON.parse(fs.readFileSync("engine-report.json"));
@@ -1233,15 +1233,16 @@ assert.equal(
   JSON.parse(fs.readFileSync("abs-report.json")).interfaces.length,
   20,
 );
-assert.equal(checkedGeometries.size, 1608);
-assert.equal(texturedTriangles, 990114);
+const mountFit = await load("front-mount", 28);
+assert.equal(checkedGeometries.size, 1644);
+assert.equal(texturedTriangles, 1011590);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
   .split("\n")
   .slice(1);
-assert.equal(finishRows.length, 145);
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 12);
+assert.equal(finishRows.length, 151);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 13);
 console.log(
   "Materials ·",
   checkedGeometries.size,
@@ -1260,3 +1261,51 @@ for (const [name, records] of Object.entries(roll)) {
     assert.ok(Math.abs(a.distanceTo(b) - row.mm) < 0.001);
   }
 }
+const moving = JSON.parse(fs.readFileSync("dist/engine-motion.json"));
+const supports = JSON.parse(fs.readFileSync("dist/engine-mounts.json"));
+const samples = fs
+  .readFileSync("dist/engine-motion.csv", "utf8")
+  .trim()
+  .split("\n")
+  .slice(1)
+  .map((x) => x.split(","));
+assert.equal(samples.length, 3640);
+assert.equal(new Set(samples.map((r) => r.slice(0, 4).join())).size, 3640);
+assert.equal(moving.contactPoses, 0);
+assert.equal(moving.closest.mm, Math.min(...samples.map((r) => +r[4])));
+assert.deepEqual(moving.crankMM, supports.crankMM);
+assert.deepEqual(
+  supports.motion
+    .filter((x) => x.armEars.contacts.length)
+    .map((x) => x.degrees),
+  [-3, -2, 2, 3],
+);
+for (const sample of samples) {
+  assert.ok(
+    engine.has(sample[5]) &&
+      +sample[4] > 0 &&
+      +sample[7] > 0 &&
+      +sample[8] > 0 &&
+      !sample[15],
+  );
+  const p = sample.slice(9, 15).map(Number);
+  assert.ok(
+    Math.abs(
+      Math.hypot(...p.slice(0, 3).map((v, i) => v - p[i + 3])) - sample[4],
+    ) < 0.001,
+  );
+}
+for (const [i, r] of moving.rolls.entries()) {
+  assert.equal(r.poses, 520);
+  assert.equal(r.degrees, i - 3);
+  assert.equal(r.shifts.length, 6);
+  assert.equal(r.clamp.engine, "ez.RH.loom.clamp.1");
+  assert.equal(r.clamp.fixed, "abs.RR.brake.pipe");
+  assert.equal(r.clamp.mm, supports.motion[i].clamp.mm);
+  assert.equal(r.abs.mm, roll.abs[i].mm);
+}
+assert.equal(supports.checks.length, 10);
+assert.ok(Math.abs(supports.checks.at(-1).differenceMM + 15.1385) < 0.01);
+console.log(
+  "Mount survey · 10 spans, 3,640 coupled states and four flagged crank-axis angles confirmed.",
+);

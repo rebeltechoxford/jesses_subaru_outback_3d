@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 · Phase 05 digital exterior closeout
+
+[Full model on private Sites](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/) opens the 5,035-part assembly. [Read the Phase 05 handoff first](documentation/phase05-handoff.md). Version 34 replaces the earlier 1.7549 mm result. The revised clamp minimum is 22.6246 mm across the crank-axis samples. Moving corners clear 3,640 tests. Both assumed axes expose separate fixed interference risks. Installed geometry and physical checks remain with [Phase 16](documentation/phase16.md). Stop here. Phase 06 internals are next when Jesse resumes. Earlier status entries below are historical.
+
 ## 2026-12-18 UTC · Engine fit review
 
 Retired three duplicate front surfaces, resolved the 26 overlaps and corrected the deck, heads, chain housing and intake. [Phase 05 fit](documentation/phase05-fit.md) includes a static fit report, 520 travel samples and a separate seven-angle sensitivity test.

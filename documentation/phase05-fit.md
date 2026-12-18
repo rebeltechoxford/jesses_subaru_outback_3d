@@ -1,5 +1,7 @@
 # Phase 05 • Engine fit and under cover
 
+**Historical roll results.** See [the current harness and mount checks](phase05-handoff.md) for revised results and references. The under-cover regression still applies.
+
 **18 December 2026 · Inspection preview.** [Installed cover](../screenshots/engine-apron-1350.png) · [Lowered](../screenshots/engine-apron-lowered-1350.png) · [Block and heads](../screenshots/engine-dimensions-1350.png) · [26 checks](../dist/engine-apron.csv) · [Dimensions](../dist/engine-dimensions.csv)
 
 ## Why the sheet came out

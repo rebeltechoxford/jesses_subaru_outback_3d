@@ -24,7 +24,7 @@
     "contacts": 0
   },
   "controls": {
-    "mm": 206.2176,
+    "mm": 212.667,
     "source": "ez.LH.wiring.bend",
     "target": "brake.master.nose.blank",
     "checked": 157,

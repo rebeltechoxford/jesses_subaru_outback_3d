@@ -1,0 +1,88 @@
+const { chromium } = require("playwright-core"),
+  assert = require("node:assert/strict");
+const server = require("http-server").createServer({ root: "dist", cache: -1 });
+server.listen(8341, "127.0.0.1");
+(async () => {
+  const browser = await chromium.launch({
+    channel: "chrome",
+    args: ["--enable-unsafe-swiftshader"],
+  });
+  try {
+    for (const width of [1350, 390]) {
+      const p = await browser.newPage({
+        viewport: { width, height: width > 500 ? 900 : 844 },
+      });
+      const errors = [];
+      p.on("pageerror", (e) => {
+        console.log(e.message);
+        errors.push(e.message);
+      });
+      p.on("console", (m) => {
+        if (m.type() === "error") console.log(m.text().slice(0, 140));
+      });
+      p.setDefaultTimeout(50000);
+      const snap = async (label) => {
+        await p.waitForTimeout(300);
+        await p.screenshot({
+          path: "screenshots/anatomy-" + label + "-" + width + ".png",
+        });
+      };
+      await p.goto("http://127.0.0.1:8341/");
+      const panel = p.locator(".anatomy-panel");
+      await panel.waitFor();
+      const click = (key) => panel.locator("[data-" + key + "]").click();
+      const part = panel.locator("strong");
+      assert.match(await panel.innerText(), /5,035/);
+      await snap("whole");
+      await click("slice");
+      await panel.locator("select").selectOption("z");
+      await snap("section");
+      await click("clear");
+      const canvas = p.locator("article canvas").first();
+      const tap = async () => {
+        const b = await canvas.boundingBox();
+        await p.mouse.click(b.x + b.width * 0.5, b.y + b.height * 0.5);
+      };
+      await tap();
+      console.log(width, await part.innerText());
+      assert.ok(await panel.locator("[data-hide]").isEnabled());
+      await click("slice");
+      await panel.locator("input").fill("35");
+      await click("flip");
+      await snap("slice");
+      await click("clear");
+      await click("hide");
+      assert.match(await panel.innerText(), /Show hidden \(1\)/);
+      await click("all");
+      if (width < 800) await p.locator("#parts").click();
+      await p
+        .locator(".at-layers")
+        .getByRole("button", { name: "Engine", exact: true })
+        .click();
+      assert.match(await panel.innerText(), /1,184/);
+      await snap("engine");
+      await click("all");
+      if (width < 800) await p.locator("#parts").click();
+      await p.getByRole("button", { name: "Hide Body", exact: true }).click();
+      assert.match(await panel.innerText(), /Show hidden \(433\)/);
+      if (width < 800) await p.locator("#parts").click();
+      await click("all");
+      if (width < 800) await p.locator("#parts").click();
+      await p.locator(".anatomy-tree input").fill("loom clamp");
+      await p.locator(".at-hits div button").first().click();
+      await click("only");
+      await snap("part");
+      await click("reset");
+      assert.match(await panel.innerText(), /5,035/);
+      assert.deepEqual(errors, []);
+      console.log(width, "anatomy passed");
+      await p.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

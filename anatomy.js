@@ -1,0 +1,385 @@
+import { Group, Box3, Vector3, Plane, DoubleSide } from "three";
+import { loadAnatomy } from "./anatomy-parts.js";
+
+const eye = (on) =>
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>' +
+  (on ? "" : '<path d="M3 3L21 21"/>') +
+  "</svg>";
+export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
+  const nav = document.createElement("button"),
+    menu = document.createElement("div"),
+    panel = document.createElement("div"),
+    root = new Group();
+  nav.innerHTML = "<span>◎</span>Full model";
+  nav.className = "anatomy-home";
+  menu.className = "anatomy-tree";
+  menu.hidden = true;
+  side.prepend(nav, menu);
+  menu.innerHTML = `<input placeholder="Find a part…" type="search" aria-label="Find a part">
+ <div class="at-hits"></div><div class="at-layers"></div>`;
+  panel.className = "brake-panel anatomy-panel";
+  panel.innerHTML = `<div class="ref-title"><strong aria-live="polite"></strong><button data-all>Show hidden</button></div>
+ <div class="at-note"></div>
+ <div class="ref-row"><button data-focus>Focus</button><button data-only>Isolate</button><button data-hide>Hide</button><button data-slice>Slice</button><button data-reset>Reset</button></div>
+ <div data-cut hidden><div class="ref-row"><select aria-label="Slice axis"><option value="x">Across</option><option value="z">Length</option><option value="y">Height</option></select>
+ <input type="range" aria-label="Slice depth" min="1" max="99" value="50"><button data-flip>Flip</button><button data-clear>Clear</button></div></div>`;
+  const $ = (q) => panel.querySelector(q),
+    search = menu.querySelector("input"),
+    layers = menu.querySelector(".at-layers"),
+    hits = menu.querySelector(".at-hits");
+  let ready,
+    parts = [],
+    selected = null,
+    activeGroup = "",
+    span = 26,
+    shadow,
+    contact,
+    cut = null;
+  const groups = new Map(),
+    original = new Map(),
+    hidden = new Set(),
+    rows = new Map(),
+    custom = new Map(),
+    cuts = new Map();
+  root.visible = false;
+  root.scale.setScalar(10);
+  scene.add(root);
+  const group = () => (activeGroup ? groups.get(activeGroup) : parts);
+  function setSelected(m) {
+    const old = selected;
+    selected = m;
+    if (old) style(old);
+    if (m) style(m);
+  }
+  // Share one clipped material per original finish and plane, even for a full vehicle slice.
+  function style(m) {
+    const clip = cuts.get(m),
+      src = original.get(m),
+      prior = custom.get(m);
+    if (prior && --prior.refs === 0) {
+      prior.mat.dispose();
+      prior.cache?.delete(src);
+    }
+    custom.delete(m);
+    let entry;
+    if (m === selected) {
+      const mat = src.clone();
+      mat.emissive?.setHex(0xff710b);
+      mat.emissiveIntensity = 1.18;
+      mat.color.setHex(0xffb468);
+      mat.opacity = 1;
+      mat.transparent = false;
+      mat.depthWrite = true;
+      entry = { mat, refs: 0 };
+    } else if (clip) {
+      entry = clip.cache.get(src);
+      if (!entry) {
+        entry = { mat: src.clone(), cache: clip.cache, refs: 0 };
+        clip.cache.set(src, entry);
+      }
+    }
+    if (!entry) {
+      m.material = src;
+      return;
+    }
+    if (clip && !entry.refs) {
+      entry.mat.side = DoubleSide;
+      entry.mat.clippingPlanes = [clip.plane];
+    }
+    entry.refs++;
+    custom.set(m, entry);
+    m.material = entry.mat;
+  }
+  function fit(list = parts.filter((m) => m.visible), initial = false) {
+    if (!list.length) return;
+    const box = new Box3();
+    for (const m of list) box.expandByObject(m);
+    const point = box.getCenter(new Vector3());
+    const dir = initial
+      ? new Vector3(1, 0.45, 0.83).normalize()
+      : cam.getWorldDirection(new Vector3()).negate();
+    const right = new Vector3().crossVectors(dir, cam.up).normalize(),
+      up = new Vector3().crossVectors(right, dir);
+    let w = 0,
+      h = 0;
+    for (const m of list) {
+      const b = new Box3().setFromObject(m),
+        c = b.getCenter(new Vector3()).sub(point),
+        s = b.getSize(new Vector3());
+      const extent = (v) =>
+        2 * Math.abs(c.dot(v)) +
+        Math.abs(v.x) * s.x +
+        Math.abs(v.y) * s.y +
+        Math.abs(v.z) * s.z;
+      w = Math.max(w, extent(right));
+      h = Math.max(h, extent(up));
+    }
+    span = Math.max(0.12, h * 1.19);
+    frame(point, Math.max(0.16, w * 1.15), dir.multiplyScalar(78));
+  }
+  function sync(refit = false, initial = false) {
+    for (const m of parts) m.visible = !hidden.has(m);
+    if (selected && !selected.visible) setSelected(null);
+    shadow.visible = contact.visible = !hidden.size && !cuts.size;
+    const shown = parts.length - hidden.size,
+      caption = selected?.userData.label || activeGroup || "Full model";
+    $("strong").textContent = caption;
+    $(".at-note").textContent = selected
+      ? selected.userData.system +
+        " · " +
+        original.get(selected).name.replace(/^.*? \/ /, "") +
+        (cuts.has(selected) ? " · Sliced" : "")
+      : shown
+        ? shown.toLocaleString() +
+          " parts visible · Tap a part or choose a system" +
+          (cuts.size ? " · " + cuts.size + " sliced" : "")
+        : "All parts hidden";
+    $("[data-all]").hidden = !hidden.size;
+    $("[data-all]").textContent = "Show hidden (" + hidden.size + ")";
+    $("[data-only]").disabled = !selected && !activeGroup;
+    $("[data-focus]").disabled = !shown;
+    $("[data-hide]").disabled = !selected && !activeGroup;
+    $("[data-slice]").disabled = !shown;
+    $("[data-slice]").classList.toggle("on", !!cut);
+    $("[data-cut]").hidden = !cut;
+    if (cut) {
+      $("select").value = cut.axis;
+      $("input").value = cut.depth;
+      $("[data-flip]").classList.toggle("on", cut.sign === -1);
+    }
+    for (const [k, { button, toggle }] of rows) {
+      const visible = groups.get(k).filter((m) => m.visible).length;
+      button.classList.toggle(
+        "active",
+        k === (selected?.userData.system || activeGroup),
+      );
+      toggle.innerHTML = eye(visible);
+      toggle.title = (visible ? "Hide " : "Show ") + k;
+      toggle.setAttribute("aria-label", toggle.title);
+      toggle.classList.toggle("off", !visible);
+    }
+    if (search.value) results();
+    if (refit)
+      fit(
+        parts.filter((m) => m.visible),
+        initial,
+      );
+    draw();
+  }
+  function mobileClose() {
+    side.classList.remove("show");
+  }
+  function showGroup(name) {
+    activeGroup = name;
+    setSelected(null);
+    cut = null;
+    hidden.clear();
+    if (name)
+      for (const m of parts) if (m.userData.system !== name) hidden.add(m);
+    search.value = "";
+    results();
+    mobileClose();
+    sync(true, true);
+  }
+  function toggleGroup(name) {
+    const list = groups.get(name),
+      hide = list.some((m) => m.visible);
+    for (const m of list) hide ? hidden.add(m) : hidden.delete(m);
+    activeGroup = "";
+    cut = null;
+    sync(true);
+  }
+  function results() {
+    const q = search.value.trim().toLowerCase().split(/\s+/);
+    hits.replaceChildren();
+    if (!q[0]) return;
+    const found = parts.filter((m) => q.every((x) => m.searchText.includes(x)));
+    const header = document.createElement("small");
+    header.textContent = found.length
+      ? found.length + " matches" + (found.length > 40 ? " · first 40" : "")
+      : "No matching parts";
+    hits.append(header);
+    for (const m of found.slice(0, 40)) {
+      const row = document.createElement("div"),
+        b = document.createElement("button"),
+        t = document.createElement("button");
+      b.textContent = m.userData.label;
+      b.title = m.userData.system;
+      b.classList.toggle("active", m === selected);
+      b.onclick = () => {
+        mobileClose();
+        activeGroup = "";
+        hidden.delete(m);
+        setSelected(m);
+        cut = cuts.get(m) || null;
+        sync();
+        fit([m]);
+      };
+      t.innerHTML = eye(!hidden.has(m));
+      t.title = (hidden.has(m) ? "Show " : "Hide ") + m.userData.label;
+      t.setAttribute("aria-label", t.title);
+      t.onclick = () => {
+        hidden.has(m) ? hidden.delete(m) : hidden.add(m);
+        cut = null;
+        sync();
+      };
+      row.append(b, t);
+      hits.append(row);
+    }
+  }
+  search.oninput = results;
+  function plane() {
+    cut.axis = $("select").value;
+    cut.depth = +$("input").value;
+    const { axis, sign, depth, box, plane } = cut;
+    plane.normal.set(0, 0, 0);
+    plane.normal[axis] = sign;
+    plane.constant =
+      -sign * (box.min[axis] + ((box.max[axis] - box.min[axis]) * depth) / 100);
+    draw();
+  }
+  $("select").onchange = $("input").oninput = plane;
+  $("[data-flip]").onclick = () => {
+    cut.sign *= -1;
+    plane();
+    sync();
+  };
+  function clearSlice() {
+    if (!cut) return;
+    for (const m of cut.list)
+      if (cuts.get(m) === cut) {
+        cuts.delete(m);
+        style(m);
+      }
+    cut = null;
+  }
+  $("[data-clear]").onclick = () => {
+    clearSlice();
+    sync();
+  };
+  $("[data-slice]").onclick = () => {
+    if (cut) {
+      clearSlice();
+      sync();
+      return;
+    }
+    const list = selected ? [selected] : parts.filter((m) => m.visible);
+    const box = new Box3();
+    for (const m of list) box.expandByObject(m);
+    cut = {
+      list,
+      box,
+      cache: new Map(),
+      plane: new Plane(),
+      axis: "x",
+      depth: 50,
+      sign: 1,
+    };
+    $("select").value = "x";
+    $("input").value = 50;
+    for (const m of list) {
+      cuts.set(m, cut);
+      style(m);
+    }
+    plane();
+    sync();
+  };
+  $("[data-hide]").onclick = () => {
+    for (const m of selected ? [selected] : group()) hidden.add(m);
+    activeGroup = "";
+    setSelected(null);
+    cut = null;
+    sync();
+  };
+  $("[data-all]").onclick = () => {
+    hidden.clear();
+    activeGroup = "";
+    sync(true);
+  };
+  $("[data-only]").onclick = () => {
+    if (!selected) return showGroup(activeGroup);
+    for (const m of parts) if (m !== selected) hidden.add(m);
+    sync(true);
+  };
+  $("[data-focus]").onclick = () =>
+    fit(selected ? [selected] : parts.filter((m) => m.visible));
+  function reset() {
+    for (const m of [...cuts.keys()]) {
+      cuts.delete(m);
+      style(m);
+    }
+    showGroup("");
+  }
+  $("[data-reset]").onclick = reset;
+  return {
+    nav,
+    panel,
+    fit: () => fit(),
+    get verticalSpan() {
+      return span;
+    },
+    load() {
+      return (ready ??= loadAnatomy()
+        .then((ms) => {
+          parts = ms;
+          for (const m of parts) {
+            const d = m.userData;
+            original.set(m, m.material);
+            m.searchText = [d.system, d.label, d.occurrence, d.catalogue]
+              .join(" ")
+              .toLowerCase();
+            if (!groups.has(d.system)) groups.set(d.system, []);
+            groups.get(d.system).push(m);
+            root.add(m);
+          }
+          for (const name of [...groups.keys()].sort()) {
+            const row = document.createElement("div"),
+              button = document.createElement("button"),
+              toggle = document.createElement("button");
+            button.textContent = name;
+            button.onclick = () => showGroup(name);
+            toggle.onclick = () => toggleGroup(name);
+            row.append(button, toggle);
+            layers.append(row);
+            rows.set(name, { button, toggle });
+          }
+          shadow = floorShadow(false);
+          contact = floorShadow(true);
+          scene.add(shadow, contact);
+          shadow.visible = contact.visible = false;
+        })
+        .catch((e) => {
+          ready = null;
+          throw e;
+        }));
+    },
+    start() {
+      menu.hidden = false;
+      side.scrollTop = 0;
+      root.visible = true;
+      root.updateMatrixWorld(true);
+      reset();
+    },
+    close() {
+      root.visible = false;
+      menu.hidden = true;
+      if (shadow) shadow.visible = contact.visible = false;
+    },
+    pick(ray) {
+      const hit = ray
+        .intersectObjects(
+          parts.filter((m) => m.visible),
+          false,
+        )
+        .find(
+          ({ object, point }) =>
+            !cuts.has(object) ||
+            cuts.get(object).plane.distanceToPoint(point) >= -1e-6,
+        );
+      setSelected(hit?.object || null);
+      cut =
+        cuts.get(selected) || (!selected ? [...cuts.values()].at(-1) : null);
+      sync();
+    },
+  };
+}

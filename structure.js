@@ -1,3 +1,4 @@
+import { anatomyStudy } from "./anatomy.js";
 import { engineStudy } from "./engine.js";
 import { upstreamStudy } from "./upstream.js";
 import { parkingStudy } from "./parking.js";
@@ -178,6 +179,7 @@ export function structureViewer({
   const abs = absStudy({ scene, side, frame, draw });
   const parking = parkingStudy({ scene, side, frame, draw });
   const upstream = upstreamStudy({ scene, side, frame, draw });
+  const anatomy = anatomyStudy({ scene, frame, side, draw, cam, floorShadow });
   const engine = engineStudy({ scene, side, frame, draw });
   let running = suspension;
   let onRunning = false;
@@ -291,6 +293,7 @@ export function structureViewer({
     gear = false,
   ) {
     view(0);
+    art.classList.toggle("assembling", gear === "anatomy");
     const token = ++run;
     const hydraulics = gear === "abs";
     const epb =
@@ -298,47 +301,59 @@ export function structureViewer({
       gear === "epb-tank" ||
       gear === "epb-exhaust" ||
       gear === "epb-wrap";
+    const whole = gear === "anatomy";
     const engineOn = gear === "engine";
     const upstreamOn = gear === "front-exhaust";
     const controls =
-      engineOn || upstreamOn || epb || hydraulics || gear === "brake-control";
-    const current = engineOn
-      ? engine
-      : upstreamOn
-        ? upstream
-        : epb
-          ? parking
-          : hydraulics
-            ? abs
-            : controls
-              ? brakes
-              : suspension;
+      whole ||
+      engineOn ||
+      upstreamOn ||
+      epb ||
+      hydraulics ||
+      gear === "brake-control";
+    const current = whole
+      ? anatomy
+      : engineOn
+        ? engine
+        : upstreamOn
+          ? upstream
+          : epb
+            ? parking
+            : hydraulics
+              ? abs
+              : controls
+                ? brakes
+                : suspension;
     const button = gear ? current.nav : frames ? study.nav : nav;
-    const label = engineOn
-      ? "<span>16</span>EZ36D engine"
-      : upstreamOn
-        ? "<span>15</span>Front exhaust"
-        : epb
-          ? "<span>14</span>Parking brake"
-          : hydraulics
-            ? "<span>13</span>ABS &amp; brake lines"
-            : controls
-              ? "<span>12</span>Brake controls"
-              : gear
-                ? "<span>11</span>Suspension"
-                : frames
-                  ? "<span>10</span>Subframes"
-                  : "<span>09</span>Body reference";
+    const label = whole
+      ? "<span>◎</span>Full model"
+      : engineOn
+        ? "<span>16</span>EZ36D engine"
+        : upstreamOn
+          ? "<span>15</span>Front exhaust"
+          : epb
+            ? "<span>14</span>Parking brake"
+            : hydraulics
+              ? "<span>13</span>ABS &amp; brake lines"
+              : controls
+                ? "<span>12</span>Brake controls"
+                : gear
+                  ? "<span>11</span>Suspension"
+                  : frames
+                    ? "<span>10</span>Subframes"
+                    : "<span>09</span>Body reference";
     button.disabled = true;
-    button.textContent = engineOn
-      ? "Loading engine…"
-      : controls
-        ? "Loading controls…"
-        : gear
-          ? "Loading suspension…"
-          : frames
-            ? "Loading structure…"
-            : "Loading body…";
+    button.textContent = whole
+      ? "Loading vehicle…"
+      : engineOn
+        ? "Loading engine…"
+        : controls
+          ? "Loading controls…"
+          : gear
+            ? "Loading suspension…"
+            : frames
+              ? "Loading structure…"
+              : "Loading body…";
     try {
       if (!frames && !controls)
         loading ??= new GLTFLoader().loadAsync("./assets/structure.glb");
@@ -376,17 +391,19 @@ export function structureViewer({
       if (window.location.hash !== next)
         window.history.replaceState(null, "", next);
       if (root) root.visible = !frames && !gear;
-      document.querySelector("h1").textContent = engineOn
-        ? "Outback engine"
-        : upstreamOn
-          ? "Outback exhaust"
-          : controls
-            ? "Outback brakes"
-            : gear
-              ? "Outback suspension"
-              : frames
-                ? "Outback underbody"
-                : "Outback body study";
+      document.querySelector("h1").textContent = whole
+        ? "Outback · Full model"
+        : engineOn
+          ? "Outback engine"
+          : upstreamOn
+            ? "Outback exhaust"
+            : controls
+              ? "Outback brakes"
+              : gear
+                ? "Outback suspension"
+                : frames
+                  ? "Outback underbody"
+                  : "Outback body study";
       active = true;
       objects.forEach((o) => (o.visible = false));
       side
@@ -418,19 +435,23 @@ export function structureViewer({
     } catch (error) {
       if (!frames) loading = undefined;
       console.error(error);
-      button.textContent = controls
-        ? "Retry brake controls"
-        : gear
-          ? "Retry suspension"
-          : frames
-            ? "Retry subframes"
-            : "Retry body reference";
+      button.textContent = whole
+        ? "Retry full model"
+        : controls
+          ? "Retry brake controls"
+          : gear
+            ? "Retry suspension"
+            : frames
+              ? "Retry subframes"
+              : "Retry body reference";
     } finally {
+      if (token === run) art.classList.remove("assembling");
       button.disabled = false;
       if (button.textContent.startsWith("Loading")) button.innerHTML = label;
     }
   }
   nav.onclick = () => open();
+  anatomy.nav.onclick = () => open(false, false, false, "anatomy");
   engine.nav.onclick = () => open(false, false, false, "engine");
   upstream.nav.onclick = () => open(false, false, false, "front-exhaust");
   parking.nav.onclick = () => open(false, false, false, "epb");
@@ -483,6 +504,7 @@ export function structureViewer({
     },
     close() {
       run++;
+      art.classList.remove("assembling");
       if (!active) return;
       document.querySelector("h1").textContent = "Power steering system";
       active = false;
@@ -510,6 +532,7 @@ export function structureViewer({
           "#epb-exhaust",
           "#epb-wrap",
           "#front-exhaust",
+          "#anatomy",
           "#engine",
         ].includes(window.location.hash)
       )

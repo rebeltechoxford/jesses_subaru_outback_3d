@@ -1,6 +1,8 @@
-# 2010 Subaru Outback 3.6R • Steering viewer
+# 2010 Subaru Outback 3.6R • Full vehicle model
 
-Open `#engine` for [1,176 exterior pieces in the Phase 05 preview](documentation/phase05.md), including the ABS fit and exhaust views. `#structure` switches between estimated gray-blue and silver. [Crankshaft replacement](documentation/crankshaft-roadmap.md) is planned for the internals and repair work.
+[Open Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/) to explore 5,035 parts in 13 systems. Tap a part to highlight, isolate, hide or slice it. Show hidden restores visibility. Reset removes all sections. [Phase 05 handoff and reproduction](documentation/phase05-handoff.md) · [Phase 16 measurements](documentation/phase16.md).
+
+Open `#engine` for [1,184 exterior pieces in the Phase 05 model](documentation/phase05.md), including the ABS fit and exhaust views. `#structure` switches between estimated gray-blue and silver. [Crankshaft replacement](documentation/crankshaft-roadmap.md) is planned for the internals and repair work.
 
 See [front cover and engine dimensions](documentation/phase05-fit.md) for the inspection views `?detail=apron#engine`, `?detail=dimensions#engine`, `?detail=rail#engine` and `?detail=pipe#engine`.
 
@@ -26,7 +28,7 @@ Open `#linked` for the [Phase 03 steering and suspension preview](documentation/
 
 Open `#contacts` for the [Phase 03 surface pair review](documentation/phase03-fits.md). Filter by contact type, switch sides and swap the translucent part. The [pair register](documentation/phase03-pairs.csv) records 2,181 initial pairs and 26 additional contacts. The 584 corrected pairs all measure zero shared volume in the current export.
 
-**Phase 05 is open. Continue the [exterior review](documentation/phase05.md) before Phase 06.** Phase 06 internals and the crankshaft repair are planned. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
+**Phase 05 digital exterior delivered. See [remaining fit checks](documentation/phase05-handoff.md).** Phase 06 internals and the crankshaft repair are planned. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
 
 Open `#review` for the [component inspector](documentation/phase03-review.md). Switch between an isolated part and its assembly, select a viewing angle, or drag to orbit. The [contact register](documentation/phase03-contacts.csv) includes all 1,490 inspected occurrences.
 
