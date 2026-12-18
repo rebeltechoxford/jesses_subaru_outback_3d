@@ -7,14 +7,14 @@ assert Path(bpy.data.filepath) == root / ".work/body-v3.blend"
 scene = bpy.context.scene
 assert scene.get('study') == 'BR exterior v3'
 study = scene.collection.children['BR | Exterior']
-assert len(study.all_objects) == 565
-assert len({o['occurrence'] for o in study.all_objects}) == 565
+assert len(study.all_objects) == 567
+assert len({o['occurrence'] for o in study.all_objects}) == 567
 assert all(o.type == 'MESH' for o in study.all_objects)
 for other in list(bpy.data.scenes):
     if other != scene:
         bpy.data.scenes.remove(other)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-assert len(bpy.data.objects) == 565
+assert len(bpy.data.objects) == 567
 scene.name = '02 | Body study'
 study.name = '02 | Body reference'
 for ob in study.objects:

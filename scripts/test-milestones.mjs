@@ -61,7 +61,7 @@ globalThis.createImageBitmap = async (blob) => {
   assert.ok(blob.size > 512);
   return { width: 256, height: 256 };
 };
-const ref = await load("structure", 565);
+const ref = await load("structure", 567);
 const mapped = new Set();
 for (const mesh of ref.values()) {
   if (mesh.material.normalMap) {

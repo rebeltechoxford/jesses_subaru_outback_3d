@@ -160,7 +160,7 @@ def width(x):
     xs,vs=zip(*[(-520,858),(-310,882),(0,887),(510,870),(1150,864),(1750,867),(2280,877),(2680,888),(3100,891),(3460,865)])
     return hermite(xs,vs,x)
 def floor(x):
-    xs,vs=zip(*[(-520,321),(0,307),(460,294),(1800,297),(2340,303),(2740,315),(3140,337),(3460,376)])
+    xs,vs=zip(*[(-520,294),(0,307),(460,294),(1800,297),(2340,303),(2740,315),(3140,337),(3460,326)])
     return hermite(xs,vs,x)
 def edgeZ(y):
     d=min(abs(y),abs(y-2740))
@@ -244,7 +244,7 @@ def shell():
         for j,points in enumerate([
             [(498,302),(509,493),(494,856),(506,1010),(570,1065)],
             [(1610,305),(1624,565),(1626,946),(1614,1087)],
-            [(2261,311),(2275,467),(2343,593),(2450,735),(2511,817),(2540,934),(2510,1121)],
+            [(2261,311),(2275,467),(2343,593),(2490,735),(2567,817),(2600,934),(2560,1121)],
             [(-494,815),(-435,770),(-335,737),(-254,715)],
             [(2984,709),(3177,735),(3343,752),(3459,792)]
         ]):
@@ -271,15 +271,24 @@ def shell():
                 rows.append([face(sideX(end,z)*sin(pi*(a-.5)),z,rear) for a in seq(112)])
             grid(label+'.'+str(j),rows,matl,(0,1 if rear else -1,0))
         grid(label+'.deck',[[hood(sin(pi*(a-.5)),t,rear) for a in seq(112)] for t in seq(52)],paint,(0,0,1))
+    # Roll the moulded bumper edges underneath the car to their lower returns.
+    for rear,end in [(False,-520),(True,3460)]:
+        rows=[]
+        for u in seq(90):
+            z=floor(end)+27*abs(2*u-1)**5
+            x=sideX(end,z)*sin(pi*(u-.5))
+            p=face(x,z,rear)
+            rows.append([(x*k,mix(p[1],end,t),z+dz) for k,t,dz in [(1,0,0),(1.001,.027,-14),(.994,.071,-22),(.965,.225,-29),(.756,.95,-22)]])
+        grid('return'+str(int(rear)),rows,absMat,(0,0,-1))
     for sign in (-1,1):
         tube('hood.reveal'+str(sign),[hood(sign*(.69+.091*t),t) for t in seq(56)],2.5,black)
     # Underbody dark closure between the wheelhouses
-    for i,(y0,y1) in enumerate([(-611,-421),(425,2315),(3163,3540)]):
+    for i,(y0,y1) in enumerate([(-638,-421),(425,2315),(3163,3540)]):
         section=[(-752,381),(-733,314),(-634,283),(-496,251),(496,251),(634,283),(733,314),(752,381)]
         ends=[]
         for j,t in enumerate(seq(10)):
-            z0=(55*t if i==2 else (34*(1-t) if i==0 else 0))+21*(2*t-1)**6
-            ends.append([(x*(.929-.172*(2*t-1)**8),mix(y0,y1,t),z+z0) for x,z in section])
+            z0=(70*t if i==2 else (53*(1-t) if i==0 else 0))+21*(2*t-1)**6
+            ends.append([(x*(.929-.172*(2*t-1)**8),mix(y0,y1,t),z+z0+10) for x,z in section])
         grid('apron'+str(i),ends,liner,(0,0,-1))
         for j,row in enumerate([ends[0],ends[-1]]):
             grid('shield'+str(i)+str(j),[[(x,y,z),(x,y,456)] for x,y,z in row],black,(0,2*j-1,0))
@@ -309,8 +318,8 @@ def greenhouse():
         tube('demister'+str(j),[cabpoint(u,y,-2) for u in [1.81*t-.905 for t in seq(28)]],.76,steel,5)
     for label,y in [('windshield.lower',486),('windshield.top',1129),('hatch.top',3122),('hatch.lower',3510)]:
         tube(label,[cabpoint(2*t-1,y) for t in seq(64)],9,wire)
-    for j,y in enumerate((503,530)):
-        tube('wiper'+str(j),[cabpoint(-.86+j*.89+t*.72,y+24*sin(pi*t),9) for t in seq(18)],6,absMat)
+    for j,y in enumerate((486,501)):
+        tube('wiper'+str(j),[cabpoint(-.86+j*.89+t*.72,y+16*sin(pi*t),5) for t in seq(18)],6,absMat)
     tube('rear.wiper',[cabpoint(-.57+t*.66,3470-16*sin(pi*t),14) for t in seq(22)],10,absMat)
     ell('hatch.pivot',cabpoint(.08,3471,15),(31,16,16),absMat)
     for sig,L in [(1,'LH'),(-1,'RH')]:
@@ -319,9 +328,9 @@ def greenhouse():
             return (sig*(sideglass(y,z)+offset),y,z)
         # Glass cut line reconstructed from side, front and rear views.
         def glassTop(y):
-            return hermite([530,660,874,1070,1250,1470,2040,2430,2730,2890,3010,3140,3210],[1089,1181,1320,1422,1469,1486,1490,1487,1476,1463,1425,1316,1214],y)
+            return hermite([530,660,874,1070,1250,1470,2040,2430,2730,2890,3010,3140,3210],[1089,1186,1330,1432,1479,1497,1502,1500,1495,1480,1435,1339,1259],y)
         def glassBottom(y):
-            return hermite([530,1180,1760,2370,2740,3010,3160,3210],[1089,1100,1117,1143,1159,1176,1199,1214],y)
+            return hermite([530,1180,1760,2370,2740,3010,3160,3210],[1089,1100,1117,1143,1166,1194,1220,1259],y)
         # Leave actual openings for the solar glass. The trim covers the returns.
         for j,(lo,hi) in enumerate(((430,530),(3210,3568))):
             grid(L+'.pillar.body'+str(j),[[S(y,mix(belt(y)-4,max(belt(y)+1,cabinH(y)),v)) for v in seq(18)] for y in [mix(lo,hi,t) for t in seq(32)]],paint,hint)
@@ -335,12 +344,12 @@ def greenhouse():
         xp=[S(y,glassTop(y),5) for y in ts]+[S(y,glassBottom(y),5) for y in ts[-2::-1]]
         tube(L+'.weatherstrip',xp,12,wire)
         tube(L+'.brightwork',[(x+sig*9,y,z) for x,y,z in xp],5.8,chrome)
-        for k,(a,b,da,db,mt) in enumerate([(530,1575,0,74,glass),(1575,2400,74,-104,darkglass),(2400,3210,-104,0,darkglass)]):
+        for k,(a,b,da,db,mt) in enumerate([(530,1575,0,74,glass),(1575,2490,74,-156,darkglass),(2490,3210,-156,0,darkglass)]):
             grid(L+'.window'+str(k),[[S(y,mix(glassBottom(y),glassTop(y),t),6) for y in [mix(a+t*da,b+t*db,u) for u in seq(42)]] for t in seq(14)],mt,hint)
-        for k,(y0,dy,width0) in enumerate([(1575,74,99),(2400,-104,72)]):
+        for k,(y0,dy,width0) in enumerate([(1575,74,99),(2490,-156,72)]):
             grid(L+'.pillar'+str(k),[[S(y,mix(glassBottom(y),glassTop(y),t),10) for y in [y0+t*dy+(u-.5)*width0 for u in seq(6)]] for t in seq(24)],wire,hint)
             tube(L+'.divider'+str(k),[S(y,mix(glassBottom(y),glassTop(y),t),11) for t in seq(28) for y in [y0+dy*t]],3,black)
-        tube(L+'.window.channel',[S(2470-t*101,mix(glassBottom(2470-t*101),glassTop(2470-t*101),t),9) for t in seq(18)],7,wire)
+        tube(L+'.window.channel',[S(2555-t*125,mix(glassBottom(2555-t*125),glassTop(2555-t*125),t),9) for t in seq(18)],7,wire)
         tube(L+'.roof.seal',[cabpoint(sig*.985,y) for y in [mix(501,3467,t) for t in seq(120)]],5,absMat)
         tube(L+'.A',[cabpoint(sig*.996,y,1) for y in [mix(453,1160,t) for t in seq(42)]],12,paint)
         tube(L+'.D',[cabpoint(sig*.99,y) for y in [mix(3100,3550,t) for t in seq(32)]],23,paint)
@@ -452,7 +461,7 @@ def fascia():
     for i,z in enumerate((379,402,425,448)):
         strip('intake.rib'+str(i),[(-460,z),(0,z),(460,z)],3,absMat)
     # Ribbed aluminium-coloured lower garnish.
-    grid('valance', [[front(x,z,d-3*sum(bell((x-k)/34)**4 for k in [-240,0,240])) for z,d in [(281,-19),(287,8),(296,24),(344,29),(361,17),(372,0)]] for x in [mix(-433,433,t) for t in seq(112)]],rim,(0,-1,0))
+    grid('valance', [[front(x,z,d-6*sum(bell((x-k)/34)**4 for k in [-240,0,240])) for z,d in [(290,-26),(293,1),(302,17),(344,23),(361,12),(372,0)]] for x in [mix(-433,433,t) for t in seq(112)]],rim,(0,-1,0))
     for sign,L in [(1,'LH.'),(-1,'RH.')]:
         def P(ps):return [(sign*x,z) for x,z in ps]
         # Lift the cat-eye above the shoulder onto the fender.
@@ -491,19 +500,19 @@ def tail():
         disc('plate.screw'+str(j),back(x,825,8),(0,1,0),6,5,steel,6)
     for sign,L in [(1,'LH.'),(-1,'RH.')]:
         def P(ps):return [(sign*x,z) for x,z in ps]
-        relief(L+'tail',P([(495,938),(554,1057),(684,1096),(794,1127),(935,1114),(1068,1093),(1182,1058),(1221,1020),(1095,948),(956,894),(815,879),(735,924)]),red,True,12,16,wire,4)
+        relief(L+'tail',P([(495,938),(554,1057),(684,1096),(794,1127),(935,1134),(1068,1131),(1157,1117),(1191,1084),(1091,1012),(956,927),(815,879),(735,924)]),red,True,12,16,wire,4)
         relief(L+'reverse',P([(524,948),(558,1001),(657,1000),(662,949)]),white,True,29,6,chrome,2)
-        relief(L+'rear.signal',P([(748,920),(833,930),(996,952),(1084,953),(971,903),(818,884),(753,890)]),lens,True,23,3,chrome,3)
+        relief(L+'rear.signal',P([(748,920),(833,930),(974,973),(1068,1000),(960,931),(818,884),(753,890)]),lens,True,23,3,chrome,3)
         strip(L+'lamp.split',P([(734,1109),(740,1023),(740,925)]),5,wire,True,36)
         for j in range(4):
-            strip(L+'tail.flute'+str(j),P([(778,967+j*26),(902,976+j*27),(996,987+j*24),(1102,1003+j*15)]),3,red,True,22)
+            strip(L+'tail.flute'+str(j),P([(778,967+j*26),(902,982+j*29),(996,1018+j*24),(1090,1043+j*18)]),3,red,True,22)
         for j in range(6):
             x=559+j*17
             strip(L+'reverse.flute'+str(j),P([(x,955),(x+6,993)]),1.75,reflect,True,36)
-        relief(L+'reflector',P([(766,503),(780,684),(850,684),(843,503)]),red,True,7,4,black,6)
+        relief(L+'reflector',P([(780,505),(785,626),(790,673),(843,680),(858,671),(858,532),(850,497),(792,492)]),red,True,7,4,black,6)
         strip(L+'bumper.joint',P([(717,793),(869,793),(998,792)]),2.5,black,True,4)
-        lathe(L+'exhaust',(sign*593,3737,330),(0,1,0),[(51,-184),(51,28),(50,31),(44,31),(43,24),(43,-120)],steel)
-        disc(L+'exhaust.inner',(sign*593,3704,330),(0,1,0),44,10,black)
+        lathe(L+'exhaust',(sign*593,3711,371),(0,1,0),[(51,-184),(51,28),(50,31),(44,31),(43,24),(43,-120)],steel)
+        disc(L+'exhaust.inner',(sign*593,3695,371),(0,1,0),44,10,black)
     # Blank, recessed US-format plate carrier and screw heads.
     relief('plate.holder',[(-163,723),(-160,875),(-126,881),(126,881),(160,875),(163,723),(122,713),(-122,713)],absMat,True,14,1,wire,4)
     for j,x in enumerate([-92,92]):
@@ -623,7 +632,13 @@ def calibrate():
         if key.startswith(('ref.hatch.glass','ref.hatch.lower','ref.rear.wiper','ref.hatch.pivot','ref.demister')):
             for v in ob.data.vertices:
                 x,y,z=v.co
-                v.co.y+=.167*clamp((y-3.11)/.435)**2*(1-(x/.867)**2)
+                v.co.y+=.173*clamp((y-3.11)/.435)**2*(1-(x/.867)**2)
+        # The upper rear corners taper inward towards the D-pillars.
+        # Compress the rear shelf without changing the bumper extremum.
+        for v in ob.data.vertices:
+            x,y,z=v.co
+            if y>3.46 and z>.76:
+                v.co.y-=.088*clamp((z-.76)/.38)**2*clamp((y-3.46)/.305)
         ob.data.update()
     # Average split normals along the nose break line, preserving the
     # separate removable meshes and silhouette of the rolled lip.
