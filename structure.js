@@ -264,7 +264,7 @@ export function structureViewer({
     view(0);
     const token = ++run;
     const hydraulics = gear === "abs";
-    const epb = gear === "epb" || gear === "epb-tank";
+    const epb = gear === "epb" || gear === "epb-tank" || gear === "epb-exhaust";
     const controls = epb || hydraulics || gear === "brake-control";
     const current = epb
       ? parking
@@ -454,6 +454,7 @@ export function structureViewer({
           "#abs",
           "#epb",
           "#epb-tank",
+          "#epb-exhaust",
         ].includes(window.location.hash)
       )
         window.history.replaceState(

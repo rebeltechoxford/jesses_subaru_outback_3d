@@ -660,7 +660,7 @@ console.log(
 }
 
 {
-  const meshes = await load("epb", 282);
+  const meshes = await load("epb", 324);
   const evidence = JSON.parse(fs.readFileSync("epb-report.json"));
   const linked = JSON.parse(fs.readFileSync("linked-report.json"));
   const csv = fs
@@ -703,7 +703,25 @@ console.log(
     .trim()
     .split("\n")
     .slice(1);
-  assert.equal(gaps.length, 12);
+  assert.equal(gaps.length, 20);
+  const markers = JSON.parse(fs.readFileSync("epb-mounts.json"));
+  assert.equal(markers.length, 15);
+  for (const p of markers) {
+    const row = mounts
+      .find((line) => line.split(",")[0] === p.source)
+      .split(",");
+    assert.ok(meshes.has(p.source));
+    assert.equal(row[4], p.target);
+    assert.deepEqual(row.slice(7, 10).map(Number), p.point);
+    assert.equal(row[10], p.axis);
+    assert.equal(row[11], "contact");
+  }
+  assert.ok(installed.dimensions.thinWallLitres >= 70);
+  assert.ok(installed.dimensions.scenarios.every((d) => d.contacts.length > 0));
+  assert.ok(
+    installed.fixed.exhaust.shield.mm > 0 &&
+      installed.fixed.exhaust.structure.mm > 0,
+  );
   for (const line of gaps) {
     const [group, a, b, mm] = line.split(",");
     assert.ok(
@@ -752,7 +770,7 @@ console.log(
     );
     for (const [
       i,
-      { line, z, nearest, wheel, obstacle, points, zone },
+      { line, z, nearest, wheel, obstacle, points, zone, bend, exhaustMoving },
     ] of samples.entries()) {
       const s = linked[side].rear.samples[i];
       assert.equal(z, s.z);
@@ -760,7 +778,9 @@ console.log(
       assert.ok(
         Math.abs(v(...points[0]).distanceTo(v(...points[1])) - nearest) < 0.001,
       );
-      assert.equal(Object.keys(zone).length, 4);
+      assert.equal(Object.keys(zone).length, 5);
+      verifyGap(exhaustMoving);
+      assert.ok(bend.casing[0] > 70 && bend.combined[0] > 60);
       for (const d of Object.values(zone)) verifyGap(d);
       assert.ok(nearest > 7.5 && wheel > 23.6);
       assert.ok(
@@ -773,6 +793,11 @@ console.log(
             nearest,
             obstacle,
             ...Object.values(zone).map((a) => a.mm),
+            bend.casing[0],
+            bend.free[0],
+            bend.combined[0],
+            exhaustMoving.mm,
+            exhaustMoving.target,
           ].join(","),
         ),
       );
@@ -790,6 +815,6 @@ console.log(
     }
   }
   console.log(
-    "EPB · 282 solids, 32 rear poses, 4,224 rotation checks and constant casing length",
+    "EPB · 324 solids, 32 rear poses, 4,224 rotation checks and constant casing length",
   );
 }

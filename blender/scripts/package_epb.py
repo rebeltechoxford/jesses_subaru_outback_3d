@@ -8,7 +8,7 @@ path=Path(bpy.data.filepath)
 assert bpy.app.background and path in (src,dst)
 s=bpy.data.scenes['BR | Parking drive']
 bpy.context.window.scene=s
-assert len(s.objects)==len({o['occurrence'] for o in s.objects})==282
+assert len(s.objects)==len({o['occurrence'] for o in s.objects})==324
 for ob in s.objects:
     assert ob['parkingStudy']
     bm=bmesh.new()

@@ -1,3 +1,4 @@
+import mounts from "./epb-mounts.json";
 import { pose } from "./travel.js";
 import { span } from "./abs.js";
 import {
@@ -28,7 +29,7 @@ export function parkingStudy({ scene, side, frame, draw }) {
   panel.innerHTML = `<div class="ref-title"><strong>Electronic parking brake</strong><span>Phase 04 · Preview</span></div>
  <div class="ref-row"><button data-view="drive">Actuator</button><button data-view="mount">Brackets</button><button data-view="tank">Tank</button><button data-view="route">Cables</button><button data-view="drum">Drum</button></div>
  <div class="ref-row frame-actions"><button data-trace>Trace</button><button data-parts>Hardware</button><button data-flip>Reverse</button></div>
- <div class="ref-row frame-actions" data-tank hidden><select aria-label="Tank clearance"><option value="">Tank and protectors</option><option value="drive.vessel">Actuator to tank</option><option value="LH.shield">Left cable to heat shield</option><option value="LH.vessel">Left cable to tank</option><option value="RH.vessel">Right cable to tank</option><option value="drive.shield">Actuator to heat shield</option></select><button data-layer>Lift guards</button></div>
+ <div class="ref-row frame-actions" data-tank hidden><select aria-label="Tank clearance"><option value="">Tank and protectors</option><option value="pipes">Rear exhaust layout</option><optgroup label="Exhaust gaps"><option value="exhaust.vessel">Exhaust to tank</option><option value="exhaust.shield">Exhaust to heat shield</option><option value="exhaust.structure">Exhaust to structure</option><option value="LH.exhaust">Left cable to exhaust</option><option value="drive.exhaust">Actuator to exhaust</option></optgroup><option value="drive.vessel">Actuator to tank</option><option value="LH.shield">Left cable to heat shield</option><option value="LH.vessel">Left cable to tank</option><option value="RH.vessel">Right cable to tank</option><option value="drive.shield">Actuator to heat shield</option></select><button data-layer>Lift guards</button></div>
  <div class="ref-row frame-actions" data-motion hidden><select aria-label="Rear side"><option value="LH">Rear left</option><option value="RH">Rear right</option></select><select aria-label="Rear travel"></select><button data-min>Closest</button></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-sheet target="_blank" rel="noopener"></a><a href="${catalog}" target="_blank" rel="noopener">Parts ↗</a></div><span></span></div>
  <div class="ref-row" style="font-size:13px"><a href="#abs">ABS</a><a href="#linked">Travel</a><a href="./assets/epb.glb" download>GLB ↓</a><a href="./epb-mounts.csv" download>Mounts ↓</a><a href="./epb-fixed.csv" download>Gaps ↓</a><a href="./epb-sweep.csv" download>Sweep ↓</a></div>`;
@@ -37,15 +38,32 @@ export function parkingStudy({ scene, side, frame, draw }) {
     travel = get("[aria-label='Rear travel']");
   const clearance = get('[aria-label="Tank clearance"]');
   const contacts = report.installation.fixed;
+  const positions = document.createElement("optgroup");
+  positions.label = "Mounting points";
+  for (const [i, m] of mounts.entries())
+    positions.append(
+      Object.assign(document.createElement("option"), {
+        value: "mount." + i,
+        textContent: i + 1 + " · " + m.name,
+      }),
+    );
+  clearance.append(positions);
   function measured() {
-    if (!clearance.value || view !== "tank") return null;
+    if (!clearance.value || clearance.value === "pipes" || view !== "tank")
+      return null;
     const [k, name] = clearance.value.split(".");
-    return contacts[k][name];
+    return k === "mount" ? mounts[Number(name)] : contacts[k][name];
   }
   const refs = document.createElement("details");
   refs.innerHTML =
     "<summary>Electronic parking brake</summary><p>Remote drive and integrated cables. Mounts, cable paths and lever dimensions are estimated. No motor force or parking hold simulation.</p>";
   for (const [title, url] of [
+    [
+      "SPC-9 · 70 L capacity",
+      "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/1.%20General%20Information%20Section.pdf#page=16",
+    ],
+    ["H6 exhaust diagram", fuel + "#page=238"],
+    ["Rear pipe reference", "https://www.ebay.com/itm/174440162612"],
     ["FU(H6DO)-11 · Tank and bands", fuel + "#page=10"],
     ["FU(H6DO)-58 · Shield placement", fuel + "#page=57"],
     ["FU(H6DO)-59 · Mounting points", fuel + "#page=58"],
@@ -106,6 +124,12 @@ export function parkingStudy({ scene, side, frame, draw }) {
   const left = paint(0x009cba),
     right = paint(0xea5c1a),
     gold = paint(0xec9418);
+  const seat = new MeshStandardMaterial({
+    color: 0x476486,
+    transparent: true,
+    opacity: 0.54,
+    depthWrite: false,
+  });
   const ghost = new MeshStandardMaterial({
     color: 0x71859b,
     transparent: true,
@@ -133,16 +157,15 @@ export function parkingStudy({ scene, side, frame, draw }) {
     for (const o of [...epb.scene.children]) {
       const { replaces, typeID, channel } = o.userData;
       if (replaces) replaced.add(replaces);
-      const color =
-        o.userData.groupID === "tank"
-          ? o.material
-          : typeID === "mount" || typeID === "linkage"
-            ? gold
-            : channel === "LH"
-              ? left
-              : channel === "RH"
-                ? right
-                : o.material;
+      const color = ["exhaust", "tank"].includes(o.userData.groupID)
+        ? o.material
+        : typeID === "mount" || typeID === "linkage"
+          ? gold
+          : channel === "LH"
+            ? left
+            : channel === "RH"
+              ? right
+              : o.material;
       items.push({ o, base: o.material, color });
       root.add(o);
     }
@@ -156,6 +179,8 @@ export function parkingStudy({ scene, side, frame, draw }) {
     for (const [key, o] of all) {
       if (replaced.has(key)) continue;
       const fixed =
+        mounts.some((m) => m.target === key) ||
+        key === contacts.exhaust.structure.target ||
         key === "structure.ub.heelPan" ||
         /^structure\.rear\.(LH|RH)\.support/.test(key);
       if (!fixed && !/^running\.rear\.(LH|RH)\./.test(key)) continue;
@@ -195,41 +220,48 @@ export function parkingStudy({ scene, side, frame, draw }) {
       (s) => s.z === Number(travel.value),
     );
     const test = measured();
-    const [center, w, h, angle] =
-      view === "tank"
-        ? test
-          ? [
-              test.points[0],
-              0.225,
-              0.185,
-              clearance.value.endsWith("vessel")
-                ? clearance.value.startsWith("drive")
-                  ? [0.59 * flip, 0.13, 1 * flip]
-                  : [0.1, flip, 0.39]
-                : [0.06 * flip, 0.64 * flip, flip],
-            ]
-          : [[0, 2250, 375], 1.37, 0.92, [0.12, -flip, 0.33]]
-        : view === "gap"
-          ? [
-              sample.points[0],
-              0.155,
-              0.135,
-              sample.obstacle.endsWith("knuckle")
-                ? [-sign * flip, 0.28, 0.13]
-                : [sign * 0.38 * flip, flip, 0.84 * flip],
-            ]
-          : view === "route"
-            ? [[0, 2405, 381], 1.97, 1.14, [0, flip, 0.19]]
-            : view === "drum"
+    const [center, w, h, angle] = test?.point
+      ? [test.center, 0.195, 0.157, [-0.48, -flip, 0.6]]
+      : view === "tank" && clearance.value === "pipes"
+        ? [[0, 2380, 345], 2.87, 1.63, [0.95, -flip, 0.03]]
+        : view === "tank" && test && clearance.value.includes("exhaust")
+          ? clearance.value === "exhaust.structure"
+            ? [test.points[0], 0.18, 0.145, [flip, 0, 0.03]]
+            : [test.points[0], 0.42, 0.31, [flip, 0.17, 0.21]]
+          : view === "tank"
+            ? test
               ? [
-                  [776 * sign, 2740, 351 + Number(travel.value)],
-                  0.345,
-                  0.32,
-                  [-sign * flip, 0.13, 0.16],
+                  test.points[0],
+                  0.225,
+                  0.185,
+                  clearance.value.endsWith("vessel")
+                    ? clearance.value.startsWith("drive")
+                      ? [0.59 * flip, 0.13, 1 * flip]
+                      : [0.1, flip, 0.39]
+                    : [0.06 * flip, 0.64 * flip, flip],
                 ]
-              : view === "mount"
-                ? [[-242, 2060, 404], 0.437, 0.345, [0.42, flip, 0.78]]
-                : [[-242, 2054, 379], 0.412, 0.297, [0.32, -flip, 0.74]];
+              : [[0, 2250, 375], 1.37, 0.92, [0.12, -flip, 0.33]]
+            : view === "gap"
+              ? [
+                  sample.points[0],
+                  0.155,
+                  0.135,
+                  sample.obstacle.endsWith("knuckle")
+                    ? [-sign * flip, 0.28, 0.13]
+                    : [sign * 0.38 * flip, flip, 0.84 * flip],
+                ]
+              : view === "route"
+                ? [[0, 2405, 381], 1.97, 1.14, [0, flip, 0.19]]
+                : view === "drum"
+                  ? [
+                      [776 * sign, 2740, 351 + Number(travel.value)],
+                      0.345,
+                      0.32,
+                      [-sign * flip, 0.13, 0.16],
+                    ]
+                  : view === "mount"
+                    ? [[-242, 2060, 404], 0.437, 0.345, [0.42, flip, 0.78]]
+                    : [[-242, 2054, 379], 0.412, 0.297, [0.32, -flip, 0.74]];
     height = h * 10;
     frame(
       xyz(center).multiplyScalar(10),
@@ -250,7 +282,11 @@ export function parkingStudy({ scene, side, frame, draw }) {
       test = measured();
     gauge.visible = gap || !!test;
     if (gauge.visible) {
-      const [a, b] = (test || row).points.map(xyz);
+      markB.visible = rule.visible = !test?.point;
+      markA.scale.setScalar(test?.point ? 2.3 : 1);
+      const [a, b] = (
+        test?.point ? [test.point, test.center] : (test || row).points
+      ).map(xyz);
       markA.position.copy(a);
       markB.position.copy(b);
       rule.position.lerpVectors(a, b, 0.5);
@@ -260,6 +296,7 @@ export function parkingStudy({ scene, side, frame, draw }) {
         b.sub(a).normalize(),
       );
     }
+    const pipes = tank && clearance.value === "pipes";
     const mat = {};
     for (const k of ["LH", "RH"]) {
       const s = motion[k].rear.samples.find(
@@ -279,14 +316,22 @@ export function parkingStudy({ scene, side, frame, draw }) {
         part,
       } = o.userData;
       o.visible = tank
-        ? g === "tank" || g === "drive" || (g === "route" && role === "fixed")
+        ? (g === "exhaust" && (pipes || !!test)) ||
+          (test?.point && g === "drum") ||
+          g === "tank" ||
+          g === "drive" ||
+          (g === "route" && role === "fixed")
         : gap
           ? k === id && (role === "flex" || typeID === "anchor")
           : route ||
             (drum
               ? k === id && (g === "drum" || role === "flex")
               : g === "drive");
-      if (tank && lifted && typeID === "guard") o.visible = false;
+      if (
+        (tank && lifted && typeID === "guard") ||
+        (g === "exhaust" && route && !hardware)
+      )
+        o.visible = false;
       const neighbor =
         test &&
         ((test.source.endsWith("bracket.hex.0") &&
@@ -304,18 +349,21 @@ export function parkingStudy({ scene, side, frame, draw }) {
           [test.source, test.target].includes(o.userData.occurrence);
       if (!o.visible) continue;
       o.material =
-        (test &&
-          !neighbor &&
-          ![test.source, test.target].includes(o.userData.occurrence)) ||
-        (route && g === "tank") ||
-        (mount && typeID === "actuator") ||
-        ((drum || route) &&
-          replaces &&
-          (!hardware || replaces.endsWith("Plate")))
-          ? ghost
-          : trace && !replaces
-            ? color
-            : base;
+        test?.point && test.source === o.userData.occurrence
+          ? gold
+          : (pipes && g === "tank" && trace) ||
+              (test &&
+                !neighbor &&
+                ![test.source, test.target].includes(o.userData.occurrence)) ||
+              (route && g === "tank") ||
+              (mount && typeID === "actuator") ||
+              ((drum || route) &&
+                replaces &&
+                (!hardware || replaces.endsWith("Plate")))
+            ? ghost
+            : trace && !replaces
+              ? color
+              : base;
       if (role === "flex") {
         const line =
           report[k].samples[
@@ -334,23 +382,30 @@ export function parkingStudy({ scene, side, frame, draw }) {
       }
     }
     for (const { o, base, part, role, channel, shoe, fixed } of gear) {
-      o.visible = gap
-        ? o.userData.occurrence === row.obstacle ||
-          (hardware &&
-            channel === id &&
-            /\.(control1|toeBoss|knuckle)\b/.test(o.userData.occurrence))
-        : hardware &&
-          (route || (drum && channel === id && shoe) || (mount && fixed));
+      o.visible = test
+        ? o.userData.occurrence === test.target
+        : gap
+          ? o.userData.occurrence === row.obstacle ||
+            (hardware &&
+              channel === id &&
+              /\.(control1|toeBoss|knuckle)\b/.test(o.userData.occurrence))
+          : hardware &&
+            (route || (drum && channel === id && shoe) || (mount && fixed));
       if (!o.visible) continue;
-      o.material =
-        shoe || (gap && o.userData.occurrence === row.obstacle) ? part : ghost;
+      o.material = test?.point
+        ? seat
+        : (test && !test.point) ||
+            shoe ||
+            (gap && o.userData.occurrence === row.obstacle)
+          ? part
+          : ghost;
       if (!fixed) {
         o.matrix.multiplyMatrices(mat[channel][role], base);
         o.matrixWorldNeedsUpdate = true;
       }
     }
     get("[data-tank]").hidden = !tank;
-    get("[data-layer]").hidden = !!test;
+    get("[data-layer]").hidden = !!test || pipes;
     get("[data-layer]").textContent = lifted ? "Fit guards" : "Lift guards";
     get("[data-motion]").hidden = !(drum || route || gap);
     get("[data-parts]").hidden = view === "drive" || (tank && !test);
@@ -364,8 +419,23 @@ export function parkingStudy({ scene, side, frame, draw }) {
     get("[data-sheet]").textContent = tank
       ? "FU-58 ↗"
       : "PB-" + (page - 373) + " ↗";
+    if (test?.point) {
+      const pg = {
+        "PB-00127": 375,
+        "PB-00173": 378,
+        "PB-00212": 376,
+        "PB-00171": 378,
+        "FU-05004": 58,
+      }[test.diagram];
+      get("[data-sheet]").href = (pg === 58 ? fuel : manual) + "#page=" + pg;
+      get("[data-sheet]").textContent = test.diagram + " ↗";
+    } else if (pipes || (tank && clearance.value.includes("exhaust"))) {
+      get("[data-sheet]").href = fuel + "#page=238";
+      get("[data-sheet]").textContent = "EX-3 ↗";
+    }
     get(".frame-info strong").textContent =
       tip ||
+      (test?.point ? test.name : pipes ? "H6 rear exhaust" : null) ||
       (tank
         ? test
           ? "Fixed clearance"
@@ -379,33 +449,39 @@ export function parkingStudy({ scene, side, frame, draw }) {
               : mount
                 ? "Isolated mounts"
                 : "Remote drive");
-    get(".frame-info span").textContent = tank
-      ? test
-        ? clearance.selectedOptions[0].text +
-          " · " +
-          test.mm.toFixed(2) +
-          " mm. Yellow marks the estimated gap."
-        : "Six cable clamps. Lift the protectors to see both retaining bands. Mount positions are estimated."
-      : gap
-        ? (row.obstacle.endsWith("knuckle") ? "Knuckle" : "Link stud") +
-          " · " +
-          row.nearest.toFixed(2) +
-          " mm at " +
-          (row.z > 0 ? "+" : "") +
-          row.z +
-          " mm travel. Yellow marks the estimated gap."
-        : drum || route
-          ? (id === "LH" ? "Left" : "Right") +
-            " free span · " +
-            row.wheel.toFixed(1) +
-            " mm to tire or rim · " +
-            row.nearest.toFixed(1) +
-            " mm to " +
-            (row.obstacle.endsWith("knuckle") ? "knuckle" : "link stud") +
-            ". Estimated."
-          : mount
-            ? "Upper saddle, rubber bushes and lower stay. Floor seats and tank bracket placement are estimates."
-            : "The actuator pulls both rear shoe levers. Select a part or reverse the view to inspect it. Estimated housing.";
+    get(".frame-info span").textContent = test?.point
+      ? "Est. XYZ · " +
+        test.center.map((a) => Math.round(a)).join(" / ") +
+        " mm. Yellow shows modeled contact."
+      : pipes
+        ? "Chamber, Y-pipe and two mufflers. Estimated cold geometry. Choose a gap for a close-up."
+        : tank
+          ? test
+            ? clearance.selectedOptions[0].text +
+              " · " +
+              test.mm.toFixed(2) +
+              " mm. Yellow marks the estimated gap."
+            : "70 L specification · Estimated shell. Choose an exhaust gap or inspect any of the 15 mounts."
+          : gap
+            ? (row.obstacle.endsWith("knuckle") ? "Knuckle" : "Link stud") +
+              " · " +
+              row.nearest.toFixed(2) +
+              " mm at " +
+              (row.z > 0 ? "+" : "") +
+              row.z +
+              " mm travel. Yellow marks the estimated gap."
+            : drum || route
+              ? (id === "LH" ? "Left" : "Right") +
+                " free span · " +
+                row.wheel.toFixed(1) +
+                " mm to tire or rim · " +
+                row.nearest.toFixed(1) +
+                " mm gap · " +
+                row.bend.combined[0].toFixed(1) +
+                " mm min bend radius. Estimated."
+              : mount
+                ? "Upper saddle, rubber bushes and lower stay. Floor seats and tank bracket placement are estimates."
+                : "The actuator pulls both rear shoe levers. Select a part or reverse the view to inspect it. Estimated housing.";
     if (reframe) fit();
     else draw();
   }
@@ -480,7 +556,11 @@ export function parkingStudy({ scene, side, frame, draw }) {
       side.scrollTop = side.scrollHeight;
       travel.value = 0;
       which.value = "LH";
-      choose(gear === "epb-tank" ? "tank" : "drive");
+      choose(gear === "epb-tank" || gear === "epb-exhaust" ? "tank" : "drive");
+      if (gear === "epb-exhaust") {
+        clearance.value = "pipes";
+        update(true);
+      }
     },
     pick(ray) {
       const obj = ray.intersectObjects(

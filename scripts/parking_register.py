@@ -1,6 +1,8 @@
 """Export model coordinate witnesses in mm. These are not factory locations."""
 from parking_sweep import data,extra,build,csv,json,Path,fcl
 
+import numpy as np
+markers=[]
 seats=[
     ('EPB','floor.seat.1','structure.ub.heelPan','PB-00173'),
     ('EPB','floor.seat.2','structure.ub.heelPan','PB-00173'),
@@ -17,14 +19,23 @@ for side,r in [('LH',1),('RH',0)]:
 
 with open('dist/epb-mounts.csv','w',newline='') as file:
     w=csv.writer(file,lineterminator='\n')
-    w.writerow(['part','center_x_left_mm','center_y_aft_mm','center_z_up_mm','modeled_support','diagram_for_layout','confidence'])
+    w.writerow(['part','center_x_left_mm','center_y_aft_mm','center_z_up_mm','modeled_support','diagram_for_layout','confidence','witness_x_mm','witness_y_mm','witness_z_mm','contact_axis','mesh_check'])
     for channel,name,target,drawing in seats:
         n='epb.'+channel+'.'+name
         v,f,_=extra[n]
         ref=(extra if target in extra else data)[target]
-        gap=fcl.distance(build({n:(v,f)})[0],build({target:ref[:2]})[0])
-        assert gap<.01,(n,target,gap)
-        w.writerow([n,*((v.min(0)+v.max(0))/2).round(3),target,drawing,'estimated'])
+        a,b=build({n:(v,f)})[0],build({target:ref[:2]})[0]
+        r=fcl.CollisionResult()
+        fcl.collide(a,b,fcl.CollisionRequest(num_max_contacts=30000,enable_contact=True),r)
+        assert 0<len(r.contacts)<30000,(n,target)
+        center=((v.min(0)+v.max(0))/2).round(3)
+        point=min((c.pos for c in r.contacts),key=lambda p:np.linalg.norm(p-center)).round(3)
+        axis='X' if name=='cable.gland' else 'Y' if name=='rear.band.ear' else 'Z'
+        w.writerow([n,*center,target,drawing,'estimated',*point,axis,'contact'])
+        markers.append(dict(source=n,target=target,diagram=drawing,center=center.tolist(),point=point.tolist(),axis=axis,
+                            name=(channel+' ' if channel!='EPB' else '')+extra[n][2]['part']))
+assert len(markers)==15
+Path('epb-mounts.json').write_text(json.dumps(markers,separators=(',',':'))+'\n',newline='\n')
 with open('dist/epb-fixed.csv','w',newline='') as file:
     w=csv.writer(file,lineterminator='\n')
     w.writerow(['group','from','to','modeled_mm','x1','y1','z1','x2','y2','z2'])

@@ -104,6 +104,7 @@ def shaft(name,a,b,r,m,n=24):
     d=b-a
     return cyl(name,(a+b)*.5,d,r,d.length,m,n=n)
 def tube(name,path,r,m,bore=0):
+    n=24 if group=='exhaust' else 12
     p=[V(a) for a in path]
     ds=[(b-a).normalized() for a,b in zip(p,p[1:])]
     ts=[ds[0]]+[(a+b).normalized() for a,b in zip(ds,ds[1:])]+[ds[-1]]
@@ -113,7 +114,7 @@ def tube(name,path,r,m,bore=0):
     for i,t in enumerate(ts):
         if i:u=u-(ts[i-1]+t)*u.dot(t)/(1+ts[i-1].dot(t))
         v=t.cross(u)
-        rows.append([a+r*(u*cos(tau*j/12)+v*sin(tau*j/12)) for a in [p[i]] for j in range(12)])
+        rows.append([a+r*(u*cos(tau*j/n)+v*sin(tau*j/n)) for a in [p[i]] for j in range(n)])
     if bore:
         rows.extend([[a+(b-a)*(bore/r) for b in row] for a,row in zip(reversed(p),reversed(rows[:]))])
     return loft(name,rows,m,loop=bool(bore))
@@ -283,21 +284,25 @@ for x,front,rear,bottom,top in [
     (345,2072,2402,245,491),(374,2072,2312,245,491),(408,2076,2270,245,491),
     (428,2085,2264,255,480),(444,2097,2255,277,475),(451,2120,2234,309,475)]:
     mid=(front+rear)/2
-    e=max(0,min(1,(300-abs(x))/50))
-    tail=rear+e*169
+    e=max(0,min(1,(288-abs(x))/57))
+    tail=rear+e*203
     extra=max(0,min(1,(abs(x)-98)/30,(402-abs(x))/50))
     top+=19*extra
-    crown=top+54*extra*max(0,min(1,(rear-2310)/110))
+    crown=top+43*extra*max(0,min(1,(rear-2310)/110))
     shoe=max(0,min(1,(abs(x)-(213 if x<0 else 126))/40,(407-abs(x))/38))
     nose=front-shoe*(143 if x<0 else 66)
     mid=(rear+nose)*.5
     if abs(x)<100:bottom=min(bottom,399)
     if abs(x)<100:top+=17 if x>=0 else 7
+    # Widen the stamped shoulders below the side rails, away from the bands.
+    if abs(x)>402:x+=math.copysign(min(12,(abs(x)-402)*.26),x)
+    if abs(x)<110 and x>=0:crown+=49
+    if -110<x<0 and x not in (-78,-57):crown+=19
     sections.append([V((x,y,z)) for y,z in [
         (front,min(450,bottom+69)),(front-2-shoe*7,min(443,bottom+59)),(nose+13*shoe,min(439,bottom+51)),(nose+2*shoe,min(434,bottom+40)),
         (nose,min(428,bottom+32)),(nose+5,min(424,bottom+14)),(nose+16,bottom+4),(nose+24,bottom),
         (mid,bottom),(rear-29,bottom),(rear-12,bottom+6),(rear,min(431,bottom+24)),
-        (rear+2,436),(rear+6,446),(rear+11+e*64,453),(tail+15,463),
+        (rear+2,436),(rear+6,446),(rear+11+e*80,453),(tail+15,463),
         (tail+15,crown-9),(tail+8,crown-2),(rear,crown),(min(rear-25,2321),top),(front+28,top),
         (front+9,top-8),(front,top-24)]])
 loft('Saddle tank envelope',sections,'tank')
@@ -355,6 +360,53 @@ for s in [-1,1]:
         box('Shield ear '+str(s)+' '+str(j),(s*133,y,239),(40,18,3),'foil',1)
         cyl('Shield spacer '+str(s)+' '+str(j),(s*146,y,239),Z,6,16,'plate')
         cyl('Shield bolt '+str(s)+' '+str(j),(s*117,y,261),Z,7,6,'zinc',n=6)
+# H6 EX-02587. Exterior clearance study, upstream section ends at the joint.
+group='exhaust'
+channel='H6'
+kind='pipe'
+material('inox',(.34,.298,.231),.82,.34)
+material('steel',(.275,.294,.32),.81,.28)
+material('seam',(.184,.137,.09),.69,.42)
+for label,spec in routes['pipes'].items():
+    r,path=spec
+    tube(label,path,r,'inox',r-1.6)
+# Stamped chamber and rolled ends
+spin('Chamber',(0,1584,334),Y,[(-260,29),(-242,30),(-222,48),(-208,52),(208,52),(222,48),(242,30),(260,29)],'steel',bore=27)
+for i in [-1,1]:
+    cyl('Chamber ring '+str(i),(0,1584+208*i,334),Y,53.6,6,'inox',bore=51)
+    cyl('Weld '+str(i),(0,1584+258*i,334),Y,30,6,'seam',bore=27)
+cyl('Inlet joint',(0,1223,334),Y,44,13,'plate',bore=27)
+for s in [-1,1]:
+    label='Left' if s==1 else 'Right'
+    box(label+' lug',(s*45,1223,334),(29,12,34),'plate',4)
+    cyl(label+' stud',(s*49,1230,334),Y,5,40,'zinc')
+    cyl(label+' head',(s*49,1251,334),Y,9,6,'plate',n=6)
+box('Collector',(0,2950,269),(72,72,55),'inox',22)
+kind='silencer'
+for s in [-1,1]:
+    label='Left' if s==1 else 'Right'
+    def oval(y,w,h):
+        row=[]
+        for i in range(48):
+            a=tau*i/48
+            x=cos(a)
+            z=sin(a)
+            row.append(V((s*(473+18*max(0,min(1,(y-3290)/150))+.90*w*math.copysign(abs(x)**.74,x)),y,357+h*math.copysign(abs(z)**.74,z))))
+        return row
+    spin(label+' tip adapter',(s*588.82,3523.5,371),Y,[(-13,27),(-7,34),(-3,50),(1,51.4)],'steel',bore=24)
+    loft(label+' muffler',[oval(y,w,h) for y,w,h in [(3203,99,61),(3209,111,73),(3220,115,77),(3440,115,77),(3454,109,72),(3460,97,60)]],'steel')
+    for j,y in enumerate([3217,3440]):
+        loft(label+' roll '+str(j),[oval(y+d,w,h) for d,w,h in [(-3,114,76),(-2,118,80),(2,118,80),(3,114,76)]],'inox')
+    # Y-branch two-bolt joint ahead of each silencer
+    a=V((s*442,3120,255))
+    axis=V((s*.34,.94,.03)).normalized()
+    up=V((axis.y,-axis.x,0)).normalized()
+    for j in [-1,1]:
+        cyl(label+' flange '+str(j),a+j*axis*4,axis,33,7.8,'plate',bore=24)
+        b=a+j*up*39
+        box(label+' tab '+str(j),b,(29,16,28),'plate',4,angle=-20*s,axis='Z')
+        cyl(label+' joint fastener '+str(j),b,axis,5,30,'zinc')
+        cyl(label+' hex '+str(j),b+axis*11,axis,8.5,6,'plate',n=6)
 assert len({o['occurrence'] for o in parts})==len(parts)
 for o in parts:
     bm=bmesh.new()
