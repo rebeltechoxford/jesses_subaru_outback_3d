@@ -1,6 +1,8 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
-Open `#engine` for [1,158 exterior pieces in the Phase 05 preview](documentation/phase05.md), including the ABS fit and exhaust views. `#structure` switches between estimated gray-blue and silver. [Crankshaft replacement](documentation/crankshaft-roadmap.md) is planned for the internals and repair work.
+Open `#engine` for [1,176 exterior pieces in the Phase 05 preview](documentation/phase05.md), including the ABS fit and exhaust views. `#structure` switches between estimated gray-blue and silver. [Crankshaft replacement](documentation/crankshaft-roadmap.md) is planned for the internals and repair work.
+
+See [front cover and engine dimensions](documentation/phase05-fit.md) for the inspection views `?detail=apron#engine`, `?detail=dimensions#engine`, `?detail=rail#engine` and `?detail=pipe#engine`.
 
 Use `?detail=underside#engine`, `?detail=filter#engine` or `?detail=filler#engine` for the oil system views. See the [Phase 04 closeout](documentation/phase04.md) for the prior brake and parking studies. Phase 05 supersedes its ABS placement and material totals.
 

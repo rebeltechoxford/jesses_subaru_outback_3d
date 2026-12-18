@@ -71,6 +71,10 @@ server.listen(8325, "127.0.0.1");
         if (width === 1350) await snap(angle);
       }
       for (const key of [
+        "rail",
+        "pipe",
+        "apron",
+        "dimensions",
         "case",
         "deck",
         "head",
@@ -91,6 +95,16 @@ server.listen(8325, "127.0.0.1");
         "fit",
       ]) {
         await sel.selectOption(key);
+        if (["rail", "pipe"].includes(key)) {
+          const input = panel.locator("input");
+          assert.match(await panel.innerText(), /clearance · [0-9.]+ mm/);
+          for (let d = -3; d <= 3; d++) {
+            await input.fill(String(d));
+            assert.equal(await panel.locator("output").innerText(), d + "°");
+          }
+          if (width === 1350) await snap(key + "-roll");
+          await input.fill("0");
+        }
         if (key === "fit")
           assert.match(await panel.innerText(), /\d+\.\d{2} mm/);
         if (key === "deck") {
@@ -100,6 +114,8 @@ server.listen(8325, "127.0.0.1");
         if (
           width === 1350 ||
           [
+            "apron",
+            "dimensions",
             "filter",
             "can",
             "underside",
@@ -113,6 +129,30 @@ server.listen(8325, "127.0.0.1");
           ].includes(key)
         )
           await snap(key);
+        if (["apron", "dimensions", "pipe", "rail"].includes(key)) {
+          const dl = p.waitForEvent("download");
+          await panel.locator("[data-review]").click();
+          const file = ["pipe", "rail"].includes(key)
+            ? "engine-roll.json"
+            : "engine-" + key + ".csv";
+          const download = await dl,
+            fs = require("node:fs");
+          assert.equal(download.suggestedFilename(), file);
+          assert.ok(
+            fs
+              .readFileSync(await download.path())
+              .equals(fs.readFileSync("dist/" + file)),
+          );
+          if (key === "apron") {
+            assert.match(
+              await panel.locator("[data-ref]").getAttribute("href"),
+              /#page=290$/,
+            );
+            await press("Left");
+            await panel.locator("input").fill("85");
+            await snap("apron-lowered");
+          }
+        }
         if (key === "filter") {
           await panel.locator("input").fill("100");
           await snap("filter-out");

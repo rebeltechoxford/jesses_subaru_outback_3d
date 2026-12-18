@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Engine fit review
+
+Retired three duplicate front surfaces, resolved the 26 overlaps and corrected the deck, heads, chain housing and intake. [Phase 05 fit](documentation/phase05-fit.md) includes a static fit report, 520 travel samples and a separate seven-angle sensitivity test.
+
 ## 2026-12-18 UTC · Phase 05 oil and accessory correction
 
 Reopened the exterior preview. Rebuilt the cap, guide, filter, sump and drain. Added the accessory drive, rear plate and ignition wiring, full engine PBR coverage, 84 filter travel samples and a contact CSV. [Inspection notes](documentation/phase05.md) record measured test outputs and estimates.

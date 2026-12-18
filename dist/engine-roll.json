@@ -1,0 +1,258 @@
+{
+  "structure": [
+    {
+      "degrees": -3,
+      "mm": 7.2206,
+      "engine": "ez.LH.cover.bolt.3.-1.hex",
+      "fixed": "structure.ub.LH.motorF.pressed",
+      "localMM": [
+        [
+          387.5241,
+          148.5713,
+          -51.4572
+        ],
+        [
+          393.0112,
+          147.101,
+          -47.0
+        ]
+      ]
+    },
+    {
+      "degrees": -2,
+      "mm": 8.8233,
+      "engine": "ez.LH.cover.bolt.3.-1.hex",
+      "fixed": "structure.ub.LH.longeron",
+      "localMM": [
+        [
+          386.4757,
+          151.5529,
+          -69.35
+        ],
+        [
+          391.4173,
+          153.4088,
+          -76.4201
+        ]
+      ]
+    },
+    {
+      "degrees": -1,
+      "mm": 6.0086,
+      "engine": "ez.LH.cover.bolt.3.-1.hex",
+      "fixed": "structure.ub.LH.longeron",
+      "localMM": [
+        [
+          385.6784,
+          151.4287,
+          -75.6124
+        ],
+        [
+          391.5416,
+          152.2499,
+          -76.6374
+        ]
+      ]
+    },
+    {
+      "degrees": 0,
+      "mm": 6.8715,
+      "engine": "ez.RH.cover.bolt.3.-1.hex",
+      "fixed": "structure.ub.RH.longeron",
+      "localMM": [
+        [
+          -384.3,
+          155.3319,
+          -78.4287
+        ],
+        [
+          -391.1323,
+          156.065,
+          -78.4287
+        ]
+      ]
+    },
+    {
+      "degrees": 1,
+      "mm": 6.0086,
+      "engine": "ez.RH.cover.bolt.3.-1.hex",
+      "fixed": "structure.ub.RH.longeron",
+      "localMM": [
+        [
+          -385.6784,
+          151.4287,
+          -75.6124
+        ],
+        [
+          -391.5416,
+          152.2499,
+          -76.6374
+        ]
+      ]
+    },
+    {
+      "degrees": 2,
+      "mm": 4.6549,
+      "engine": "ez.LH.ignition.coil.2",
+      "fixed": "structure.ub.LH.motorBridge",
+      "localMM": [
+        [
+          394.2613,
+          127.9,
+          -33.7801
+        ],
+        [
+          398.6998,
+          128.1051,
+          -35.1679
+        ]
+      ]
+    },
+    {
+      "degrees": 3,
+      "mm": 3.2244,
+      "engine": "ez.LH.ignition.coil.2",
+      "fixed": "structure.ub.LH.motorBridge",
+      "localMM": [
+        [
+          393.6117,
+          127.9,
+          -40.6558
+        ],
+        [
+          396.6862,
+          128.0421,
+          -41.6171
+        ]
+      ]
+    }
+  ],
+  "abs": [
+    {
+      "degrees": -3,
+      "mm": 2.9144,
+      "engine": "ez.LH.coil.tail.2",
+      "fixed": "abs.FL.brake.pipe",
+      "localMM": [
+        [
+          381.4361,
+          109.6,
+          131.3793
+        ],
+        [
+          383.492,
+          111.0839,
+          132.8164
+        ]
+      ]
+    },
+    {
+      "degrees": -2,
+      "mm": 4.7773,
+      "engine": "ez.LH.coil.tail.2",
+      "fixed": "abs.FL.brake.pipe",
+      "localMM": [
+        [
+          380.6592,
+          109.6,
+          128.7459
+        ],
+        [
+          383.7429,
+          112.2692,
+          131.2337
+        ]
+      ]
+    },
+    {
+      "degrees": -1,
+      "mm": 7.0153,
+      "engine": "ez.LH.cover.bolt.3.1.hex",
+      "fixed": "abs.FL.brake.pipe",
+      "localMM": [
+        [
+          382.8046,
+          148.5713,
+          89.0263
+        ],
+        [
+          389.7382,
+          148.515,
+          90.0922
+        ]
+      ]
+    },
+    {
+      "degrees": 0,
+      "mm": 6.8892,
+      "engine": "ez.LH.cover.bolt.3.1.hex",
+      "fixed": "abs.FL.brake.pipe",
+      "localMM": [
+        [
+          384.3,
+          153.9032,
+          80.9032
+        ],
+        [
+          390.9423,
+          154.6261,
+          82.582
+        ]
+      ]
+    },
+    {
+      "degrees": 1,
+      "mm": 7.099,
+      "engine": "ez.RH.clip.tang.1",
+      "fixed": "abs.RR.brake.pipe",
+      "localMM": [
+        [
+          -314.0696,
+          40.0,
+          142.0029
+        ],
+        [
+          -314.9495,
+          40.0158,
+          149.0471
+        ]
+      ]
+    },
+    {
+      "degrees": 2,
+      "mm": 2.9409,
+      "engine": "ez.RH.clip.tang.1",
+      "fixed": "abs.RR.brake.pipe",
+      "localMM": [
+        [
+          -311.5434,
+          40.0,
+          147.4625
+        ],
+        [
+          -313.6667,
+          40.0046,
+          149.4973
+        ]
+      ]
+    },
+    {
+      "degrees": 3,
+      "mm": 1.7549,
+      "engine": "ez.RH.loom.clamp.1",
+      "fixed": "abs.RR.brake.pipe",
+      "localMM": [
+        [
+          -312.6826,
+          41.52,
+          148.0089
+        ],
+        [
+          -313.7691,
+          41.5231,
+          149.3871
+        ]
+      ]
+    }
+  ]
+}

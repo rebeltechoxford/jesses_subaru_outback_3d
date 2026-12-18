@@ -11,7 +11,7 @@ structure=bpy.data.scenes['BR | Mount survey']
 bpy.context.window.scene=body
 B={m['occurrence'][4:]:m for m in body.objects}
 F={m['occurrence']:m for m in structure.objects}
-assert len(B)==644 and len(F)==906
+assert len(B)==641 and len(F)==906
 def original(key):
     name='Wheelhouse original '+key
     if name not in bpy.data.meshes:

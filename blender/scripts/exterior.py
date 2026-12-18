@@ -312,12 +312,13 @@ def shell():
         edge=[lampPoint(sign,687,930,13)]
         edge.extend(hood(sign*(.866-.063*t),t) for t in seq(60))
         tube('hood.reveal'+str(sign),edge,2.1,black)
-    # Underbody dark closure between the wheelhouses
-    for i,(y0,y1) in enumerate([(-638,-421),(425,2315),(3163,3540)]):
+    # Leave the engine bay open for structure.ub.apron and its service cutout.
+    # Keep the original IDs of the center and rear cosmetic closures.
+    for i,(y0,y1) in enumerate([(425,2315),(3163,3540)],start=1):
         section=[(-752,381),(-733,314),(-634,283),(-496,251),(496,251),(634,283),(733,314),(752,381)]
         ends=[]
         for j,t in enumerate(seq(10)):
-            z0=(70*t if i==2 else (53*(1-t) if i==0 else 0))+21*(2*t-1)**6
+            z0=(70*t if i==2 else 0)+21*(2*t-1)**6
             ends.append([(x*(.929-.172*(2*t-1)**8),mix(y0,y1,t),z+z0+10) for x,z in section])
         grid('apron'+str(i),ends,liner,(0,0,-1))
         for j,row in enumerate([ends[0],ends[-1]]):

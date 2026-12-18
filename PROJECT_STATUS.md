@@ -2,7 +2,7 @@
 
 ## 2026-12-18 UTC · Phase 05 reopened
 
-[Exterior review](documentation/phase05.md) supersedes the earlier completion claim. Stay in Phase 05. Keep the [26 legacy sheet contacts](engine-report.json), actual hardware and installed clearances open in [Phase 16](documentation/phase16.md). The filter axis, sump and cap were corrected against the H6 manual. Review the 2,189 contact candidates before treating any fit as physically proven. Phase 06 remains paused.
+[Engine and front cover](documentation/phase05-fit.md) supersedes the previous 26-contact watch item. All 26 were reproduced on the old wall and resolved with the open-backed cover. Phase 05 remains open. Check the brake pipe and loom clamp first, then the rail and mounts. The +3° sensitivity sample leaves 1.7549 mm to the pipe. Verify actual motion and physical fit. Phase 06 remains paused.
 
 ## 2026-12-18 UTC · Phase 05 EZ36D exterior
 

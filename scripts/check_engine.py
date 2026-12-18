@@ -27,7 +27,7 @@ contacts={}
 hits(build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()}),build({n:(v,f) for n,(v,f,m) in h.items()}),contacts,0)
 print(len(contacts),sorted(contacts)[:17])
 
-assert not bad and len(seen)==len(d)==1158
+assert not bad and len(seen)==len(d)==1176
 assert set(contacts)=={('ez.'+side+'.exhaust.mounting.face','h6.'+side+'.port.'+str(j)+'.fire.ring') for side in ['LH','RH'] for j in [1,2,3]}
 for side in ['LH','RH']:
     for j in [1,2,3]:
@@ -122,3 +122,38 @@ with Path('dist/engine-contacts.csv').open('w',newline='',encoding='utf8') as fh
     writer.writerow(['part_a','part_b','assembly_a','assembly_b','review_family'])
     writer.writerows(rows)
 print(len(rows),'contact candidates')
+# Measure exported corners and bore paths, independent of Blender metadata.
+import csv
+rows=[]
+def record(term,measured,target,basis,tolerance=.01):
+    if target is not None:assert abs(measured-target)<=tolerance,(term,measured,target)
+    rows.append((term,round(float(measured),4),target,basis))
+for side,k in [('LH',1),('RH',-1)]:
+    def part(name):return d['ez.'+side+'.'+name][0]
+    deck=k*part('deck')[:,0]
+    head=k*part('cylinder.head')[:,0]
+    record(side+' block to deck',deck.max(),202,'ME-110 standard')
+    record(side+' head thickness',np.ptp(head),124,'ME-92 standard',.05)
+    record(side+' gasket stack',head.min()-deck.max(),1.2,'estimated')
+    assert abs(deck.min()-(k*part('crankcase')[:,0]).max())<.01
+    centers=[]
+    for j in range(1,4):
+        v=part('cylinder.liner.'+str(j))
+        yz=(v[:,1:].max(0)+v[:,1:].min(0))/2
+        centers.append(yz[0])
+        record(side+' bore '+str(j),2*norm(v[:,1:]-yz,axis=1).min(),92,'ME-2 nominal')
+        assert abs((k*v[:,0]).max()-deck.max())<.01 and abs(yz[1])<.01
+        for label in ['fire.ring.'+str(j),'coil.boot.'+str(j-1)]:
+            w=part(label)[:,1:]
+            assert norm((w.min(0)+w.max(0))/2-yz)<.01,label
+    for j,pitch in enumerate(np.diff(centers)):
+        record(side+' pitch '+str(j+1),pitch,98.4,'secondary EZ36D reference')
+for i,label in enumerate(['overall width','overall length','overall height']):
+    lo=min((a[i],n) for n,(a,b) in bounds.items())
+    hi=max((b[i],n) for n,(a,b) in bounds.items())
+    record(label,hi[0]-lo[0],None,'model only / '+lo[1]+' to '+hi[1])
+assert sum(n.startswith('ez.centre.cover.screw.') and n.endswith('.hex') for n in d)==39
+with Path('dist/engine-dimensions.csv').open('w',newline='') as f:
+    w=csv.writer(f,lineterminator='\n')
+    w.writerow(['feature','measured_mm','target_mm','basis'])
+    w.writerows(rows)

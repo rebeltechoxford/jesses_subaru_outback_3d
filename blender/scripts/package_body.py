@@ -7,8 +7,10 @@ assert Path(bpy.data.filepath) == root / ".work/body-v3.blend"
 scene = bpy.context.scene
 assert scene.get('study') == 'BR exterior v3'
 study = scene.collection.children['BR | Exterior']
-assert len(study.all_objects) == 644
-assert len({o['occurrence'] for o in study.all_objects}) == 644
+assert len(study.all_objects) == 641
+names = {o['occurrence'] for o in study.all_objects}
+assert len(names) == 641
+assert names.isdisjoint({'ref.apron0', 'ref.shield00', 'ref.shield01'})
 assert all(o.type == 'MESH' for o in study.all_objects)
 for other in list(bpy.data.scenes):
     if other != scene:
@@ -18,7 +20,7 @@ for mat in bpy.data.materials:
     if mat.get('surface_sample') and mat.asset_data:
         mat.asset_clear()
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-assert len(bpy.data.objects) == 644
+assert len(bpy.data.objects) == 641
 scene.name = '02 | Body study'
 study.name = '02 | Body reference'
 for ob in study.objects:

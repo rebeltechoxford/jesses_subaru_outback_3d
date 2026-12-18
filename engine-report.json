@@ -4,140 +4,57 @@
     -267,
     590
   ],
-  "proxyContacts": [
-    [
-      "ez.centre.cooler.connector",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.cooler.mount",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.cooler.o.ring",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.cooler.return",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.filter.base",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.filter.gasket",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.filter.rolled.edge",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.heat.exchanger",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.lower.oil.pan",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.lower.pan.land",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.lower.water.neck",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.oil.cooler.plate.0",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.oil.cooler.plate.1",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.oil.cooler.plate.2",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.oil.cooler.plate.3",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.oil.cooler.plate.4",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.oil.cooler.plate.5",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.oil.cooler.plate.6",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.oil.cooler.plate.7",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.spin.on.filter",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.stamped.lip",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.sump.seal",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.thermostat.housing",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.thermostat.seat",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.threaded.insert",
-      "ref.shield01"
-    ],
-    [
-      "ez.centre.upper.oil.pan",
-      "ref.shield01"
-    ]
-  ],
+  "retiredSheet": {
+    "baseline": "bd06289",
+    "reproduced": 26
+  },
+  "proxyContacts": [],
   "structure": {
-    "mm": 18.0076,
+    "mm": 6.8715,
     "source": "ez.RH.cover.bolt.3.-1.hex",
-    "target": "structure.ub.RH.longeron"
+    "target": "structure.ub.RH.longeron",
+    "checked": 2861,
+    "contacts": 0
   },
   "abs": {
-    "mm": 4.4787,
-    "source": "ez.RH.intake.runner.0",
-    "target": "abs.FL.brake.pipe"
+    "mm": 6.8892,
+    "source": "ez.LH.cover.bolt.3.1.hex",
+    "target": "abs.FL.brake.pipe",
+    "checked": 214,
+    "contacts": 0
   },
   "controls": {
     "mm": 206.2176,
     "source": "ez.LH.wiring.bend",
-    "target": "brake.master.nose.blank"
+    "target": "brake.master.nose.blank",
+    "checked": 157,
+    "contacts": 0
+  },
+  "underCover": {
+    "mm": 110.6383,
+    "source": "ez.centre.cooler.return",
+    "target": "structure.ub.apron.hem",
+    "checked": 60,
+    "contacts": 0
+  },
+  "filterToCover": {
+    "samples": 85,
+    "minimumMM": 130.0546,
+    "atMM": 60
   },
   "poses": 520,
   "closest": {
     "side": "LH",
     "z": 50,
     "angle": -576,
-    "spin": 66.085,
-    "flex": 148.9958,
-    "mm": 108.0874,
+    "spin": 54.885,
+    "flex": 141.0418,
+    "mm": 97.0212,
     "source": "ez.LH.cover.bolt.2.-1.hex",
     "target": "ref.front.LH.sipes",
     "points": [
       [
-        373.1,
+        384.3,
         -218.9032,
         509.0968
       ],
@@ -148,6 +65,6 @@
       ]
     ]
   },
-  "flex": 148.0466,
-  "spin": 66.085
+  "flex": 139.8263,
+  "spin": 54.885
 }

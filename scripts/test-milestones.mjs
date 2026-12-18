@@ -109,7 +109,7 @@ globalThis.createImageBitmap = async (blob) => {
   );
   return { width, height };
 };
-const ref = await load("structure", 644);
+const ref = await load("structure", 641);
 const mapped = new Set();
 for (const mesh of ref.values()) {
   if (mesh.material.normalMap) {
@@ -1068,7 +1068,7 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-const engine = await load("ez36", 1158);
+const engine = await load("ez36", 1176);
 const finishes = new Set();
 for (const [id, mesh] of engine) {
   const data = mesh.userData;
@@ -1166,7 +1166,7 @@ for (const name of [
 ])
   assert.ok(engine.has("ez.centre." + name), name);
 console.log(
-  "Phase 05 · 1158 exterior parts, six 92 mm bores, 16 mapped finishes.",
+  "Phase 05 · 1176 exterior parts, six 92 mm bores, 16 mapped finishes.",
 );
 
 const contacts = fs
@@ -1175,7 +1175,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2189);
+assert.equal(contacts.length, 2209);
 assert.ok(contacts.every(([a, b]) => engine.has(a) && engine.has(b)));
 assert.equal(engine.get("ez.centre.spin.on.filter").userData.flats, 15);
 const engineFit = JSON.parse(fs.readFileSync("engine-report.json"));
@@ -1195,18 +1195,46 @@ assert.ok(
     engineFit.structure.mm > 0 &&
     engineFit.controls.mm > 0,
 );
-assert.equal(engineFit.proxyContacts.length, 26);
-assert.ok(
-  engineFit.proxyContacts.every(
-    ([x, y]) => engine.has(x) && y === "ref.shield01",
-  ),
-);
+assert.deepEqual(engineFit.proxyContacts, []);
+for (const k of ["structure", "abs", "controls", "underCover"])
+  assert.equal(engineFit[k].contacts, 0);
+assert.equal(engineFit.underCover.checked, 60);
+assert.equal(engineFit.filterToCover.samples, 85);
+assert.ok(engineFit.filterToCover.minimumMM > 0);
+for (const key of ["ref.apron0", "ref.shield00", "ref.shield01"])
+  assert.ok(!ref.has(key));
+assert.equal(engineFit.retiredSheet.reproduced, 26);
+const coverRows = fs
+  .readFileSync("dist/engine-apron.csv", "utf8")
+  .trim()
+  .split("\n")
+  .slice(1)
+  .map((line) => line.split(","));
+assert.equal(new Set(coverRows.map((row) => row[0])).size, 26);
+assert.equal(coverRows.length, 26);
+for (const [n, old, part, gap, hits] of coverRows)
+  assert.ok(
+    engine.has(n) &&
+      old === "ref.shield01" &&
+      structural.has(part) &&
+      Number(gap) >= engineFit.underCover.mm &&
+      hits === "0",
+  );
+for (const side of ["LH", "RH"]) {
+  const deck = bounds(engine.get("ez." + side + ".deck"));
+  close(Math.max(Math.abs(deck.min.x), Math.abs(deck.max.x)), 0.202);
+  close(
+    bounds(engine.get("ez." + side + ".cylinder.head")).getSize(new Vector3())
+      .x,
+    0.124,
+  );
+}
 assert.equal(
   JSON.parse(fs.readFileSync("abs-report.json")).interfaces.length,
   20,
 );
-assert.equal(checkedGeometries.size, 1590);
-assert.equal(texturedTriangles, 984872);
+assert.equal(checkedGeometries.size, 1608);
+assert.equal(texturedTriangles, 990114);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
@@ -1221,3 +1249,14 @@ console.log(
   texturedTriangles,
   "triangles with nonzero UV area.",
 );
+const roll = JSON.parse(fs.readFileSync("dist/engine-roll.json"));
+for (const [name, records] of Object.entries(roll)) {
+  assert.equal(records.length, 7);
+  assert.equal(records[3].mm, engineFit[name].mm);
+  for (const [i, row] of records.entries()) {
+    assert.equal(row.degrees, i - 3);
+    assert.ok(engine.has(row.engine) && row.mm > 0);
+    const [a, b] = row.localMM.map((x) => new Vector3(...x));
+    assert.ok(Math.abs(a.distanceTo(b) - row.mm) < 0.001);
+  }
+}

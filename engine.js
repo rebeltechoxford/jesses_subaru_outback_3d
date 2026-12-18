@@ -1,6 +1,16 @@
 import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import fitReport from "./engine-report.json";
-import { Group, Box3, Vector3 } from "three";
+import roll from "./dist/engine-roll.json";
+import {
+  Mesh,
+  MeshBasicMaterial,
+  SphereGeometry,
+  CylinderGeometry,
+  Quaternion,
+  Group,
+  Box3,
+  Vector3,
+} from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 const manual =
   "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf";
@@ -10,6 +20,20 @@ const views = {
     "",
     115,
     "Exterior preview. Select a part for its finish or separate the assemblies. Dimensions estimated.",
+  ],
+  apron: [
+    "Front under cover",
+    "",
+    290,
+    "Open-backed cover · " +
+      fitReport.underCover.mm.toFixed(2) +
+      " mm to cooler return. Separate to lower the cover. Estimated fit.",
+  ],
+  dimensions: [
+    "Block and head dimensions",
+    "case gasket head",
+    218,
+    "202 mm block · 124 mm heads · 92 mm bores. Estimated gasket 1.2 mm per bank.",
   ],
   case: [
     "Split crankcase",
@@ -107,15 +131,15 @@ const views = {
     121,
     "Cam pickups, oil and coolant connections and external sensor housings. Locations estimated.",
   ],
+  rail: ["Frame rail clearance", "", 152, ""],
+  pipe: ["Brake pipe clearance", "", 121, ""],
   fit: [
     "ABS and engine fit",
     "",
     121,
-    "Revised ABS location. Closest pipe to intake gap " +
+    "Nearest brake pipe " +
       fitReport.abs.mm.toFixed(2) +
-      " mm. " +
-      fitReport.proxyContacts.length +
-      " contacts with the legacy closing sheet remain open.",
+      " mm from LH cover bolt. Cold model, fixed engine.",
   ],
   exhaust: [
     "Exhaust fit",
@@ -140,7 +164,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions"><button data-angle="front">Front</button><button data-angle="rear">Rear</button><button data-angle="left">Left</button><button data-angle="top">Top</button><button data-angle="below">Below</button></div>
  <div class="ref-row"><label for="eng-split">Separate</label><input id="eng-split" style="min-width:40px;flex:2;accent-color:#ffa44c" type="range" min="0" max="100" value="0"><output>0%</output></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-ref target="_blank" rel="noopener">Manual</a><a href="https://www.ebay.com/itm/316021369811" target="_blank" rel="noopener">Photo</a></div><span></span></div>
- <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a data-engine-download download="ez36.glb">GLB</a><a href="./engine-sweep.csv" download>Travel</a><a href="./engine-contacts.csv" download>Contacts</a><a href="./materials.csv" download>Finishes</a></div>`;
+ <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a data-engine-download download="ez36.glb">GLB</a><a href="./engine-sweep.csv" download>Travel</a><a data-review href="./engine-contacts.csv" download>Contacts</a><a href="./materials.csv" download>Finishes</a></div>`;
   const $ = (s) => panel.querySelector(s),
     sel = $("select"),
     split = $("input"),
@@ -153,11 +177,11 @@ export function engineStudy({ scene, side, frame, draw }) {
     span = 8,
     angle = "iso",
     selected;
-  function load() {
+  function load(_, study) {
     return (ready ??= (async () => {
       const l = new GLTFLoader();
       // Sites caps file size. Decode once for both the parser and original GLB download.
-      const [bytes, up, abs] = await Promise.all([
+      const [bytes, up, abs, apron] = await Promise.all([
         fetch("./assets/ez36.bin").then(async (response) => {
           if (!response.ok)
             throw Error("Engine file unavailable (" + response.status + ")");
@@ -165,6 +189,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         }),
         l.loadAsync("./assets/upstream.glb"),
         l.loadAsync("./assets/abs.glb"),
+        study.engineSupports(new Set(roll.structure.map((row) => row.fixed))),
       ]);
       const engine = await l.parseAsync(bytes.buffer, "");
       $("[data-engine-download]").href = URL.createObjectURL(
@@ -174,28 +199,60 @@ export function engineStudy({ scene, side, frame, draw }) {
         ...engine.scene.children,
         ...up.scene.children,
         ...abs.scene.children,
+        ...apron,
       ]) {
         const d = o.userData,
+          rail = roll.structure.some((r) => r.fixed === d.occurrence),
+          under = d.occurrence?.startsWith("structure.ub.apron"),
           header = d.groupID === "header",
           hydraulic =
+            roll.abs.some((r) => r.fixed === d.occurrence) ||
             d.groupID === "module" ||
             (d.groupID === "fixed" && !["RR", "RL"].includes(d.channel));
-        if (!d.engineStudy && !header && !hydraulic) continue;
+        if (!d.engineStudy && !header && !hydraulic && !under && !rail)
+          continue;
         if (hydraulic) {
           d.finish = o.material.name;
           d.drawing = "VDC-5";
         }
-        if (header || hydraulic) o.position.set(0, -0.59, -0.267);
-        const [x, y, z] = hydraulic
+        if (under) {
+          d.part =
+            d.occurrence === "structure.ub.apron"
+              ? "Front under cover"
+              : d.occurrence.replace("structure.ub.apron.", "Cover · ");
+          d.finish = o.material.name;
+          d.drawing = "EI-02699";
+        }
+        if (rail) {
+          d.part = d.occurrence.split(".").slice(2).join(" ");
+          d.drawing = "ME-04442";
+          d.finish = o.material.name;
+        }
+        if (under || rail || header || hydraulic)
+          o.position.set(0, -0.59, -0.267);
+        const [x, y, z] = rail
           ? [0, 0, 0]
-          : header
-            ? [0, 0, -114]
-            : d.moveMM;
+          : under
+            ? [0, 0, -235]
+            : hydraulic
+              ? [0, 0, 0]
+              : header
+                ? [0, 0, -114]
+                : d.moveMM;
         parts.push({
           o,
           base: o.position.clone(),
+          orientation: o.quaternion.clone(),
           move: new Vector3(x, z, -y).multiplyScalar(0.001),
-          key: hydraulic ? "abs" : header ? "exhaust" : d.groupID,
+          key: rail
+            ? "rail"
+            : under
+              ? "apron"
+              : hydraulic
+                ? "abs"
+                : header
+                  ? "exhaust"
+                  : d.groupID,
         });
         root.add(o);
       }
@@ -216,7 +273,37 @@ export function engineStudy({ scene, side, frame, draw }) {
     top: [0, 1, 0.001],
     below: [0, -1, 0.24],
   };
+  const marker = new Group(),
+    orange = new MeshBasicMaterial({
+      color: 0xff8b19,
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false,
+    });
+  const dots = [0, 1].map(
+    () => new Mesh(new SphereGeometry(0.0006, 18, 12), orange),
+  );
+  const line = new Mesh(new CylinderGeometry(0.00022, 0.00022, 1, 12), orange);
+  for (const o of [line, ...dots]) {
+    o.renderOrder = 100;
+    marker.add(o);
+  }
+  root.add(marker);
+  let gap;
+  const axis = new Vector3(0, 0, -1),
+    rotation = new Quaternion();
   function fit() {
+    if (gap) {
+      const target = root.localToWorld(line.position.clone());
+      span = 0.43;
+      frame(
+        target,
+        0.68,
+        new Vector3(...directions[angle]).normalize().multiplyScalar(48),
+      );
+      draw();
+      return;
+    }
     const box = new Box3();
     root.updateMatrixWorld(true);
     for (const { o } of parts) if (o.visible) box.expandByObject(o);
@@ -240,13 +327,46 @@ export function engineStudy({ scene, side, frame, draw }) {
   function update(reframe = true) {
     const [title, list, page, desc] = views[sel.value],
       amount = split.valueAsNumber / 100;
-    for (const { o, base, move, key } of parts) {
+    const test =
+      sel.value === "rail"
+        ? roll.structure
+        : sel.value === "pipe"
+          ? roll.abs
+          : null;
+    gap = test?.[split.valueAsNumber + 3];
+    marker.visible = !!gap;
+    if (gap) {
+      rotation.setFromAxisAngle(axis, (gap.degrees * Math.PI) / 180);
+      gap.localMM.forEach(([x, y, z], i) =>
+        dots[i].position.set(x, z, -y).multiplyScalar(0.001),
+      );
+      const a = dots[0].position,
+        b = dots[1].position;
+      line.position.lerpVectors(a, b, 0.5);
+      line.quaternion.setFromUnitVectors(
+        new Vector3(0, 1, 0),
+        b.clone().sub(a).normalize(),
+      );
+      line.scale.y = a.distanceTo(b);
+    }
+    for (const { o, base, move, key, orientation } of parts) {
+      o.quaternion.copy(orientation);
+      if (gap) {
+        o.visible = [gap.engine, gap.fixed].includes(o.userData.occurrence);
+        o.position.copy(base);
+        if (o.userData.occurrence === gap.engine) {
+          o.position.applyQuaternion(rotation);
+          o.quaternion.premultiply(rotation);
+        }
+        continue;
+      }
       o.visible =
         key === "abs"
-          ? sel.value === "fit"
+          ? sel.value === "fit" && !["RR", "RL"].includes(o.userData.channel)
           : list
             ? list.split(" ").includes(key)
-            : key !== "exhaust";
+            : key !== "exhaust" && key !== "apron" && key !== "rail";
+      if (sel.value === "apron") o.visible = key !== "abs" && key !== "rail";
       if (sel.value === "filter")
         o.visible =
           key === "filter" ||
@@ -255,7 +375,9 @@ export function engineStudy({ scene, side, frame, draw }) {
               o.userData.part,
             ));
       o.position.copy(base);
-      if (["filter", "can", "underside"].includes(sel.value)) {
+      if (sel.value === "apron") {
+        if (key === "apron") o.position.addScaledVector(move, amount);
+      } else if (["filter", "can", "underside"].includes(sel.value)) {
         if (key === "filter")
           o.position.x -=
             amount *
@@ -266,8 +388,10 @@ export function engineStudy({ scene, side, frame, draw }) {
               : 0.084);
       } else o.position.addScaledVector(move, amount);
     }
+    if (gap && parts.filter((p) => p.o.visible).length !== 2)
+      throw Error("Measured pair is incomplete");
     split.disabled = sel.value === "fit";
-    $("output").textContent = split.value + "%";
+    $("output").textContent = split.value + (gap ? "°" : "%");
     const drawing = selected?.userData.drawing;
     const isFiller = ["filler", "cap", "oring", "gauge"].includes(
       selected?.userData.groupID || sel.value,
@@ -281,7 +405,24 @@ export function engineStudy({ scene, side, frame, draw }) {
           : sel.value === "drive"
             ? "https://dmvjdmdepot.com/products/2010-2011-2012-2013-2014-subaru-outback-engine-ez36-3-6l-h6-ez36r-jdm-motor"
             : "https://www.ebay.com/itm/316021369811";
+    const under = sel.value === "apron";
+    const dims = ["dimensions", "case", "deck", "head"].includes(sel.value);
+    const review = $("[data-review]");
+    review.href = under
+      ? "./engine-apron.csv"
+      : dims
+        ? "./engine-dimensions.csv"
+        : "./engine-contacts.csv";
+    review.textContent = under ? "26 checks" : dims ? "Sizes" : "Contacts";
+    if (gap) {
+      review.href = "./engine-roll.json";
+      review.textContent = "Gaps";
+    }
+    if (under)
+      $(".frame-info a:not([data-ref])").href =
+        "https://www.ebay.com/itm/326787420887";
     const sheets = {
+      "ME-04442": 152,
       "ME-04264": 160,
       "ME-03958": 123,
       "LU-02560": 285,
@@ -300,17 +441,22 @@ export function engineStudy({ scene, side, frame, draw }) {
       "EX-02586": 237,
     };
     $("[data-ref]").href =
-      drawing === "VDC-5"
+      drawing === "EI-02699" || (!drawing && under)
         ? manual.split("/4.%20Engine")[0] +
-          "/6.%20Chassis%20Section.pdf#page=219"
-        : manual + "#page=" + (sheets[drawing] || page);
+          "/10.%20Body%20Section%20%28Book%202%29.pdf#page=290"
+        : drawing === "VDC-5"
+          ? manual.split("/4.%20Engine")[0] +
+            "/6.%20Chassis%20Section.pdf#page=219"
+          : manual + "#page=" + (sheets[drawing] || page);
     for (const b of panel.querySelectorAll("[data-angle]"))
       b.classList.toggle("on", b.dataset.angle === angle);
     const data = selected?.userData;
     $(".frame-info strong").textContent = data
       ? data.part +
         (!["LH", "RH"].includes(data.channel) ? "" : " · " + data.channel)
-      : title;
+      : gap
+        ? title + " · " + gap.mm.toFixed(2) + " mm"
+        : title;
     $(".frame-info span").textContent = data
       ? data.finish.split(/ [|/] /).pop() +
         " · " +
@@ -318,7 +464,12 @@ export function engineStudy({ scene, side, frame, draw }) {
         " · " +
         (selected.material.map ? "PBR maps" : "Uniform PBR") +
         " · Estimated"
-      : desc;
+      : gap
+        ? gap.engine.split(".").slice(1).join(" ") +
+          " to " +
+          gap.fixed.split(".").slice(1).join(" ") +
+          ". Hypothetical crank-axis roll."
+        : desc;
     if (reframe) fit();
     else draw();
   }
@@ -326,6 +477,8 @@ export function engineStudy({ scene, side, frame, draw }) {
     selected = null;
     angle =
       {
+        apron: "below",
+        dimensions: "front",
         cap: "top",
         filler: "filler",
         drive: "front",
@@ -343,6 +496,11 @@ export function engineStudy({ scene, side, frame, draw }) {
         intake: "rear",
         fit: "top",
       }[sel.value] || "iso";
+    const measuring = ["rail", "pipe"].includes(sel.value);
+    if (measuring) angle = sel.value === "rail" ? "top" : "rear";
+    split.min = measuring ? -3 : 0;
+    split.max = measuring ? 3 : 100;
+    $("label[for=eng-split]").textContent = measuring ? "Roll" : "Separate";
     split.value = 0;
     update();
   }

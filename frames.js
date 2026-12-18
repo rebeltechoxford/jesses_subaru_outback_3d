@@ -352,6 +352,20 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     get meshes() {
       return frames.children;
     },
+    async engineSupports(ids) {
+      await this.load();
+      return frames.children
+        .filter(
+          (m) =>
+            m.userData.occurrence.startsWith("structure.ub.apron") ||
+            ids.has(m.userData.occurrence),
+        )
+        .map((m) => {
+          const copy = m.clone();
+          copy.material = original.get(m);
+          return copy;
+        });
+    },
     async upperSeats() {
       await this.load();
       return frames.children

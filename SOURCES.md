@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Engine dimensions and cover fit
+
+The [inspection register](documentation/phase05-fit.md) links the 2010 US factory ME and EI drawings, 56410AJ00B photos, H6 training material, model-specific parts listing and secondary pitch reference.
+
 ## 2026-12-18 UTC · Corrected H6 exterior
 
 [Drawing and photo register](documentation/phase05.md) includes the US H6 manual LU-02508, LU-02555, LU-02558, LU-02561, LU-02562, ME-03440 and ME-04264, the 3.6R video comparison, the [H6 filter](https://www.subarupartsdeal.com/parts/subaru-oil-filter-complete~15208aa031.html), [80 mm cup](https://www.asttool.com/detail_page.php?tool_number=SU8015) and [filler photo](https://www.subarupartsdeal.com/parts/subaru-cap-complete-oil-filler~15255aa100.html). All finish maps are procedural.

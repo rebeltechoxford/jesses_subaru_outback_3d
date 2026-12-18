@@ -14,7 +14,7 @@ if viewer:
         bpy.ops.import_scene.gltf(filepath=str(root/('dist/assets/'+name+'.glb')))
         assert len(scene.objects)==count and all('occurrence' in o for o in scene.objects)
         return scene
-    body=load('structure',644)
+    body=load('structure',641)
     structure=load('frames',906)
     s=load('suspension',1350)
     variant=load('motion',121)

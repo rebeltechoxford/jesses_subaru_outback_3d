@@ -4,7 +4,7 @@
 
 ## What changed
 
-The original 118-mesh envelope is retained in version history. The current reference contains 644 mesh occurrences including 3 construction guides. The wheels share their geometry. A trim stroke, a screw and a lens can each be separate meshes. This count has no direct correspondence to the service parts catalog.
+The original 118-mesh envelope is retained in version history. The current reference contains 641 mesh occurrences after [retiring duplicate front skins](phase05-fit.md) including 3 construction guides. The wheels share their geometry. A trim stroke, a screw and a lens can each be separate meshes. This count has no direct correspondence to the service parts catalog.
 
 - [Manual, section 12-2](https://www.carmanualsonline.info/subaru-legacy-2010-5-g-owners-manual/40/) supplies the length, width excluding mirrors, height with bars stowed, axle spacing and track. The checked body box is 4,780 × 1,820 × 1,670 mm. Wheel centers sit at ±775 mm, 2,740 mm apart longitudinally. The 920 and 1,120 mm front and rear overhangs and 350.9 mm unloaded tire radius remain estimates.
 - [MotorTrend profile](https://www.motortrend.com/reviews/2010-subaru-outback-november-update) and views 402/408, 502/508 and 602/608 informed the shoulder, fender flare, glass outline, roof rack, hatch slope and door shut lines. Compare wheel centers before comparing widths. Camera perspective and ride height differ.
