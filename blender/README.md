@@ -1,5 +1,9 @@
 # Blender workflow
 
+## Phase 03 wheelhouse revision
+
+See [wheelhouses](../documentation/wheelhouses.md) for the source order and reproducible export check. The current body revision requires BR | Surface review, BR | Mount survey and BR | Brake survey in the same visible session. Apply scripts/wheelhouses.py last, before packaging disposable snapshots. The side profiles depend on the original exterior_finish meshes. Regenerate from the source study for a new session. The floor reuses the three structural sheets. The revised structure has 906 meshes and the suspension has 1,294.
+
 Open master/Subaru_Outback_2010_Master.blend for the reference layout. It links systems/BodyReference.blend, systems/Subframes.blend, systems/Suspension.blend and systems/Steering.blend. Edit the separate files visibly via Blender MCP. The materials/Automotive.blend library contains six reusable starter assets. The original browser download remains the regression fixture.
 
 ## Reproduce the initial import

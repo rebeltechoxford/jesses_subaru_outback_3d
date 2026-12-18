@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Wheel openings and mounting reliefs · 2026-12-18 UTC
+
+The [wheelhouse evidence register](documentation/wheelhouses.md) links FS-9, PS-2, EI-8, EI-38, L2460BE, Subaru training photographs, the mudguard catalog and OE component photographs. It distinguishes the nominal arch heights and anchor spans from the inferred contours, rear bore sizes and vehicle registration.
+
 ## Phase 03 brakes and pivots · 2026-12-18 UTC
 
 See the [brake and clearance evidence register](documentation/brakes.md) for the 3.6R model specification, BR-2 through BR-5, PB-2, steering limits, arm diagrams, OE photographs and replacement rotor section drawings. The linked sources informed original models and remain outside the distribution.

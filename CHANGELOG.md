@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 03 wheelhouse preview
+
+Reworked the four liners and inner stampings, closed the unintended sightlines over the tires, fitted the floor to the rear damper mounts and corrected the front upper datum by 18 mm. Updated the cradle, rails and steering geometry. Added fitted and bare views, closest sample navigation and [528 source and export checks](documentation/wheelhouses.md). Published the private preview with Phase 04 on hold.
+
 ## 2026-12-18 UTC · Brakes and clearance
 
 - Added [four disc brakes, rear parking hardware and a corrected hub stack](documentation/brakes.md), with selectable brake parts, pivot centers and clearance samples.

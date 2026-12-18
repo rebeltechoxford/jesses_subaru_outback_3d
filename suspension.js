@@ -4,6 +4,7 @@ import { Box3, Group, Vector3 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 const groups = {
+  wells: [],
   rotor: ["rotor"],
   caliper: ["caliper", "pads"],
   parking: ["parking", "shield"],
@@ -40,6 +41,23 @@ export function suspensionStudy({ scene, side, frame, draw }) {
   refs.innerHTML =
     "<summary>Brakes and suspension</summary><p>Factory dimensions, exploded diagrams and reference photos. Individual vehicle fit remains unverified.</p>";
   for (const [label, url] of [
+    ["Fender height · FS-9", manual + "#page=8"],
+    ["Liners · EI-38", grid.trim + "#page=293"],
+    ["Front apron · BS-43", grid.source + "#page=43"],
+    ["Rear wheel apron · BS-173", grid.source + "#page=173"],
+    ["Cradle · BS-86", grid.source + "#page=86"],
+    [
+      "Front liner photo",
+      "https://www.subarupartsdeal.com/parts/subaru-mud-guard-front-left~59120aj03a.html",
+    ],
+    [
+      "Rear liner photo",
+      "https://www.subarupartsdeal.com/parts/subaru-mud-guard-rear-right~59122aj00a.html",
+    ],
+    [
+      "Cradle photo",
+      "https://www.subarupartsdeal.com/parts/subaru-cradle-frm-cp-obk~50527aj01b.html",
+    ],
     ["Brake sizes · BR-2", manual + "#page=332"],
     ["Front and rear brakes · BR-4/5", manual + "#page=334"],
     ["Parking brake · PB-2", manual + "#page=375"],
@@ -76,7 +94,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
   const panel = document.createElement("div");
   panel.className = "frame-panel gear-panel";
   panel.innerHTML = `
- <div class="ref-title"><strong>Suspension</strong><span>Phase 03 · Geometry preview</span></div>
+ <div class="ref-title"><strong>Suspension</strong><span>Phase 03 · Model review</span></div>
  <div class="ref-row">
  <button data-axle="front">Front</button><button data-axle="rear">Rear</button>
  <button data-corner="LH" title="Vehicle left">Left</button>
@@ -87,15 +105,15 @@ export function suspensionStudy({ scene, side, frame, draw }) {
  <option value="all">Full suspension</option>
  <option value="brakes">Brake assembly</option><option value="rotor">Ventilated rotor</option>
  <option value="caliper">Caliper and pads</option><option value="parking">Parking brake</option>
- <option value="pivots">Pivot centers</option><option value="clearance">Clearance check</option><option value="spring">Spring and damper</option>
+ <option value="wells">Wheel well</option><option value="pivots">Pivot centers</option><option value="clearance">Clearance check</option><option value="spring">Spring and damper</option>
  <option value="mount">Upper mounts</option><option value="arms">Arms and knuckle</option><option value="bar">Stabilizer</option>
  <option value="hub">Hub and bearing</option><option value="sensor">Tire pressure sensor</option>
  </select>
- <button data-wheel>Show wheels</button><button data-reset>Reset</button>
+ <button data-closest hidden>Closest</button><button data-wheel>Show wheels</button><button data-reset>Reset</button>
  </div>
  <label class="ref-row ref-light" hidden><span>Spread</span><input type="range" aria-label="Spread hub assembly" min="0" max="100" value="0"><output>0%</output></label>
  <label hidden class="ref-row frame-actions">Pivot<select aria-label="Pivot center" data-pivot></select></label>
- <label hidden class="ref-row ref-light">Steer<input type="range" min="-8" max="8" step="1" value="0" aria-label="Steering sample" data-steer><span data-angle></span></label>
+ <label hidden class="ref-row ref-light">Steer<input type="range" min="-32" max="32" step="1" value="0" aria-label="Steering sample" data-steer><span data-angle></span></label>
  <label hidden class="ref-row frame-actions">Wheel height<select data-travel aria-label="Wheel height"><option value="-25">−25 mm</option><option value="0" selected>Static</option><option value="25">+25 mm</option><option value="50">+50 mm</option></select></label>
  <div class="frame-info"><div><strong></strong><a target="_blank" rel="noopener"></a></div><span></span></div>`;
   const get = (s) => panel.querySelector(s),
@@ -104,6 +122,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     slider = get("input");
   let axle = "front",
     corner = "pair",
+    fitted = true,
     wheels = false,
     span = 12,
     request;
@@ -160,32 +179,39 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     const box = new Box3();
     root.updateMatrixWorld(true);
     for (const m of root.children)
-      if (m.visible && !m.userData.patch) box.expandByObject(m);
+      if (
+        m.visible &&
+        (!m.userData.patch ||
+          (select.value === "wells" && m.userData.frameWell))
+      )
+        box.expandByObject(m);
     const size = box.getSize(new Vector3());
     const sign = corner === "RH" ? -1 : 1;
     const dir = new Vector3(
-      ...(select.value === "clearance"
-        ? [sign * 24, 48, 28]
-        : ["brakes", "rotor", "caliper", "parking"].includes(select.value)
-          ? corner === "pair"
-            ? [10, 14, 60]
-            : [
-                sign *
-                  (select.value === "caliper"
-                    ? -47
-                    : select.value === "brakes"
-                      ? 41
-                      : 54),
-                14,
-                axle === "front" ? 34 : -34,
-              ]
-          : select.value === "mount"
-            ? [sign * 16, 56, 38]
-            : corner === "pair"
-              ? [17, 17, 56]
-              : select.value === "hub"
-                ? [sign * 27, 17, 46]
-                : [sign * 41, 16, 34]),
+      ...(select.value === "wells"
+        ? [sign * 45, -23, 29]
+        : select.value === "clearance"
+          ? [sign * 48, -15, 24]
+          : ["brakes", "rotor", "caliper", "parking"].includes(select.value)
+            ? corner === "pair"
+              ? [10, 14, 60]
+              : [
+                  sign *
+                    (select.value === "caliper"
+                      ? -47
+                      : select.value === "brakes"
+                        ? 41
+                        : 54),
+                  14,
+                  axle === "front" ? 34 : -34,
+                ]
+            : select.value === "mount"
+              ? [sign * 16, 56, 38]
+              : corner === "pair"
+                ? [17, 17, 56]
+                : select.value === "hub"
+                  ? [sign * 27, 17, 46]
+                  : [sign * 41, 16, 34]),
     ).normalize();
     const right = new Vector3()
         .crossVectors(new Vector3(0, 1, 0), dir)
@@ -194,6 +220,16 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     const extent = (a) =>
       size.x * Math.abs(a.x) + size.y * Math.abs(a.y) + size.z * Math.abs(a.z);
     span = extent(up) * 1.12 + 0.25;
+    if (select.value === "clearance") {
+      span = 14.5;
+      frame(
+        new Vector3(sign * 7.1, 4.9, axle === "front" ? 1.1 : -27.4),
+        15.4,
+        dir.multiplyScalar(55),
+      );
+      draw();
+      return;
+    }
     frame(
       box.getCenter(new Vector3()),
       extent(right) * 1.12 + 0.25,
@@ -207,7 +243,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       front = axle === "front";
     const brakes = group === "brakes",
       sweep = group === "clearance",
-      detail = sweep || group === "pivots";
+      detail = sweep || group === "pivots" || group === "wells";
     const supportsWheel = ["hub", "all", "sensor", "brakes"].includes(group);
     slider.setAttribute(
       "aria-label",
@@ -216,9 +252,11 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     get('[value="parking"]').disabled = front;
     get("label").hidden = !hub && !brakes;
     get("output").textContent = slider.value + "%";
-    wheel.hidden = !supportsWheel;
+    const well = group === "wells";
+    wheel.hidden = !supportsWheel && !well;
     wheel.textContent =
       (wheels ? "Hide" : "Show") + (corner === "pair" ? " wheels" : " wheel");
+    if (well) wheel.textContent = fitted ? "Bare well" : "Fit suspension";
     for (const b of panel.querySelectorAll("[data-axle],[data-corner]")) {
       const on = b.dataset.axle === axle || b.dataset.corner === corner;
       b.classList.toggle("on", on);
@@ -246,7 +284,9 @@ export function suspensionStudy({ scene, side, frame, draw }) {
           ? (supportsWheel && wheels) ||
             (sweep && part === "wheel") ||
             (part === "sensor" && group === "sensor")
-          : group === "all" || groups[group].includes(part));
+          : group === "all" ||
+            (well && fitted) ||
+            groups[group].includes(part));
 
       const ratio = Number(slider.value) / 100,
         sign = side === "LH" ? 1 : -1;
@@ -261,7 +301,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
         }
       }
     }
-    const data = inspectModel.update(group, axle, corner);
+    const data = inspectModel.update(group, axle, corner, fitted);
     const [title, note] =
       data ||
       {
@@ -363,6 +403,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       refresh();
     };
   function inspect(key, which = corner) {
+    fitted = true;
     inspectModel.reset();
     select.value = key;
     if (key === "all") which = "pair";
@@ -375,7 +416,8 @@ export function suspensionStudy({ scene, side, frame, draw }) {
   select.onchange = () => inspect(select.value);
   slider.oninput = () => refresh();
   wheel.onclick = () => {
-    wheels = !wheels;
+    if (select.value === "wells") fitted = !fitted;
+    else wheels = !wheels;
     refresh();
   };
   get("[data-reset]").onclick = reset;
@@ -388,7 +430,11 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       root.visible = true;
       axle = "front";
       reset();
-      if (initial === "brakes" || initial === "clearance")
+      if (
+        initial === "brakes" ||
+        initial === "clearance" ||
+        initial === "wells"
+      )
         inspect(initial, "LH");
     },
     close() {
@@ -396,7 +442,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       nav.classList.remove("active");
     },
     pick(ray) {
-      if (["pivots", "clearance"].includes(select.value)) return;
+      if (["pivots", "clearance", "wells"].includes(select.value)) return;
       const hit = ray.intersectObjects(
         root.children.filter((m) => m.visible),
         false,

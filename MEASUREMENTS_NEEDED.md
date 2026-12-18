@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## Phase 03 model review
+
+Check [the revised model](documentation/wheelhouses.md) against actual front and rear liner sections, clip and flap locations, side frame profile at outer lock, rear sill, upper arm relief, damper crown and fastener bores. Confirm the #13 width discrepancy of 1 mm between BS-67 and BS-85, body-to-ground transform, rack endpoints and wheel profile. The 17.54 and 23.83 mm samples are estimates from mesh vertices. They cannot establish available physical clearance.
+
 ## Wheel clearance findings
 
 Prioritize the rear liner and tire section at static height, the front floor and apron at steering lock, the front and rear lower arm centers and both tie-rod ends. Measure the hub face, disc mounting web and inner wheel profile independently. Use the [sample locations](clearance-report.json) and [test scope](documentation/brakes.md) to distinguish geometric overlaps from actual vehicle observations.

@@ -132,7 +132,7 @@ console.log(
 );
 
 // Check the modeled coordinate system and references, not physical fit.
-const structural = await load("frames", 900);
+const structural = await load("frames", 906);
 const register = JSON.parse(fs.readFileSync("frame-parts.json"));
 const covered = new Set();
 let anchorCount = 0;
@@ -297,7 +297,7 @@ for (const [key, result] of Object.entries(report)) {
   close(piston.y, front ? 0.0428 : 0.0404);
   assert.equal(!!part("piston1"), front);
   assert.equal(!!part("shoe0"), !front);
-  assert.equal(result.samples.length, front ? 68 : 4);
+  assert.equal(result.samples.length, front ? 260 : 4);
   assert.equal(Object.values(result.spokes).length, 12);
   assert.equal(
     [
@@ -311,14 +311,92 @@ for (const [key, result] of Object.entries(report)) {
   if (front) {
     const [x, y, z] = part("ball").userData.pivotMM;
     close(
-      (Math.atan2(Math.abs(x) - 594, 926 - z) * 180) / Math.PI,
+      (Math.atan2(Math.abs(x) - 594, 944 - z) * 180) / Math.PI,
       12 + 20 / 60,
     );
-    close((Math.atan2(76 - y, 926 - z) * 180) / Math.PI, 5 + 5 / 60);
+    close((Math.atan2(76 - y, 944 - z) * 180) / Math.PI, 5 + 5 / 60);
     assert.equal(Math.max(...result.samples.map((s) => k * s.angle)), 38.4);
     assert.equal(Math.min(...result.samples.map((s) => k * s.angle)), -34.1);
   } else assert.ok(result.seatErrorMM.every((d) => d < 0.01));
+  assert.deepEqual(result.installedBody, []);
+  assert.deepEqual(result.rearSeatPanel, []);
+  assert.deepEqual(result.springBody, []);
+  assert.deepEqual(result.springFrame, []);
+  const [axle, side] = key.split(".");
+  const well = ref.get("ref." + side + "." + axle + ".well");
+  // Test the sheet itself, with the wheel, floor and other side absent.
+  const inner = ref.get("ref." + side + "." + axle + ".inner");
+  for (let dy = -200; dy <= 200; dy += 10) {
+    for (const z of [0.64, 0.68, 0.72, 0.76]) {
+      if (Math.abs(dy) > 150 && z > 0.72) continue;
+      const ray = new Raycaster(
+        v(k, z, -((front ? 0 : 2740) + dy) / 1000),
+        v(-k, 0, 0),
+        0,
+        0.75,
+      );
+      assert.ok(
+        ray.intersectObjects([inner, well]).length,
+        key + " daylight " + dy + " " + z,
+      );
+    }
+  }
+  const through = (mesh, x, y) =>
+    new Raycaster(v((k * x) / 1000, 1, -y / 1000), v(0, -1, 0)).intersectObject(
+      mesh,
+    ).length === 0;
+  if (front) {
+    assert.ok(through(inner, 604, 68));
+    assert.ok(!through(inner, 471, 68));
+  } else {
+    for (const panel of [
+      ref.get("ref.floor"),
+      structural.get("structure.ub.heelPan"),
+      structural.get("structure.ub." + side + ".rearCrown"),
+    ]) {
+      for (const [x, y] of [
+        [534.5, 2828],
+        [535, 2934],
+        [534.75, 2881],
+      ])
+        assert.ok(through(panel, x, y));
+      assert.ok(!through(panel, 485, 2881));
+    }
+  }
+  const rise = front ? 469 : 474;
+  assert.equal(well.userData.archMM, rise);
+  const lip = ref.get("ref." + side + "." + axle + ".hem");
+  const points = lip.geometry.attributes.position;
+  const crown = [];
+  for (let j = 0; j < points.count; j++) {
+    const p = v().fromBufferAttribute(points, j).applyMatrix4(lip.matrixWorld);
+    if (Math.abs(p.z + (front ? 0 : 2.74)) < 0.0001) crown.push(p.y - 0.3509);
+  }
+  // Painted hem wraps across the flange bend. The first liner strip shares the bend.
+  assert.ok(
+    Math.min(...crown) < rise / 1000 && Math.max(...crown) > rise / 1000,
+  );
+  const strip = well.geometry.attributes.position;
+  assert.ok(
+    Array.from({ length: strip.count }, (_, idx) =>
+      v().fromBufferAttribute(strip, idx).applyMatrix4(well.matrixWorld),
+    ).some(
+      (p) =>
+        Math.abs(p.y - 0.3509 - rise / 1000) < 0.0001 &&
+        Math.abs(p.z + (front ? 0 : 2.74)) < 0.0001,
+    ),
+  );
   for (const sample of result.samples) {
+    assert.deepEqual(
+      [...sample.body, ...sample.structure, ...sample.barrel],
+      [],
+    );
+    const { ends, part, mm } = sample.nearest;
+    assert.ok(ref.has(part) || structural.has(part));
+    assert.ok(
+      mm > 0 && Math.abs(v(...ends[0]).distanceTo(v(...ends[1])) - mm) < 0.03,
+    );
+
     assert.equal(
       Boolean(sample.points.length),
       Boolean(sample.body.length + sample.structure.length),
@@ -333,4 +411,11 @@ for (const [key, result] of Object.entries(report)) {
 }
 console.log(
   "Brake diameters, rotor and stud holes, piston bores, projected axes and sampled clearances checked.",
+);
+assert.equal(Object.values(report).flatMap((r) => r.samples).length, 528);
+assert.equal(grid.pairs["13"].height, 653);
+assert.equal(bounds(ref.get("ref.floor")).min.z < -3.7, true);
+assert.ok(bounds(ref.get("ref.floor")).max.z < -0.52);
+console.log(
+  "528 tire and rim poses, four FS-9 wheel arches, BS-85 height and floor checks passed.",
 );

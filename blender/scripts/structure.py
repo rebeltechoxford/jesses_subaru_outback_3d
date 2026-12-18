@@ -1,4 +1,4 @@
-"""Phase 02 structure study. Run in the visible Blender 4.5 session.
+"""Phase 03 wheelhouse revision of the structure study. Run in the visible Blender 4.5 session.
 Body reference spans use L2460BE. Surface geometry and vehicle registration remain estimates. Origin at ground
 below front axle. No steering alignment or clearance is implied.
 """
@@ -184,7 +184,7 @@ def symmetric(n,half,m=steel):
 # L2460BE BS-63–65 and BS-84–87. Distances in mm. Stations measured
 # rearward from point 72. The sill height and axle registration are estimates.
 reference={
-    13:(1136,556,635),  # Front strut • forward
+    13:(1136,556,653),  # Front strut • forward
     54:(1069,3384,391),  # Rear damper • forward
     72:(925,0,103),  # Cradle • front
     73:(858,428,209),  # Engine bracket • front
@@ -221,22 +221,30 @@ def receiver(n,num,k,h=25,r=21):
 layer='front'
 part='cradle'
 symmetric('bow',[(0,-583,299,77,78),(305,-581,300,83,76),(426,-563,305,103,78),(475,-507,318,120,85)])
-symmetric('bridge',[(0,149,271.5,189,91),(134,146,275,174,93),(243,140,290,202,108),(345,126,303,242,115),(438,101,315,193,100)])
+symmetric('bridge',[(0,149,271.5,189,91),(134,146,275,174,93),(243,140,290,202,108),(322,126,303,210,115),(395,101,315,162,100)])
 for side,k in [('LH',1),('RH',-1)]:
     part='cradle'
-    pressing(side+'.rail',[(x*k,y,z,w,h) for x,y,z,w,h in [(465,-553,342,108,78),(504,-466,324,122,89),(501,-348,333,114,101),(449,-222,321,99,93),(425,-83,311,101,87),(436,95,313,139,110),(446,206,308,128,95),(465,328,294,115,78),(484,409,284,138,70)]])
-    for i,(y,z,x) in enumerate([(-490,364,494),(-307,379,487),(290,337,457),(387,321,478)]):
+    pressing(side+'.rail',[(x*k,y,z,w,h) for x,y,z,w,h in [(465,-553,342,108,78),(463,-433,324,83,89),(459,-352,333,58,101),(441,-301,329,54,98),(414,-250,321,58,93),(400,-198,316,60,88),(385,-128,311,58,87),(376,15,311,64,103),(374,101,313,74,110),(379,243,308,84,95),(383,358,290,89,78),(384,409,284,88,70)]])
+    # BS-86 plan view: the outboard 77 cup projects from the inboard rail.
+    pressing(side+'.outrigger',[(k*390,379,283,82,58),(k*420,391,283,74,50),(k*457,408,284,61,46)],steel,False)
+    for i,(y,z,x) in enumerate([(-490,364,465),(-307,379,425),(290,344,381),(387,321,384)]):
         n=side+'.swage'+str(i)
         ring(n,(x*k,y,z),Z,20,3,13,lip)
         disc(n+'.shadow',(x*k,y,z+1),Z,13,5,void)
     tower(side+'.nose',bodyPoint(72,k)-51*Z,46,43)
     tower(side+'.tail',bodyPoint(77,k)-55*Z,51,47)
     pressing(side+'.web',[(k*434,7,337,85,56),(k*365,50,328,106,63),(k*234,108,314,76,52)],lip,False)
+    # 50527AJ01B has a pierced flange on the outside of the forward shoulder.
+    # Two folded faces share a racetrack-shaped aperture and a short root web.
     for j in (0,1):
-        p=(k*(474+70*j),-319,302)
-        ring(side+'.ear'+str(j),p,X,40,7,14,iron)
-    pressing(side+'.gusset',[(k*463,-506,350,72,34),(k*504,-445,368,95,23),(k*503,-372,373,73,21)],lip,False)
-    pressing(side+'.joint',[(k*485,-334,317,74,67),(k*534,-328,316,75,47)],steel,False)
+        tab=[]
+        for t in seq(40)[:-1]:
+            u=t*tau
+            tab.append([(k*(512+w*cos(u)),-378+d*sin(u),312+3*j+fall-.58*w*cos(u))
+                for w,d,fall in [(9,20,0),(12,23,1),(23,34,2),(25,36,0),(25,36,-3),(9,20,-3),(9,20,0)]])
+        grid(side+'.ear'+str(j),tab,iron,None,False,True)
+    pressing(side+'.gusset',[(k*463,-506,350,72,34),(k*463,-445,368,72,23),(k*451,-373,373,70,21)],lip,False)
+    pressing(side+'.joint',[(k*448,-388,316,60,26),(k*495,-378,308,66,10)],steel,False)
     part='brace'
     pressing(side+'.stay',[(k*484,410,238,83,14),(k*447,498,256,65,17),(k*401,583,286,51,17),(k*400,626,293,59,15)],iron,False)
     fastener(side+'.stay0',(k*400,610,285),-Z)
@@ -340,6 +348,7 @@ def fillet(ps,r=9):
         out.extend([v*(1-t)**2+2*b*t*(1-t)+w*t*t for t in seq(4)])
     return out
 def zfn(x,y):
+    if part=='rearSockets':return 697
     if part=='apron':return apronZ(x,y)
     if part in ('footwell','heel','well'):return floorHeight(x,y)
     return shieldHeight(x,y)
@@ -400,12 +409,12 @@ def mount(n,x,y,z,kind='bolt',rad=6):
 
 layer='front'
 part='apron'
-profile=both([(0,-842),(86,-841),(99,-895),(195,-891),(204,-862),(252,-862),(264,-886),(389,-879),(401,-851),(530,-843),(554,-864),(611,-864),(673,-827),(658,-538),(642,-335),(620,-330),(626,-234),(644,-229),(620,-136),(598,-143),(573,-110),(495,-119),(499,-246),(419,-253),(306,-489),(113,-496),(108,-628),(0,-631)])
+profile=both([(0,-842),(86,-841),(99,-895),(195,-891),(204,-862),(252,-862),(264,-886),(389,-879),(401,-851),(530,-843),(554,-864),(611,-864),(673,-827),(658,-538),(634,-433),(574,-406),(459,-337),(451,-254),(466,-193),(486,-174),(504,-110),(431,-119),(384,-227),(356,-290),(306,-489),(113,-496),(108,-628),(0,-631)])
 # Wider left wing and the two return pockets at the front lip, from the underside photograph.
-profile[21:24]=[(423,-111),(405,-135),(362,-302)]
+profile[21:24]=[(413,-111),(395,-135),(330,-302)]
 bosses=[(x*k,y,7) for k in (-1,1) for x,y in [(552,-480),(139,-566)]]
-clips=[(x*k,y,5.5) for k in (-1,1) for x,y in [(86,-741),(587,-262)]]
-ports=[(x*k,y,5) for k in (-1,1) for x,y in [(651,-736),(471,-722),(472,-787),(280,-510),(472,-282)]]
+clips=[(x*k,y,5.5) for k in (-1,1) for x,y in [(86,-741),(425,-262)]]
+ports=[(x*k,y,5) for k in (-1,1) for x,y in [(651,-736),(471,-722),(472,-787),(280,-510),(391,-282)]]
 def apronZ(x,y):
     a=abs(x)
     v=247-15*strip(y+580,50,39)+48*step((-y-697)/197)+10*step((y+461)/330)+10*step((a-463)/169)
@@ -425,11 +434,11 @@ for i,(x,y,r) in enumerate(bosses+clips):
         ring(n+'.well',(x,y,apronZ(x,y)-1),Z,18,2,r+6,rim)
 for side,k in [('LH',1),('RH',-1)]:
     n='ub.apron.'+side
-    for i,(x,y) in enumerate([(610,-187),(654,-532),(664,-693)]):
+    for i,(x,y) in enumerate([(450,-187),(654,-532),(664,-693)]):
         z=apronZ(x*k,y)
         pressing(n+'.ear'+str(i),[(k*x,y-24,z+15,6,41),(k*x,y,z+22,6,51),(k*x,y+24,z+17,6,42)],poly,False)
         disc(n+'.socket'+str(i),(k*(x+4),y,z+30),k*X,6,8,void,18)
-    tube(n+'.crease',[(k*(640-18*t),-830+t*459,apronZ(k*(640-18*t),-830+t*459)-3) for t in seq(36)],3,rim)
+    tube(n+'.crease',[(k*(640-20*t-60*t**9),-830+t*418,apronZ(k*(640-20*t-60*t**9),-830+t*418)-3) for t in seq(36)],3,rim)
     for x in [206,250,402]:
         path=[(k*x,y,apronZ(k*x,y)-3) for y in range(-840,-680,9)]
         tube(n+'.fin'+str(x),path,3,rim)
@@ -517,7 +526,8 @@ def floorHeight(x,y):
         z+=47*step((a-505)/101)*step((y-2280)/147)
         for b in [148,285,471]:
             z+=13*strip(a-b,19,19)*strip(y-2495,281,79)
-        return z-36*strip(y-2815,53,67)*strip(a,304,91)
+        z-=36*strip(y-2815,53,67)*strip(a,304,91)
+        return mix(z,699,strip(math.hypot(a-534.75,y-2881),94,46))
     rr=math.hypot(x,(y-3379)*.97)
     z=675-242*step((360-rr)/97)
     z+=22*strip(rr,53,27)+11*strip(rr-199,12,15)
@@ -528,7 +538,11 @@ layer='floor'
 part='footwell'
 sheet('ub.frontPan',both([(0,529),(629,529),(752,617),(820,773),(820,1931),(676,1947),(0,1947)]),sealer,(),16,2,38)
 part='heel'
-sheet('ub.heelPan',both([(0,1947),(686,1947),(820,2007),(811,2181),(613,2404),(593,2958),(520,2990),(0,2990)]),sealer,(),16,2,28)
+# BS-85 station 54 and the second top stud. The center relief
+# and bore dimensions are estimates for the modeled mount hardware.
+def damperHoles(k):
+    return [(534.75*k,2881,35),(534.5*k,2828,7),(535*k,2934,7)]
+sheet('ub.heelPan',both([(0,1947),(686,1947),(820,2007),(811,2181),(613,2404),(613,2759),(629,2832),(627,2920),(592,2967),(520,2990),(0,2990)]),sealer,damperHoles(1)+damperHoles(-1),16,2,19)
 part='well'
 sheet('ub.cargo',both([(0,2990),(559,2990),(611,3130),(764,3223),(765,3623),(716,3741),(590,3781),(0,3781)]),sealer,[(0,3379,9)],13,2,40)
 mount('ub.spare',0,3379,zfn(0,3379),'stud',9)
@@ -552,12 +566,12 @@ for side,k in [('LH',1),('RH',-1)]:
         y=821+170*j
         disc(n+'.plug'+str(j),(k*794,y,449 if j<5 else 463),Z,12,4,rubber,24)
     part='aftRail'
-    pressing(n+'.rearRail',[(k*x,y,z,w,h) for x,y,z,w,h in [(570,1898,394,123,69),(569,2184,413,134,95),(488,2420,507,134,115),(481,2573,583,126,122),(493,2766,609,124,128),(482,2970,575,127,112),(465,3094,572,122,113),(487,3297,636,91,67),(494,3728,639,101,82)]],galv)
+    pressing(n+'.rearRail',[(k*x,y,z,w,h) for x,y,z,w,h in [(570,1898,394,123,69),(569,2184,413,134,95),(488,2420,507,134,115),(481,2573,583,126,122),(420,2714,593,106,113),(390,2810,609,94,118),(388,2904,601,95,109),(405,2980,575,97,103),(465,3094,572,122,113),(487,3297,636,91,67),(494,3728,639,101,82)]],galv)
     layer='front'
     part='noseRail'
-    pressing(n+'.longeron',[(k*x,y,z,w,h) for x,y,z,w,h in [(465,-811,473,89,103),(476,-565,459,96,114),(491,-242,482,111,113),(494,141,542,112,148),(487,351,526,113,135),(460,505,478,135,109),(420,693,394,124,91),(354,887,383,108,65)]],galv)
-    for j,y in enumerate([-712,-603,-391,-289]):
-        disc(n+'.railPort'+str(j),(k*(522+4*j),y,468),k*X,15,6,void,24)
+    pressing(n+'.longeron',[(k*x,y,z,w,h) for x,y,z,w,h in [(465,-811,473,89,103),(460,-565,459,96,114),(459,-423,470,63,117),(451,-323,478,63,117),(442,-232,485,60,113),(434,-127,509,76,120),(426,-49,522,76,137),(414,69,539,79,148),(401,163,537,100,143),(397,270,531,107,135),(449,363,516,99,120),(460,505,478,135,109),(420,693,394,124,91),(354,887,383,108,65)]],galv)
+    for j,(x,y) in enumerate([(504,-712),(506,-603),(488,-391),(480,-289)]):
+        disc(n+'.railPort'+str(j),(k*x,y,468),k*X,15,6,void,24)
 layer='floor'
 part='ribs'
 symmetric('ub.kick',[(0,1932,574,90,72),(152,1932,561,86,71),(257,1932,435,92,65),(545,1932,420,98,73),(734,1932,439,78,75)],galv)
@@ -618,21 +632,21 @@ for side,k in [('LH',1),('RH',-1)]:
     # Cross-section from the inner frame rail up to the strut flange.
     rows=[]
     for t in seq(24):
-        z=479+418*t
-        x=455+86*t+12*sin(pi*t)
+        z=479+436*t
+        x=428+108*t+8*sin(pi*t)-60*step((z-691)/160)
         half=246-81*t
-        rows.append([(k*(x+94*(2*u-1)**2+4*sin(6*pi*u)),44+(2*u-1)*half,z+19*sin(u*pi)) for u in seq(38)])
+        rows.append([(k*(x+(19+72*t*t)*(2*u-1)**2+4*sin(6*pi*u)),44+(2*u-1)*half,z+19*sin(u*pi)) for u in seq(38)])
     grid(n+'.apronWall',rows,sealer,(k,0,0))
     for j in (-1,1):
         path=[row[0 if j<0 else -1] for row in rows]
         tube(n+'.wallReturn'+str(j),path,7,galv,12)
     for i,y in enumerate([-102,192]):
-        pressing(n+'.web'+str(i),[(k*479,y,572,56,111),(k*528,y,663,63,160),(k*576,y,772,50,126)],galv,False)
-    ctr=V((k*594,76,926))
+        pressing(n+'.web'+str(i),[(k*452,y,572,51,111),(k*496,y,663,59,160),(k*552,y,772,50,126)],galv,False)
+    ctr=V((k*594,76,944))
     lathe(n+'.cupTop',ctr,Z,[(153,-46),(150,-20),(143,-9),(108,13),(96,16),(62,16),(58,12),(58,7),(97,9),(136,-17),(145,-47),(153,-46)],galv,64)
     ring(n+'.turret',ctr+14*Z,Z,69,5,53,lip)
     for i in range(3):
-        p=[bodyPoint(13,k),V((k*638,144,945)),V((k*515,95,945))][i]
+        p=[bodyPoint(13,k),V((k*638,144,963)),V((k*515,95,963))][i]
         ob=ring(n+'.strutSeat'+str(i),p,Z,13,3,6,zinc)
         mark(ob,p)
         ob['mountType']='strut'
@@ -667,14 +681,15 @@ for side,k in [('LH',1),('RH',-1)]:
     mark(markRear,p)
     recordPoint(markRear,54,k)
     markRear['mountType']='damper'
-    ring(n+'.rearCrown',p+V((0,53,-13)),Z,87,11,34,galv)
+    crown=[(k*(534.75+85*cos(a*tau/48)),2881+85*sin(a*tau/48)) for a in range(48)]
+    sheet(n+'.rearCrown',crown,galv,damperHoles(k),11,8,2,False)
     ring(n+'.rearSeat',p+V((.5*k,106,0)),Z,16,4,6,zinc)
-    pressing(n+'.rearWeb',[(k*483,2883,625,113,63),(k*530,2883,658,141,39)],galv,False)
+    pressing(n+'.rearWeb',[(k*401,2883,621,105,63),(k*422,2883,666,123,45),(k*469,2883,691,112,23)],galv,False)
 
 viewport((1,-.2,-2),4,(0,1.41,.49))
 bpy.ops.object.select_all(action='DESELECT')
 for ob in c.objects:ob.select_set(True)
-bpy.ops.export_scene.gltf(filepath=R+'dist/assets/frames.glb',use_selection=True,export_extras=True,export_yup=True,export_format='GLB')
+bpy.ops.export_scene.gltf(filepath=R+'dist/assets/frames.glb',use_selection=True,use_active_scene=True,export_extras=True,export_yup=True,export_format='GLB')
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.wm.save_as_mainfile(filepath=R+'.work/frames-source.blend',copy=True,compress=True)
 print(len(c.objects),sum('anchorMM' in o for o in c.objects))

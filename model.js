@@ -1285,7 +1285,7 @@ function openMilestone() {
     view(4);
     $("#inspect-inlet").click();
   } else if (window.location.hash === "#structure") structure.open();
-  else if (["#brakes", "#clearance"].includes(window.location.hash))
+  else if (["#brakes", "#clearance", "#wells"].includes(window.location.hash))
     structure.open(false, false, false, window.location.hash.slice(1));
   else if (window.location.hash === "#suspension")
     structure.open(false, false, false, true);

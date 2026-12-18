@@ -1,5 +1,7 @@
 # Phase 03 • Brakes, pivots and wheel clearance
 
+**Historical clearance record.** The [wheelhouse revision](wheelhouses.md) supersedes the counts, front seat height, inferred axis and viewer behavior below. The [archived report](https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/12d5cc2/clearance-report.json) preserves the 144 original samples.
+
 [Front assembly](../screenshots/brakes-1350.png) · [Rear assembly](../screenshots/rear-brake-1350.png) · [Spread](../screenshots/brake-spread-1350.png) · [Parking brake](../screenshots/parking-390.png) · [Pivots](../screenshots/pivots-390.png) · [Steering](../screenshots/steer-1350.png)
 
 Open `#brakes` to compare axles and separate the caliper, pads, ventilated disc and hub. Select Rear for the internal parking brake. Choose Pivot centers for 28 estimated centers, including steering references. Open `#clearance` to see the tire, surrounding interference patches and sampled crossing points. Red indicates an intersection between meshes in this model. A clean sample cannot establish roadworthiness or minimum physical clearance.

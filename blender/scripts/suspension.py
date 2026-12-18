@@ -204,7 +204,7 @@ def wheelend(k,axle):
 def damper(k,front):
     state['part']='damper'
     bot=V((642*k,21,381) if front else (519*k,2840,251))
-    top=V((594*k,76,926) if front else (534.75*k,2881,670))
+    top=V((594*k,76,944) if front else (534.75*k,2881,670))
     a=(top-bot).normalized()
     u=a.cross(Y).normalized()
     v=a.cross(u)
@@ -228,7 +228,7 @@ def damper(k,front):
     state['part']='mount'
     # Body seat planes in structure.py. Only the leading hole has a factory span.
     if front:
-        seats=[(k*568,0,945),(k*638,144,945),(k*515,95,945)]
+        seats=[(k*568,0,963),(k*638,144,963),(k*515,95,963)]
         lathe('cap',top,Z,[(22,-10),(63,-9),(90,-6),(95,0),(95,9),(64,8),(54,0),(22,0),(22,-10)],iron,64)
     else:
         seats=[(k*534.5,2828,701),(k*535,2934,701)]
@@ -414,7 +414,7 @@ for front in [True,False]:
         state['part']='knuckle'
         if front:
             # FS-2 projected inclination and caster about the estimated top centre.
-            joint=V((k*(594+651*math.tan(math.radians(12+20/60))),76-651*math.tan(math.radians(5+5/60)),275))
+            joint=V((k*(594+669*math.tan(math.radians(12+20/60))),76-669*math.tan(math.radians(5+5/60)),275))
             linkage('upright',[joint,hub,V((711*k,12,447)),V((651*k,25,453))],26,23,iron)
             for j in (0,1):
                 p=V((668*k,24,413+62*j))
@@ -493,7 +493,7 @@ viewport((3,-1.75,1),.67,(.775,0,.35))
 print(s.name,len(c.objects))
 bpy.ops.object.select_all(action='DESELECT')
 for ob in c.objects:ob.select_set(True)
-bpy.ops.export_scene.gltf(filepath=R+'dist/assets/suspension.glb',use_selection=True,export_extras=True,export_yup=True,export_format='GLB')
+bpy.ops.export_scene.gltf(filepath=R+'dist/assets/suspension.glb',use_selection=True,use_active_scene=True,export_extras=True,export_yup=True,export_format='GLB')
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.wm.save_as_mainfile(filepath=R+'.work/brake-source.blend',copy=True,compress=True)
 print(len(c.objects),sum('faceMM' in o for o in c.objects))

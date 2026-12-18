@@ -2,6 +2,7 @@ import {
   BufferGeometry,
   Float32BufferAttribute,
   Matrix4,
+  CylinderGeometry,
   Mesh,
   MeshStandardMaterial,
   MeshBasicMaterial,
@@ -31,6 +32,20 @@ const names = {
 };
 // Limit highlighted geometry to the wheel opening. The intersection report uses the full meshes.
 function patch(source, center, material) {
+  const heel = source.userData.occurrence === "structure.ub.heelPan";
+  // Section the actual floor behind the rear damper, retaining its three bores.
+  function clip(poly, distance) {
+    const out = [];
+    for (let j = 0; j < poly.length; j++) {
+      const a = poly[j],
+        b = poly[(j + 1) % poly.length],
+        da = distance(a),
+        db = distance(b);
+      if (da >= 0) out.push(a);
+      if (da >= 0 !== db >= 0) out.push(a.clone().lerp(b, da / (da - db)));
+    }
+    return out;
+  }
   const g = source.geometry,
     attr = g.attributes.position,
     p = new Vector3(),
@@ -44,9 +59,21 @@ function patch(source, center, material) {
         source.matrix,
       );
       near ||= p.distanceToSquared(center) < 0.54 ** 2;
-      row.push(...p.toArray());
+      if (heel) row.push(p.clone());
+      else row.push(...p.toArray());
     }
-    if (near) coords.push(...row);
+    if (!near) continue;
+    if (!heel) coords.push(...row);
+    else {
+      const polygon = clip(
+        clip(row, (p) => p.x * Math.sign(center.x) - 0.336),
+        (p) => -p.z - 2.597,
+      );
+      for (let j = 1; j + 1 < polygon.length; j++) {
+        for (const point of [polygon[0], polygon[j], polygon[j + 1]])
+          coords.push(...point.toArray());
+      }
+    }
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(coords, 3));
@@ -87,12 +114,74 @@ export function inspection({ root, panel, refresh }) {
   const sphere = new SphereGeometry(0.011, 16, 12),
     dots = [],
     patches = new Map();
-  let sources, parts, current;
+  const linerMat = new MeshStandardMaterial({
+    color: 0x404953,
+    side: DoubleSide,
+    roughness: 0.68,
+    metalness: 0.11,
+  });
+  const innerMat = new MeshStandardMaterial({
+    color: 0x7d8997,
+    side: DoubleSide,
+    roughness: 0.48,
+    metalness: 0.43,
+  });
+  const sectionMat = new MeshStandardMaterial({
+    color: 0x546879,
+    side: DoubleSide,
+    transparent: true,
+    opacity: 0.37,
+    depthWrite: false,
+  });
+  const targetMat = new MeshStandardMaterial({
+    color: 0xffac53,
+    side: DoubleSide,
+    roughness: 0.47,
+    metalness: 0.22,
+  });
+  const gaugeMat = new MeshBasicMaterial({
+    color: 0xff8629,
+    depthTest: false,
+    depthWrite: false,
+    transparent: true,
+  });
+  const closest = get("[data-closest]"),
+    gauge = new Mesh(new CylinderGeometry(0.0035, 0.0035, 1, 12), gaugeMat);
+  let sources, parts, current, sampleKey;
+  closest.onclick = () => {
+    const list = report[sampleKey].samples;
+    const idx = list.reduce(
+      (best, x, j) => (x.nearest.mm < list[best].nearest.mm ? j : best),
+      0,
+    );
+    steer.value = list.length === 4 ? 0 : Math.floor(idx / 4) - 32;
+    lift.value = String(list[idx].lift);
+    refresh();
+  };
+  function context(id, mat, center = null) {
+    const tag = id + (center ? center.x + ":" + center.z : "");
+    if (!patches.has(tag)) {
+      const source = sources.get(id);
+      const m = center
+        ? patch(source, center, mat)
+        : new Mesh(source.geometry, mat);
+      m.userData.patch = true;
+      patches.set(tag, m);
+      root.add(m);
+    }
+    const m = patches.get(tag);
+    m.material = mat;
+    m.visible = true;
+    return m;
+  }
   function setup(ref, frames) {
     sources = new Map(
       [...ref.children, ...frames].map((m) => [m.userData.occurrence, m]),
     );
     parts = new Map(root.children.map((m) => [m.userData.occurrence, m]));
+    gauge.userData.patch = true;
+    gauge.renderOrder = 11;
+    root.add(gauge);
   }
   function marker(pos, mat) {
     let m = dots.find((m) => !m.visible);
@@ -103,6 +192,7 @@ export function inspection({ root, panel, refresh }) {
       dots.push(m);
       root.add(m);
     }
+    m.scale.setScalar(mat === gaugeMat ? 0.72 : 1);
     m.material = mat;
     m.visible = true;
     m.position.copy(pos);
@@ -116,16 +206,48 @@ export function inspection({ root, panel, refresh }) {
         p: m.userData.pivotMM,
       }));
   }
-  function update(group, axle, side) {
+  function update(group, axle, side, fitted) {
     const sweep = group === "clearance",
       pins = group === "pivots",
       front = axle === "front";
     steer.closest("label").hidden = !sweep || !front;
     lift.closest(".ref-row").hidden = !sweep;
     pivot.closest(".ref-row").hidden = !pins;
-    if (!sweep && !pins) return;
+    closest.hidden = !sweep;
+    const well = group === "wells";
+    if (!sweep && !pins && !well) return;
     const key = axle + "." + side,
       sign = side === "LH" ? 1 : -1;
+    sampleKey = key;
+    const name = "ref." + side + "." + axle + ".";
+    if (well) {
+      for (const [id, mat] of [
+        ["well", linerMat],
+        ["inner", innerMat],
+        ["hem", targetMat],
+      ]) {
+        const m = context(name + id, mat);
+        m.userData.frameWell = true;
+      }
+      if (!front && fitted) {
+        const web = "structure.ub." + side + ".rearWeb";
+        for (const id of [web, web + ".end0", web + ".end-1"])
+          context(id, innerMat);
+        context(
+          "structure.ub.heelPan",
+          innerMat,
+          toScene([sign * 534.75, 2881, 699]),
+        );
+      }
+      return [
+        front ? "Front arch · 469 mm" : "Rear arch · 474 mm",
+        front
+          ? "Hub to lip at rest. The strut passes through the top opening. Panel shapes are estimated."
+          : "Hub to lip at rest. The lower opening leaves room for the suspension links. Panel shapes are estimated.",
+        "FS-9",
+        8,
+      ];
+    }
     if (pins) {
       const list = pivotList(key);
       if (current !== key) {
@@ -155,10 +277,10 @@ export function inspection({ root, panel, refresh }) {
     }
     const row =
       report[key].samples[
-        (front ? Number(steer.value) + 8 : 0) * 4 + lift.selectedIndex
+        (front ? Number(steer.value) + 32 : 0) * 4 + lift.selectedIndex
       ];
     get("[data-angle]").textContent = Number(row.angle.toFixed(2)) + "°";
-    const cap = toScene([594 * sign, 76, 926]);
+    const cap = toScene([594 * sign, 76, 944]);
     const ball = front
       ? toScene(parts.get("running." + key + ".ball").userData.pivotMM)
       : new Vector3();
@@ -202,6 +324,22 @@ export function inspection({ root, panel, refresh }) {
         m.applyMatrix4(transform);
       } else if (row.lift) m.visible = false;
     }
+    context(name + "well", sectionMat);
+    context(name + "inner", sectionMat);
+    const { ends, mm, part } = row.nearest;
+    const center = toScene([sign * 775, front ? 0 : 2740, 350.9]);
+    if (part !== name + "well") context(part, targetMat, center);
+    else context(part, targetMat);
+    const [a, b] = ends.map(toScene);
+    gauge.position.lerpVectors(a, b, 0.5);
+    gauge.quaternion.setFromUnitVectors(
+      new Vector3(0, 1, 0),
+      b.clone().sub(a).normalize(),
+    );
+    gauge.scale.y = a.distanceTo(b);
+    gauge.visible = true;
+    marker(a, gaugeMat);
+    marker(b, gaugeMat);
     for (const id of [...row.body, ...row.structure]) {
       const cache = key + "." + id;
       if (!patches.has(cache)) {
@@ -222,14 +360,29 @@ export function inspection({ root, panel, refresh }) {
     ]
       .filter(Boolean)
       .join(" and ");
+    const features = {
+      longeron: "Front side frame",
+      railPort: "Frame opening",
+      sill: "Sill",
+      back: "Cradle mount",
+      rail: "Cradle rail",
+      ear: "Cradle tab",
+      web: "Tower brace",
+      well: "Liner",
+      cladding: "Fender edge",
+    };
+    const feature =
+      Object.entries(features).find(([n]) =>
+        part.split(".").some((v) => v.replace(/\d+$/, "") === n),
+      )?.[1] || "Body";
     return [
-      areas ? "Tire intersects " + areas : "No sampled tire contact",
-      (areas ? "Red dots mark model intersections. " : "") +
-        (row.lift ? "Rigid height offset only. " : "") +
-        (front
-          ? "Steering uses an estimated tie rod. "
-          : "Rear liner is approximate. ") +
-        "Physical clearance unverified.",
+      areas
+        ? "Tire intersects " + areas
+        : feature + " · " + mm.toFixed(1) + " mm",
+      areas
+        ? "Red marks show sampled tire contact."
+        : (row.lift ? "Rigid height offset. " : "") +
+          "Orange marks the sampled tire gap. Model estimate only.",
       front ? "PS-2" : "RS-3",
       front ? 451 : 29,
     ];

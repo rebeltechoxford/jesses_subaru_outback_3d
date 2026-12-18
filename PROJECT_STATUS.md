@@ -1,5 +1,13 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 03 wheelhouse preview
+
+**Phase 03 is on hold for model review. Do not start Phase 04 without Jesse’s explicit go-ahead.**
+
+[Wheelhouses and clearance](documentation/wheelhouses.md) is live on the existing private Site at `#wells` and `#clearance`. Use Bare well and Fit suspension to compare the panels with the hub and strut. Closest jumps to the smallest sampled tire gap for each corner. Deployment succeeded with unchanged access. All ten distribution files matched. The new [report](clearance-report.json) supersedes the earlier overlap counts. Blender and the exported meshes returned zero tire or barrel crossings against the body and frame across all 528 positions. All 144 previous combinations were retained. The steering and wheel offsets are discrete, with static checks for fitted suspension parts.
+
+Node 24 build and tests, Chrome at 1350 × 900, 1024 × 768 and 390 × 844, body and subframe navigation, steering, inlet and inspection controls passed. The master reopened with four libraries. Blender logged 18 residual allocations totaling 0.000069 MB at shutdown. Physical fit, coupled kinematics, registration, valve openings and real devices including XR remain open.
+
 ## 2026-12-18 UTC · Phase 03 brakes and clearance preview
 
 Published [brakes and clearance](documentation/brakes.md) to the existing private Site at `#brakes` and `#clearance`. The native deployment succeeded with the same access policy. The ten distribution files matched the tested build. The linked suspension library has 1,294 meshes. The master reopened with all four libraries. Blender reported 18 residual allocations totaling 0.000069 MB at shutdown after validation.

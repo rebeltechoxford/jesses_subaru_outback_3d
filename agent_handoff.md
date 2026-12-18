@@ -1,5 +1,13 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 03 wheelhouse preview
+
+**Phase 03 is on hold for model review. Do not start Phase 04 without Jesse’s explicit go-ahead.**
+
+[Wheelhouses and clearance](documentation/wheelhouses.md) is live on the existing private Site at `#wells` and `#clearance`. Use Bare well and Fit suspension to compare the panels with the hub and strut. Closest jumps to the smallest sampled tire gap for each corner.
+
+The new sample report supersedes the earlier 112 intersections and the next task below. BR | Surface review has 644 meshes, BR | Mount survey has 906 meshes and 103 references, and BR | Brake survey has 1,294 meshes. Use the visible session with the revised scripts. Audit arch edges, underside and mounting holes against measured sections before touching the next phase. Check the upper arm and rear seat at travel, tire profile, lower pivot positions and rack registration. Keep the bore radii and clip positions marked estimated.
+
 ## Phase 03 brakes and steering checks · 2026-12-18 UTC
 
 The private Site serves [brakes and pivots](documentation/brakes.md) at `#brakes` and the recorded samples at `#clearance`. BR | Brake survey supersedes BR | Running gear. The suspension library now has 1,294 meshes. The rack-local steering assembly remains unregistered.
