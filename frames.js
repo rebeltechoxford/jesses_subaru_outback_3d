@@ -6,6 +6,7 @@ const zones = {
   all: "Overview",
   front: "Front",
   transmission: "5EAT",
+  floor: "Floor",
   rear: "Rear",
 };
 const parts = register.parts;
@@ -16,8 +17,12 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
   side.append(nav);
   const refs = document.createElement("details");
   refs.innerHTML =
-    "<summary>Phase 02 · Structure catalogs</summary><p>Geometry and mounting positions are estimates. Both rear revisions cover February 2010. Installed parts remain unverified.</p>";
+    "<summary>Phase Underbody catalogs</summary><p>Geometry and mounting positions are estimates. Both rear revisions cover February 2010. Installed parts remain unverified.</p>";
   for (const [key, label] of Object.entries({
+    covers: "Under covers and heat shields",
+    body: "Floor panels, frames and brackets",
+    photo: "Front cover photo",
+    rearPhoto: "Rear cradle photo (2013)",
     front: "Front cradle",
     rear: "Rear suspension",
     engine: "Engine and transmission mounts",
@@ -25,7 +30,7 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
   })) {
     const a = document.createElement("a");
     a.href = register.sources[key];
-    a.textContent = label + " ↗";
+    a.textContent = label;
     a.target = "_blank";
     a.rel = "noopener";
     refs.append(a);
@@ -40,7 +45,12 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
  <select aria-label="Structural component"><option value="">Select a component</option></select>
  <button data-isolate>Isolate</button><button data-flip>Underside</button>
  </div>
- <div class="frame-info" aria-live="polite"><div><strong></strong><a target="_blank" rel="noopener">Catalog ↗</a></div><span></span></div>`;
+ <div class="ref-row frame-actions">
+ <select aria-label="Visible layers" data-layer><option value="all">All layers</option><option value="shields">Covers only</option><option value="core">Hide covers</option><option value="brackets">Brackets only</option><option value="frames">Subframes only</option></select>
+ <button data-points>Mounts</button>
+ <select aria-label="Mounting point" data-site hidden></select>
+ </div>
+ <div class="frame-info" aria-live="polite"><div><strong></strong><a target="_blank" rel="noopener" data-photo>Photo</a><a target="_blank" rel="noopener" data-catalog>Catalog</a></div><span></span></div>`;
   const select = panel.querySelector("select"),
     flip = panel.querySelector("[data-flip]"),
     isolate = panel.querySelector("[data-isolate]"),
@@ -52,6 +62,85 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     isolated = false,
     under = false,
     span = 30;
+  const layer = panel.querySelector("[data-layer]"),
+    points = panel.querySelector("[data-points]"),
+    site = panel.querySelector("[data-site]");
+  const pins = [],
+    shown = [];
+  let marking = false;
+  const layersMatch = (key, mode = layer.value) => {
+    const kind = parts[key].layer || "frames";
+    return (
+      mode === "all" || kind === mode || (mode === "core" && kind !== "shields")
+    );
+  };
+  function available(region, mode) {
+    return Object.entries(parts).some(
+      ([key, p]) =>
+        (region === "all" || p.zone === region) && layersMatch(key, mode),
+    );
+  }
+  layer.onchange = () => show(available(zone, layer.value) ? zone : "all");
+  points.onclick = () => {
+    marking = !marking;
+    update();
+  };
+  site.onchange = () => {
+    describe();
+    draw();
+  };
+  function addPin(m) {
+    const { part, anchorMM, mountType } = m.userData;
+    const [x, y, z] = anchorMM;
+    const p = new Vector3(x, z, -y).multiplyScalar(0.01);
+    const tag = document.createElement("button");
+    tag.className = "mount-pin";
+    tag.hidden = true;
+    const label =
+      parts[part].name +
+      " · " +
+      (mountType || "axis") +
+      " " +
+      (pins.filter(
+        (t) =>
+          t.m.userData.part === part && t.m.userData.mountType === mountType,
+      ).length +
+        1);
+    tag.title = label;
+    tag.setAttribute("aria-label", label);
+    const key = m.userData.occurrence;
+    tag.onclick = () => {
+      site.value = key;
+      describe();
+      draw();
+    };
+    art.append(tag);
+    pins.push({ m, p, tag, label, key });
+  }
+  function describe() {
+    if (!marking || !shown.length) return;
+    const selected = shown.find((t) => t.key === site.value) || shown[0];
+    const { part, anchorMM } = selected.m.userData;
+    const [x, y, z] = anchorMM.map(Math.round);
+    info.querySelector("strong").textContent = selected.label;
+    info.querySelector("span").textContent =
+      "Estimated mm · X " +
+      x +
+      " · Y " +
+      y +
+      " · Z " +
+      z +
+      " · Origin below front axle. +X left, +Y rear, +Z up.";
+    links(parts[part]);
+  }
+  function links(part) {
+    const link = info.querySelector("[data-catalog]"),
+      photo = info.querySelector("[data-photo]");
+    link.hidden = !part;
+    photo.hidden = !part?.photo;
+    if (part) link.href = register.sources[part.source];
+    if (part?.photo) photo.href = register.sources[part.photo];
+  }
   const materials = new Map();
   const buttons = [],
     labels = [];
@@ -64,14 +153,21 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     if (key === "all") continue;
     const tag = document.createElement("button");
     tag.className = "frame-tag";
-    tag.textContent = title + " ↗";
+    tag.textContent = title;
+    tag.setAttribute("aria-label", "Focus " + title);
     tag.hidden = true;
     tag.onclick = () => show(key);
     art.append(tag);
     labels.push([tag, key, new Box3()]);
   }
-  for (const [key, part] of Object.entries(parts))
-    select.add(new window.Option(part.name, key));
+  for (const [region, title] of Object.entries(zones)) {
+    if (region === "all") continue;
+    const group = document.createElement("optgroup");
+    group.label = title;
+    for (const [key, part] of Object.entries(parts))
+      if (part.zone === region) group.append(new window.Option(part.name, key));
+    select.append(group);
+  }
   select.onchange = () => show(parts[select.value]?.zone || zone, select.value);
   flip.onclick = () => {
     under = !under;
@@ -82,6 +178,8 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     update();
   };
   function show(next, key = "") {
+    if ((key && !layersMatch(key)) || !available(next, layer.value))
+      layer.value = "all";
     zone = next;
     id = key;
     isolated = false;
@@ -108,8 +206,12 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     const part = parts[id];
     const guide = {
       all: [
-        "Front cradle to rear subframe",
+        "Underbody · 3.6R Limited",
         "Pick a zone or tap a part to inspect its catalog reference.",
+      ],
+      floor: [
+        "Floor and shields",
+        "Inspect the side covers, rear rails and spare wheel well.",
       ],
       front: [
         "Front cradle · EZ36D",
@@ -123,17 +225,35 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     }[zone];
     info.querySelector("strong").textContent = part?.reference || guide[0];
     info.querySelector("span").textContent = part?.note || guide[1];
-    const link = info.querySelector("a");
-    link.hidden = !part;
-    if (part) link.href = register.sources[part.source];
+    links(part);
+    for (const [tag, , box] of labels) box.makeEmpty();
     for (const m of frames.children) {
       const picked = m.userData.part === id;
       m.visible = isolated
         ? picked
-        : zone === "all" || m.userData.layer === zone;
+        : (zone === "all" || m.userData.layer === zone) &&
+          layersMatch(m.userData.part);
+      if (m.visible && zone === "all")
+        labels.find(([, key]) => key === m.userData.layer)[2].expandByObject(m);
       const base = original.get(m);
       m.material = picked && !isolated ? highlight(base) : base;
     }
+    shown.length = 0;
+    for (const pin of pins) {
+      pin.tag.hidden = true;
+      if (pin.m.visible && (!id || pin.m.userData.part === id)) shown.push(pin);
+    }
+    points.disabled = !shown.length;
+    points.classList.toggle("on", marking && !!shown.length);
+    points.setAttribute("aria-pressed", String(marking && !!shown.length));
+    points.textContent = "Mounts (" + shown.length + ")";
+    const old = site.value;
+    site.hidden = !marking || !shown.length;
+    site.replaceChildren(
+      ...shown.map((p, i) => new window.Option(i + 1 + " · " + p.label, p.key)),
+    );
+    if (shown.some((p) => p.key === old)) site.value = old;
+    describe();
     fit();
   }
   const original = new Map();
@@ -143,14 +263,16 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     for (const m of frames.children) if (m.visible) box.expandByObject(m);
     const center = box.getCenter(new Vector3());
     const size = box.getSize(new Vector3());
-    const overview = zone === "all";
+    const overview =
+      zone === "all" ||
+      (zone === "floor" && (!isolated || id === "aftRail" || id === "sill"));
     const wide = art.clientWidth > art.clientHeight * 0.86;
     const sign = under ? -1 : 1;
     const axis = overview
       ? wide
-        ? [44, sign * 65, 11]
-        : [7, sign * 76, 44]
-      : [23, sign * 46, 50];
+        ? [44, sign * 86, 6]
+        : [5, sign * 94, 38]
+      : [14, sign * 69, 40];
     // Fit the projected bounds, allowing space for orbiting and the zone shortcuts.
     const dir = new Vector3(...axis).normalize();
     const right = new Vector3().crossVectors(cam.up, dir).normalize();
@@ -185,25 +307,47 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
       frames.updateMatrixWorld();
       for (const m of frames.children) {
         original.set(m, m.material);
-        labels.find(([, key]) => key === m.userData.layer)[2].expandByObject(m);
+        if (m.userData.anchorMM) addPin(m);
       }
     },
-    start() {
+    start(underside = false) {
       frames.visible = true;
-      under = false;
+      under = underside;
+      marking = false;
+      layer.value = "all";
       show("all");
     },
     close() {
       if (frames) frames.visible = false;
+      for (const { tag } of pins) tag.hidden = true;
       nav.classList.remove("active");
       for (const [tag] of labels) tag.hidden = true;
     },
     labels() {
       const canvas = art.querySelector("canvas");
       const placed = [];
+      if (marking) {
+        for (const pin of shown) {
+          const { tag, p, key } = pin;
+          const selected = key === site.value;
+          const v = p.clone().project(cam);
+          const x = ((1 + v.x) * canvas.clientWidth) / 2,
+            y = ((1 - v.y) * canvas.clientHeight) / 2;
+          tag.hidden =
+            x < 8 ||
+            y < 8 ||
+            x > canvas.clientWidth - 8 ||
+            y > canvas.clientHeight - 8;
+          tag.classList.toggle("current", selected);
+          tag.style.left = x + "px";
+          tag.style.top = y + "px";
+        }
+      }
+      const projected = [];
       for (const [tag, , box] of labels) {
         tag.hidden = true;
-        if (zone !== "all") continue;
+        if (zone !== "all" || (marking && shown.length) || box.isEmpty())
+          continue;
         const screen = new Box3();
         for (const x of [box.min.x, box.max.x])
           for (const y of [box.min.y, box.max.y])
@@ -217,10 +361,14 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
                 ),
               );
             }
+        projected.push([tag, screen]);
+      }
+      const edge = projected.reduce((v, [, b]) => v.max(b.max), new Vector3());
+      for (const [tag, screen] of projected) {
         const center = screen.getCenter(new Vector3());
         const wide = canvas.clientWidth > canvas.clientHeight;
-        const x = wide ? center.x : screen.max.x + 36;
-        const y = wide ? screen.max.y + 20 : center.y;
+        const x = wide ? center.x : edge.x + 36;
+        const y = wide ? edge.y + 20 : center.y;
         if (
           x < 33 ||
           x > canvas.clientWidth - 33 ||

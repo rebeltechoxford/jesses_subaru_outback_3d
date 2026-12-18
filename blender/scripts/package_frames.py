@@ -7,13 +7,37 @@ assert Path(bpy.data.filepath)==root/'.work/frames-source.blend'
 s=bpy.context.scene
 assert s.name=='BR | Structure'
 c=s.collection.children['02 | Subframes']
-assert len(c.objects)==len({o['occurrence'] for o in c.objects})==332
-assert sum('anchorMM' in o for o in c.objects)==22
+assert len(c.objects)==len({o['occurrence'] for o in c.objects})==846
+assert sum('anchorMM' in o for o in c.objects)==85
 assert all(o.type=='MESH' and o['confidence']=='E' and o['part'] for o in c.objects)
+# Verify topology, machined openings, and panel interference on the disposable copy.
+import bmesh
+from mathutils.bvhtree import BVHTree
+def tree(o):
+    return BVHTree.FromPolygons([v.co for v in o.data.vertices],[p.vertices[:] for p in o.data.polygons])
+def intersects(a,b):
+    return all(min(v[i] for v in a.bound_box)<=max(v[i] for v in b.bound_box)
+               and max(v[i] for v in a.bound_box)>=min(v[i] for v in b.bound_box)
+               for i in range(3))
+openings={'apron':18,'center.LH':13,'center.RH':13,'tunnel':4,'muffler.LH':4,'muffler.RH':4,
+          'frontPan':0,'heelPan':0,'cargo':1}
+for name,holes in openings.items():
+    ob=c.objects['structure.ub.'+name]
+    bm=bmesh.new()
+    bm.from_mesh(ob.data)
+    assert bm.calc_volume(signed=True)>0 and all(e.is_manifold for e in bm.edges),name
+    assert len(bm.verts)-len(bm.edges)+len(bm.faces)==2-2*holes,name
+    bm.free()
+    if ob['part'] in ('footwell','heel','well'):continue
+    panel=tree(ob)
+    for other in c.objects:
+        if other['part']==ob['part'] or not intersects(ob,other):continue
+        assert not panel.overlap(tree(other)),(name,other.name)
+print('PASS nine closed panels, aperture counts and six shield surface interference checks')
 for other in list(bpy.data.scenes):
     if other!=s:bpy.data.scenes.remove(other)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-assert len(bpy.data.objects)==332
+assert len(bpy.data.objects)==846
 for o in c.objects:
     o.name=o['occurrence']
     o.data.name=o.name
@@ -26,10 +50,10 @@ if '02 | Subframes' not in s.collection.children:
     with bpy.data.libraries.load(str(frame_path),link=True) as (source,target):
         target.collections=['02 | Subframes']
     frames=target.collections[0]
-    assert len(frames.all_objects)==332
+    assert len(frames.all_objects)==846
     s.collection.children.link(frames)
     bpy.context.view_layer.layer_collection.children[frames.name].exclude=True
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_as_mainfile(filepath=str(master),compress=True)
-assert len(s.collection.children['02 | Subframes'].all_objects)==332
+assert len(s.collection.children['02 | Subframes'].all_objects)==846
 print('PASS linked structure package')

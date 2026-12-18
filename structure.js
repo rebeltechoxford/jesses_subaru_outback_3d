@@ -243,7 +243,7 @@ export function structureViewer({
     showWheels = !showWheels;
     apply();
   };
-  async function open(frames = false) {
+  async function open(frames = false, underside = false) {
     view(0);
     const token = ++run;
     const button = frames ? study.nav : nav;
@@ -273,12 +273,16 @@ export function structureViewer({
       document.querySelector("#shop").textContent = frames
         ? "Body"
         : "Subframes";
-      const next = frames ? "#frames" : "#structure";
+      const next = frames
+        ? underside
+          ? "#underbody"
+          : "#frames"
+        : "#structure";
       if (window.location.hash !== next)
         window.history.replaceState(null, "", next);
       if (root) root.visible = !frames;
       document.querySelector("h1").textContent = frames
-        ? "Outback subframes"
+        ? "Outback underbody"
         : "Outback body study";
       active = true;
       objects.forEach((o) => (o.visible = false));
@@ -292,7 +296,7 @@ export function structureViewer({
       art.classList.add("studying");
       if (frames) {
         preset = "Frames";
-        study.start();
+        study.start(underside);
         return;
       }
       preset = "Orbit";
@@ -311,7 +315,7 @@ export function structureViewer({
     }
   }
   nav.onclick = () => open();
-  study.nav.onclick = () => open(true);
+  study.nav.onclick = () => open(true, true);
   return {
     get camera() {
       if (!active || !["Orbit", "Lamp"].includes(preset)) return cam;
@@ -360,7 +364,9 @@ export function structureViewer({
       active = false;
       study.close();
       document.querySelector("#shop").textContent = "Buy parts";
-      if (["#structure", "#frames"].includes(window.location.hash))
+      if (
+        ["#structure", "#frames", "#underbody"].includes(window.location.hash)
+      )
         window.history.replaceState(
           null,
           "",

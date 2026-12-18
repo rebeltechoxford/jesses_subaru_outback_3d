@@ -132,7 +132,7 @@ console.log(
 );
 
 // Check the modeled coordinate system and references, not physical fit.
-const structural = await load("frames", 332);
+const structural = await load("frames", 846);
 const register = JSON.parse(fs.readFileSync("frame-parts.json"));
 const covered = new Set();
 let anchorCount = 0;
@@ -152,9 +152,31 @@ for (const [key, mesh] of structural) {
     assert.deepEqual(mate.userData.anchorMM, [-x, y, z]);
   }
 }
-assert.equal(anchorCount, 22);
+assert.equal(anchorCount, 85);
+let paired = 0;
+for (const mesh of structural.values()) {
+  const { mate, anchorMM, part } = mesh.userData;
+  if (mate) {
+    const [x, y, z] = structural.get(mate).userData.anchorMM;
+    assert.deepEqual(anchorMM.slice(0, 2), [x, y]);
+    assert.ok(anchorMM[2] > z);
+    paired++;
+  }
+  if (register.parts[part].photo)
+    assert.ok(register.sources[register.parts[part].photo]);
+}
+assert.equal(paired, 10);
+for (const [key, x, z] of [
+  ["apron", 1.346, 0.785],
+  ["center.LH", 0.606, 1.521],
+  ["center.RH", 0.606, 1.521],
+  ["tunnel", 0.45, 0.889],
+]) {
+  const box = bounds(structural.get("structure.ub." + key)).getSize(v());
+  assert.ok(Math.abs(box.x - x) < 0.01 && Math.abs(box.z - z) < 0.01, key);
+}
 assert.deepEqual(covered, new Set(Object.keys(register.parts)));
 assert.match(register.parts.rear.reference, /20152AJ00A or 20152AJ00B/);
 console.log(
-  "Phase 02 structure passed with 10 component groups and 22 estimated points.",
+  "Phase 02 structure passed with 29 component groups and 85 estimated points.",
 );

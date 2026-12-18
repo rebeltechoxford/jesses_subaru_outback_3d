@@ -3,7 +3,11 @@
     "front": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/chassis_frame.html",
     "rear": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/suspension_axle_brake/rear_suspension.html",
     "engine": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/engine_mounting.html",
-    "rack": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/steering_system_cable/power_steering_gear_box.html"
+    "rack": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/steering_system_cable/power_steering_gear_box.html",
+    "covers": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/under_cover_exhaust_cover.html",
+    "body": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/body_panel.html",
+    "photo": "https://www.ebay.com/itm/326787420887",
+    "rearPhoto": "https://www.ebay.ca/itm/132709269469"
   },
   "parts": {
     "cradle": {
@@ -75,6 +79,160 @@
       "source": "rear",
       "reference": "20157AJ03A · 20157AJ02A",
       "note": "Left and right supports extend toward the front of the car."
+    },
+    "apron": {
+      "name": "Front splash shield",
+      "zone": "front",
+      "source": "covers",
+      "reference": "56410AJ00A",
+      "note": "Open center, molded pockets and folded tabs follow photos of replacement 56410AJ00B.",
+      "photo": "photo",
+      "layer": "shields"
+    },
+    "underL": {
+      "name": "Left center cover",
+      "zone": "floor",
+      "source": "covers",
+      "reference": "56411AJ010",
+      "note": "Driver side. The forward tongue and edge clips follow diagram 2.",
+      "layer": "shields"
+    },
+    "underR": {
+      "name": "Right center cover",
+      "zone": "floor",
+      "source": "covers",
+      "reference": "56411AJ000",
+      "note": "Passenger side. The opposite contours are estimated from the paired diagram.",
+      "layer": "shields"
+    },
+    "heat": {
+      "name": "Tunnel heat shield",
+      "zone": "transmission",
+      "source": "covers",
+      "reference": "59024AJ01A",
+      "note": "Outback automatic profile with flared rear tabs and four estimated bolt axes.",
+      "layer": "shields"
+    },
+    "heatL": {
+      "name": "Left muffler shield",
+      "zone": "rear",
+      "source": "covers",
+      "reference": "59024AJ02A",
+      "note": "Driver side, 3.6R dual exhaust. The listed replacement is 59024AJ02B.",
+      "layer": "shields"
+    },
+    "heatR": {
+      "name": "Right muffler shield",
+      "zone": "rear",
+      "source": "covers",
+      "reference": "59024AJ03A",
+      "note": "Passenger side. The right-hand return is estimated from the rear shield diagram.",
+      "layer": "shields"
+    },
+    "footwell": {
+      "name": "Front floor pan",
+      "zone": "floor",
+      "source": "body",
+      "reference": "52120AJ00A9P",
+      "note": "Estimated toe rise, footwells and center tunnel.",
+      "layer": "floor"
+    },
+    "heel": {
+      "name": "Rear floor pan",
+      "zone": "floor",
+      "source": "body",
+      "reference": "52122AJ02A9P",
+      "note": "Raised rear seat pan and transition over the rear suspension.",
+      "layer": "floor"
+    },
+    "well": {
+      "name": "Spare wheel well",
+      "zone": "floor",
+      "source": "body",
+      "reference": "52129AJ00A9P",
+      "note": "The cargo floor drops into the stamped spare wheel pocket.",
+      "layer": "floor"
+    },
+    "sill": {
+      "name": "Sills and floor channels",
+      "zone": "floor",
+      "source": "body",
+      "reference": "51231AJ01A9P · 51231AJ00A9P",
+      "note": "References identify the lower side members. Channel sections are approximate.",
+      "layer": "floor"
+    },
+    "aftRail": {
+      "name": "Rear side rails",
+      "zone": "floor",
+      "source": "body",
+      "reference": "52150AJ07A9P · 52150AJ06A9P",
+      "note": "Rear rails rise over the axle. Extensions follow the 3.6R rear floor diagram.",
+      "layer": "floor"
+    },
+    "ribs": {
+      "name": "Floor crossmembers",
+      "zone": "floor",
+      "source": "body",
+      "reference": "52140AJ16A9P · 52140AJ18A9P",
+      "note": "Rear crossmembers B and C. The leading beam represents the seat transition.",
+      "layer": "floor"
+    },
+    "noseRail": {
+      "name": "Front side frames",
+      "zone": "front",
+      "source": "body",
+      "reference": "51620AJ03A9P · 51620AJ02A9P",
+      "note": "Rail and toe contours follow the side frame diagram.",
+      "layer": "floor"
+    },
+    "tieBar": {
+      "name": "Lower radiator rail",
+      "zone": "front",
+      "source": "body",
+      "reference": "53029AJ04A9P",
+      "note": "Lower tie bar and corner returns at the front side frames.",
+      "layer": "floor"
+    },
+    "tower": {
+      "name": "Upper strut towers",
+      "zone": "front",
+      "source": "body",
+      "reference": "51625AJ01A9P · 51625AJ00A9P",
+      "note": "Strut seats on the wheel aprons. The bolt pattern is provisional.",
+      "layer": "brackets"
+    },
+    "frontSockets": {
+      "name": "Cradle receivers",
+      "zone": "front",
+      "source": "body",
+      "reference": "Front frame interfaces",
+      "note": "Four body-side seats share the estimated cradle axes. Individual part numbers remain open.",
+      "layer": "brackets"
+    },
+    "gearSocket": {
+      "name": "5EAT support brackets",
+      "zone": "transmission",
+      "source": "body",
+      "reference": "51242AG11A9P",
+      "note": "Automatic crossmember bracket reference. Seat locations follow the two support axes.",
+      "layer": "brackets"
+    },
+    "rearSockets": {
+      "name": "Rear frame receivers",
+      "zone": "rear",
+      "source": "body",
+      "reference": "52152AJ27A9P · 52152AJ26A9P",
+      "note": "Rear suspension bracket references. Four sockets share the estimated subframe axes.",
+      "layer": "brackets"
+    },
+    "ears": {
+      "name": "Rear mounting ears",
+      "zone": "rear",
+      "source": "rear",
+      "reference": "Rear subframe detail",
+      "note": "Later BR photos guide the folded ears. The installed 2010 revision remains open.",
+      "photo": "rearPhoto",
+      "layer": "brackets"
     }
   }
 }
