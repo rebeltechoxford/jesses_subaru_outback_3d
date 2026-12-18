@@ -1,0 +1,33 @@
+# Raven handoff • 2010 Outback 3.6R Limited AWD
+
+Start with [the owner requirements](REQUIREMENTS.md). The steering module is the first assembly of a future full car. Preserve the February 2010 US left-hand-drive configuration. Changes in trim, model year and engine can change the belt, pump, lines and rack. Do not reuse later electric steering diagrams.
+
+## Establish a local baseline
+
+Use Node.js 24. From the project root run `npm ci`, `npm run build`, `npm test`, then `npm start`. Open http://127.0.0.1:8080. Only the dist directory is served. The browser needs WebGL 2. No API keys or cloud connection are needed for the scene. Outbound parts and manual links require internet access.
+
+The baseline has eight named GLB groups, 753 meshes and 54 catalog records. The clean build regenerates app.js and outback.glb. Keep dist/index.html under version control as editable source. Do not delete dist before building. Check generated diffs before committing. The private hosted copy and GitHub are separate destinations.
+
+## How the assembly is built
+
+- model.js creates the Three.js scene. The origin lies on the rack. +X runs toward the driver in this front-facing view, +Y is up and +Z points toward the front bumper. A scene unit is 100 mm. The GLB root already scales by 0.1 to meters. Avoid a second conversion. Save a separate measured transform when placing this assembly in a car body.
+- The active numeric id in mesh() assigns each object to a system. IDs 1–8 correspond to wheel, column, drive, pump, tank/hoses, rack, pinion and linkage. ID 0 is the overview. Keep data, guides.json, catalog references, visibility filters and camera presets synchronized. caseParts controls the cutaway. The right side of the screen shows the opened bellows. The driveKeys list follows pulley construction order.
+- Each guides.json row contains title, primary SKU, key measurement, identification, service notes, modeling limits and labeled source URLs. Index by system ID minus one. Each parts.json row holds system ID, category, current SKU, description with prior number, seller URL and a historical discontinued flag. Do not treat that flag as a live inventory check. Curate these trusted local strings before rendering them as HTML.
+- scripts/check.cjs supplies a DOM and a renderer stub. scripts/verify.js validates states and dimensions, then exports the full assembly in build mode. Materials include metallic and roughness factors. The studio environment, procedural grain, controls and cards are browser features. The GLB does not contain the application.
+- The nominal column is measured between B and W. The joint below B is separate. The belt uses signed pulley radii to calculate tangents and wrap. Preserve the sign reversal at the idle and tension pulleys. The service drawing establishes contact order, not surveyed coordinates.
+
+## First local review
+
+1. Run the tests. Verify the assembly, wheel and column frame fully at desktop and phone widths. Check orbit, right-drag, pinch, labels, zoom, reset and dialog dismissal. The cloud preview relay timed out, so no pixel-level sign-off has been made.
+2. Inspect all eight systems from both sides. Check gaps and intersections at the column, yokes, pump mount, hose ends, piston, teeth and bellows. Compare PBR highlights and shadows under neutral light. Check the GLB independently in a meter-based viewer.
+3. Verify the cutaway exposes the preload spring, piston seals and inner joint. Restore the full assembly. Switch Flow off and back on. Follow all six pulley numbers and check the smooth and ribbed faces against ME-00474.
+4. Search for 34630AJ00A and verify the 34630AJ00B replacement, open a source and a seller link, then return to the matching view. Check every new SKU against production date, market and supersession. No purchase is part of testing.
+5. Record device, browser, measurements and failures. Block any claim of exact scale until the missing datums in REQUIREMENTS.md have been independently measured. Do not infer dimensions from fluid capacity or torque values.
+
+## Recommended full-car extension
+
+Preserve a named steering root and stable part IDs before adding modules. Capture the body centerline, axle centers, firewall and rack mounts in one survey. Use factory dimensions or calibrated photos with a scale in the same plane. Store source, units, measurement endpoints, tolerance and confidence for each dimension. Replace estimated geometry without altering known lengths.
+
+For each new subsystem, deliver the assembled and inspection views, a parts list, verified buying links, service references, explicit scale limits, tests and an export. Move to per-system modules and load assets on demand as the car grows. Profile GPU draw calls on a phone before adding high-resolution textures. Keep browser-only aids separate from physical geometry.
+
+[Works cited](SOURCES.md)

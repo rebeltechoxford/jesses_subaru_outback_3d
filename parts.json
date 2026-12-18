@@ -1,0 +1,434 @@
+[
+  [
+    5,
+    "Reservoir",
+    "34630AJ00B",
+    "Tank assembly / replaces 34630AJ00A",
+    "https://www.subarupartsdeal.com/parts/subaru-reservoir-tank-assembly~34630aj00b.html",
+    false
+  ],
+  [
+    5,
+    "Reservoir",
+    "34631AG00B",
+    "Cap / replaces 34631AG00A",
+    "https://www.subarupartsdeal.com/parts/subaru-cap~34631ag00b.html",
+    false
+  ],
+  [
+    5,
+    "Reservoir",
+    "34611AJ04A",
+    "Suction hose \u2022 Outback 3.6R",
+    "https://www.subarupartsdeal.com/parts/subaru-hose-suction~34611aj04a.html",
+    false
+  ],
+  [
+    5,
+    "Reservoir",
+    "34611AJ05A",
+    "Return hose",
+    "https://www.subarupartsdeal.com/parts/subaru-hose-return~34611aj05a.html",
+    false
+  ],
+  [
+    5,
+    "Reservoir",
+    "909170063",
+    "Hose clamp",
+    "https://www.subarupartsdeal.com/parts/subaru-hose-clamp~909170063.html",
+    false
+  ],
+  [
+    5,
+    "Reservoir",
+    "909170062",
+    "Hose clip",
+    "https://www.subarupartsdeal.com/parts/subaru-clip~909170062.html",
+    false
+  ],
+  [
+    5,
+    "Reservoir",
+    "909205046",
+    "Clip",
+    "https://www.subarupartsdeal.com/parts/subaru-clip~909205046.html",
+    false
+  ],
+  [
+    4,
+    "Hydraulics",
+    "34430AJ021",
+    "Vane pump / replaces 34430AJ020",
+    "https://www.subarupartsdeal.com/parts/subaru-pump-power-steering~34430aj021.html",
+    false
+  ],
+  [
+    4,
+    "Hydraulics",
+    "22870AA210",
+    "Pump bracket",
+    "https://www.subarupartsdeal.com/parts/subaru-bracket-pump~22870aa210.html",
+    false
+  ],
+  [
+    4,
+    "Hydraulics",
+    "34431AE030",
+    "Pump inlet connector",
+    "https://www.subarupartsdeal.com/parts/subaru-connector-pump-assembly~34431ae030.html",
+    false
+  ],
+  [
+    4,
+    "Hydraulics",
+    "34439AE021",
+    "Inlet O-ring / replaces 34439AE020",
+    "https://www.subarupartsdeal.com/parts/subaru-o-ring-connector~34439ae021.html",
+    false
+  ],
+  [
+    4,
+    "Hydraulics",
+    "34610AJ07B",
+    "Hose assembly / replaces 34610AJ07A",
+    "https://www.subarupartsdeal.com/parts/subaru-hose-assembly-power-steering~34610aj07b.html",
+    false
+  ],
+  [
+    4,
+    "Hydraulics",
+    "34621AC024",
+    "Gasket / replaces 34621AC023",
+    "https://www.subarupartsdeal.com/parts/subaru-gasket~34621ac024.html",
+    false
+  ],
+  [
+    4,
+    "Hydraulics",
+    "34620AC010",
+    "Union bolt",
+    "https://www.subarupartsdeal.com/parts/subaru-bolt~34620ac010.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "809221130",
+    "Serpentine belt \u2022 21 \u00d7 4 \u00d7 1,628 mm",
+    "https://www.subarupartsdeal.com/parts/subaru-v-belt~809221130.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "23769AA010",
+    "Automatic tensioner",
+    "https://www.subarupartsdeal.com/parts/subaru-tensioner-assembly-v-belt~23769aa010.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "23770AA020",
+    "Idler pulley",
+    "https://www.subarupartsdeal.com/parts/subaru-pulley-idler~23770aa020.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "12305AA310",
+    "Crankshaft pulley",
+    "https://www.subarupartsdeal.com/parts/subaru-pulley-crankshaft~12305aa310.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "23771AA000",
+    "Idler bolt",
+    "https://www.subarupartsdeal.com/parts/subaru-bolt-pulley-idler~23771aa000.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "23772AA000",
+    "Pulley cover",
+    "https://www.subarupartsdeal.com/parts/subaru-cover-pulley-idler~23772aa000.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "23752AA100",
+    "Alternator pulley",
+    "https://www.subarupartsdeal.com/parts/subaru-pulley-alternator~23752aa100.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "23700AA831",
+    "Alternator / replaces 23700AA620",
+    "https://www.subarupartsdeal.com/parts/subaru-alternator-assembly~23700aa831.html",
+    false
+  ],
+  [
+    3,
+    "Drive",
+    "73111AJ000",
+    "A/C compressor",
+    "https://www.subarupartsdeal.com/parts/subaru-compressor-assembly~73111aj000.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34110AJ035",
+    "Complete gearbox / replaces 34110AJ032",
+    "https://www.subarupartsdeal.com/parts/subaru-steering-gear-box-assembly~34110aj035.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34116AJ000",
+    "Rack bar assembly",
+    "https://www.subarupartsdeal.com/parts/subaru-rack-assembly-gear-box~34116aj000.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34112AJ000",
+    "Mounting bush",
+    "https://www.subarupartsdeal.com/parts/subaru-bush-steering-gear-box~34112aj000.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34131FE000",
+    "Gearbox bushing",
+    "https://www.subarupartsdeal.com/parts/subaru-bushing-gear-box~34131fe000.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34190AJ000",
+    "Gearbox repair kit",
+    "https://www.subarupartsdeal.com/parts/subaru-repair-kit-gear-box~34190aj000.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34191FE020",
+    "Seal kit A",
+    "https://www.subarupartsdeal.com/parts/subaru-seal-kit-a-gear-box~34191fe020.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34190FE040",
+    "Holder repair kit",
+    "https://www.subarupartsdeal.com/parts/subaru-repair-kit-holder~34190fe040.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34132FE000",
+    "Pressure pad",
+    "https://www.subarupartsdeal.com/parts/subaru-pad-pressure~34132fe000.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34130FG000",
+    "Preload spring",
+    "https://www.subarupartsdeal.com/parts/subaru-spring-gear-box~34130fg000.html",
+    false
+  ],
+  [
+    6,
+    "Rack",
+    "34133AJ000",
+    "Adjuster / replaces 34133FE000",
+    "https://www.subarupartsdeal.com/parts/subaru-adjusting-screw-gear-box~34133aj000.html",
+    false
+  ],
+  [
+    7,
+    "Pinion",
+    "34113AJ110",
+    "Valve assembly / replaces 34113AJ000",
+    "https://www.subarupartsdeal.com/parts/subaru-valve-assembly-steering-gear-box~34113aj110.html",
+    false
+  ],
+  [
+    7,
+    "Pinion",
+    "34136SC000",
+    "Gearbox dust cover",
+    "https://www.subarupartsdeal.com/parts/subaru-dust-cover-gear-box~34136sc000.html",
+    false
+  ],
+  [
+    7,
+    "Pinion",
+    "34166AJ050",
+    "Pinion clamp",
+    "https://www.subarupartsdeal.com/parts/subaru-clamp-gear-box-pinion~34166aj050.html",
+    false
+  ],
+  [
+    7,
+    "Pinion",
+    "34114AJ000",
+    "Right pipe",
+    "https://www.subarupartsdeal.com/parts/subaru-pipe-gear-box-right~34114aj000.html",
+    false
+  ],
+  [
+    7,
+    "Pinion",
+    "34114AJ010",
+    "Long pipe",
+    "https://www.subarupartsdeal.com/parts/subaru-pipe-long~34114aj010.html",
+    false
+  ],
+  [
+    7,
+    "Pinion",
+    "34115AJ000",
+    "Pipe adapter",
+    "https://www.subarupartsdeal.com/parts/subaru-adapter-gear-box-pipe~34115aj000.html",
+    false
+  ],
+  [
+    7,
+    "Pinion",
+    "34166AJ040",
+    "Pipe clamp",
+    "https://www.subarupartsdeal.com/parts/subaru-clamp-gear-box-pipe~34166aj040.html",
+    false
+  ],
+  [
+    8,
+    "Linkage",
+    "34160AE000",
+    "Inner tie rod / replaces 34160AE001",
+    "https://www.subarupartsdeal.com/parts/subaru-tie-rod-complete-gear-box~34160ae000.html",
+    false
+  ],
+  [
+    8,
+    "Linkage",
+    "34161SA001",
+    "Outer tie rod / replaces 34161SA000",
+    "https://www.subarupartsdeal.com/parts/subaru-tie-rod-end-assembly~34161sa001.html",
+    false
+  ],
+  [
+    8,
+    "Linkage",
+    "34190FE030",
+    "Boot kit",
+    "https://www.subarupartsdeal.com/parts/subaru-boot-kit~34190fe030.html",
+    false
+  ],
+  [
+    8,
+    "Linkage",
+    "34128FE010",
+    "Boot band",
+    "https://www.subarupartsdeal.com/parts/subaru-band-boot~34128fe010.html",
+    false
+  ],
+  [
+    8,
+    "Linkage",
+    "34128AE010",
+    "Boot band",
+    "https://www.subarupartsdeal.com/parts/subaru-band-boot~34128ae010.html",
+    false
+  ],
+  [
+    8,
+    "Linkage",
+    "731335000",
+    "Tie rod dust seal",
+    "https://www.subarupartsdeal.com/parts/subaru-dust-seal-tie-rod~731335000.html",
+    false
+  ],
+  [
+    8,
+    "Linkage",
+    "023212010",
+    "Castle nut",
+    "https://www.subarupartsdeal.com/parts/subaru-nut-castle~023212010.html",
+    false
+  ],
+  [
+    8,
+    "Linkage",
+    "051030300",
+    "Cotter pin / replaces 051030200",
+    "https://www.subarupartsdeal.com/parts/subaru-cotter-pin~051030300.html",
+    false
+  ],
+  [
+    2,
+    "Column",
+    "34170AJ031",
+    "Universal joint / replaces 34170AJ030",
+    "https://www.subarupartsdeal.com/parts/subaru-universal-joint-assembly-steering~34170aj031.html",
+    false
+  ],
+  [
+    2,
+    "Column",
+    "34500AJ00D",
+    "Column / replaces 34500AJ00A",
+    "https://www.subarupartsdeal.com/parts/subaru-column-assembly-steering~34500aj00d.html",
+    false
+  ],
+  [
+    2,
+    "Column",
+    "34371AJ000",
+    "Column seal",
+    "https://www.subarupartsdeal.com/parts/subaru-seal-column~34371aj000.html",
+    false
+  ],
+  [
+    1,
+    "Wheel",
+    "34312AJ01CVH",
+    "Limited wheel \u2022 black / replaces 34312AJ01AVH",
+    "https://www.subarupartsdeal.com/parts/subaru-steering-wheel~34312aj01cvh.html",
+    false
+  ],
+  [
+    1,
+    "Wheel",
+    "34317AJ01AVH",
+    "Lower wheel cover",
+    "https://www.subarupartsdeal.com/parts/subaru-cover-steering-wheel-lower~34317aj01avh.html",
+    false
+  ],
+  [
+    1,
+    "Wheel",
+    "34361AG010",
+    "Horn bushing",
+    "https://www.subarupartsdeal.com/parts/subaru-bushing-horn~34361ag010.html",
+    false
+  ]
+]

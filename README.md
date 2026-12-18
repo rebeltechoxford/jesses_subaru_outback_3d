@@ -1,0 +1,27 @@
+# 2010 Subaru Outback 3.6R • Steering viewer
+
+Inspect the hydraulic circuit, trace the six-pulley drive, open the steering rack and find replacement parts. This is a visual reference with selected dimensions calibrated to Subaru specifications. It is unsuitable for fabrication, installation clearances or diagnosing a particular car.
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root run
+
+```sh
+npm ci
+npm run build
+npm test
+npm start
+```
+
+Open [the viewer](http://127.0.0.1:8080) in a WebGL 2 browser. Stop the server with Ctrl+C. The committed dist directory also works on an ordinary static HTTP host. Once installed, the model and catalog search work offline. Seller and reference links require a connection.
+
+Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens, drag with one finger and pan or pinch with two. Pick **Reservoir & hoses** to inspect the tank. Search **Buy parts** for 34630AJ00A to find the current service replacement. Choose **Serpentine belt** for numbered pulley links, **Rack cutaway** for the internals and **References** for service data and the GLB download.
+
+## Project files
+
+- [Raven handoff and acceptance checks](agent_handoff.md)
+- [Business requirements](REQUIREMENTS.md)
+- [Three.js source](model.js) and [parts catalog](parts.json)
+- [Downloadable model](dist/outback.glb) and [third-party notices](THIRD_PARTY_NOTICES.txt)
+
+[Works cited](SOURCES.md)

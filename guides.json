@@ -1,0 +1,170 @@
+[
+  [
+    "Wheel and hub",
+    "34312AJ01CVH",
+    "375 mm outside diameter · 3.2 turns lock to lock",
+    "Look for the three spokes, trim pads and splined hub. The Limited black wheel listing supersedes 34312AJ01AVH. Verify switch and trim options. The airbag module is outside this model.",
+    "Factory wheel nut 39 N·m. Cover-to-wheel gap 2–4 mm. Follow the SRS procedure and center the roll connector before servicing.",
+    "Wheel diameter calibrated. Grip profile, trim and controls estimated.",
+    [
+      [
+        "Wheel installation and clearance",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Wheel/Service%20and%20Repair/Installation/"
+      ],
+      [
+        "Steering specifications",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Specifications/"
+      ]
+    ]
+  ],
+  [
+    "Column and intermediate shaft",
+    "34500AJ00D",
+    "816.9 ± 1.5 mm · tilt and telescope minimized",
+    "Follow the upper splines past the tilt lever and mounting saddle to the toe-board seal and intermediate joint. The joint is a separate assembly, 34170AJ031.",
+    "The column inspection length excludes the intermediate joint. Mounting bolt 20 N·m. Coupling bolts 24 N·m, gearbox side first. Maintain at least 15 mm clearance to adjacent parts and preserve alignment marks.",
+    "Nominal inspection length modeled from column end to end. Angle, yokes and intermediate shaft length estimated.",
+    [
+      [
+        "Column inspection • PS-01056",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Column/Service%20and%20Repair/Overhaul/Inspection/"
+      ],
+      [
+        "Column mounting procedure",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Column/Service%20and%20Repair/Removal%20and%20Replacement/Installation/"
+      ],
+      [
+        "Universal joint installation",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Shaft%20Coupler/Service%20and%20Repair/Installation/"
+      ]
+    ]
+  ],
+  [
+    "Accessory drive",
+    "809221130",
+    "21 × 4 × 1,628 mm · nominal belt",
+    "From the bumper, trace ③ crank → ② tensioner → ① steering pump → ⑤ idler → ⑥ alternator → ④ A/C → ③ crank. The smooth back contacts ② and ⑤.",
+    "With the engine off, use the factory tensioner procedure. Check rib seating, worn edges and automatic indicator range D. Each numbered pulley opens its relevant listing.",
+    "Nominal belt envelope and length calibrated. Pulley sizes and center positions estimated from the drawing.",
+    [
+      [
+        "Belt layout • ME-00474",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Maintenance/Drive%20Belt/Service%20and%20Repair/"
+      ]
+    ]
+  ],
+  [
+    "Hydraulic vane pump",
+    "34430AJ021",
+    "8.5 cm³ per revolution · 8.9–9.6 MPa relief pressure",
+    "The H6 diagram identifies bracket 22870AA210, pump 34430AJ020, inlet connector 34431AE030 and O-ring 34439AE021. Check the inlet seal separately before attributing aeration to the pump.",
+    "H6 diagram T1–T4 values are 16, 20, 33 and 36 N·m respectively. Match each callout before use. Pressure hose eye bolt 40 N·m. Fill and bleed before starting. Do not run dry or probe a high-pressure leak by hand.",
+    "Pump service limits include 1.0 mm groove deflection. Housing and mounting hole positions estimated. Internal vanes are not modeled.",
+    [
+      [
+        "Pump exploded views • H6 PS-01065",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Diagrams/"
+      ],
+      [
+        "Pump installation and priming",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/Installation/"
+      ],
+      [
+        "Pump inspection",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Overhaul/"
+      ],
+      [
+        "Steering specifications",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Specifications/"
+      ]
+    ]
+  ],
+  [
+    "Reservoir and hydraulic lines",
+    "34630AJ00B",
+    "0.2 L tank · 0.7 L system capacity",
+    "Two mounting ears, yellow cap and a low suction port identify the tank shape. Gold traces the suction hose 34611AJ04A to the pump. Red traces the pressure feed to the valve. Blue returns through 34611AJ05A. The hose assembly is 34610AJ07B.",
+    "Tank mounting bolts 13 N·m. Use the specified fluid and check the level marks. Keep connections clean, avoid hose twists and bleed according to the service manual. Check whether the cap and clips are included.",
+    "Port directions follow PS-01075. Exterior dimensions, diameters and hose bends are estimates.",
+    [
+      [
+        "Tank installation • PS-01075",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Fluid%20Reservoir/Service%20and%20Repair/Installation/"
+      ],
+      [
+        "Hydraulic pipe installation",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Line%2FHose/Service%20and%20Repair/Installation/"
+      ],
+      [
+        "Fluid specification",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Maintenance/Fluids/Power%20Steering%20Fluid/Specifications/"
+      ]
+    ]
+  ],
+  [
+    "Rack and hydraulic piston",
+    "34110AJ035",
+    "Original gearbox 34110AJ032 · rack 34116AJ000",
+    "The complete gearbox and bare rack have different listings. The cutaway shows the piston, seal lands, end holder and backup washer. The valve directs assist pressure down one steel pipe while the other chamber drains.",
+    "Factory inspection specifies rack sliding resistance at most 314 N and a maximum 20% difference between directions. Inspect for water, damaged boot folds and leakage before choosing a seal kit.",
+    "Diagnostic values are test limits. Rack travel, tooth spacing, seal profiles and bore are estimated.",
+    [
+      [
+        "Gearbox exploded view • PS-01093",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Diagrams/"
+      ],
+      [
+        "Gearbox assembly and boot retention",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Overhaul/Assembly/"
+      ],
+      [
+        "Gearbox inspection and wear limits",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Overhaul/Inspection/"
+      ]
+    ]
+  ],
+  [
+    "Pinion and rotary valve",
+    "34113AJ110",
+    "Input shaft play limits · radial 0.18 mm · axial 0.27 mm",
+    "The splined input and pinion transmit steering torque. Rotary valve lands direct oil through the two transfer pipes. Opposite the mesh, a spring loads the rack guide against the teeth. The control valve assembly supersedes 34113AJ000.",
+    "Use the specified inspection loads and special tools. The preload adjuster requires the full staged procedure. Do not set it from a single torque value.",
+    "Pinion, sealing rings and spring illustrate relationships. Gear profiles and preload are schematic.",
+    [
+      [
+        "Gearbox exploded view • PS-01093",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Diagrams/"
+      ],
+      [
+        "Gearbox inspection and wear limits",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Overhaul/Inspection/"
+      ],
+      [
+        "Gearbox assembly and boot retention",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Overhaul/Assembly/"
+      ]
+    ]
+  ],
+  [
+    "Inner and outer tie rods",
+    "34160AE000",
+    "Inner tie rod to rack · 90 N·m",
+    "The inner ball socket sits inside the accordion boot. The threaded rod and jam nut lead to the outer end 34161SA001, dust seal, castle nut and cotter pin. Compare the two sides in Rack cutaway.",
+    "The factory procedure calls for the boot in its groove and a band crimp section of 2 mm or less. Confirm boot seating through travel and check toe after linkage work. The inner torque does not apply to the outer stud.",
+    "The boot folds, joint geometry and thread pitch are estimates. Do not use the model to set alignment.",
+    [
+      [
+        "Gearbox exploded view • PS-01093",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Diagrams/"
+      ],
+      [
+        "Gearbox assembly and boot retention",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Overhaul/Assembly/"
+      ],
+      [
+        "Gearbox inspection and wear limits",
+        "https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Overhaul/Inspection/"
+      ]
+    ]
+  ]
+]

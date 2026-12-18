@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>2010 Subaru Outback • Power steering</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101721;
+      color: #f1f5fa;
+      font:
+        14px Arial,
+        sans-serif;
+      overflow: hidden;
+    }
+    header,
+    section,
+    button,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+    }
+    header {
+      height: 76px;
+      border-bottom: 1px solid #313c48;
+      padding: 0 25px;
+      gap: 16px;
+      background: #131c27;
+    }
+    h1 {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+      margin: 0;
+    }
+    small,
+    .mono {
+      font: 11px monospace;
+      letter-spacing: 1.3px;
+      color: #9aabba;
+    }
+    b {
+      color: #ff983e;
+    }
+    .logo {
+      color: #ff9134;
+    }
+    .logo svg {
+      width: 37px;
+      height: 37px;
+    }
+    header small {
+      display: block;
+      margin-top: 5px;
+    }
+    button {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      color: #c3cfdb;
+      padding: 10px 13px;
+      gap: 9px;
+      cursor: pointer;
+      font: inherit;
+      white-space: nowrap;
+      justify-content: center;
+    }
+    button:hover {
+      background: #303d4d;
+      color: white;
+    }
+    svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 1.7;
+    }
+    header button,
+    .tool {
+      border: 1px solid #394451;
+      background: #192430;
+    }
+    main {
+      display: flex;
+      height: calc(100dvh - 76px);
+    }
+    aside {
+      background: #141e2a;
+      width: 278px;
+      border-right: 1px solid #303d4a;
+      padding: 24px 16px;
+      overflow: auto;
+      flex-shrink: 0;
+    }
+    aside small {
+      display: block;
+      margin: 23px 11px 8px;
+    }
+    aside button {
+      width: 100%;
+      justify-content: start;
+      margin: 2px 0;
+      padding: 12px 10px;
+      gap: 12px;
+    }
+    button.active {
+      background: #372b23;
+      color: #ffab61;
+      border-color: #855128;
+    }
+    aside span {
+      font: 12px monospace;
+      color: #94a5ba;
+    }
+    aside button.active span {
+      color: inherit;
+    }
+    aside button svg:last-child {
+      margin-left: auto;
+      width: 14px;
+    }
+    article {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      background:
+        radial-gradient(#839cb321 1px, transparent 1px) 0 0/22px 22px,
+        radial-gradient(ellipse at 50% 47%, #253446, #0c121b 80%);
+      overflow: hidden;
+    }
+    canvas,
+    #marks {
+      position: absolute;
+      inset: 0;
+    }
+    #marks {
+      pointer-events: none;
+    }
+    #marks button {
+      pointer-events: auto;
+      position: absolute;
+      border-radius: 50%;
+      padding: 0;
+      width: 27px;
+      height: 27px;
+      background: #17202c;
+      border: 1px solid #ff993e;
+      color: #ffae62;
+      font: bold 12px monospace;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 8px #0008;
+    }
+    #marks button:hover {
+      background: #ff993e;
+      color: #111;
+    }
+    section {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      right: 22px;
+      justify-content: space-between;
+    }
+    .row {
+      gap: 6px;
+    }
+    .tool {
+      padding: 4px;
+      border-radius: 10px;
+      display: flex;
+      box-shadow: 0 4px 15px #0002;
+    }
+    .tool button {
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+    .on {
+      background: #354457;
+      color: white;
+    }
+    .on svg {
+      color: #ffa350;
+    }
+    #zoom {
+      position: absolute;
+      right: 20px;
+      top: 45%;
+      flex-direction: column;
+    }
+    footer {
+      position: absolute;
+      bottom: 19px;
+      left: 24px;
+      right: 22px;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #a8b8c9;
+      gap: 12px;
+    }
+    i {
+      display: inline-block;
+      width: 19px;
+      height: 3px;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    #info {
+      position: absolute;
+      bottom: 62px;
+      left: 22px;
+      background: #121b27ec;
+      border: 1px solid #394553;
+      padding: 16px;
+      border-radius: 10px;
+      width: min(350px, 85%);
+      line-height: 1.5;
+      color: #bac8d6;
+    }
+    strong {
+      color: white;
+      font-size: 16px;
+    }
+    dialog {
+      max-height: 88dvh;
+      overflow: auto;
+      max-width: min(450px, 94vw);
+      background: #192331;
+      color: white;
+      border: 1px solid #435263;
+      border-radius: 15px;
+      line-height: 1.6;
+      padding: 24px;
+    }
+    dialog::backdrop {
+      background: #040913bb;
+    }
+    a {
+      display: block;
+      color: #ffad63;
+      padding: 6px;
+    }
+    p {
+      color: #adbdcb;
+    }
+    #parts {
+      display: none;
+    }
+    @media (max-width: 800px) {
+      aside {
+        display: none;
+        position: absolute;
+        z-index: 5;
+        height: calc(100dvh - 70px);
+        box-shadow: 10px 0 30px #0006;
+      }
+      aside.show,
+      #parts {
+        display: flex;
+      }
+      aside.show {
+        flex-direction: column;
+      }
+      header {
+        padding: 0 12px;
+        gap: 8px;
+        height: 70px;
+      }
+      main {
+        height: calc(100dvh - 70px);
+      }
+      header small {
+        font-size: 9px;
+        letter-spacing: 0.6px;
+      }
+      h1 {
+        font-size: 17px;
+      }
+      .logo,
+      .hide {
+        display: none;
+      }
+      section {
+        left: 9px;
+        right: 9px;
+        top: 12px;
+      }
+      .tool button {
+        padding: 8px;
+      }
+      #zoom {
+        top: auto;
+        bottom: 55px;
+        right: 10px;
+      }
+      footer {
+        left: 12px;
+        right: 12px;
+        font-size: 11px;
+      }
+      #info {
+        left: 9px;
+        width: calc(100% - 78px);
+        font-size: 12px;
+      }
+      #marks button {
+        width: 22px;
+        height: 22px;
+        font-size: 10px;
+      }
+    }
+
+    #shop,
+    .buy {
+      background: #ff9f4a;
+      color: #151e28;
+      font-weight: bold;
+      border: none;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+    #shop {
+      margin-left: auto;
+    }
+    #shop:hover,
+    .buy:hover {
+      background: #ffc28c;
+    }
+    #catalog {
+      width: 680px;
+      max-width: 95vw;
+      padding: 0;
+    }
+    #catalog .top {
+      position: sticky;
+      top: 0;
+      background: #192331;
+      padding: 18px 20px 12px;
+      border-bottom: 1px solid #394654;
+    }
+    input,
+    select {
+      border: 1px solid #485462;
+      border-radius: 7px;
+      padding: 10px;
+      background: #101721;
+      color: white;
+      font-size: 14px;
+      min-width: 0;
+    }
+    input {
+      flex: 1;
+    }
+    .part {
+      padding: 15px 20px;
+      border-bottom: 1px solid #35404c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .part span {
+      color: #a5b4c2;
+      font-size: 12px;
+    }
+    .part b {
+      display: block;
+      font: 14px monospace;
+      color: #ffb77d;
+    }
+    .part a {
+      font-size: 13px;
+    }
+    .part div {
+      flex: 1;
+    }
+    .part button {
+      padding: 5px 0;
+      color: #92caff;
+      font-size: 12px;
+    }
+    #catalog p {
+      font-size: 12px;
+      margin: 7px 0;
+    }
+    #catalog .top .row {
+      margin-top: 9px;
+    }
+    #info button {
+      color: #ffb56d;
+      padding: 6px 0 0;
+      font-weight: bold;
+    }
+    #info {
+      max-height: 32%;
+      overflow: auto;
+    }
+    #info a {
+      display: inline-block;
+      padding: 6px 0 0;
+    }
+    dialog h3 {
+      font-size: 16px;
+      margin: 17px 0 5px;
+    }
+    dialog p {
+      margin: 6px 0;
+    }
+    #detail {
+      width: 590px;
+      max-width: 94vw;
+    }
+    #detail a {
+      padding: 4px 0;
+    }
+    #detail small {
+      letter-spacing: 1px;
+    }
+    #detail summary {
+      cursor: pointer;
+      padding: 8px 0;
+      color: #e3eaf2;
+    }
+    #detail details {
+      border-top: 1px solid #344353;
+    }
+    #detail details p {
+      font-size: 14px;
+    }
+    @media (max-width: 650px) {
+      header {
+        gap: 5px;
+        padding: 0 6px;
+      }
+      header button,
+      #shop {
+        padding: 9px;
+        font-size: 12px;
+      }
+      header small {
+        letter-spacing: 0;
+        font-size: 8px;
+      }
+      h1 {
+        font-size: 15px;
+      }
+      .part {
+        padding: 12px;
+      }
+      .part a {
+        padding: 8px;
+      }
+      #catalog .top {
+        padding: 13px;
+      }
+      #info {
+        font-size: 11px;
+        bottom: 43px;
+        padding: 10px;
+      }
+      .part {
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 440px) {
+      section .tool button {
+        padding: 7px 5px;
+        font-size: 11px;
+      }
+      section .tool button svg {
+        width: 14px;
+      }
+      section .tool button {
+        gap: 4px;
+      }
+    }
+    #sheet {
+      width: 600px;
+      max-width: 95vw;
+    }
+    #sheet h2 {
+      margin: 9px 0;
+    }
+    #sheet h3 {
+      color: #ffae62;
+    }
+    #sheet a {
+      padding: 5px 0;
+    }
+    #sheet .buy {
+      display: inline-block;
+      padding: 9px 14px;
+      margin-top: 10px;
+    }
+    #sheet button {
+      border: 1px solid #52647b;
+    }
+    #info .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    #info .actions button {
+      color: #ffc38f;
+      font-size: 13px;
+    }
+    #info .actions a {
+      color: #93d9ff;
+      font-size: 13px;
+    }
+  </style>
+  <header>
+    <button id="parts" title="Parts list" data-i="menu"></button>
+    <div class="logo" data-i="aperture"></div>
+    <div>
+      <h1>Power steering system</h1>
+      <small>2010 SUBARU OUTBACK <b>3.6R LIMITED</b></small>
+    </div>
+    <button id="shop">Buy parts</button
+    ><button
+      onclick="document.querySelector('dialog').showModal()"
+      data-i="book-open"
+      title="References"
+    >
+      <span class="hide">References</span>
+    </button>
+  </header>
+  <main>
+    <aside></aside>
+    <article>
+      <div id="marks"></div>
+      <section>
+        <div class="tool">
+          <button id="full" class="on" data-i="box">Assembly</button
+          ><button id="cut" data-i="scan-line">Rack cutaway</button>
+        </div>
+        <div class="tool">
+          <button
+            class="on"
+            id="finish"
+            title="Switch between flow colors and black rubber"
+          >
+            Flow</button
+          ><button class="on" id="labels" data-i="tags" title="Toggle labels">
+            <span class="hide">Labels</span></button
+          ><button id="reset" data-i="rotate-ccw" title="Reset view"></button>
+        </div>
+      </section>
+      <div class="tool" id="zoom">
+        <button data-i="plus" title="Zoom in"></button
+        ><button data-i="minus" title="Zoom out"></button
+        ><button data-i="maximize" title="Fit view"></button>
+      </div>
+      <div id="info" hidden></div>
+      <footer>
+        <div>
+          <i style="background: #ff624c"></i>Pressure　<i
+            style="background: #48b9ff"
+          ></i
+          >Return　<i style="background: #e6ad4b"></i>Feed
+        </div>
+        <div class="row hide">
+          Drag to orbit　·　Right-drag to pan　·　Scroll to zoom
+        </div>
+      </footer>
+    </article>
+  </main>
+  <dialog id="detail">
+    <button
+      style="float: right"
+      data-i="x"
+      onclick="this.parentNode.close()"
+      title="Close"
+    ></button>
+    <small>FEB 2010 · 3.6R LIMITED · AWD</small>
+    <h2>Workshop references</h2>
+    <a href="outback.glb" download>Download PBR assembly · GLB ↓</a>
+    <details open>
+      <summary>Reservoir identification · PS-01075</summary>
+      <p>
+        Subaru calls this the reservoir tank assembly, diagram code 34630. The
+        catalog lists 34630AJ00A for your build. The service replacement is
+        34630AJ00B. The build label identifies the vehicle configuration. A
+        previous owner could have changed the tank.
+      </p>
+      <p>
+        Compare the two metal-lined mounting ears, pale molded body, yellow cap,
+        low front suction spigot and higher side return port. Check hose angles
+        and bolt spacing against the old unit before opening the replacement.
+        The cap is cataloged separately as 34631AG00B. Confirm what comes in the
+        box.
+      </p>
+      <p>
+        Tank capacity 0.2 L · entire hydraulic system 0.7 L. Use the dipstick or
+        level marks for the actual fill. The fluid section specifies Subaru PS
+        Fluid K0515YA000 or DEXRON III. Check the tank for cracks and the hose
+        connections for seepage. Keep open lines clean. Subaru specifies 13 N·m
+        (9.6 ft·lb) for the tank-to-body bolts only.
+      </p>
+      <a
+        target="_blank"
+        href="https://parts.subaru.com/p/Subaru_2010_Outback/Power-Steering-Reservoir-Reservoir-Tank/49246177/34630AJ00B.html"
+        >Subaru OEM replacement ↗</a
+      >
+      <a
+        target="_blank"
+        href="https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Fluid%20Reservoir/Service%20and%20Repair/Installation/"
+        >Factory tank installation and hose drawing ↗</a
+      >
+      <a
+        target="_blank"
+        href="https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Maintenance/Fluids/Power%20Steering%20Fluid/Specifications/"
+        >Fluid specification ↗</a
+      >
+    </details>
+    <details open>
+      <summary>Belt routing · ME-00474</summary>
+      <p>
+        Facing the engine from the front bumper, trace one continuous loop. The
+        numbers below match the service drawing and describe the path in either
+        direction.
+      </p>
+      <p>
+        ③ Crank → ② automatic tensioner → ① power steering pump → ⑤ idler → ⑥
+        alternator → ④ A/C compressor → ③ crank.
+      </p>
+      <p>
+        The smooth back runs on the tensioner and idler. The ribbed face seats
+        in the other four pulleys. The long span runs diagonally between the
+        crank and A/C. With the engine off, the manual shows clockwise tool
+        movement on the tensioner pulley bolt to release tension. Check for
+        cracking, fraying, wear and indicator alignment within range D.
+      </p>
+      <a
+        target="_blank"
+        href="https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Maintenance/Drive%20Belt/Service%20and%20Repair/"
+        >2010 Outback F6 3.6L service procedure ↗</a
+      >
+      <a
+        target="_blank"
+        href="https://parts.subaru.com/p/Subaru__/Serpentine-Belt-V-Belt-21X4X1628/49288368/809221130.html"
+        >Subaru 809221130 belt dimensions ↗</a
+      >
+    </details>
+    <details>
+      <summary>Steering and hydraulic specifications</summary>
+      <p>
+        375 mm wheel diameter · 3.2 turns lock to lock · 5.6 m minimum turning
+        radius. The Outback uses an integral rack and pinion, automatic backlash
+        adjustment and a rotary control valve.
+      </p>
+      <p>
+        The H6 vane pump displaces 8.5 cm³ per revolution. Relief pressure is
+        8.9–9.6 MPa (1,290–1,392 psi). The factory table lists 6.8 L/min at
+        1,000 rpm and 6.1 L/min at 3,000 rpm. Keep clear of pressurized leaks
+        and moving belts.
+      </p>
+      <a
+        target="_blank"
+        href="https://charm.li/Subaru/2010/Outback%20F6-3.6L%20DOHC/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Specifications/"
+        >Factory steering tables ↗</a
+      >
+    </details>
+    <details open>
+      <summary>Scale and limits</summary>
+      <p>
+        GLB uses meters. Column length is 816.9 mm at the minimized setting. The
+        outer wheel diameter is 375 mm. The rectangular belt envelope uses
+        Subaru’s nominal 21 × 4 mm section and 1,628 mm loop length. Pulley
+        centers and radii are estimated from the factory front view and scaled
+        together to that length. The drawing gives no mounting coordinates.
+      </p>
+      <p>
+        Tank shape, ports, brackets, rack teeth, hose runs, finishes and
+        relative component positions are visual reconstructions. The tank’s
+        capacity does not establish its external dimensions. Do not use this
+        model for fabrication or clearance checks. Hose colors identify flow
+        paths.
+      </p>
+    </details>
+    <details>
+      <summary>Exploded OEM catalogs</summary>
+      <div id="refs"></div>
+      <a
+        target="_blank"
+        href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_electronics/alternator.html"
+        >Belt, tensioner and alternator ↗</a
+      >
+    </details>
+    <h3>Works cited</h3>
+    <div id="works"></div>
+  </dialog>
+  <dialog id="sheet"></dialog>
+  <dialog id="catalog">
+    <div class="top">
+      <button
+        style="float: right"
+        onclick="this.closest('dialog').close()"
+        data-i="x"
+        title="Close"
+      ></button
+      ><strong>Replacement parts</strong>
+      <p>
+        2010 Outback 3.6R Limited · February build<br />Opens SubaruPartsDeal.
+        Confirm VIN, quantities, kit contents and stock before ordering.
+      </p>
+      <div class="row">
+        <input
+          id="query"
+          placeholder="Part name or number"
+          aria-label="Find a part"
+        /><select id="filter" aria-label="Filter parts">
+          <option value="">All systems</option>
+        </select>
+      </div>
+    </div>
+    <div id="items"></div>
+  </dialog>
+  <script src="app.js"></script>
+</html>

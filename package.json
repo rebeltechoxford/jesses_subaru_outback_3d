@@ -1,0 +1,22 @@
+{
+  "name": "jesses-subaru-outback-3d",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "http-server dist -a 127.0.0.1 -p 8080 -c-1",
+    "build": "esbuild model.js --bundle --minify --outfile=dist/app.js && node scripts/check.cjs --export",
+    "test": "node scripts/check.cjs"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "lucide": "1.94.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "http-server": "14.1.1",
+    "prettier": "3.6.2"
+  }
+}
