@@ -5,7 +5,7 @@ root=Path.cwd()
 assert Path(bpy.data.filepath)==root/'.work/brake-source.blend'
 s=bpy.context.scene
 c=s.collection.children['03 | Running gear']
-assert len(c.objects)==len({o['occurrence'] for o in c.objects})==1294
+assert len(c.objects)==len({o['occurrence'] for o in c.objects})==1350
 assert sum('faceMM' in o for o in c.objects)==20
 assert 'BR | Surface review' in bpy.data.scenes
 def verify_wheels(s):
@@ -35,14 +35,14 @@ def verify_wheels(s):
         for o in s.objects:
             if o['side'] not in [wheel['occurrence'].split('.')[2],'pair'] or o['layer']!=wheel['occurrence'].split('.')[1]:continue
             if a.overlap(tree(o)):hits.append(o.name)
-        assert all(n.endswith(('.valve','.valveGrommet')) for n in hits),hits
+        assert not hits,hits
 
-    print('PASS stud axes and static wheel sections, except valve pass-through')
+    print('PASS stud axes and static wheel sections, including valve pass-through')
 verify_wheels(s)
 for other in list(bpy.data.scenes):
     if other!=s:bpy.data.scenes.remove(other)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-assert len(bpy.data.objects)==1294
+assert len(bpy.data.objects)==1350
 c.name='03 | Suspension'
 assert c.name=='03 | Suspension'
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'blender/systems/Suspension.blend'),compress=True)
@@ -55,10 +55,10 @@ if '03 | Suspension' not in s.collection.children:
         with bpy.data.libraries.load(str(system03),link=True) as (src,dst):
             dst.collections=['03 | Suspension']
         running=dst.collections[0]
-        assert len(running.all_objects)==1294
+        assert len(running.all_objects)==1350
         s.collection.children.link(running)
         bpy.context.view_layer.layer_collection.children[running.name].exclude=True
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_as_mainfile(filepath=str(master),compress=True)
-assert len(s.collection.children['03 | Suspension'].all_objects)==1294
+assert len(s.collection.children['03 | Suspension'].all_objects)==1350
 print('PASS suspension package')

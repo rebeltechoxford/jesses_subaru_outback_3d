@@ -217,7 +217,7 @@ console.log(
   "15 factory spans and 9 diagonal cross-checks passed. Maximum discrepancy in mm",
   Math.max(...errors).toFixed(3),
 );
-const running = await load("suspension", 1294);
+const running = await load("suspension", 1350);
 for (const end of ["front", "rear"])
   for (const side of ["LH", "RH"]) {
     const id = end + "." + side + ".";
@@ -234,6 +234,17 @@ for (const end of ["front", "rear"])
       close(Math.hypot(y - center[1], z - center[2]), 50);
       const lug = bounds(ref.get("ref." + id + "lug" + j)).getCenter(v());
       const axis = bounds(stud).getCenter(v());
+      for (const disk of [get("flange"), ref.get("ref." + id + "hub")]) {
+        const studLine = new Raycaster(
+          v(sign, z * 0.001, -y * 0.001),
+          v(-sign, 0, 0),
+        );
+        assert.equal(
+          studLine.intersectObject(disk).length,
+          0,
+          id + "stud bore " + j,
+        );
+      }
       close(axis.y, z * 0.001);
       close(axis.z, -y * 0.001);
       close(lug.y, axis.y);
@@ -299,6 +310,8 @@ for (const [key, result] of Object.entries(report)) {
   assert.equal(!!part("shoe0"), !front);
   assert.equal(result.samples.length, front ? 260 : 4);
   assert.equal(Object.values(result.spokes).length, 12);
+  assert.equal(Object.keys(result.valveRotation).length, 120);
+  assert.deepEqual(Object.values(result.valveRotation).flat(), []);
   assert.equal(
     [
       ...Object.values(result.static),
@@ -418,4 +431,44 @@ assert.equal(bounds(ref.get("ref.floor")).min.z < -3.7, true);
 assert.ok(bounds(ref.get("ref.floor")).max.z < -0.52);
 console.log(
   "528 tire and rim poses, four FS-9 wheel arches, BS-85 height and floor checks passed.",
+);
+for (const side of ["LH", "RH"]) {
+  const k = side === "LH" ? 1 : -1;
+  const crown = structural.get("structure.ub." + side + ".cupTop");
+  for (let j = 0; j < 3; j++) {
+    const [x, y] = running.get("running.front." + side + ".mount" + j + ".stem")
+      .userData.seatMM;
+    assert.equal(
+      new Raycaster(v(x / 1000, 1.1, -y / 1000), v(0, -1, 0)).intersectObject(
+        crown,
+      ).length,
+      0,
+    );
+  }
+  for (const axle of ["front", "rear"]) {
+    const angle = 0.41 + Math.PI / 5;
+    const normal = v(0, Math.sin(angle), -k * Math.cos(angle));
+    const dir = v(k * 0.71, 0, 0)
+      .addScaledVector(normal, -0.7)
+      .normalize();
+    const start = v(
+      0.829 * k,
+      0.3509,
+      axle === "front" ? 0 : -2.74,
+    ).addScaledVector(normal, 0.223);
+    const barrel = ref.get("ref." + axle + "." + side + ".barrel");
+    const passage = (p) =>
+      new Raycaster(p, dir, 0, 0.056).intersectObject(barrel).length;
+    assert.equal(passage(start), 0);
+    assert.ok(
+      passage(
+        start
+          .clone()
+          .addScaledVector(v().crossVectors(dir, normal).normalize(), 0.012),
+      ) > 0,
+    );
+  }
+}
+console.log(
+  "Wheel and hub bores, all four valve passages and front tower apertures passed.",
 );

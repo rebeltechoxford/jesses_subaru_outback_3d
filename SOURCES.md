@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 03 component inspection
+
+See the [Phase 03 inspection](documentation/phase03-review.md) for the FS-3, RS-3, DS-5, DS-6, BR-4, BR-5 and PB-2 drawings and photographs of the arm, rotors and front caliper. The [per-part register](documentation/phase03-contacts.csv) is generated from the source and viewer checks.
+
 ## Wheel openings and mounting reliefs · 2026-12-18 UTC
 
 The [wheelhouse evidence register](documentation/wheelhouses.md) links FS-9, PS-2, EI-8, EI-38, L2460BE, Subaru training photographs, the mudguard catalog and OE component photographs. It distinguishes the nominal arch heights and anchor spans from the inferred contours, rear bore sizes and vehicle registration.

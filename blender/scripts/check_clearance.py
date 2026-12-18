@@ -18,7 +18,7 @@ if viewer:
         return scene
     body=load('structure',644)
     structure=load('frames',906)
-    s=load('suspension',1294)
+    s=load('suspension',1350)
 else:
     assert Path(bpy.data.filepath)==root/'.work/brake-source.blend'
     body=bpy.data.scenes['BR | Surface review']
@@ -101,15 +101,24 @@ for axle in ['front','rear']:
         saved['springBody']=hits(suspension,shell)
         saved['springFrame']=hits(suspension,frame)
         print(key,'spring and damper',saved['springBody'],saved['springFrame'])
-        static=bvh(geo([o for o in objs if o['part']!='sensor']))
+        static=bvh(geo(objs))
         saved['static']={n:hits(bvh(g),static) for n,g in [('tire',tire),('rim',rim)]}
         saved['rotorHits']=hits(disc,cast)
         saved['rotorOther']=hits(disc,bvh(group('joint','arm','knuckle','damper','tie') if front else group('knuckle','rearLinks','damper','parking')))
         c=V((k*.775,0 if front else 2.74,.3509))
+        # Exercise the asymmetric valve separately for a full revolution.
+        # The alloy spoke set repeats at 72 degrees.
+        obstacles=bvh(geo([o for o in objs if o['part'] not in ('rotor','hub','bearing','sensor')]))
+        valve=group('sensor')
+        saved['valveRotation']={}
+        for angle in range(0,360,3):
+            spun=bvh(valve,around(c,M.Rotation(math.radians(angle),4,'X')))
+            saved['valveRotation'][angle]=hits(spun,obstacles)
+        print(key,'valve contacts',sorted({n for h in saved['valveRotation'].values() for n in h}))
         saved['spokes']={}
         for angle in range(0,72,6):
             spun=bvh(spokes,around(c,M.Rotation(math.radians(angle),4,'X')))
-            saved['spokes'][angle]=hits(spun,cast)
+            saved['spokes'][angle]=hits(spun,obstacles)
         if front:
             low=.001*V(gear('ball')['pivotMM'])
             top=V((k*.594,.076,.944))
@@ -153,7 +162,7 @@ for axle in ['front','rear']:
                         sample['rackMM']=round(1000*(start.x-inner.x),2)
                 samples.append(sample)
         print(key,'poses',len(samples),'closest tire vertex',min(r['nearest']['mm'] for r in samples))
-        print(key,{n:v for n,v in saved.items() if n!='samples' and (n!='spokes' or any(v.values()))})
+        print(key,{n:v for n,v in saved.items() if n not in ('samples','valveRotation') and (n!='spokes' or any(v.values()))})
         for n in ['body','structure','barrel','arms','tie','tieFixed']:
             found=[r for r in samples if r.get(n)]
             print(key,n,len(found),sorted({m for r in found for m in r[n]})[:14])
@@ -162,7 +171,7 @@ for row in out.values():
     assert not row['installedBody'] and not row['rearSeatPanel']
     assert not row['springBody'] and not row['springFrame']
     assert all(not r['body'] and not r['structure'] and not r['barrel'] for r in row['samples'])
-    assert not any(row['spokes'].values()) and not any(row['static'].values())
+    assert not any(row['valveRotation'].values()) and not any(row['spokes'].values()) and not any(row['static'].values())
     assert not row['rotorHits'] and not row['rotorOther']
     assert all(not any(r.get(n) for n in ('arms','tie','tieFixed')) for r in row['samples'])
 if viewer:

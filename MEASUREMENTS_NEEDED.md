@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 03 component inspection
+
+Compare actual joint sections to the [contact register](documentation/phase03-contacts.csv), starting with the rear outer eye and fork, upper ball seats, brake carriers, bearing shoulder and spring seats. Measure valve bore size and angle, the arm pivots and the subframe-to-hub transform. Check the real casting sections before inferring service fits from these digital surfaces.
+
 ## Phase 03 model review
 
 Check [the revised model](documentation/wheelhouses.md) against actual front and rear liner sections, clip and flap locations, side frame profile at outer lock, rear sill, upper arm relief, damper crown and fastener bores. Confirm the #13 width discrepancy of 1 mm between BS-67 and BS-85, body-to-ground transform, rack endpoints and wheel profile. The 17.54 and 23.83 mm samples are estimates from mesh vertices. They cannot establish available physical clearance.

@@ -1,8 +1,10 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
-## 2026-12-18 UTC · Phase 03 wheelhouse preview
+## 2026-12-18 UTC · Phase 03 component inspection
 
-**Phase 03 is on hold for model review. Do not start Phase 04 without Jesse’s explicit go-ahead.**
+Phase 04 remains on hold until Jesse signs off on the model and explicitly authorizes moving on. The private Site serves `#review`, `#wells` and `#clearance`. [Phase 03 inspection](documentation/phase03-review.md) supersedes the wheelhouse preview for the arm fits, wheel bore and valve work. The complete Phase 03 study has 1,350 running-gear meshes and 140 fitted wheel occurrences. Check the [contact register](documentation/phase03-contacts.csv) before working on the links, caliper hardware or springs. The next task is a physical section comparison and linked motion review, beginning at the rear upper joint and lower fork. No vehicle measurements have been supplied. The hydraulic rack still uses a separate origin.
+
+## 2026-12-18 UTC · Phase 03 wheelhouse preview
 
 [Wheelhouses and clearance](documentation/wheelhouses.md) is live on the existing private Site at `#wells` and `#clearance`. Use Bare well and Fit suspension to compare the panels with the hub and strut. Closest jumps to the smallest sampled tire gap for each corner.
 

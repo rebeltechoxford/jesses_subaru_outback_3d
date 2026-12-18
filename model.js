@@ -768,6 +768,11 @@ let selected = 0,
   width = 14;
 function fit() {
   const a = cam.right / -cam.bottom;
+  ctrl.maxZoom = document.querySelector(
+    ".gear-panel [data-review]:not([hidden])",
+  )
+    ? 300
+    : 16;
   if (art.classList.contains("studying")) {
     cam.zoom = 14 / Math.max(width, a * structure.verticalSpan);
     cam.updateProjectionMatrix();
@@ -1118,7 +1123,7 @@ Array.from($("#zoom").children).forEach(
       cam.zoom = T.MathUtils.clamp(
         cam.zoom * (i ? 0.8 : 1.25),
         ctrl.minZoom,
-        16,
+        ctrl.maxZoom,
       );
       cam.updateProjectionMatrix();
     }),
@@ -1285,7 +1290,11 @@ function openMilestone() {
     view(4);
     $("#inspect-inlet").click();
   } else if (window.location.hash === "#structure") structure.open();
-  else if (["#brakes", "#clearance", "#wells"].includes(window.location.hash))
+  else if (
+    ["#brakes", "#clearance", "#wells", "#review"].includes(
+      window.location.hash,
+    )
+  )
     structure.open(false, false, false, window.location.hash.slice(1));
   else if (window.location.hash === "#suspension")
     structure.open(false, false, false, true);

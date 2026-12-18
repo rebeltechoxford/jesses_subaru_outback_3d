@@ -53,7 +53,7 @@ if system03.is_file():
     with bpy.data.libraries.load(str(system03),link=True) as (src,dst):
         dst.collections=['03 | Suspension']
     running=dst.collections[0]
-    assert len(running.all_objects)==1294
+    assert len(running.all_objects)==1350
     s.collection.children.link(running)
     bpy.context.view_layer.layer_collection.children[running.name].exclude=True
 # Open on the vehicle reference. The unregistered steering remains accessible separately.

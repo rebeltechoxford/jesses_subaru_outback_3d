@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 03 component inspection
+
+Start from the original surface review in a visible Blender 4.5.3 session with the mount and brake surveys generated as below. Apply wheelhouses.py, wheel_solids.py, machine_fits.py and finish_running.py in order. These run on the authoring scenes. Use clean snapshots when starting a new iteration and preserve edits before regeneration. The last pass leaves BR | Brake survey active. Package disposable copies of frames-source, body-v3 and brake-source using package_frames.py, package_body.py and package_suspension.py. The final counts are 644 body, 906 structure and 1,350 running-gear meshes. See the [inspection steps](../documentation/phase03-review.md) for the mesh checks and CSV. The valve exception in the older notes is resolved.
+
 ## Phase 03 wheelhouse revision
 
 See [wheelhouses](../documentation/wheelhouses.md) for the source order and reproducible export check. The current body revision requires BR | Surface review, BR | Mount survey and BR | Brake survey in the same visible session. Apply scripts/wheelhouses.py last, before packaging disposable snapshots. The side profiles depend on the original exterior_finish meshes. Regenerate from the source study for a new session. The floor reuses the three structural sheets. The revised structure has 906 meshes and the suspension has 1,294.

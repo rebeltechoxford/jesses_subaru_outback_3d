@@ -2,6 +2,8 @@
 
 **Phase 03 is on hold for model review. Do not start Phase 04 without Jesse’s explicit go-ahead.**
 
+Open `#review` for the [component inspector](documentation/phase03-review.md). Switch between an isolated part and its assembly, select a viewing angle, or drag to orbit. The [contact register](documentation/phase03-contacts.csv) includes all 1,490 inspected occurrences.
+
 Use `#wells` to inspect the [wheelhouses](documentation/wheelhouses.md) with and without the suspension. In `#clearance`, choose a corner and press **Closest**. The smallest sampled model gaps are 17.54 mm at the front side frame and 23.83 mm at the rear sill. Real clearances and coupled motion remain unverified.
 
 Open `#brakes` for the [brake assemblies and pivot inspection](documentation/brakes.md).

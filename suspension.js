@@ -1,10 +1,52 @@
 import { inspection } from "./inspection.js";
 import grid from "./factory-grid.json";
-import { Box3, Group, Vector3 } from "three";
+import {
+  Box3,
+  Group,
+  Vector3,
+  BufferGeometry,
+  Float32BufferAttribute,
+} from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
+// The anti-roll bar belongs to both corners. Cap the section at its
+// symmetric center ring when a single wheelhouse is on display.
+function sectionBar(g, sign) {
+  const pos = g.attributes.position,
+    coords = [],
+    rim = new Map();
+  for (let i = 0; i < g.index.count; i += 3) {
+    const tri = [0, 1, 2].map((j) =>
+      new Vector3().fromBufferAttribute(pos, g.index.getX(i + j)),
+    );
+    if (tri.some((v) => sign * v.x < -1e-6)) continue;
+    for (const v of tri) {
+      if (Math.abs(v.x) < 1e-6)
+        rim.set(v.y.toFixed(6) + "/" + v.z.toFixed(6), v);
+      coords.push(...v.toArray());
+    }
+  }
+  const ring = [...rim.values()];
+  if (ring.length < 3) return g;
+  const c = ring
+    .reduce((sum, v) => sum.add(v), new Vector3())
+    .divideScalar(ring.length);
+  const angle = (p) => Math.atan2(p.z - c.z, p.y - c.y);
+  ring.sort((a, b) => sign * (angle(b) - angle(a)));
+  for (let i = 0; i < ring.length; i++)
+    coords.push(
+      ...c.toArray(),
+      ...ring[i].toArray(),
+      ...ring[(i + 1) % ring.length].toArray(),
+    );
+  const cut = new BufferGeometry();
+  cut.setAttribute("position", new Float32BufferAttribute(coords, 3));
+  cut.computeVertexNormals();
+  return cut;
+}
 const groups = {
   wells: [],
+  review: [],
   rotor: ["rotor"],
   caliper: ["caliper", "pads"],
   parking: ["parking", "shield"],
@@ -105,13 +147,18 @@ export function suspensionStudy({ scene, side, frame, draw }) {
  <option value="all">Full suspension</option>
  <option value="brakes">Brake assembly</option><option value="rotor">Ventilated rotor</option>
  <option value="caliper">Caliper and pads</option><option value="parking">Parking brake</option>
- <option value="wells">Wheel well</option><option value="pivots">Pivot centers</option><option value="clearance">Clearance check</option><option value="spring">Spring and damper</option>
+ <option value="wells">Wheel well</option><option value="review">Part inspection</option><option value="pivots">Pivot centers</option><option value="clearance">Clearance check</option><option value="spring">Spring and damper</option>
  <option value="mount">Upper mounts</option><option value="arms">Arms and knuckle</option><option value="bar">Stabilizer</option>
  <option value="hub">Hub and bearing</option><option value="sensor">Tire pressure sensor</option>
  </select>
  <button data-closest hidden>Closest</button><button data-wheel>Show wheels</button><button data-reset>Reset</button>
  </div>
  <label class="ref-row ref-light" hidden><span>Spread</span><input type="range" aria-label="Spread hub assembly" min="0" max="100" value="0"><output>0%</output></label>
+ <div class="ref-row frame-actions" data-review hidden>
+ <select aria-label="Inspected part" data-piece></select><button data-step="-1" aria-label="Previous part">‹</button><button data-step="1" aria-label="Next part">›</button></div>
+ <div class="ref-row frame-actions" data-review hidden>
+ <select aria-label="Viewing angle" data-view><option value="oblique">Three-quarter</option><option value="outside">Outboard</option><option value="inside">Inboard</option><option value="front">From front</option><option value="rear">From rear</option><option value="top">Above</option><option value="bottom">Below</option></select>
+ <button data-installed>Show assembly</button></div>
  <label hidden class="ref-row frame-actions">Pivot<select aria-label="Pivot center" data-pivot></select></label>
  <label hidden class="ref-row ref-light">Steer<input type="range" min="-32" max="32" step="1" value="0" aria-label="Steering sample" data-steer><span data-angle></span></label>
  <label hidden class="ref-row frame-actions">Wheel height<select data-travel aria-label="Wheel height"><option value="-25">−25 mm</option><option value="0" selected>Static</option><option value="25">+25 mm</option><option value="50">+50 mm</option></select></label>
@@ -168,6 +215,14 @@ export function suspensionStudy({ scene, side, frame, draw }) {
           position: m.position.clone(),
           q: m.quaternion.clone(),
           material: m.material,
+          bar:
+            m.userData.side === "pair"
+              ? {
+                  pair: m.geometry,
+                  LH: sectionBar(m.geometry, 1),
+                  RH: sectionBar(m.geometry, -1),
+                }
+              : null,
         });
       inspectModel.setup(ref.scene, study.meshes);
     } catch (error) {
@@ -175,6 +230,85 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       throw error;
     }
   }
+  const piece = get("[data-piece]"),
+    view = get("[data-view]"),
+    installed = get("[data-installed]");
+  let contextOn = false,
+    inventory = "",
+    currentPart;
+  const highlighted = new Map();
+  const labels = {
+    arm: "Front arm",
+    rearLinks: "Rear links",
+    wheel: "Wheel",
+    joint: "Ball joint",
+    knuckle: "Knuckle",
+    sensor: "Pressure sensor",
+    tie: "Tie rod",
+    bearing: "Bearing",
+    hub: "Hub",
+    pads: "Pads",
+    caliper: "Caliper",
+    spring: "Spring",
+    damper: "Damper",
+    mount: "Upper mount",
+    stabilizer: "Stabilizer",
+    shield: "Shield",
+    rotor: "Rotor",
+    parking: "Parking brake",
+  };
+  const label = (id) =>
+    id
+      .split(".")
+      .slice(3)
+      .join(" ")
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .replace(/^./, (a) => a.toUpperCase());
+  function choose() {
+    const key = axle + corner;
+    if (inventory !== key) {
+      const keep = piece.value.split(".").slice(3).join(".");
+      const byGroup = new Map();
+      for (const m of root.children) {
+        const { occurrence: id, side, layer, part, patch } = m.userData;
+        if (
+          patch ||
+          part === "seat" ||
+          layer !== axle ||
+          !(side === corner || side === "pair")
+        )
+          continue;
+        if (!byGroup.has(part)) {
+          const opt = document.createElement("optgroup");
+          opt.label = labels[part] || part;
+          byGroup.set(part, opt);
+        }
+        byGroup.get(part).append(new window.Option(label(id), id));
+      }
+      piece.replaceChildren(...byGroup.values());
+      const match = [...piece.options].find(
+        (o) => o.value.split(".").slice(3).join(".") === (keep || "flange"),
+      );
+      if (match) piece.value = match.value;
+      inventory = key;
+    }
+    currentPart = root.children.find(
+      (m) => m.userData.occurrence === piece.value,
+    );
+    installed.textContent = contextOn ? "Isolate" : "Show assembly";
+  }
+  for (const b of panel.querySelectorAll("[data-step]"))
+    b.onclick = () => {
+      const n = piece.options.length;
+      piece.selectedIndex =
+        (piece.selectedIndex + Number(b.dataset.step) + n) % n;
+      refresh();
+    };
+  installed.onclick = () => {
+    contextOn = !contextOn;
+    refresh();
+  };
+  piece.onchange = view.onchange = () => refresh();
   function fit() {
     const box = new Box3();
     root.updateMatrixWorld(true);
@@ -185,6 +319,12 @@ export function suspensionStudy({ scene, side, frame, draw }) {
           (select.value === "wells" && m.userData.frameWell))
       )
         box.expandByObject(m);
+    if (select.value === "review" && contextOn) {
+      // Keep the selected part legible, even next to a full-width anti-roll bar.
+      box.setFromObject(currentPart);
+      const diagonal = box.getSize(new Vector3()).length();
+      box.expandByScalar(Math.min(1.5, Math.max(0.34, diagonal * 0.36)));
+    }
     const size = box.getSize(new Vector3());
     const sign = corner === "RH" ? -1 : 1;
     const dir = new Vector3(
@@ -213,6 +353,17 @@ export function suspensionStudy({ scene, side, frame, draw }) {
                   ? [sign * 27, 17, 46]
                   : [sign * 41, 16, 34]),
     ).normalize();
+    if (select.value === "review") {
+      const axes = {
+        outside: [sign, 0, 0],
+        inside: [-sign, 0, 0],
+        front: [0, 0, 1],
+        rear: [0, 0, -1],
+        top: [0, 1, 0.0001],
+        bottom: [0, -1, 0.0001],
+      };
+      if (axes[view.value]) dir.set(...axes[view.value]).normalize();
+    }
     const right = new Vector3()
         .crossVectors(new Vector3(0, 1, 0), dir)
         .normalize(),
@@ -220,6 +371,16 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     const extent = (a) =>
       size.x * Math.abs(a.x) + size.y * Math.abs(a.y) + size.z * Math.abs(a.z);
     span = extent(up) * 1.12 + 0.25;
+    if (select.value === "review") {
+      span = extent(up) * 1.28 + 0.025;
+      frame(
+        box.getCenter(new Vector3()),
+        extent(right) * 1.28 + 0.025,
+        dir.multiplyScalar(55),
+      );
+      draw();
+      return;
+    }
     if (select.value === "clearance") {
       span = 14.5;
       frame(
@@ -243,7 +404,11 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       front = axle === "front";
     const brakes = group === "brakes",
       sweep = group === "clearance",
-      detail = sweep || group === "pivots" || group === "wells";
+      review = group === "review",
+      detail = review || sweep || group === "pivots" || group === "wells";
+    for (const row of panel.querySelectorAll("[data-review]"))
+      row.hidden = !review;
+    if (review) choose();
     const supportsWheel = ["hub", "all", "sensor", "brakes"].includes(group);
     slider.setAttribute(
       "aria-label",
@@ -276,10 +441,40 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       m.material = init.material;
       m.scale.setScalar(1);
       const { layer, side, part } = m.userData;
+      if (init.bar)
+        m.geometry = init.bar[review && currentPart === m ? "pair" : corner];
+      if (review) {
+        m.visible =
+          m === currentPart ||
+          (contextOn &&
+            layer === axle &&
+            (side === corner || side === "pair") &&
+            ((part !== "wheel" && part !== "sensor") ||
+              currentPart.userData.part === "wheel" ||
+              currentPart.userData.part === "sensor"));
+        if (contextOn && m.visible) {
+          if (!highlighted.has(init.material)) {
+            const on = init.material.clone(),
+              ghost = init.material.clone();
+            on.color.set(0xff8e2d);
+            on.metalness = 0.25;
+            on.emissive.set(0x5e2504);
+            on.depthWrite = true;
+            ghost.transparent = true;
+            ghost.opacity = 0.22;
+            ghost.depthWrite = false;
+            highlighted.set(init.material, { on, ghost });
+          }
+          m.material = highlighted.get(init.material)[
+            m === currentPart ? "on" : "ghost"
+          ];
+        }
+        continue;
+      }
       const rim = part === "wheel" || part === "sensor";
       m.visible =
         layer === axle &&
-        (corner === "pair" || side === corner) &&
+        (corner === "pair" || side === corner || side === "pair") &&
         (rim
           ? (supportsWheel && wheels) ||
             (sweep && part === "wheel") ||
@@ -300,6 +495,40 @@ export function suspensionStudy({ scene, side, frame, draw }) {
           if (part === "caliper") m.position.x += ratio * sign * 0.075;
         }
       }
+    }
+    if (review) {
+      const part = currentPart.userData.part;
+      const ds = ["wheel", "hub", "knuckle", "bearing", "sensor"].includes(
+        part,
+      );
+      const br = ["caliper", "pads", "shield", "rotor"].includes(part);
+      const [ref, num] =
+        part === "parking"
+          ? ["PB-2", 375]
+          : ds
+            ? front
+              ? ["DS-5", 184]
+              : ["DS-6", 185]
+            : br
+              ? front
+                ? ["BR-4", 334]
+                : ["BR-5", 335]
+              : front
+                ? ["FS-3", 2]
+                : ["RS-3", 29];
+      get(".frame-info strong").textContent =
+        (labels[part] || part) +
+        " · " +
+        (piece.selectedIndex + 1) +
+        " / " +
+        piece.options.length;
+      get(".frame-info span").textContent = contextOn
+        ? "Orange marks the selected part. Surrounding parts are translucent."
+        : "Drag to orbit the part. Shapes and mounting details are estimates.";
+      get("a").textContent = ref + " ↗";
+      get("a").href = manual + "#page=" + num;
+      fit();
+      return;
     }
     const data = inspectModel.update(group, axle, corner, fitted);
     const [title, note] =
@@ -353,7 +582,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
         ],
         sensor: [
           "Tire pressure sensor",
-          "The rim has no valve hole in this model. Valve angle, sensor shape and placement are estimates.",
+          "The valve passes through the rim. Bore diameter, valve angle and sensor shape are estimates.",
         ],
       }[group];
     const [sheet, page] = data
@@ -403,6 +632,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       refresh();
     };
   function inspect(key, which = corner) {
+    contextOn = false;
     fitted = true;
     inspectModel.reset();
     select.value = key;
@@ -431,6 +661,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       axle = "front";
       reset();
       if (
+        initial === "review" ||
         initial === "brakes" ||
         initial === "clearance" ||
         initial === "wells"
@@ -442,7 +673,8 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       nav.classList.remove("active");
     },
     pick(ray) {
-      if (["pivots", "clearance", "wells"].includes(select.value)) return;
+      if (["pivots", "clearance", "wells", "review"].includes(select.value))
+        return;
       const hit = ray.intersectObjects(
         root.children.filter((m) => m.visible),
         false,

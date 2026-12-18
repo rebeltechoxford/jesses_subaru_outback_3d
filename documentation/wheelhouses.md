@@ -1,5 +1,7 @@
 # Phase 03 • Wheelhouses and steering clearance
 
+**Update.** The [component inspection](phase03-review.md) supersedes the valve, hub and arm geometry described here. The four wheels now have valve passages. Physical fit is unverified.
+
 **Model review in progress.** Hold Phase 04 until Jesse has reviewed the model and explicitly releases the hold. This study covers the February 2010 US Outback 3.6R Limited AWD on nominal 225/60R17 tires.
 
 Open `#wells` to see a corner with the hub, brakes, arms and suspension installed. Toggle **Bare well** and **Fit suspension** to compare the exposed panels with the assembled model. The amber line follows the fender hem. Open `#clearance`, choose an axle and side, then use **Closest** to see the smallest sampled tire gap for that corner. The orange segment joins the two sampled points. In that mode the liner is translucent, and the highlighted body or frame is a local section.

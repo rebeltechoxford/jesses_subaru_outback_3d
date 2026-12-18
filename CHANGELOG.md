@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 03 component inspection
+
+Published the private [Phase 03 inspection](documentation/phase03-review.md) preview. Closed wheel and suspension surfaces, cut valve and fastener passages, revised arm and stabilizer paths, and added 56 modeled attachments. Added per-part selection and directional views. Ran the 528 clearance samples and 480 valve rotation tests. Phase 04 remains on hold until Jesse signs off on the model and explicitly authorizes moving on.
+
 ## 2026-12-18 UTC · Phase 03 wheelhouse preview
 
 Reworked the four liners and inner stampings, closed the unintended sightlines over the tires, fitted the floor to the rear damper mounts and corrected the front upper datum by 18 mm. Updated the cradle, rails and steering geometry. Added fitted and bare views, closest sample navigation and [528 source and export checks](documentation/wheelhouses.md). Published the private preview with Phase 04 on hold.

@@ -20,7 +20,7 @@ def intersects(a,b):
                and max(v[i] for v in a.bound_box)>=min(v[i] for v in b.bound_box)
                for i in range(3))
 openings={'apron':18,'center.LH':13,'center.RH':13,'tunnel':4,'muffler.LH':4,'muffler.RH':4,
-          'frontPan':0,'heelPan':6,'cargo':1,'LH.rearCrown':3,'RH.rearCrown':3}
+          'frontPan':0,'heelPan':6,'cargo':1,'LH.rearCrown':3,'RH.rearCrown':3,'LH.cupTop':4,'RH.cupTop':4}
 for name,holes in openings.items():
     ob=c.objects['bs.ub.'+name]
     bm=bmesh.new()
@@ -28,12 +28,12 @@ for name,holes in openings.items():
     assert bm.calc_volume(signed=True)>0 and all(e.is_manifold for e in bm.edges),name
     assert len(bm.verts)-len(bm.edges)+len(bm.faces)==2-2*holes,name
     bm.free()
-    if ob['part'] in ('footwell','heel','well','rearSockets'):continue
+    if ob['part'] in ('footwell','heel','well','rearSockets','tower'):continue
     panel=tree(ob)
     for other in c.objects:
         if other['part']==ob['part'] or not intersects(ob,other):continue
         assert not panel.overlap(tree(other)),(name,other.name)
-print('PASS eleven closed panels, aperture counts and six shield surface interference checks')
+print('PASS thirteen closed panels, aperture counts and six shield surface interference checks')
 for other in list(bpy.data.scenes):
     if other!=s:bpy.data.scenes.remove(other)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
