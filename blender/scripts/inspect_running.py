@@ -18,7 +18,13 @@ frame=scene('BR | Mount survey','frames')
 for a in (s,body,frame): a.view_layers[0].update()
 def wheel(o):
     return o.get('layer')=='wheel' and not re.search(r'\.(rotor|disc\.shadow|wear\d+|caliper)$',o['occurrence'])
-items=list(s.objects)+[o for o in body.objects if wheel(o)]
+linked="--linked" in sys.argv
+lookup={o["occurrence"]:o for o in s.objects}
+if linked:
+    variant=scene("BR | Linkage study","motion")
+    variant.view_layers[0].update()
+    lookup.update({o["occurrence"]:o for o in variant.objects})
+items=list(lookup.values())+[o for o in body.objects if wheel(o)]
 fixed=[o for o in frame.objects]+[o for o in body.objects if o.get('layer')=='shell']
 geo={};result={}
 def build(o):
@@ -85,7 +91,7 @@ for key in ['boundary','nonmanifold','degenerate','selfPairs']:
     print(key,sum(1 for m in result.values() if m[key]))
 print('isolated',sum(not (m['near'] or m['intersects']) for m in result.values()))
 print('reviewed',len(items),len(fixed))
-Path('.work/'+('viewer-' if viewer else '')+'contacts.json').write_text(json.dumps(result,indent=1))
+Path(('.work/motion/' if linked else '.work/')+('viewer-' if viewer else '')+'contacts.json').write_text(json.dumps(result,indent=1))
 # Connectivity at the occurrence level. Look for whole disconnected groups as
 # well as single floating parts. A near contact is a candidate, not a fastening.
 visited=set()
@@ -104,7 +110,7 @@ for label in result:
 print('unsupported groups',len(free),[g[:2] for g in free][:8])
 if '--angles' in sys.argv:
     print('angle checks',sum(len(m['projections']) for m in result.values()),'zero ray hits',sum(m['projections'].count(0) for m in result.values()),'reverse hits',sum(m['reverseRays'] for m in result.values()))
-assert len(items)==1490
+assert len(items)==(1499 if linked else 1490)
 assert not free
 assert not any(m['boundary'] or m['nonmanifold'] or m['selfPairs'] or m['degenerate'] for m in result.values())
 if '--angles' in sys.argv:

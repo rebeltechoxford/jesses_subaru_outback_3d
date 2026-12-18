@@ -31,7 +31,7 @@ const names = {
   "control3.outer.sleeve": "Trailing link · outer",
 };
 // Limit highlighted geometry to the wheel opening. The intersection report uses the full meshes.
-function patch(source, center, material) {
+export function patch(source, center, material) {
   const heel = source.userData.occurrence === "structure.ub.heelPan";
   // Section the actual floor behind the rear damper, retaining its three bores.
   function clip(poly, distance) {

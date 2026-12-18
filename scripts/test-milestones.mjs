@@ -502,3 +502,65 @@ console.log(
     "All original pairs, added contacts and corrected volumes passed.",
   );
 }
+
+// Keep the motion audit separate from the immutable static contact baseline.
+{
+  const overlay = await load("motion", 121);
+  const fitted = new Map([...running, ...ref, ...overlay]);
+  const study = JSON.parse(fs.readFileSync("linked-report.json", "utf8"));
+  const center = (id) =>
+    bounds(overlay.get(id)).getCenter(v()).multiplyScalar(1000);
+  const count = new Set();
+  for (const side of ["LH", "RH"]) {
+    for (const axle of ["front", "rear"]) {
+      const front = axle === "front",
+        p = "running." + axle + "." + side + ".";
+      const { groups, samples } = study[side][axle];
+      for (const name in groups) {
+        assert.ok(fitted.has(name), name);
+        count.add(name);
+      }
+      const link = center(p + "linkEye0").distanceTo(
+        bounds(running.get(p + "linkEye1"))
+          .getCenter(v())
+          .multiplyScalar(1000),
+      );
+      assert.ok(Math.abs(link - (front ? 63 : 106.5)) < 0.01);
+      if (!front) {
+        const a = p + "control0.inner.";
+        for (const end of ["", ".aft"]) {
+          const bore =
+            bounds(overlay.get(a + "bond" + end)).getSize(v()).x * 1000;
+          assert.ok(Math.abs(bore - 34) < 0.01);
+          const sleeve = overlay.get(a + "sleeve" + end);
+          const middle = center(a + "sleeve" + end);
+          const position = sleeve.geometry.attributes.position;
+          let radius = Infinity;
+          for (let i = 0; i < position.count; i++) {
+            const q = v()
+              .fromBufferAttribute(position, i)
+              .applyMatrix4(sleeve.matrixWorld)
+              .multiplyScalar(1000);
+            radius = Math.min(
+              radius,
+              Math.hypot(q.x - middle.x, q.y - middle.y),
+            );
+          }
+          assert.ok(Math.abs(radius - 6) < 0.01);
+        }
+      }
+      assert.equal(samples.length, front ? 260 : 16);
+      for (const s of samples) {
+        assert.ok(s.error < 0.00001 && s.gap > 0 && s.points.length === 2);
+        assert.ok(structural.has(s.obstacle) || ref.has(s.obstacle));
+        if (front) close(s.transforms.rack[3], (-study.stroke * s.tick) / 32);
+        if (s.z === 0 && front && Math.abs(s.tick) === 32)
+          close(Math.abs(s.yaw), s.tick > 0 === (side === "LH") ? 38.4 : 34.1);
+      }
+    }
+  }
+  assert.equal(count.size, 1499);
+  console.log(
+    "Linked poses, sampled gaps, lock angles, link centers and upper bushings passed.",
+  );
+}

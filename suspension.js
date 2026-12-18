@@ -1,3 +1,4 @@
+import { createTravel, linkedControls } from "./travel.js";
 import contacts from "./pair-review.json";
 import { inspection } from "./inspection.js";
 import grid from "./factory-grid.json";
@@ -50,6 +51,7 @@ function sectionBar(g, sign) {
 const groups = {
   wells: [],
   review: [],
+  linked: [],
   contacts: [],
   rotor: ["rotor"],
   caliper: ["caliper", "pads"],
@@ -151,7 +153,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
  <option value="all">Full suspension</option>
  <option value="brakes">Brake assembly</option><option value="rotor">Ventilated rotor</option>
  <option value="caliper">Caliper and pads</option><option value="parking">Parking brake</option>
- <option value="wells">Wheel well</option><option value="review">Part inspection</option><option value="contacts">Surface pairs</option><option value="pivots">Pivot centers</option><option value="clearance">Clearance check</option><option value="spring">Spring and damper</option>
+ <option value="wells">Wheel well</option><option value="review">Part inspection</option><option value="contacts">Surface pairs</option><option value="pivots">Static pivots</option><option value="linked">Linked travel</option><option value="clearance">Rigid sweep</option><option value="spring">Spring and damper</option>
  <option value="mount">Upper mounts</option><option value="arms">Arms and knuckle</option><option value="bar">Stabilizer</option>
  <option value="hub">Hub and bearing</option><option value="sensor">Tire pressure sensor</option>
  </select>
@@ -166,7 +168,8 @@ export function suspensionStudy({ scene, side, frame, draw }) {
  <label hidden class="ref-row frame-actions">Pivot<select aria-label="Pivot center" data-pivot></select></label>
  <label hidden class="ref-row ref-light">Steer<input type="range" min="-32" max="32" step="1" value="0" aria-label="Steering sample" data-steer><span data-angle></span></label>
  <label hidden class="ref-row frame-actions">Wheel height<select data-travel aria-label="Wheel height"><option value="-25">−25 mm</option><option value="0" selected>Static</option><option value="25">+25 mm</option><option value="50">+50 mm</option></select></label>
- <div class="frame-info"><div><strong></strong><a target="_blank" rel="noopener"></a></div><span></span></div>`;
+ ${linkedControls}
+<div class="frame-info"><div><strong></strong><a target="_blank" rel="noopener"></a><a href="./joint-register.csv" download data-joints hidden>Joints ↓</a></div><span></span></div>`;
   const get = (s) => panel.querySelector(s),
     select = get("select"),
     wheel = get("[data-wheel]"),
@@ -181,16 +184,18 @@ export function suspensionStudy({ scene, side, frame, draw }) {
   root.scale.setScalar(10);
   root.visible = false;
   scene.add(root);
+  const travelView = createTravel(root, panel, refresh, sectionBar);
   const rest = new Map();
   const inspectModel = inspection({ root, panel, refresh });
   async function load(body, study) {
     if (root.children.length) return;
     request ??= new GLTFLoader().loadAsync("./assets/suspension.glb");
     try {
-      const [gear, ref, seats] = await Promise.all([
+      const [gear, ref, seats, variant] = await Promise.all([
         request,
         body,
         study.upperSeats(),
+        new GLTFLoader().loadAsync("./assets/motion.glb"),
       ]);
       if (root.children.length) return;
       root.add(...gear.scene.children);
@@ -230,6 +235,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
         });
       pairSetup(study.meshes);
       inspectModel.setup(ref.scene, study.meshes);
+      travelView.setup(variant.scene, study.meshes, ref.scene);
     } catch (error) {
       request = undefined;
       throw error;
@@ -439,6 +445,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       if (
         m.visible &&
         (!m.userData.patch ||
+          m.userData.travel ||
           (select.value === "contacts" && overlays.has(m)) ||
           (select.value === "wells" && m.userData.frameWell))
       )
@@ -452,30 +459,34 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     const size = box.getSize(new Vector3());
     const sign = corner === "RH" ? -1 : 1;
     const dir = new Vector3(
-      ...(select.value === "wells"
-        ? [sign * 45, -23, 29]
-        : select.value === "clearance"
-          ? [sign * 48, -15, 24]
-          : ["brakes", "rotor", "caliper", "parking"].includes(select.value)
-            ? corner === "pair"
-              ? [10, 14, 60]
-              : [
-                  sign *
-                    (select.value === "caliper"
-                      ? -47
-                      : select.value === "brakes"
-                        ? 41
-                        : 54),
-                  14,
-                  axle === "front" ? 34 : -34,
-                ]
-            : select.value === "mount"
-              ? [sign * 16, 56, 38]
-              : corner === "pair"
-                ? [17, 17, 56]
-                : select.value === "hub"
-                  ? [sign * 27, 17, 46]
-                  : [sign * 41, 16, 34]),
+      ...(select.value === "linked"
+        ? corner === "pair"
+          ? [16, 19, 58]
+          : [sign * 35, 12, 46]
+        : select.value === "wells"
+          ? [sign * 45, -23, 29]
+          : select.value === "clearance"
+            ? [sign * 48, -15, 24]
+            : ["brakes", "rotor", "caliper", "parking"].includes(select.value)
+              ? corner === "pair"
+                ? [10, 14, 60]
+                : [
+                    sign *
+                      (select.value === "caliper"
+                        ? -47
+                        : select.value === "brakes"
+                          ? 41
+                          : 54),
+                    14,
+                    axle === "front" ? 34 : -34,
+                  ]
+              : select.value === "mount"
+                ? [sign * 16, 56, 38]
+                : corner === "pair"
+                  ? [17, 17, 56]
+                  : select.value === "hub"
+                    ? [sign * 27, 17, 46]
+                    : [sign * 41, 16, 34]),
     ).normalize();
     if (select.value === "review" || select.value === "contacts") {
       const axes = {
@@ -526,6 +537,8 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     const group = select.value,
       hub = group === "hub",
       front = axle === "front";
+    const linked = group === "linked";
+    get("[data-joints]").hidden = !linked;
     const brakes = group === "brakes",
       sweep = group === "clearance",
       compare = group === "contacts",
@@ -533,6 +546,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       detail = review || sweep || group === "pivots" || group === "wells";
     for (const row of panel.querySelectorAll("[data-review]"))
       row.hidden = !review;
+    if (!linked) travelView.show(false);
     filter.hidden = !compare;
     get("a").removeAttribute("title");
     get("a").removeAttribute("download");
@@ -542,7 +556,9 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     );
     if (compare) choosePair();
     else if (review) choose();
-    const supportsWheel = ["hub", "all", "sensor", "brakes"].includes(group);
+    const supportsWheel = ["linked", "hub", "all", "sensor", "brakes"].includes(
+      group,
+    );
     slider.setAttribute(
       "aria-label",
       brakes ? "Spread brakes" : "Spread hub assembly",
@@ -576,7 +592,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       const { layer, side, part } = m.userData;
       if (init.bar)
         m.geometry = init.bar[review && currentPart === m ? "pair" : corner];
-      if (compare) {
+      if (compare || linked) {
         m.visible = false;
         continue;
       }
@@ -672,7 +688,10 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       fit();
       return;
     }
-    const data = inspectModel.update(group, axle, corner, fitted);
+    const baseInfo = inspectModel.update(group, axle, corner, fitted);
+    const data = linked
+      ? travelView.show(true, axle, corner, wheels)
+      : baseInfo;
     const [title, note] =
       data ||
       {
@@ -778,10 +797,16 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     contextOn = false;
     fitted = true;
     inspectModel.reset();
+    travelView.reset();
     select.value = key;
+    if (key === "linked") which = "pair";
     if (key === "all") which = "pair";
     corner =
-      key === "bar" ? "pair" : which === "pair" && key !== "all" ? "LH" : which;
+      key === "bar" || key === "linked"
+        ? "pair"
+        : which === "pair" && key !== "all"
+          ? "LH"
+          : which;
     wheels = false;
     slider.value = key === "hub" ? 65 : 0;
     refresh();
@@ -804,6 +829,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       axle = "front";
       reset();
       if (
+        initial === "linked" ||
         initial === "contacts" ||
         initial === "review" ||
         initial === "brakes" ||
@@ -818,9 +844,14 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     },
     pick(ray) {
       if (
-        ["pivots", "clearance", "wells", "review", "contacts"].includes(
-          select.value,
-        )
+        [
+          "pivots",
+          "clearance",
+          "wells",
+          "review",
+          "contacts",
+          "linked",
+        ].includes(select.value)
       )
         return;
       const hit = ray.intersectObjects(
