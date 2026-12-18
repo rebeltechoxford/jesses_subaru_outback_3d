@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
+
+**Stay in Phase 04.** Start at `#epb-exhaust`, implementation `77e102b`. Check the [tank assumptions and rear exhaust](documentation/epb.md#tank-size-and-capacity) before revising the installed model. Next obtain a dimensioned tank section or registered scan, mount axes, cable bend specification and installed exhaust motion at the 4.969 mm cold gap. Preserve the earlier studies, the [Phase 03 watchlist](documentation/phase03-watchlist.md) and private audience. Repeat linked, spin, ABS, parking and mount checks after edits.
+
 ## 2026-12-18 UTC · Phase 04 tank and parking brake fit
 
 **Stay in Phase 04.** Start at `#epb-tank`, implementation `1b703f0`. Read the [installation checks and open measurements](documentation/epb.md) before changing `blender/systems/ParkingBrake.blend`. Next reconcile the tank shape with the floor, center exhaust and shield using a dimensioned or scanned reference. Check actual mount axes and cable bend radii before carrying the substitutions into the master. Keep [Phase 03](documentation/phase03-watchlist.md) open. Rerun linked, spin, ABS, parking sweep and mount exports after revisions.

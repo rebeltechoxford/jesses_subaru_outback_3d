@@ -1,5 +1,13 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
+
+**Phase 04 remains open.** Implementation `77e102b` is live at `#epb-exhaust`. Private access is unchanged. All 21 staged distribution files matched the tested build.
+
+- [ParkingBrake.blend](blender/systems/ParkingBrake.blend) has 324 closed meshes including the H6 exhaust study and four replacements. The master and earlier studies remain separate. The [fit report](documentation/epb.md) records proxy substitutions and the two failed tank rescaling trials. The revised shell has 73.523 L exterior displacement and 71.993 L inside under a thin-wall assumption. Shell dimensions, hardware volume and usable fuel remain open.
+- 15 mount contacts, 20 fixed gaps, 32 rear poses and 4,224 rear rotation checks passed the modeled tests. The full linked and ABS regressions covered 552 poses, 1,296 paired cases and 72,864 rotation samples overall. Chrome passed at 390, 1,024 and 1,350 px.
+- The center pipe to rear subframe gap is 4.969 mm. Verify hot and cold movement. Tightest moving cable bend is 61.297 mm at +50 mm right. Confirm supplier limits and all attachment axes. No new measured coordinates.
+
 ## 2026-12-18 UTC · Phase 04 tank and parking brake fit
 
 **Phase 04 remains open.** Implementation `1b703f0` is live at `#epb-tank`. All 21 packaged files matched the verified distribution. Private access is unchanged.

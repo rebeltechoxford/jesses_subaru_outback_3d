@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
+
+Locate the tank seam, sump, rear step, saddle and extremities relative to the band seats and body datums. Identify what the catalog sizes include. Confirm thickness, internal displacement and vapor space. Measure the 15 centers and axes independently of the [model contacts](dist/epb-mounts.csv). Obtain minimum cable bend radii and loaded traces. Prioritize the cold and hot movement envelope at the center pipe below the rear crossmember, the right flange near the anti-roll bar and the forward shield tab beside the left casing.
+
 ## 2026-12-18 UTC · Phase 04 tank and parking brake fit
 
 Resolve the [envelope discrepancy](documentation/epb.md#tank-installation-and-mounting-checks) with an installed tank scan or dimensioned drawing in the existing body coordinate frame. Check the shell seam, service covers, tunnel profile, exhaust sweep and band seats. Register the [15 modeled interfaces](dist/epb-mounts.csv). Prioritize the bracket bolt, left casing at the shield tab and right free span at the link stud. No drilling or routing decisions from estimated coordinates.

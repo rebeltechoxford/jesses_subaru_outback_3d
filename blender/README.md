@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
+
+The isolated [parking study](systems/ParkingBrake.blend) has 324 closed meshes. Generate the center pipe and branches with the cable routes. See [reproduction](../documentation/epb.md#reproduction). Recheck catalog rescaling trials after any changes to the tank, underfloor, actuator or ABS.
+
 ## 2026-12-18 UTC · Phase 04 tank and parking brake fit
 
 Regenerate the six-clamp routes before running [parking_study.py](scripts/parking_study.py) in visible Blender. Use [the reproduction steps](../documentation/epb.md#reproduction). Verify 282 meshes in the isolated package, then run both `parking_sweep.py` and `parking_register.py`.

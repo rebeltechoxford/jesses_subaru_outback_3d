@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
+
+[Tank comparisons](documentation/epb.md#tank-size-and-capacity) link SPC-9, the SU3A steel shell specification and the 42012AJ01A item listing. Only nominal capacity is used as a factory constraint. [Rear exhaust references](documentation/epb.md#exhaust-and-cable-checks) include EX-02587, center pipe and muffler service figures, EI-02711 and two H6 parts photos. PB-00127, PB-00171, PB-00173, PB-00212 and FU-05004 identify the layouts associated with the [mount table](dist/epb-mounts.csv).
+
 ## 2026-12-18 UTC · Phase 04 tank and parking brake fit
 
 [Installation notes](documentation/epb.md#tank-installation-and-mounting-checks) link PB-00171, PB-00173, H6 FU-05148, FU-04997/8, FU-05004, replacement photos and catalog cross-check. The H6 manual distinguishes the central shield and handed protectors. The aftermarket dimensions do not establish factory mounting positions.

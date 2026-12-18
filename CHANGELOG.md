@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
+
+Published `77e102b` as a Phase 04 preview. Revised the tank profile, added rear exhaust geometry, measured fitted cable curvature and exposed all 15 estimated contacts and their drawing links. [Read the checks and limits](documentation/epb.md).
+
 ## 2026-12-18 UTC · Phase 04 tank and parking brake fit
 
 Corrected the cable route and clamp count, added the tank, protectors, two bands and tunnel shield, and verified the [installed sweep](documentation/epb.md). The tank view displays five fixed gaps with surface markers and exports mount and distance tables.
