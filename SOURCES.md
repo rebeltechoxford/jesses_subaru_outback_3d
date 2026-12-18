@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Underbody surfaces and brackets · 2026-12-18 UTC
+
+See [underbody references](documentation/underbody.md) for the [2010 panel diagrams](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/body_panel.html), [shield diagrams](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/under_cover_exhaust_cover.html), actual replacement part photos, later BR cradle photos, listed dimensions and visual comparisons. Diagrams and seller images remain outside the distribution.
+
 ## Front and rear support study · 2026-12-18 UTC
 
 The 2010 SubaruPartsDeal [chassis frame](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/chassis_frame.html) supplies the Outback cradle and stiffeners. The [engine mounting diagrams](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/engine_mounting.html) show the 36D center and side cushions and automatic transmission support. The [steering gear](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/steering_system_cable/power_steering_gear_box.html) supplies the bush and clamp references. The [rear suspension catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/suspension_axle_brake/rear_suspension.html) lists 20152AJ00A through February 2010 and 20152AJ00B from that month. Both lead to 20152AJ00C as a service replacement. Neither original has been verified on the vehicle.

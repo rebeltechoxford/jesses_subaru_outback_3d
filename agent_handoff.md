@@ -1,5 +1,11 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 02 underbody · 2026-12-18 UTC
+
+Implementation 842ee6f is live on the private Site at `#underbody`. Read [underbody evidence and verification limits](documentation/underbody.md). The visible structure study and linked Subframes.blend contain 846 meshes, 29 groups and 85 E points. Mounts shows projected markers and estimated XYZ. Use Covers only, Brackets only or Subframes only to control occlusion. The Blender packaging script verifies the nine major shells and six shield surfaces. Keep the original steering assembly unregistered.
+
+**Next task** Check the newly modeled interfaces against a BR body dimension chart or scaled photographs. Prioritize the shortened rear shields, left/right center covers, front strut plate axes, rear revision and bracket heights. Retain E until independently measured. The older exterior review remains open.
+
 ## Current Phase 02 structure preview · 2026-12-18 UTC
 
 0634e34 is the implementation on the private Site at `#frames`. [Open the study instructions](blender/README.md#phase-02-front-and-rear-structure). The master links three system libraries and opens with the speculative subframes and unregistered steering excluded. The visible MCP session has a separate BR | Structure scene. The study uses [ten catalog groups](frame-parts.json), 332 unique meshes and 22 estimated points. The 55 steering catalog entries remain separate. [Status](PROJECT_STATUS.md) records the test results.

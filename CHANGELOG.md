@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Underbody
+
+- Published 842ee6f to the existing private Site with [underbody and bracket inspection](documentation/underbody.md), filtered layers, projected mounting points, catalog and photo links. Added manifold, opening, shield interference and paired-axis tests.
+
 ## 2026-12-18 UTC · Phase 02 subframes
 
 - Published 0634e34 to the existing private Site. Added an independent [structure preview](screenshots/frames-390.png), front cradle, rack seats, H6 mounts, transmission support, rear subframe, inspection controls and catalog evidence. All positions remain estimates.

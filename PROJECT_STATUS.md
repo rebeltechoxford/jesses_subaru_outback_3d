@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 02 underbody preview
+
+[Underbody inspection](documentation/underbody.md) is published at `#underbody` on the existing private Site from implementation 842ee6f. The structure study now has 846 meshes in 29 groups and 85 estimated points. It includes three floor pans, six covers, longitudinal rails, radiator support, wheel-apron towers, brackets and mounting interfaces. The 22 earlier points remain in place. The body and steering files and the dimension register are unchanged.
+
+Blender verified nine closed sheets, aperture counts, six shield surface checks and all three linked libraries. Node 24 build and tests passed including envelope bounds and ten matched axes. Chrome at 1350 × 900, 1024 × 768 and 390 × 844 passed the underbody controls and prior exterior, inlet and steering interactions. Physical devices, XR and actual vehicle fit remain untested. Phase 02 is a preview pending body datum measurements, rear revision confirmation and independent geometry checks.
+
 ## 2026-12-18 UTC · Phase 02 structure preview
 
 The [subframe overview](screenshots/frames-1350.png) is live on the existing private Site at `#frames` from implementation 0634e34. Select Front, 5EAT or Rear, then select a component or tap a mesh. Use Isolate and Underside to inspect it. Body switches to the exterior. This adds 332 meshes, ten selectable groups and 22 estimated reference points in a separate linked library. The body, steering and dimension register are unchanged.

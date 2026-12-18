@@ -1,5 +1,11 @@
 # Measurements that would improve the model
 
+## Underbody panel checks
+
+Verify the front shield notch width, wing asymmetry and actual use of the two open inboard recesses. Capture separate left and right center cover outlines and the sill-to-cover offset. Check the tunnel shield tabs, rear cup to muffler clearance and rear shield lengths. The current left shield is about 61 mm shorter than the listed replacement envelope. The [underbody evidence record](documentation/underbody.md) explains that discrepancy.
+
+Survey the strut seat patterns, rear floor rail sections, wheel well depth and all ten bracket face heights in the same vehicle coordinate system. The viewer exposes 85 estimated construction points across the earlier frame and new underbody studies. These are separate from the dimension register.
+
 ## Subframe registration
 
 Record the front and rear cradle attachment centers and mounting-face heights relative to the vehicle datums, including left/right and diagonal separation. Record rack mounting axes, clamp spacing, bore diameters and pinion angle independently. Confirm the H6 center eye axis, both engine stud centers and transmission support offsets. Identify the rear subframe revision from the actual vehicle or a build-specific lookup. The month alone is ambiguous. Keep identifying material private.
