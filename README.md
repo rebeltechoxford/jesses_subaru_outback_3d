@@ -28,4 +28,4 @@ Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens, drag with 
 
 ## Blender preview
 
-Open Power steering pump → Inspect pulley in the local viewer. Hide, restore or isolate the new part. The regular assembly and download preserve the old representation. See [engineering status](PROJECT_STATUS.md) and [Blender workflow](blender/README.md).
+Choose Body reference to inspect the Phase 02 shell, axle spacing and wheel envelopes. Choose Power steering pump → Inspect inlet for the exploded joint, local inspection state and parts links. Inspect pulley remains available. The private Sites viewer supports the fragments `#structure` and `#inlet`. The regular assembly and download preserve the original geometry. See [engineering status](PROJECT_STATUS.md) and [Blender workflow](blender/README.md).

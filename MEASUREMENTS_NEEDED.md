@@ -8,3 +8,7 @@ Record units, endpoints, method, uncertainty and date. Keep original owner photo
 4. Bracket faces, mounting hole locations, fastener lengths, hose centerlines and belt alignment. Recheck after engine and structure modeling.
 
 Missing values stay unknown. Continue independent work on references and inspection tools.
+
+## Phase 02 body registration
+
+The nominal 4,780 mm length minus the 2,740 mm wheelbase leaves 2,040 mm across both overhangs. Verify the split with perpendicular axle-to-bumper projections. Obtain applicable body repair datum drawings for the front crossmember and both rack bushing centers. The rendered wheel arches and five-spoke markers do not establish suspension points or actual wheel design.

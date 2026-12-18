@@ -1,6 +1,15 @@
 # Outback digital twin • engineering status
 
-## 2026-12-18 UTC · 00 in progress, first 01 component preview
+## 2026-12-18 UTC · Phase 02 started, Phase 01 inlet preview live
+
+Sites now serves the **Body reference** and **Power steering pump → Inspect inlet** previews. Chrome passed desktop and narrow viewport checks at 1350 × 900 and 390 × 844. The narrow viewport is a simulation. Physical device, AR, offline download and cloud sync checks remain open.
+
+- Phase 02 has an independent 118-mesh body study. Select Orbit, Side, Top or Axles. Wheel shapes are reference envelopes. Estimated contours and the assumed overhang split cannot establish part fit. No subframe or rack mounting coordinates have been inferred.
+- Phase 01 has 729 steering meshes after replacing 16 more primitives with eight inlet pieces. Select, isolate, remove and restore them or slide between assembled and exploded positions. The selection, distance and removed items persist on this browser. The optional preview preserves the 753-mesh base GLB. The catalog now has 55 listings.
+- Blender validated 720 retained origins and both libraries reopened in the master. The unregistered steering collection is excluded in the vehicle view. Automated checks cover the inlet catalog, seal and bolt alignment, bores, vehicle envelope, tire positions and axle spacing.
+- The [register](data/dimensions.json) now records seven A and seventeen E values. Further dimensions and material identities are unknown. See [phase notes](documentation/phase-01-02.md) for evidence and limitations. No phase has passed the full completion checklist.
+
+## Earlier pulley baseline
 
 The steering module is reconstructed. No subsystem has passed the full completion checklist. The current browser assembly still uses the original 753 meshes, eight groups and 54 listings. Choose Power steering pump → Inspect pulley to load the Blender part. The 737 meshes in Steering.blend comprise 736 retained meshes plus one replacement for 17 visual primitives. Mesh counts are not service-part counts.
 
@@ -24,9 +33,11 @@ Blender 4.5.3 LTS ran visibly via MCP. Baseline checks covered 753 unique IDs, g
 
 - [x] Preserve baseline, record inventory, establish linked master and test one Blender component in Chrome.
 - [ ] 00 → 01. Resolve rack placement, review the other seven groups, expand evidence records and test broader GLB round trips.
-- [ ] 01. Replace the inlet joint and seal using H6 callouts 4 and 3. Check inlet routing before replacing the bracket and pulley shaft. Validate parts and procedures before enabling guided repair.
+- [x] 01. Reconstruct the H6 inlet joint and seal as an estimated inspection assembly.
+- [ ] 01. Verify inlet routing, bracket and shaft geometry against installed dimensions. Validate parts and procedures before enabling guided repair.
 - [ ] 01 viewer. Implement factory and observed states, saved repairs, offline packages, private Supabase sync and conflict review. Test on iPhone, iPad and Quest 2. AR alignment and photorealistic review remain open.
-- [ ] 02 structure → 03 suspension → 04 brakes. Recheck rack and tie rods against these assemblies.
+- [x] 02. Establish a separately viewable body envelope and axle reference.
+- [ ] 02 structure → 03 suspension → 04 brakes. Add subframes and recheck rack and tie rods against these assemblies.
 - [ ] 05 engine exterior → 06 internals → 07 cooling → 08 intake and fuel → 09 exhaust → 10 automatic and AWD. Recheck accessories and all line paths.
 - [ ] 11 electrical → 12 HVAC → 13 body → 14 cabin → 15 integration. Recheck every cross-system interface, motion, device budget and repair test.
 

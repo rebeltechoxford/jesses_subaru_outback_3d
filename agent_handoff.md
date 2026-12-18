@@ -2,14 +2,21 @@
 
 ## Current engineering checkpoint · 2026-12-18 UTC
 
+Implementation c578819 added the Phase 01 inlet and began the Phase 02 reference body. The private Site serves both previews at #inlet and #structure. Read [release policy](AGENTS.md), [status](PROJECT_STATUS.md), [evidence](documentation/phase-01-02.md) and [Blender workflow](blender/README.md). Use git rev-parse HEAD for the current packaging and documentation revision.
+
+No phase is fully verified. There are 729 steering meshes, 118 separate body reference meshes, 55 catalog entries, seven A and seventeen E dimensions. The 753-mesh base GLB remains the fallback. Node 24 build and tests, Chrome interaction at two widths, standalone body reopen and master link checks passed. Real device checks, accurate steering registration, pump internals and guided steps remain open. Browser inspection progress is local only.
+
+Edit systems/BodyReference.blend or systems/Steering.blend under blender/ via visible MCP. The combined review scene in .work is a temporary snapshot. Never overwrite the system files with it. The current master keeps the steering collection excluded. Preserve this separation until the vehicle transform is known.
+
+**Next task.** Locate applicable US H6 front crossmember and steering rack diagrams. Map the rack mounts and subframe attachment points against the vehicle frame, separating known from estimated coordinates. Continue the Phase 01 bracket and shaft independently if body measurements are missing. Keep the actual vehicle’s observed state distinct from the factory reference.
+
+## Earlier pulley checkpoint
+
 Start with [project status](PROJECT_STATUS.md), [Blender workflow](blender/README.md) and [measurements](MEASUREMENTS_NEEDED.md). Implementation commit 7937dc02557026f38757e24daf6d0ef75f4ea1b0 follows the linked Blender foundation a3985d6dd61eb3c4ed6dca278639f76d7c3dc576. Use git rev-parse HEAD for the documentation tip. The earlier baseline notes below describe c33c8c8.
 
 Phase 00 is open with the first Phase 01 component preview. No complete subsystem yet. The baseline has 753 meshes and the revised steering source has 737. The initial register has three nominal A dimensions and five E estimates. No owner measurements yet. The supported runtime is Node 24. This workstation has a project-local Node 24 and npm under .work/runtime because the system default was 26.
 
 Last passing checks covered Node build and tests, Chrome pulley and rack controls, Blender material preview, origin regression and master reopen. The existing private Sites viewer now includes the pulley preview. Follow [the release instructions](AGENTS.md) for each completion update. Device tests, serviceable part mappings, rack placement, pump internals and documented rebuild steps remain open. The local Git CLI account lacked write access. The connected GitHub account published matching trees without force.
-
-**Next task.** In the visible Steering.blend scene, trace the existing suction hose endpoint and check PS-01065 items 3 and 4 against the February H6 catalog and pump photos. Replace the side stub with a separate inlet elbow, seal and fastener. Keep estimates explicit. Update the occurrence mapping and packaging test before replacing more primitives. Preserve the original browser assembly as the regression fixture until its replacement passes all checks.
-
 
 Start with [the owner requirements](REQUIREMENTS.md). The steering module is the first assembly of a future full car. Preserve the February 2010 US left-hand-drive configuration. Changes in trim, model year and engine can change the belt, pump, lines and rack. Do not reuse later electric steering diagrams.
 

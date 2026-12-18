@@ -35,17 +35,11 @@ holder=bpy.data.collections.new('Unregistered | rack-local origin')
 s.collection.children.link(holder)
 holder.children.link(linked)
 holder['alignment']='Pending physical rack mount survey. Do not infer vehicle clearance.'
-# Export the independent body library and validate it before linking.
+# Link the independently packaged body scene.
 body_path = root/'blender/systems/BodyReference.blend'
-with bpy.data.libraries.load(str(root/'.work/body-source.blend'),link=False) as (source,target):
-    target.collections=['02 | Body reference']
-study=target.collections[0]
-assert len(study.all_objects)==118
-assert all(o.type=='MESH' and o.get('occurrence') for o in study.all_objects)
-bpy.data.libraries.write(str(body_path),{study},compress=True,fake_user=True)
-bpy.data.batch_remove(ids=list(study.objects)+[study])
 with bpy.data.libraries.load(str(body_path),link=True) as (source,target):
     target.collections=['02 | Body reference']
+assert len(target.collections[0].all_objects)==118
 s.collection.children.link(target.collections[0])
 # Open on the vehicle reference. The unregistered steering remains accessible separately.
 layer=bpy.context.view_layer.layer_collection.children[holder.name]
