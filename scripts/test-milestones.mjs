@@ -818,3 +818,43 @@ console.log(
     "EPB · 324 solids, 32 rear poses, 4,224 rotation checks and constant casing length",
   );
 }
+
+// Read embedded texture metadata without requiring WebGL or browser image APIs.
+{
+  const raw = fs.readFileSync("dist/assets/thermal.glb");
+  const end = 20 + raw.readUInt32LE(12);
+  const gltf = JSON.parse(raw.subarray(20, end));
+  assert.deepEqual(gltf.nodes.map((n) => n.extras.thermalSample).sort(), [
+    "foil",
+    "shield",
+    "wrap",
+  ]);
+  assert.equal(gltf.materials.length, 2);
+  for (const mesh of gltf.meshes) {
+    for (const { attributes } of mesh.primitives) {
+      for (const name of ["TANGENT", "TEXCOORD_0", "NORMAL"])
+        assert.ok(Number.isInteger(attributes[name]));
+    }
+  }
+  const maps = new Set();
+  for (const m of gltf.materials) {
+    assert.equal(m.extras.tile_mm, 152.4);
+    for (const tex of [
+      m.normalTexture,
+      m.pbrMetallicRoughness.baseColorTexture,
+      m.pbrMetallicRoughness.metallicRoughnessTexture,
+    ]) {
+      const id = gltf.textures[tex.index].source;
+      maps.add(id);
+      const im = gltf.images[id];
+      assert.equal(im.mimeType, "image/png");
+      const start = end + 8 + (gltf.bufferViews[im.bufferView].byteOffset || 0);
+      for (const delta of [16, 20])
+        assert.equal(raw.readUInt32BE(start + delta), 1024);
+    }
+  }
+  assert.equal(maps.size, 6);
+  console.log(
+    "Thermal materials · three UV samples and six embedded 1024 px maps passed.",
+  );
+}

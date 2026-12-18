@@ -1303,6 +1303,7 @@ function openMilestone() {
       "#epb",
       "#epb-tank",
       "#epb-exhaust",
+      "#epb-wrap",
     ].includes(window.location.hash)
   )
     structure.open(false, false, false, window.location.hash.slice(1));

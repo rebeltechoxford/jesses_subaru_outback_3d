@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 04 thermal materials
+
+Added optional basalt twill and embossed alloy samples with GLB download. The [materials](documentation/thermal.md) load on demand. Engineering geometry is unchanged.
+
 ## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
 
 Published `77e102b` as a Phase 04 preview. Revised the tank profile, added rear exhaust geometry, measured fitted cable curvature and exposed all 15 estimated contacts and their drawing links. [Read the checks and limits](documentation/epb.md).

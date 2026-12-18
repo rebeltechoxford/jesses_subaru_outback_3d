@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 04 thermal materials
+
+[Thermal.blend](materials/Thermal.blend) contains two reusable materials and three UV examples. [Generation and assignment](../documentation/thermal.md) use a separate sample scene.
+
 ## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
 
 The isolated [parking study](systems/ParkingBrake.blend) has 324 closed meshes. Generate the center pipe and branches with the cable routes. See [reproduction](../documentation/epb.md#reproduction). Recheck catalog rescaling trials after any changes to the tank, underfloor, actuator or ABS.

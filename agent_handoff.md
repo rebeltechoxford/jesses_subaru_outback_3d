@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 thermal materials
+
+`#epb-wrap` shows the [optional finishes](documentation/thermal.md). Preserve the stock material options. Keep the engineering checks below open. Regenerate the UV samples if the chamber or tunnel shield geometry changes.
+
 ## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
 
 **Stay in Phase 04.** Start at `#epb-exhaust`, implementation `77e102b`. Check the [tank assumptions and rear exhaust](documentation/epb.md#tank-size-and-capacity) before revising the installed model. Next obtain a dimensioned tank section or registered scan, mount axes, cable bend specification and installed exhaust motion at the 4.969 mm cold gap. Preserve the earlier studies, the [Phase 03 watchlist](documentation/phase03-watchlist.md) and private audience. Repeat linked, spin, ABS, parking and mount checks after edits.

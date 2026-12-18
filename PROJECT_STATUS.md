@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 thermal materials
+
+[Thermal finishes](documentation/thermal.md) are optional appearance studies in `#epb-wrap`. Verified two packed Blender materials, three GLB samples, six texture maps, the regression suite and Chrome at 390, 1,024 and 1,350 px. Phase 04 mounting, cable and exhaust measurements remain open.
+
 ## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
 
 **Phase 04 remains open.** Implementation `77e102b` is live at `#epb-exhaust`. Private access is unchanged. All 21 staged distribution files matched the tested build.
