@@ -5,10 +5,10 @@ from pathlib import Path
 root=Path.cwd()
 assert Path(bpy.data.filepath)==root/'.work/frames-source.blend'
 s=bpy.context.scene
-assert s.name=='BR | Structure'
-c=s.collection.children['02 | Subframes']
-assert len(c.objects)==len({o['occurrence'] for o in c.objects})==846
-assert sum('anchorMM' in o for o in c.objects)==85
+assert s.name=='BR | Mount survey'
+c=s.collection.children['02 | Survey']
+assert len(c.objects)==len({o['occurrence'] for o in c.objects})==900
+assert sum('anchorMM' in o for o in c.objects)==103
 assert all(o.type=='MESH' and o['confidence']=='E' and o['part'] for o in c.objects)
 # Verify topology, machined openings, and panel interference on the disposable copy.
 import bmesh
@@ -22,7 +22,7 @@ def intersects(a,b):
 openings={'apron':18,'center.LH':13,'center.RH':13,'tunnel':4,'muffler.LH':4,'muffler.RH':4,
           'frontPan':0,'heelPan':0,'cargo':1}
 for name,holes in openings.items():
-    ob=c.objects['structure.ub.'+name]
+    ob=c.objects['bs.ub.'+name]
     bm=bmesh.new()
     bm.from_mesh(ob.data)
     assert bm.calc_volume(signed=True)>0 and all(e.is_manifold for e in bm.edges),name
@@ -37,7 +37,9 @@ print('PASS nine closed panels, aperture counts and six shield surface interfere
 for other in list(bpy.data.scenes):
     if other!=s:bpy.data.scenes.remove(other)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-assert len(bpy.data.objects)==846
+assert len(bpy.data.objects)==900
+c.name='02 | Subframes'
+s.name='BR | Structure'
 for o in c.objects:
     o.name=o['occurrence']
     o.data.name=o.name
@@ -50,10 +52,10 @@ if '02 | Subframes' not in s.collection.children:
     with bpy.data.libraries.load(str(frame_path),link=True) as (source,target):
         target.collections=['02 | Subframes']
     frames=target.collections[0]
-    assert len(frames.all_objects)==846
+    assert len(frames.all_objects)==900
     s.collection.children.link(frames)
     bpy.context.view_layer.layer_collection.children[frames.name].exclude=True
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_as_mainfile(filepath=str(master),compress=True)
-assert len(s.collection.children['02 | Subframes'].all_objects)==846
+assert len(s.collection.children['02 | Subframes'].all_objects)==900
 print('PASS linked structure package')

@@ -1,0 +1,163 @@
+{
+  "source": "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010-2014%20Legacy%20Outback%20BM%20BR%20Body%20Repair%20Manual%20%28L2460BE%29.pdf",
+  "trim": "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/10.%20Body%20Section%20%28Book%202%29.pdf",
+  "geometry": "L2460BE",
+  "offset": {
+    "rearward": -556,
+    "up": 310
+  },
+  "pairs": {
+    "13": {
+      "label": "Front strut • forward",
+      "width": 1136,
+      "station": 556,
+      "height": 635,
+      "page": 85
+    },
+    "54": {
+      "label": "Rear damper • forward",
+      "width": 1069,
+      "station": 3384,
+      "height": 391,
+      "page": 85
+    },
+    "72": {
+      "label": "Cradle • front",
+      "width": 925,
+      "station": 0,
+      "height": 103,
+      "page": 85
+    },
+    "73": {
+      "label": "Engine bracket • front",
+      "width": 858,
+      "station": 428,
+      "height": 209,
+      "page": 64
+    },
+    "74": {
+      "label": "Engine bracket • rear",
+      "width": 842,
+      "station": 510,
+      "height": 224,
+      "page": 64
+    },
+    "77": {
+      "label": "Cradle • outer rear",
+      "width": 968,
+      "station": 965,
+      "height": 29,
+      "page": 85
+    },
+    "78": {
+      "label": "5EAT crossmember",
+      "width": 504,
+      "station": 1327,
+      "height": 36,
+      "page": 64
+    },
+    "79": {
+      "label": "Stiffener",
+      "width": 800,
+      "station": 1166,
+      "height": -8,
+      "page": 64
+    },
+    "80": {
+      "label": "Floor cover • forward",
+      "width": 796,
+      "station": 1808,
+      "height": -8,
+      "page": 65
+    },
+    "81": {
+      "label": "Floor cover • aft",
+      "width": 796,
+      "station": 2268,
+      "height": -3,
+      "page": 65
+    },
+    "86": {
+      "label": "Exhaust cover",
+      "width": 343,
+      "station": 1991,
+      "height": 3,
+      "page": 65
+    },
+    "88": {
+      "label": "Rear support",
+      "width": 1250,
+      "station": 2779,
+      "height": 35,
+      "page": 65
+    },
+    "89": {
+      "label": "Rear frame • front",
+      "width": 948,
+      "station": 3096,
+      "height": 155,
+      "page": 85
+    },
+    "90": {
+      "label": "Rear frame • aft",
+      "width": 854,
+      "station": 3586,
+      "height": 234,
+      "page": 85
+    },
+    "91": {
+      "label": "Cargo rail gauge",
+      "width": 842,
+      "station": 4108,
+      "height": 252,
+      "page": 65
+    }
+  },
+  "diagonals": [
+    [
+      72,
+      73,
+      994
+    ],
+    [
+      79,
+      80,
+      1024
+    ],
+    [
+      79,
+      81,
+      1361
+    ],
+    [
+      80,
+      88,
+      1411
+    ],
+    [
+      81,
+      88,
+      1144
+    ],
+    [
+      88,
+      89,
+      1150
+    ],
+    [
+      88,
+      90,
+      1341
+    ],
+    [
+      89,
+      91,
+      1354
+    ],
+    [
+      90,
+      91,
+      996
+    ]
+  ]
+}

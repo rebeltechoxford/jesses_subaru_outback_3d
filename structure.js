@@ -243,7 +243,7 @@ export function structureViewer({
     showWheels = !showWheels;
     apply();
   };
-  async function open(frames = false, underside = false) {
+  async function open(frames = false, underside = false, bs = false) {
     view(0);
     const token = ++run;
     const button = frames ? study.nav : nav;
@@ -275,7 +275,9 @@ export function structureViewer({
         : "Subframes";
       const next = frames
         ? underside
-          ? "#underbody"
+          ? bs
+            ? "#datums"
+            : "#underbody"
           : "#frames"
         : "#structure";
       if (window.location.hash !== next)
@@ -296,7 +298,7 @@ export function structureViewer({
       art.classList.add("studying");
       if (frames) {
         preset = "Frames";
-        study.start(underside);
+        study.start(underside, bs);
         return;
       }
       preset = "Orbit";
@@ -365,7 +367,9 @@ export function structureViewer({
       study.close();
       document.querySelector("#shop").textContent = "Buy parts";
       if (
-        ["#structure", "#frames", "#underbody"].includes(window.location.hash)
+        ["#structure", "#frames", "#underbody", "#datums"].includes(
+          window.location.hash,
+        )
       )
         window.history.replaceState(
           null,

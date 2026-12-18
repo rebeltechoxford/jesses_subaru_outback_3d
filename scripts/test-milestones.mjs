@@ -132,7 +132,7 @@ console.log(
 );
 
 // Check the modeled coordinate system and references, not physical fit.
-const structural = await load("frames", 846);
+const structural = await load("frames", 900);
 const register = JSON.parse(fs.readFileSync("frame-parts.json"));
 const covered = new Set();
 let anchorCount = 0;
@@ -152,7 +152,7 @@ for (const [key, mesh] of structural) {
     assert.deepEqual(mate.userData.anchorMM, [-x, y, z]);
   }
 }
-assert.equal(anchorCount, 85);
+assert.equal(anchorCount, 103);
 let paired = 0;
 for (const mesh of structural.values()) {
   const { mate, anchorMM, part } = mesh.userData;
@@ -168,8 +168,8 @@ for (const mesh of structural.values()) {
 assert.equal(paired, 10);
 for (const [key, x, z] of [
   ["apron", 1.346, 0.785],
-  ["center.LH", 0.606, 1.521],
-  ["center.RH", 0.606, 1.521],
+  ["center.LH", 0.606, 1.461],
+  ["center.RH", 0.606, 1.461],
   ["tunnel", 0.45, 0.889],
 ]) {
   const box = bounds(structural.get("structure.ub." + key)).getSize(v());
@@ -178,5 +178,42 @@ for (const [key, x, z] of [
 assert.deepEqual(covered, new Set(Object.keys(register.parts)));
 assert.match(register.parts.rear.reference, /20152AJ00A or 20152AJ00B/);
 console.log(
-  "Phase 02 structure passed with 29 component groups and 85 estimated points.",
+  "Phase 02 structure passed with 29 component groups and 103 reference points.",
+);
+const grid = JSON.parse(fs.readFileSync("factory-grid.json"));
+const measures = new Map();
+for (const m of structural.values()) {
+  const { bsPoint, bsSide, anchorMM } = m.userData;
+  if (!bsPoint) continue;
+  const p = grid.pairs[bsPoint];
+  const k = bsPoint + bsSide;
+  assert(!measures.has(k));
+  assert.deepEqual(anchorMM, [
+    ((bsSide === "LH" ? 1 : -1) * p.width) / 2,
+    p.station + grid.offset.rearward,
+    p.height + grid.offset.up,
+  ]);
+  measures.set(k, v(...anchorMM));
+}
+assert.equal(measures.size, 30);
+for (const [id, p] of Object.entries(grid.pairs))
+  close(measures.get(id + "LH").distanceTo(measures.get(id + "RH")), p.width);
+const errors = grid.diagonals.map(([a, b, d]) =>
+  Math.abs(measures.get(a + "LH").distanceTo(measures.get(b + "RH")) - d),
+);
+assert(Math.max(...errors) < 0.6);
+for (const group of ["heatL", "heatR"]) {
+  const fasteners = [...structural.values()].filter(
+    (m) => m.userData.part === group && m.userData.anchorMM,
+  );
+  assert.equal(fasteners.length, 4);
+  assert.ok(
+    fasteners.every(
+      (m) => m.userData.mountType === "screw" && !m.userData.bsPoint,
+    ),
+  );
+}
+console.log(
+  "15 factory spans and 9 diagonal cross-checks passed. Maximum discrepancy in mm",
+  Math.max(...errors).toFixed(3),
 );

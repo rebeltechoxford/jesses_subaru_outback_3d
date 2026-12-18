@@ -1,5 +1,5 @@
 """Phase 02 structure study. Run in the visible Blender 4.5 session.
-All surface and interface geometry is estimated in mm. Origin at ground
+Body reference spans use L2460BE. Surface geometry and vehicle registration remain estimates. Origin at ground
 below front axle. No steering alignment or clearance is implied.
 """
 import bpy, bmesh, math, random
@@ -52,7 +52,7 @@ def mat(name,rgb,metal=0,rough=.35,coat=0):
         bs.inputs[k].default_value=val
     return m
 def mesh(name,vs,fs,m,out=None,soft=True):
-    key='structure.'+name
+    key='bs.'+name
     if key in c.objects:raise ValueError(key)
     data=bpy.data.meshes.new(key)
     data.from_pydata([tuple(.001*V(v)) for v in vs],[],fs)
@@ -65,7 +65,7 @@ def mesh(name,vs,fs,m,out=None,soft=True):
     data.materials.append(m)
     ob=bpy.data.objects.new(key,data)
     c.objects.link(ob)
-    ob['occurrence']=key
+    ob['occurrence']='structure.'+name
     ob['layer']=layer
     ob['confidence']='E'
     ob['part']=part
@@ -118,11 +118,11 @@ def viewport(pos,dist=4.2,focus=(0,1.4,.8)):
     v.shading.studiolight_rotate_z=.45
     v.shading.studiolight_background_alpha=.18
 
-s=bpy.data.scenes.new('BR | Structure')
+s=bpy.data.scenes.new('BR | Mount survey')
 bpy.context.window.scene=s
 s.unit_settings.system='METRIC'
 s.unit_settings.length_unit='MILLIMETERS'
-c=bpy.data.collections.new('02 | Subframes')
+c=bpy.data.collections.new('02 | Survey')
 s.collection.children.link(c)
 c['basis']='US BR 36D / 5EAT. Concept geometry E. Registration pending measurement.'
 steel=mat('E-coat graphite',(.075,.093,.108),.68,.36,.18)
@@ -176,23 +176,61 @@ def seat(n,p):
     p=V(p)
     ring(n+'.collar',p,Z,31,11,9,iron)
     fastener(n,p+Z*11)
-    mark(c.objects['structure.'+n+'.collar'],p)
+    mark(c.objects['bs.'+n+'.collar'],p)
 def symmetric(n,half,m=steel):
     pressing(n,[(-p[0],*p[1:]) for p in reversed(half[1:])]+half,m)
+
+
+# L2460BE BS-63–65 and BS-84–87. Distances in mm. Stations measured
+# rearward from point 72. The sill height and axle registration are estimates.
+reference={
+    13:(1136,556,635),  # Front strut • forward
+    54:(1069,3384,391),  # Rear damper • forward
+    72:(925,0,103),  # Cradle • front
+    73:(858,428,209),  # Engine bracket • front
+    74:(842,510,224),  # Engine bracket • rear
+    77:(968,965,29),  # Cradle • outer rear
+    78:(504,1327,36),  # 5EAT crossmember
+    79:(800,1166,-8),  # Stiffener
+    80:(796,1808,-8),  # Floor cover • forward
+    81:(796,2268,-3),  # Floor cover • aft
+    86:(343,1991,3),  # Exhaust cover
+    88:(1250,2779,35),  # Rear support
+    89:(948,3096,155),  # Rear frame • front
+    90:(854,3586,234),  # Rear frame • aft
+    91:(842,4108,252),  # Cargo rail gauge
+}
+def bodyPoint(number,k):
+    width,station,height=reference[number]
+    return V((k*width*.5,station-556,height+310))
+def recordPoint(obj,num,k):
+    pt=bodyPoint(num,k)
+    assert (V(obj['anchorMM'])-pt).length<.01,(num,obj.name)
+    obj['bsPoint']=num
+    obj['bsSide']='LH' if k>0 else 'RH'
+    obj['spanSource']='L2460BE'
+def receiver(n,num,k,h=25,r=21):
+    pt=bodyPoint(num,k)
+    ob=ring(n+'.seat',pt+Z*3,Z,r,3,7,galv)
+    mark(ob,pt)
+    recordPoint(ob,num,k)
+    ob['mountType']='body'
+    lathe(n+'.pressed',pt,Z,[(r-3,6),(r+1,9),(r+9,h-3),(r+16,h),(r+16,h+3),(7,h+3),(7,6),(r-3,6)],galv,36)
+    return ob
 
 layer='front'
 part='cradle'
 symmetric('bow',[(0,-583,299,77,78),(305,-581,300,83,76),(426,-563,305,103,78),(475,-507,318,120,85)])
-symmetric('bridge',[(0,149,266,189,91),(134,146,275,174,93),(243,140,290,202,108),(345,126,303,242,115),(438,101,315,193,100)])
+symmetric('bridge',[(0,149,271.5,189,91),(134,146,275,174,93),(243,140,290,202,108),(345,126,303,242,115),(438,101,315,193,100)])
 for side,k in [('LH',1),('RH',-1)]:
     part='cradle'
-    pressing(side+'.rail',[(x*k,y,z,w,h) for x,y,z,w,h in [(462,-538,313,108,78),(504,-466,324,122,89),(501,-348,333,114,101),(449,-222,321,99,93),(425,-83,311,101,87),(436,95,313,139,110),(445,215,325,128,101),(468,351,349,115,82),(464,478,363,138,76)]])
-    for i,(y,z,x) in enumerate([(-490,364,494),(-307,379,487),(290,381,457),(433,401,466)]):
+    pressing(side+'.rail',[(x*k,y,z,w,h) for x,y,z,w,h in [(465,-553,342,108,78),(504,-466,324,122,89),(501,-348,333,114,101),(449,-222,321,99,93),(425,-83,311,101,87),(436,95,313,139,110),(446,206,308,128,95),(465,328,294,115,78),(484,409,284,138,70)]])
+    for i,(y,z,x) in enumerate([(-490,364,494),(-307,379,487),(290,337,457),(387,321,478)]):
         n=side+'.swage'+str(i)
         ring(n,(x*k,y,z),Z,20,3,13,lip)
         disc(n+'.shadow',(x*k,y,z+1),Z,13,5,void)
-    tower(side+'.nose',(448*k,-522,322),46,43)
-    tower(side+'.tail',(459*k,487,369),51,47)
+    tower(side+'.nose',bodyPoint(72,k)-51*Z,46,43)
+    tower(side+'.tail',bodyPoint(77,k)-55*Z,51,47)
     pressing(side+'.web',[(k*434,7,337,85,56),(k*365,50,328,106,63),(k*234,108,314,76,52)],lip,False)
     for j in (0,1):
         p=(k*(474+70*j),-319,302)
@@ -200,8 +238,8 @@ for side,k in [('LH',1),('RH',-1)]:
     pressing(side+'.gusset',[(k*463,-506,350,72,34),(k*504,-445,368,95,23),(k*503,-372,373,73,21)],lip,False)
     pressing(side+'.joint',[(k*485,-334,317,74,67),(k*534,-328,316,75,47)],steel,False)
     part='brace'
-    pressing(side+'.stay',[(k*454,489,315,90,17),(k*551,487,318,65,17),(k*567,397,323,54,16),(k*566,328,327,67,15)],iron,False)
-    for j,(y,z) in enumerate([(489,326),(338,335)]):fastener(side+'.stay'+str(j),(k*563,y,z))
+    pressing(side+'.stay',[(k*484,410,238,83,14),(k*447,498,256,65,17),(k*401,583,286,51,17),(k*400,626,293,59,15)],iron,False)
+    fastener(side+'.stay0',(k*400,610,285),-Z)
     part='h6'
     x=k*338
     pressing(side+'.pad',[(x,31,360,119,26),(x,90,368,143,29),(x,153,361,126,26)],iron,False)
@@ -235,27 +273,27 @@ mark(ring('rack.saddle',p,X,35,25,27,iron),p)
 ring('rack.liner',p,X,28,26,21,rubber)
 layer='transmission'
 part='cross'
-symmetric('gear.support',[(0,928,282,132,54),(139,930,286,132,52),(203,946,299,126,62),(283,962,359,120,47),(356,963,366,114,37),(405,957,365,97,33)])
+symmetric('gear.support',[(0,750,282,132,54),(115,750,283,126,52),(168,760,288,104,51),(213,769,298,107,40),(252,771,302,93,36),(289,771,303,74,33)])
 for side,k in [('LH',1),('RH',-1)]:
-    seat(side+'.transmission',(k*361,960,384))
-    ring(side+'.emboss',(k*134,930,313),Z,21,3,14,lip)
-    disc(side+'.recess',(k*134,930,313),Z,14,2,void)
+    seat(side+'.transmission',bodyPoint(78,k)-26*Z)
+    ring(side+'.emboss',(k*116,750,310),Z,21,3,14,lip)
+    disc(side+'.recess',(k*116,750,310),Z,14,2,void)
 part='mount'
-pressing('gear.foot',[(-83,928,317,83,14),(0,928,317,113,14),(83,928,317,83,14)],iron,False)
+pressing('gear.foot',[(-83,750,317,83,14),(0,750,317,113,14),(83,750,317,83,14)],iron,False)
 for j in (-1,1):
-    p=V((j*44,928,325))
+    p=V((j*44,750,325))
     mark(lathe('gear.core'+str(j),p,Z,[(1,0),(33,0),(35,6),(28,18),(32,35),(33,41),(1,41)],rubber),p)
-    fastener('gear.bolt'+str(j),(j*63,928,254),-Z)
-pressing('gear.cap',[(-100,928,400,76,17),(-64,928,388,94,20),(0,928,373,85,22),(64,928,388,94,20),(100,928,400,76,17)],lip,False)
+    fastener('gear.bolt'+str(j),(j*63,750,254),-Z)
+pressing('gear.cap',[(-100,750,400,76,17),(-64,750,388,94,20),(0,750,373,85,22),(64,750,388,94,20),(100,750,400,76,17)],lip,False)
 
 layer='rear'
 part='rear'
-symmetric('rear.leading',[(0,2558,328,96,100),(198,2554,322,112,104),(302,2531,338,119,109),(434,2459,362,117,89)])
-symmetric('rear.trailing',[(0,2955,401,119,138),(158,2954,408,128,139),(272,2959,411,113,126),(426,3029,418,114,94)])
+symmetric('rear.leading',[(0,2558,328,96,100),(198,2554,322,112,104),(302,2531,338,119,109),(474,2540,390,117,89)])
+symmetric('rear.trailing',[(0,2955,401,119,138),(158,2954,408,128,139),(272,2959,411,113,126),(427,3029,452,114,94)])
 for side,k in [('LH',1),('RH',-1)]:
     part='rear'
     n='rear.'+side
-    pressing(n+'.arch',[(k*x,y,z,w,h) for x,y,z,w,h in [(428,2462,365,115,101),(332,2544,353,119,101),(309,2646,415,93,115),(303,2740,457,85,106),(316,2860,448,103,89),(343,2980,411,103,124),(424,3030,423,109,109)]])
+    pressing(n+'.arch',[(k*x,y,z,w,h) for x,y,z,w,h in [(468,2544,390,115,101),(326,2574,370,119,101),(309,2646,415,93,115),(303,2740,457,85,106),(316,2860,448,103,89),(343,2980,411,103,124),(427,3030,453,109,109)]])
     for j in (-1,1):
         p=V((k*83,2955,399))
         if j==1:
@@ -269,12 +307,12 @@ for side,k in [('LH',1),('RH',-1)]:
         pressing(n+'.toe'+str(j),[(k*296,2950+j*48,387,18,74),(k*344,2950+j*48,350,18,103),(k*387,2950+j*48,320,18,63)],steel,False)
     pressing(n+'.joint',[(k*331,2537,316,80,53),(k*389,2506,325,90,46)],lip,False)
     part='rearSeats'
-    tower(n+'.forward',(k*436,2450,366),60,67)
-    tower(n+'.aft',(k*436,3040,421),55,74)
+    tower(n+'.forward',bodyPoint(89,k)-75*Z,60,67)
+    tower(n+'.aft',bodyPoint(90,k)-82*Z,55,74)
     part='supports'
-    pressing(n+'.support',[(k*433,2453,285,96,21),(k*462,2359,285,71,27),(k*542,2270,309,65,23),(k*581,2200,326,65,18)],iron)
-    seat(n+'.tie',(k*573,2212,336))
-    fastener(n+'.lower',(k*436,2450,275),-Z,15)
+    pressing(n+'.support',[(k*474,2540,310,96,21),(k*523,2416,305,71,27),(k*610,2318,310,65,23),(k*625,2214,311,65,16)],iron)
+    seat(n+'.tie',bodyPoint(88,k)-26*Z)
+    fastener(n+'.lower',(k*474,2540,299),-Z,15)
 
 # Underbody stampings. Overall replacement envelopes guide the sheet scale.
 # Local attachment coordinates and contour heights are estimates.
@@ -408,32 +446,34 @@ def shieldHeight(x,y):
             z-=7*strip(a-u,8,13)*strip(y-1220,487,36)
         for b in (762,1057,1473,1735):
             z+=9*strip(y-b-.15*(a-490),10,13)*strip(a-505,153,36)
+        for x0,y0,z0 in [(398,1252,302),(398,1712,307)]:
+            z=mix(z,z0-2,step((62-math.hypot(a-x0,y-y0))/39))
         return z
     if part=='heat':
-        w=121+19*step((y-699)/240)
-        z=531-126*step((a-w)/59)+16*step((y-354)/332)
-        z-=17*strip(a,78,18)*strip(y-594,82,32)
-        z+=17*strip(a,54,36)*strip(y-897,67,43)
-        for b in [284,363,748,1019]:
-            z+=9*strip(y-b,9,14)
+        z=497-26*step((y-926)/344)
+        z-=100*step((a-93)/71)
+        z-=23*strip(a,62,29)*strip(y-994,81,42)
+        z+=18*strip(a,51,35)*strip(y-1280,66,47)
+        for b in [669,732,1122,1384]:
+            z+=8*strip(y-b,10,11)
+        z=mix(z,311,step((y-1280)/118)*step((a-105)/48))
         return z
-    # Broad outer returns, narrow crown and transverse pressings over each muffler.
-    u=a-483
-    z=572-92*step((abs(u)-111)/104)-12*step((y-3480)/197)
-    z+=12*strip(u+20,24,16)
-    z-=22*step((y-3660)/55)
-    for b in [3130,3285,3465,3610]:
-        z+=11*strip(y-b-.17*u,16,18)
-    z-=86*step((3318-y)/205)
-    z-=72*step((363-a)/83)*strip(y-3379,165,95)
+    # EI-165, EI-02525. Ribs run across the car. The inboard edge
+    # steps around the well and the outboard lip folds towards the floor.
+    z=560-87*step((a-566)/78)-62*step((424-a)/69)
+    z-=38*step((3250-y)/92)
+    z+=16*strip(a-546,9,11)
+    for b in (3210,3308,3342,3414,3471):
+        z+=9*strip(y-b-.045*(a-476),6,10)*strip(a-464,58,26)
+    z-=18*strip(y-3240,18,12)*strip(a-483,43,18)
     return z
 layer='floor'
-center=[(411,458),(553,458),(557,552),(599,601),(732,620),(785,694),(802,876),(802,1530),(827,1580),(827,1805),(769,1935),(515,1979),(304,1964),(221,1870),(233,1498),(263,1352),(281,1071),(412,1042),(431,883),(326,853),(316,727),(380,648),(411,646)]
+center=[(488,518),(584,520),(586,553),(611,603),(732,620),(785,694),(802,876),(802,1530),(827,1580),(827,1805),(769,1935),(515,1979),(304,1964),(221,1870),(233,1498),(263,1352),(281,1071),(412,1042),(431,883),(326,853),(316,727),(352,662),(477,658)]
 for side,k in [('LH',1),('RH',-1)]:
     part='underL' if k>0 else 'underR'
     n='ub.center.'+side
-    sites=[(k*x,y,5) for x,y in [(481,493),(509,1063),(437,1640)]]
-    pins=[(k*x,y,5) for x,y in [(441,599),(702,661),(777,846),(778,1095),(777,1386),(796,1663),(755,1896),(282,1843),(269,1520),(313,1135)]]
+    sites=[(k*x,y,5) for x,y in [(533,552),(398,1252),(398,1712)]]
+    pins=[(k*x,y,5) for x,y in [(503,616),(702,661),(777,846),(778,1095),(777,1386),(796,1663),(755,1896),(282,1843),(269,1520),(313,1135)]]
     sheet(n,[(k*x,y) for x,y in center],poly,sites+pins,14,3,27)
     for i,(x,y,rad) in enumerate(sites+pins):
         mount(n+'.fix'+str(i),x,y,zfn(x,y),'bolt' if i<3 else 'clip',rad)
@@ -442,18 +482,19 @@ for side,k in [('LH',1),('RH',-1)]:
         tube(n+'.rib'+str(j),path,3.6,rim)
 layer='transmission'
 part='heat'
-tunnel=both([(0,194),(87,194),(106,222),(168,222),(182,334),(165,491),(183,693),(225,834),(221,957),(186,982),(169,1083),(0,1083)])
-sites=[(x*k,y,5.5) for k in (-1,1) for x,y in [(67,223),(199,916)]]
+tunnel=both([(0,574),(87,574),(106,602),(156,602),(161,734),(154,873),(153,1086),(174,1215),(225,1358),(213,1459),(138,1463),(0,1463)])
+sites=[(x*k,y,5.5) for k in (-1,1) for x,y in [(67,607),(171.5,1435)]]
 sheet('ub.tunnel',tunnel,alu,sites,10,2,20)
 for i,(x,y,rad) in enumerate(sites):mount('ub.tunnel.fix'+str(i),x,y,zfn(x,y))
 layer='rear'
-tailshield=[(216,3192),(242,3108),(361,3119),(396,3117),(516,3117),(538,3111),(716,3139),(745,3204),(754,3461),(721,3604),(631,3690),(431,3740),(345,3708),(326,3628),(246,3593)]
+# Plan estimated from EI-02525, with the rear mounts at BS-90 as scale.
+tailshield=[(351,3150),(478,3136),(562,3170),(586,3189),(655,3201),(663,3414),(633,3458),(587,3499),(446,3514),(413,3525),(393,3492),(390,3428),(372,3412),(373,3348),(351,3330)]
 for side,k in [('LH',1),('RH',-1)]:
     n='ub.muffler.'+side
     part='heatL' if k>0 else 'heatR'
-    shield=[(x*k,y+(0 if k>0 else 15*step((x-420)/270))) for x,y in tailshield]
-    sites=[(x*k,y,5) for x,y in [(396,3146),(581,3154),(397,3641),(576,3628)]]
-    sheet(n,shield,alu,sites,11,2,23)
+    shield=[(x*k,y+(0 if k>0 else 8*step((x-420)/210))) for x,y in tailshield]
+    sites=[(x*k,y,5) for x,y in [(391,3226),(539,3239),(399,3409),(588,3457)]]
+    sheet(n,shield,alu,sites,7,2,11)
     for i,(x,y,rad) in enumerate(sites):mount(n+'.fix'+str(i),x,y,zfn(x,y),'screw',rad)
 
 
@@ -523,8 +564,8 @@ symmetric('ub.kick',[(0,1932,574,90,72),(152,1932,561,86,71),(257,1932,435,92,65
 symmetric('ub.heelBrace',[(0,2573,622,116,80),(275,2573,610,129,84),(469,2573,590,139,109)],galv)
 symmetric('ub.aftBrace',[(0,2981,631,87,81),(311,2981,622,92,78),(468,2981,577,97,87)],galv)
 # Tie the body-side bracket bores to explicit subframe axes, without registering the rack.
-def bracket(n,key,offset,w,h):
-    ref=c.objects['structure.'+key]
+def bracket(n,key,offset,w,h,num):
+    ref=c.objects['bs.'+key]
     x,y,z=ref['anchorMM']
     z+=offset
     p=V((x,y,z))
@@ -532,6 +573,7 @@ def bracket(n,key,offset,w,h):
     mark(ob,p)
     ob['mountType']='socket'
     ob['mate']=ref['occurrence']
+    recordPoint(ob,num,k)
     lathe(n+'.cone',p,Z,[(w-5,9),(w,13),(.81*w,h-6),(.74*w,h),(12,h),(12,9),(w-5,9)],galv)
     ring(n+'.insert',p+Z*8,Z,17,9,8,brass)
     for i in (-1,1):
@@ -540,16 +582,16 @@ for side,k in [('LH',1),('RH',-1)]:
     n='ub.'+side
     layer='front'
     part='frontSockets'
-    bracket(n+'.front',side+'.nose.cup',51,52,46)
-    bracket(n+'.back',side+'.tail.cup',55,55,37)
+    bracket(n+'.front',side+'.nose.cup',51,52,46,72)
+    bracket(n+'.back',side+'.tail.cup',55,55,113,77)
     layer='transmission'
     part='gearSocket'
-    bracket(n+'.at',side+'.transmission.collar',26,38,35)
-    pressing(n+'.atWing',[(k*354,846,407,100,34),(k*361,959,439,122,28),(k*392,1063,410,90,28)],galv,False)
+    bracket(n+'.at',side+'.transmission.collar',26,38,66,78)
+    pressing(n+'.atWing',[(k*252,704,419,100,34),(k*252,771,416,122,28),(k*366,837,395,90,28)],galv,False)
     layer='rear'
     part='rearSockets'
-    bracket(n+'.rf','rear.'+side+'.forward.cup',75,62,61)
-    bracket(n+'.ra','rear.'+side+'.aft.cup',82,57,55)
+    bracket(n+'.rf','rear.'+side+'.forward.cup',75,62,79,89)
+    bracket(n+'.ra','rear.'+side+'.aft.cup',82,57,45,90)
     part='ears'
     # Sheet-metal returns below the rear towers and on the outboard clevises.
     for j in [-1,1]:
@@ -557,7 +599,8 @@ for side,k in [('LH',1),('RH',-1)]:
         ring(n+'.skirtEye'+str(j),(k*478,3040+j*40,337),Y,21,10,9,iron)
         pressing(n+'.truss'+str(j),[(k*299,2603+j*19,388,46,53),(k*346,2594+j*29,416,31,51),(k*388,2598+j*39,421,14,59)],lip,False)
     ring(n+'.joint',(k*373,2597,437),Z,24,10,13,iron)
-    ring(n+'.tieSeat',(k*573,2212,364),Z,34,9,12,galv)
+    receiver(n+'.tieSeat',88,k,66,27)
+    pressing(n+'.tieWeb',[(k*622,2223,407,91,31),(k*570,2238,436,116,57)],galv,False)
 
 
 # 51675B/C wheel-apron suspension towers, separate from cradle receivers.
@@ -566,6 +609,7 @@ part='tieBar'
 symmetric('ub.radiator',[(0,-777,354,86,80),(267,-777,352,91,77),(431,-770,368,101,96),(517,-767,405,105,122)],galv)
 for side,k in [('LH',1),('RH',-1)]:
     n='ub.'+side
+    layer='front'
     part='tieBar'
     pressing(n+'.corner',[(k*491,-786,403,76,104),(k*488,-694,400,94,76),(k*476,-579,422,97,62)],galv,False)
     for i in (0,1):
@@ -574,7 +618,7 @@ for side,k in [('LH',1),('RH',-1)]:
     # Cross-section from the inner frame rail up to the strut flange.
     rows=[]
     for t in seq(24):
-        z=479+372*t
+        z=479+418*t
         x=455+86*t+12*sin(pi*t)
         half=246-81*t
         rows.append([(k*(x+94*(2*u-1)**2+4*sin(6*pi*u)),44+(2*u-1)*half,z+19*sin(u*pi)) for u in seq(38)])
@@ -584,15 +628,15 @@ for side,k in [('LH',1),('RH',-1)]:
         tube(n+'.wallReturn'+str(j),path,7,galv,12)
     for i,y in enumerate([-102,192]):
         pressing(n+'.web'+str(i),[(k*479,y,572,56,111),(k*528,y,663,63,160),(k*576,y,772,50,126)],galv,False)
-    ctr=V((k*617,43,867))
+    ctr=V((k*594,76,926))
     lathe(n+'.cupTop',ctr,Z,[(153,-46),(150,-20),(143,-9),(108,13),(96,16),(62,16),(58,12),(58,7),(97,9),(136,-17),(145,-47),(153,-46)],galv,64)
     ring(n+'.turret',ctr+14*Z,Z,69,5,53,lip)
     for i in range(3):
-        a=tau*i/3+.24
-        p=ctr+V((k*86*cos(a),86*sin(a),19))
+        p=[bodyPoint(13,k),V((k*638,144,945)),V((k*515,95,945))][i]
         ob=ring(n+'.strutSeat'+str(i),p,Z,13,3,6,zinc)
         mark(ob,p)
         ob['mountType']='strut'
+        if i==0:recordPoint(ob,13,k)
         disc(n+'.strutBore'+str(i),p+Z,Z,6,5,void,24)
     part='noseRail'
     pressing(n+'.toe',[(k*474,451,463,109,84),(k*603,501,449,118,81),(k*728,606,411,89,76)],galv)
@@ -602,6 +646,30 @@ for side,k in [('LH',1),('RH',-1)]:
     pressing(n+'.floorBox',[(k*x,y,z,w,h) for x,y,z,w,h in [(448,575,368,77,62),(494,837,353,79,69),(494,1229,346,85,91),(459,1685,358,87,87),(504,1941,392,89,78)]],galv)
     pressing(n+'.inside',[(k*x,y,z,w,h) for x,y,z,w,h in [(336,1113,358,56,105),(272,1475,362,64,98),(290,1824,383,77,94),(347,1948,415,95,83)]],galv,False)
     layer='front'
+    part='frontSockets'
+    receiver(n+'.motorF',73,k,24)
+    receiver(n+'.motorR',74,k,22)
+    pressing(n+'.motorBridge',[(k*424,-143,544,60,33),(k*436,-77,557,74,39),(k*475,-29,547,73,67)],galv,False)
+    receiver(n+'.staySeat',79,k,64,23)
+    layer='floor'
+    part='sill'
+    receiver(n+'.coverF',80,k,90,16)
+    receiver(n+'.coverA',81,k,87,16)
+    part='ribs'
+    receiver(n+'.exhaust',86,k,95,18)
+    pressing(n+'.tunnelWing',[(k*171.5,1435,401,78,18),(k*253,1435,394,98,22)],galv,False)
+    part='aftRail'
+    receiver(n+'.gauge',91,k,77,18)
+    layer='rear'
+    part='rearSockets'
+    p=bodyPoint(54,k)
+    markRear=ring(n+'.rearDamper',p,Z,16,4,6,zinc)
+    mark(markRear,p)
+    recordPoint(markRear,54,k)
+    markRear['mountType']='damper'
+    ring(n+'.rearCrown',p+V((0,53,-13)),Z,87,11,34,galv)
+    ring(n+'.rearSeat',p+V((.5*k,106,0)),Z,16,4,6,zinc)
+    pressing(n+'.rearWeb',[(k*483,2883,625,113,63),(k*530,2883,658,141,39)],galv,False)
 
 viewport((1,-.2,-2),4,(0,1.41,.49))
 bpy.ops.object.select_all(action='DESELECT')

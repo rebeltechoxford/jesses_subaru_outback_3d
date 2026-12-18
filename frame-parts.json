@@ -7,7 +7,9 @@
     "covers": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/under_cover_exhaust_cover.html",
     "body": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/body_panel.html",
     "photo": "https://www.ebay.com/itm/326787420887",
-    "rearPhoto": "https://www.ebay.ca/itm/132709269469"
+    "rearPhoto": "https://www.ebay.ca/itm/132709269469",
+    "repair": "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010-2014%20Legacy%20Outback%20BM%20BR%20Body%20Repair%20Manual%20%28L2460BE%29.pdf#page=63",
+    "shield": "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/10.%20Body%20Section%20%28Book%202%29.pdf#page=420"
   },
   "parts": {
     "cradle": {
@@ -110,23 +112,23 @@
       "zone": "transmission",
       "source": "covers",
       "reference": "59024AJ01A",
-      "note": "Outback automatic profile with flared rear tabs and four estimated bolt axes.",
+      "note": "The tunnel cover is positioned using BS 86. The forward tabs remain estimated.",
       "layer": "shields"
     },
     "heatL": {
       "name": "Left muffler shield",
       "zone": "rear",
-      "source": "covers",
+      "source": "shield",
       "reference": "59024AJ02A",
-      "note": "Driver side, 3.6R dual exhaust. The listed replacement is 59024AJ02B.",
+      "note": "EI-165 shows four bolts on the left. Shape and bolt spacing are estimated from the installed view.",
       "layer": "shields"
     },
     "heatR": {
       "name": "Right muffler shield",
       "zone": "rear",
-      "source": "covers",
+      "source": "shield",
       "reference": "59024AJ03A",
-      "note": "Passenger side. The right-hand return is estimated from the rear shield diagram.",
+      "note": "EI-165 shows four bolts on the right. Shape and bolt spacing are estimated from the installed view.",
       "layer": "shields"
     },
     "footwell": {
@@ -198,7 +200,7 @@
       "zone": "front",
       "source": "body",
       "reference": "51625AJ01A9P · 51625AJ00A9P",
-      "note": "Strut seats on the wheel aprons. The bolt pattern is provisional.",
+      "note": "Forward holes follow BS-85. BS-67 lists a 1 mm wider span. The remaining bolt pattern is estimated.",
       "layer": "brackets"
     },
     "frontSockets": {
@@ -206,7 +208,7 @@
       "zone": "front",
       "source": "body",
       "reference": "Front frame interfaces",
-      "note": "Four body-side seats share the estimated cradle axes. Individual part numbers remain open.",
+      "note": "BS 72 and 77 locate the cradle. BS 73, 74 and 79 locate the engine bracket and stiffener holes.",
       "layer": "brackets"
     },
     "gearSocket": {
@@ -214,7 +216,7 @@
       "zone": "transmission",
       "source": "body",
       "reference": "51242AG11A9P",
-      "note": "Automatic crossmember bracket reference. Seat locations follow the two support axes.",
+      "note": "The 5EAT uses the 504 mm span at BS 78. The bracket section is estimated.",
       "layer": "brackets"
     },
     "rearSockets": {
@@ -222,7 +224,7 @@
       "zone": "rear",
       "source": "body",
       "reference": "52152AJ27A9P · 52152AJ26A9P",
-      "note": "Rear suspension bracket references. Four sockets share the estimated subframe axes.",
+      "note": "BS 89 and 90 set the frame spans. BS 54 marks the front hole of each upper damper mount.",
       "layer": "brackets"
     },
     "ears": {

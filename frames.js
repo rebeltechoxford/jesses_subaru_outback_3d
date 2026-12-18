@@ -1,3 +1,4 @@
+import grid from "./factory-grid.json";
 import { Box3, Vector3 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import register from "./frame-parts.json";
@@ -20,6 +21,8 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     "<summary>Phase Underbody catalogs</summary><p>Geometry and mounting positions are estimates. Both rear revisions cover February 2010. Installed parts remain unverified.</p>";
   for (const [key, label] of Object.entries({
     covers: "Under covers and heat shields",
+    repair: "Body reference points · BS-63–87",
+    shield: "Rear shield installation · EI-165",
     body: "Floor panels, frames and brackets",
     photo: "Front cover photo",
     rearPhoto: "Rear cradle photo (2013)",
@@ -39,7 +42,7 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
   const panel = document.createElement("div");
   panel.className = "frame-panel";
   panel.innerHTML = `
- <div class="ref-title"><strong>02 · Structure</strong><span>Estimated geometry · E</span></div>
+ <div class="ref-title"><strong>Structure</strong><select aria-label="Factory dimensions" data-bs><option value="">Factory dimensions</option></select></div>
  <div class="ref-row" data-zones></div>
  <div class="ref-row frame-actions">
  <select aria-label="Structural component"><option value="">Select a component</option></select>
@@ -51,7 +54,7 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
  <select aria-label="Mounting point" data-site hidden></select>
  </div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a target="_blank" rel="noopener" data-photo>Photo</a><a target="_blank" rel="noopener" data-catalog>Catalog</a></div><span></span></div>`;
-  const select = panel.querySelector("select"),
+  const select = panel.querySelector(".frame-actions select"),
     flip = panel.querySelector("[data-flip]"),
     isolate = panel.querySelector("[data-isolate]"),
     info = panel.querySelector(".frame-info");
@@ -65,6 +68,46 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
   const layer = panel.querySelector("[data-layer]"),
     points = panel.querySelector("[data-points]"),
     site = panel.querySelector("[data-site]");
+  const factory = panel.querySelector("[data-bs]");
+  const ruler = document.createElement("div");
+  ruler.className = "span-rule";
+  ruler.hidden = true;
+  art.append(ruler);
+  const badge = document.createElement("span");
+  badge.className = "span-value";
+  badge.hidden = true;
+  art.append(badge);
+  for (const [number, pair] of Object.entries(grid.pairs).sort(
+    (a, b) => a[1].station - b[1].station,
+  ))
+    factory.add(new window.Option("BS " + number + " · " + pair.label, number));
+  factory.onchange = () => {
+    marking = false;
+    layer.value = "all";
+    zone = "all";
+    id = "";
+    isolated = false;
+    update();
+  };
+  function pairReadout() {
+    const pair = grid.pairs[factory.value];
+    if (!pair) return;
+    const [a, b] = shown.map((p) => p.p);
+    const width = Math.round(a.distanceTo(b) * 100);
+    const title = info.querySelector("strong");
+    title.textContent = width + " mm modeled · " + pair.width + " mm factory";
+    const link = info.querySelector("[data-catalog]");
+    link.hidden = false;
+    link.textContent = "BS-" + pair.page;
+    link.href = grid.source + "#page=" + pair.page;
+    info.querySelector("[data-photo]").hidden = true;
+    info.querySelector("span").textContent =
+      pair.station +
+      " mm aft of BS 72 · " +
+      pair.height +
+      " mm relative to sill. Ground and axle alignment estimated.";
+    badge.textContent = "BS " + factory.value + " · " + pair.width + " mm";
+  }
   const pins = [],
     shown = [];
   let marking = false;
@@ -82,6 +125,7 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
   }
   layer.onchange = () => show(available(zone, layer.value) ? zone : "all");
   points.onclick = () => {
+    factory.value = "";
     marking = !marking;
     update();
   };
@@ -110,6 +154,11 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     tag.setAttribute("aria-label", label);
     const key = m.userData.occurrence;
     tag.onclick = () => {
+      if (factory.value) {
+        factory.value = "";
+        marking = true;
+        update();
+      }
       site.value = key;
       describe();
       draw();
@@ -136,6 +185,7 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
   function links(part) {
     const link = info.querySelector("[data-catalog]"),
       photo = info.querySelector("[data-photo]");
+    link.textContent = "Catalog";
     link.hidden = !part;
     photo.hidden = !part?.photo;
     if (part) link.href = register.sources[part.source];
@@ -180,6 +230,7 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
   function show(next, key = "") {
     if ((key && !layersMatch(key)) || !available(next, layer.value))
       layer.value = "all";
+    factory.value = "";
     zone = next;
     id = key;
     isolated = false;
@@ -206,7 +257,7 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     const part = parts[id];
     const guide = {
       all: [
-        "Underbody · 3.6R Limited",
+        "Underbody · Estimated geometry",
         "Pick a zone or tap a part to inspect its catalog reference.",
       ],
       floor: [
@@ -241,12 +292,19 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     shown.length = 0;
     for (const pin of pins) {
       pin.tag.hidden = true;
-      if (pin.m.visible && (!id || pin.m.userData.part === id)) shown.push(pin);
+      if (
+        factory.value
+          ? String(pin.m.userData.bsPoint) === factory.value
+          : pin.m.visible && (!id || pin.m.userData.part === id)
+      )
+        shown.push(pin);
     }
     points.disabled = !shown.length;
     points.classList.toggle("on", marking && !!shown.length);
     points.setAttribute("aria-pressed", String(marking && !!shown.length));
-    points.textContent = "Mounts (" + shown.length + ")";
+    points.textContent = factory.value
+      ? "All mounts"
+      : "Mounts (" + shown.length + ")";
     const old = site.value;
     site.hidden = !marking || !shown.length;
     site.replaceChildren(
@@ -254,6 +312,7 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     );
     if (shown.some((p) => p.key === old)) site.value = old;
     describe();
+    pairReadout();
     fit();
   }
   const original = new Map();
@@ -310,14 +369,20 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
         if (m.userData.anchorMM) addPin(m);
       }
     },
-    start(underside = false) {
+    start(underside = false, bs = false) {
       frames.visible = true;
       under = underside;
       marking = false;
       layer.value = "all";
       show("all");
+      if (bs) {
+        factory.value = "78";
+        factory.onchange();
+      }
     },
     close() {
+      ruler.hidden = badge.hidden = true;
+      factory.value = "";
       if (frames) frames.visible = false;
       for (const { tag } of pins) tag.hidden = true;
       nav.classList.remove("active");
@@ -326,10 +391,37 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     labels() {
       const canvas = art.querySelector("canvas");
       const placed = [];
-      if (marking) {
+      ruler.hidden = badge.hidden = true;
+      if (factory.value && shown.length === 2) {
+        const ends = shown.map(({ p }) => {
+          const v = p.clone().project(cam);
+          return [
+            ((1 + v.x) * canvas.clientWidth) / 2,
+            ((1 - v.y) * canvas.clientHeight) / 2,
+          ];
+        });
+        const [[x, y], [u, v]] = ends;
+        ruler.hidden = badge.hidden = false;
+        Object.assign(ruler.style, {
+          left: x + "px",
+          top: y + "px",
+          width: Math.hypot(u - x, v - y) + "px",
+          transform: "rotate(" + Math.atan2(v - y, u - x) + "rad)",
+        });
+        Object.assign(badge.style, {
+          left: (u + x) / 2 + "px",
+          top:
+            (Math.abs(v - y) < 60
+              ? Math.max(v, y) + 50 < canvas.clientHeight
+                ? Math.max(v, y) + 31
+                : Math.min(v, y) - 31
+              : (v + y) / 2) + "px",
+        });
+      }
+      if (marking || factory.value) {
         for (const pin of shown) {
           const { tag, p, key } = pin;
-          const selected = key === site.value;
+          const selected = !!factory.value || key === site.value;
           const v = p.clone().project(cam);
           const x = ((1 + v.x) * canvas.clientWidth) / 2,
             y = ((1 - v.y) * canvas.clientHeight) / 2;
@@ -346,7 +438,12 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
       const projected = [];
       for (const [tag, , box] of labels) {
         tag.hidden = true;
-        if (zone !== "all" || (marking && shown.length) || box.isEmpty())
+        if (
+          zone !== "all" ||
+          factory.value ||
+          (marking && shown.length) ||
+          box.isEmpty()
+        )
           continue;
         const screen = new Box3();
         for (const x of [box.min.x, box.max.x])

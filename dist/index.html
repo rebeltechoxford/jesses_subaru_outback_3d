@@ -563,6 +563,11 @@
     .ref-row button {flex:1;padding:8px 4px;border:1px solid #465769;background:#202d3d}
     .ref-row button.on {color:#ffb466;border-color:#b97742}
     .ref-row button:disabled {opacity:.5}
+    .frame-panel [data-bs] {max-width:68%;min-width:0;background:#263749;border:1px solid #57697c;color:#ffd09d;padding:5px 8px;border-radius:6px;font-size:14px}
+    .span-rule,.span-value {position:absolute;pointer-events:none;z-index:1}
+    .span-rule {height:2px;transform-origin:0 0;background:#ffad49;box-shadow:0 0 0 1px #221b17ab}
+    .span-value {transform:translate(-50%,-50%);font-size:14px;font-weight:600;padding:6px 10px;color:#fff5e4;background:#1a2330;border:1px solid #ffad49;border-radius:6px;white-space:nowrap}
+    .span-rule[hidden],.span-value[hidden]{display:none}
     .mount-pin {position:absolute;transform:translate(-50%,-50%);border:1px solid #fff;border-radius:50%;background:#ff9639;box-shadow:0 0 0 2px #122336b0;width:11px;height:11px;padding:0}
     .mount-pin.current,.mount-pin:hover {background:white;border:3px solid #ff8f30;width:20px;height:20px;z-index:2}
     .mount-pin[hidden]{display:none}

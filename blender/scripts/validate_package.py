@@ -45,7 +45,7 @@ frame_path=root/'blender/systems/Subframes.blend'
 with bpy.data.libraries.load(str(frame_path),link=True) as (source,target):
     target.collections=['02 | Subframes']
 frames=target.collections[0]
-assert len(frames.all_objects)==846
+assert len(frames.all_objects)==900
 s.collection.children.link(frames)
 bpy.context.view_layer.layer_collection.children[frames.name].exclude=True
 # Open on the vehicle reference. The unregistered steering remains accessible separately.
