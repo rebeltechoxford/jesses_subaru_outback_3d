@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 04 brake controls
+
+The [brake control evidence table](documentation/brake-control.md#evidence) lists BR-2, BR-6, BR-9, BR-10, BR-29, BR-40 and both parts catalogs. The bore and input rod datum are checked on the exported mesh. Capacity and effective booster diameters describe performance and sizing. They do not establish shell dimensions.
+
 ## 2026-12-18 UTC · Phase 03 joint evidence
 
 The [source list](documentation/linked.md#works-cited) and [joint register](dist/joint-register.csv) distinguish projected and fitted values from catalog proxies. FS-2 and PS-2 constrain the steering axis and nominal lock angles. FS-3, RS-3 and RS-13 through RS-16 plus part photographs inform the joint types and orientation. PS-00097 gives a local installation setting. The stabilizer link lengths and rear bushing dimensions use replacement catalogs. None of these sources supplied a full 3D pivot survey.

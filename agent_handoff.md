@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 brake controls
+
+**Phase 04 is active by Jesse’s instruction.** This supersedes the historical holds below. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open. Inspect `#brake-control` and the separate [brake study](documentation/brake-control.md) from implementation `ec4154c`. Visible Blender MCP generated `BR | Pedal and hydraulics`. Reopen `blender/systems/BrakeControls.blend` for the packaged version. Next trace both master cylinder outlets from BR-7 and BR-8 to the ABS/VDC unit. Confirm the six hydraulic port identities against the applicable drawings before routing lines. Locate its bracket and register the brake controls to the firewall. Recheck moving hoses, wiring and nearby frame surfaces during wheel travel. No vehicle measurements or subsystem sign-off arrived with this transition.
+
 ## 2026-12-18 UTC · Phase 03 linked travel
 
 **Hold Phase 04 until Jesse explicitly approves it.** Use `#linked` for the [latest sweep and geometry](documentation/linked.md). The static views and rigid sweep describe the prior release. `LinkedTravel.blend` is a separate neutral assembly. The hydraulic study still uses a different origin. Compare rear toe against a measured travel curve and verify the rack axis and stroke, upper arm pivots, lower fork and frame clearance before revising the model further. No new physical measurements were supplied. The 2.52 mm minimum front gap and 8.17 mm rear gap depend on the estimated coordinates.

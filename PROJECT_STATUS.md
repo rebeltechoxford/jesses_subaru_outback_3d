@@ -1,5 +1,14 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 brake controls
+
+**Phase 04 is active.** Jesse authorized the transition. The previous Phase 03 holds are historical. The [watchlist](documentation/phase03-watchlist.md) remains open for measurement and integration. Implementation `ec4154c` is live at `#brake-control` on the existing private Site. All 14 packaged files matched the local distribution and the audience is unchanged. See the [brake controls report](documentation/brake-control.md).
+
+- The automatic pedal, stop switch, linkage, vacuum booster, master cylinder and reservoir are in a separate preview with 157 mesh occurrences at `blender/systems/BrakeControls.blend`. The unchanged master `blender/master/Subaru_Outback_2010_Master.blend` references 3,629 mesh occurrences. The 1,499-part linked study remains separate at `blender/systems/LinkedTravel.blend`.
+- Two new geometry checks cover the 136.5 mm booster input datum and 23.8 mm bore. Two effective diameters and one reservoir capacity are reference values only. External sections, fastener sizes, pivot placement, ports and installed geometry remain estimated. Phase 03 retains 30 estimated joint centers. The body survey retains 22 scoped factory dimensions and 73 points without paired constraints. No physical measurements were added.
+- The first mesh check identified an arm bore defect and bracket interference at the upper studs. Both were corrected. Source copy and reopened Blender package passed 157 solid checks each. The GLB passed volume, triangle, pin clearance, bracket clearance and proximity checks. Node 24 build and tests passed. Chrome brake controls and linked travel passed at 390, 1024 and 1350 px. Wheel travel was unchanged and checked against stored samples. No new physical device or XR tests.
+- Next trace both brake circuits through the ABS/VDC unit, establish the port and bracket layout, then register the assembly in the body. Hydraulic routing, physical articulation, sensors, remote parking hardware and final brake system approval are outstanding.
+
 ## 2026-12-18 UTC · Phase 03 linked travel
 
 **Phase 03 remains in review. Phase 04 is on hold pending Jesse’s explicit approval.** Implementation `59e2209` is live at `#linked` on the existing private Site. The audience is unchanged and all 13 packaged distribution files matched the checked build. See the [coupled motion study](documentation/linked.md) and [joint register](dist/joint-register.csv).

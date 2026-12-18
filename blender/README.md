@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 04 brake controls
+
+Generate the [brake control preview](../documentation/brake-control.md) with `scripts/brake_control.py` via visible Blender MCP. The script builds a separate scene in local coordinates and writes a disposable copy for `scripts/package_control.py`. Only run the packager in background Blender on that copy or its isolated output `systems/BrakeControls.blend`. The master vehicle and suspension remain unchanged.
+
 ## 2026-12-18 UTC · Phase 03 linked travel
 
 Open `systems/LinkedTravel.blend` to inspect the neutral study with its wheel collection hidden initially. This 1,499-part study is separate from the master. Generate its changed meshes with `scripts/linked_variant.py` via visible Blender MCP from the fitted brake survey. Use [the reproduction sequence](../documentation/linked.md#reproduce) to solve, sample, compare the Blender source to the GLB import and package the snapshot. The viewer replays solved poses. The Blender file does not contain a live physics simulation.

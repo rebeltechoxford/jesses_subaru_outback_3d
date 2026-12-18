@@ -1,5 +1,7 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
+Open `#brake-control` to inspect the [Phase 04 brake controls](documentation/brake-control.md). Select the automatic pedal, rod, booster, master cylinder or tank. Use **Spread** to separate parts, **Reverse** to inspect the other side and **Reset** to return to the assembly. The controls are in a local coordinate system.
+
 Open `#linked` for the [Phase 03 steering and suspension preview](documentation/linked.md). Steer both front wheels on a shared rack and vary left and right travel independently. **Closest** shows the tightest sampled tire gap for the selected axle or side. **Joints ↓** downloads the [joint evidence register](dist/joint-register.csv). The pivot coordinates are estimates. Previous rigid and static views remain available for comparison.
 
 Open `#contacts` for the [Phase 03 surface pair review](documentation/phase03-fits.md). Filter by contact type, switch sides and swap the translucent part. The [pair register](documentation/phase03-pairs.csv) records 2,181 initial pairs and 26 additional contacts. The 584 corrected pairs all measure zero shared volume in the current export.

@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 04 brake controls
+
+Carry the [Phase 03 watchlist](documentation/phase03-watchlist.md) through the braking work. Establish the booster face and axis, stud pattern and clocking relative to the firewall and column. Locate the pedal pivot, floor reference, rest angle and switch. Confirm master casting and reservoir envelopes, threaded outlets, vacuum path, VDC bracket and port layout. Verify brake hose anchors, steering travel, droop and compression with the installed parts before accepting routing.
+
 ## 2026-12-18 UTC · Phase 03 coupled motion
 
 Prioritize rear toe versus wheel travel. The [current model](documentation/linked.md) predicts 3.53° inward per wheel at +50 mm and 2.09° outward at −25 mm. Confirm the rear upper arm inboard spacing, carrier and fork sections and suspension stop locations. Register the frame and sill profiles, steering arm, rack centerline, inner joint spacing and stroke in the body coordinate system. The sampled minimum tire gaps are sensitive to those inputs. The [joint register](dist/joint-register.csv) lists assumptions by side.
