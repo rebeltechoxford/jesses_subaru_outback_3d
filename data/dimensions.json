@@ -1,0 +1,57 @@
+[
+  {
+    "id": "wheelbase",
+    "mm": 2740,
+    "grade": "A",
+    "source": "US manual 12-2",
+    "from": "front axle",
+    "to": "rear axle"
+  },
+  {
+    "id": "front.track",
+    "mm": 1550,
+    "grade": "A",
+    "source": "US manual 12-2",
+    "from": "LH wheel center",
+    "to": "RH wheel center"
+  },
+  {
+    "id": "rear.track",
+    "mm": 1550,
+    "grade": "A",
+    "source": "US manual 12-2",
+    "from": "LH wheel center",
+    "to": "RH wheel center"
+  },
+  {
+    "id": "wheel.unloaded.radius",
+    "mm": 350.9,
+    "grade": "E",
+    "source": "17 in / 2 + 225 mm x 0.60",
+    "loadedRadius": null
+  },
+  {
+    "id": "ps.pump.pulley.outerDiameter",
+    "mm": 115,
+    "grade": "E",
+    "source": "legacy belt envelope"
+  },
+  {
+    "id": "ps.pump.pulley.axialDepth",
+    "mm": 34,
+    "grade": "E",
+    "source": "reconstruction"
+  },
+  {
+    "id": "ps.pump.pulley.openingDiameter",
+    "mm": 24,
+    "grade": "E",
+    "source": "reconstruction"
+  },
+  {
+    "id": "ps.pump.pulley.openingPitchCircle",
+    "mm": 66,
+    "grade": "E",
+    "source": "reconstruction"
+  }
+]

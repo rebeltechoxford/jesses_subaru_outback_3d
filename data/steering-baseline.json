@@ -1,0 +1,9038 @@
+[
+ {
+  "key": "ps.wheel.001",
+  "group": "Steering wheel",
+  "mesh": 0,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   485.071,
+   -965.134
+  ]
+ },
+ {
+  "key": "ps.wheel.002",
+  "group": "Steering wheel",
+  "mesh": 1,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   392.972,
+   491.332,
+   -975.366
+  ]
+ },
+ {
+  "key": "ps.wheel.003",
+  "group": "Steering wheel",
+  "mesh": 2,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   392.731,
+   497.902,
+   -972.831
+  ]
+ },
+ {
+  "key": "ps.wheel.004",
+  "group": "Steering wheel",
+  "mesh": 3,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   392.191,
+   504.456,
+   -970.302
+  ]
+ },
+ {
+  "key": "ps.wheel.005",
+  "group": "Steering wheel",
+  "mesh": 4,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   391.354,
+   510.984,
+   -967.783
+  ]
+ },
+ {
+  "key": "ps.wheel.006",
+  "group": "Steering wheel",
+  "mesh": 5,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   390.22,
+   517.472,
+   -965.28
+  ]
+ },
+ {
+  "key": "ps.wheel.007",
+  "group": "Steering wheel",
+  "mesh": 6,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   388.792,
+   523.909,
+   -962.796
+  ]
+ },
+ {
+  "key": "ps.wheel.008",
+  "group": "Steering wheel",
+  "mesh": 7,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   387.073,
+   530.284,
+   -960.336
+  ]
+ },
+ {
+  "key": "ps.wheel.009",
+  "group": "Steering wheel",
+  "mesh": 8,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   385.065,
+   536.586,
+   -957.905
+  ]
+ },
+ {
+  "key": "ps.wheel.010",
+  "group": "Steering wheel",
+  "mesh": 9,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   382.772,
+   542.802,
+   -955.506
+  ]
+ },
+ {
+  "key": "ps.wheel.011",
+  "group": "Steering wheel",
+  "mesh": 10,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   380.199,
+   548.922,
+   -953.145
+  ]
+ },
+ {
+  "key": "ps.wheel.012",
+  "group": "Steering wheel",
+  "mesh": 11,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   377.35,
+   554.934,
+   -950.825
+  ]
+ },
+ {
+  "key": "ps.wheel.013",
+  "group": "Steering wheel",
+  "mesh": 12,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   374.229,
+   560.828,
+   -948.551
+  ]
+ },
+ {
+  "key": "ps.wheel.014",
+  "group": "Steering wheel",
+  "mesh": 13,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   370.844,
+   566.593,
+   -946.326
+  ]
+ },
+ {
+  "key": "ps.wheel.015",
+  "group": "Steering wheel",
+  "mesh": 14,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   367.199,
+   572.219,
+   -944.155
+  ]
+ },
+ {
+  "key": "ps.wheel.016",
+  "group": "Steering wheel",
+  "mesh": 15,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   363.301,
+   577.696,
+   -942.042
+  ]
+ },
+ {
+  "key": "ps.wheel.017",
+  "group": "Steering wheel",
+  "mesh": 16,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   359.158,
+   583.013,
+   -939.99
+  ]
+ },
+ {
+  "key": "ps.wheel.018",
+  "group": "Steering wheel",
+  "mesh": 17,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   354.777,
+   588.162,
+   -938.004
+  ]
+ },
+ {
+  "key": "ps.wheel.019",
+  "group": "Steering wheel",
+  "mesh": 18,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   350.165,
+   593.132,
+   -936.086
+  ]
+ },
+ {
+  "key": "ps.wheel.020",
+  "group": "Steering wheel",
+  "mesh": 19,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   345.331,
+   597.915,
+   -934.24
+  ]
+ },
+ {
+  "key": "ps.wheel.021",
+  "group": "Steering wheel",
+  "mesh": 20,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   340.285,
+   602.503,
+   -932.47
+  ]
+ },
+ {
+  "key": "ps.wheel.022",
+  "group": "Steering wheel",
+  "mesh": 21,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   335.034,
+   606.887,
+   -930.779
+  ]
+ },
+ {
+  "key": "ps.wheel.023",
+  "group": "Steering wheel",
+  "mesh": 22,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   329.588,
+   611.058,
+   -929.169
+  ]
+ },
+ {
+  "key": "ps.wheel.024",
+  "group": "Steering wheel",
+  "mesh": 23,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   323.958,
+   615.011,
+   -927.644
+  ]
+ },
+ {
+  "key": "ps.wheel.025",
+  "group": "Steering wheel",
+  "mesh": 24,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   318.152,
+   618.737,
+   -926.207
+  ]
+ },
+ {
+  "key": "ps.wheel.026",
+  "group": "Steering wheel",
+  "mesh": 25,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   312.183,
+   622.229,
+   -924.859
+  ]
+ },
+ {
+  "key": "ps.wheel.027",
+  "group": "Steering wheel",
+  "mesh": 26,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   306.06,
+   625.482,
+   -923.604
+  ]
+ },
+ {
+  "key": "ps.wheel.028",
+  "group": "Steering wheel",
+  "mesh": 27,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   299.794,
+   628.49,
+   -922.443
+  ]
+ },
+ {
+  "key": "ps.wheel.029",
+  "group": "Steering wheel",
+  "mesh": 28,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   293.398,
+   631.247,
+   -921.379
+  ]
+ },
+ {
+  "key": "ps.wheel.030",
+  "group": "Steering wheel",
+  "mesh": 29,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   286.882,
+   633.748,
+   -920.414
+  ]
+ },
+ {
+  "key": "ps.wheel.031",
+  "group": "Steering wheel",
+  "mesh": 30,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   280.257,
+   635.989,
+   -919.55
+  ]
+ },
+ {
+  "key": "ps.wheel.032",
+  "group": "Steering wheel",
+  "mesh": 31,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   273.537,
+   637.966,
+   -918.787
+  ]
+ },
+ {
+  "key": "ps.wheel.033",
+  "group": "Steering wheel",
+  "mesh": 32,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   266.733,
+   639.675,
+   -918.128
+  ]
+ },
+ {
+  "key": "ps.wheel.034",
+  "group": "Steering wheel",
+  "mesh": 33,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   259.858,
+   641.112,
+   -917.573
+  ]
+ },
+ {
+  "key": "ps.wheel.035",
+  "group": "Steering wheel",
+  "mesh": 34,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   252.923,
+   642.277,
+   -917.124
+  ]
+ },
+ {
+  "key": "ps.wheel.036",
+  "group": "Steering wheel",
+  "mesh": 35,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   245.941,
+   643.165,
+   -916.781
+  ]
+ },
+ {
+  "key": "ps.wheel.037",
+  "group": "Steering wheel",
+  "mesh": 36,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   238.925,
+   643.777,
+   -916.545
+  ]
+ },
+ {
+  "key": "ps.wheel.038",
+  "group": "Steering wheel",
+  "mesh": 37,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   231.888,
+   644.11,
+   -916.416
+  ]
+ },
+ {
+  "key": "ps.wheel.039",
+  "group": "Steering wheel",
+  "mesh": 38,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   224.842,
+   644.164,
+   -916.395
+  ]
+ },
+ {
+  "key": "ps.wheel.040",
+  "group": "Steering wheel",
+  "mesh": 39,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   217.8,
+   643.939,
+   -916.482
+  ]
+ },
+ {
+  "key": "ps.wheel.041",
+  "group": "Steering wheel",
+  "mesh": 40,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   210.775,
+   643.435,
+   -916.677
+  ]
+ },
+ {
+  "key": "ps.wheel.042",
+  "group": "Steering wheel",
+  "mesh": 41,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   203.778,
+   642.654,
+   -916.978
+  ]
+ },
+ {
+  "key": "ps.wheel.043",
+  "group": "Steering wheel",
+  "mesh": 42,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   196.824,
+   641.596,
+   -917.386
+  ]
+ },
+ {
+  "key": "ps.wheel.044",
+  "group": "Steering wheel",
+  "mesh": 43,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   189.924,
+   640.264,
+   -917.9
+  ]
+ },
+ {
+  "key": "ps.wheel.045",
+  "group": "Steering wheel",
+  "mesh": 44,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   183.091,
+   638.66,
+   -918.519
+  ]
+ },
+ {
+  "key": "ps.wheel.046",
+  "group": "Steering wheel",
+  "mesh": 45,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   176.336,
+   636.787,
+   -919.242
+  ]
+ },
+ {
+  "key": "ps.wheel.047",
+  "group": "Steering wheel",
+  "mesh": 46,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   169.674,
+   634.648,
+   -920.067
+  ]
+ },
+ {
+  "key": "ps.wheel.048",
+  "group": "Steering wheel",
+  "mesh": 47,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   163.114,
+   632.247,
+   -920.994
+  ]
+ },
+ {
+  "key": "ps.wheel.049",
+  "group": "Steering wheel",
+  "mesh": 48,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   156.67,
+   629.589,
+   -922.019
+  ]
+ },
+ {
+  "key": "ps.wheel.050",
+  "group": "Steering wheel",
+  "mesh": 49,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   150.352,
+   626.677,
+   -923.143
+  ]
+ },
+ {
+  "key": "ps.wheel.051",
+  "group": "Steering wheel",
+  "mesh": 50,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   144.173,
+   623.519,
+   -924.361
+  ]
+ },
+ {
+  "key": "ps.wheel.052",
+  "group": "Steering wheel",
+  "mesh": 51,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   138.142,
+   620.118,
+   -925.673
+  ]
+ },
+ {
+  "key": "ps.wheel.053",
+  "group": "Steering wheel",
+  "mesh": 52,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   132.272,
+   616.482,
+   -927.076
+  ]
+ },
+ {
+  "key": "ps.wheel.054",
+  "group": "Steering wheel",
+  "mesh": 53,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   126.573,
+   612.617,
+   -928.568
+  ]
+ },
+ {
+  "key": "ps.wheel.055",
+  "group": "Steering wheel",
+  "mesh": 54,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   121.054,
+   608.529,
+   -930.145
+  ]
+ },
+ {
+  "key": "ps.wheel.056",
+  "group": "Steering wheel",
+  "mesh": 55,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   115.727,
+   604.227,
+   -931.805
+  ]
+ },
+ {
+  "key": "ps.wheel.057",
+  "group": "Steering wheel",
+  "mesh": 56,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   110.6,
+   599.717,
+   -933.545
+  ]
+ },
+ {
+  "key": "ps.wheel.058",
+  "group": "Steering wheel",
+  "mesh": 57,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   105.683,
+   595.009,
+   -935.362
+  ]
+ },
+ {
+  "key": "ps.wheel.059",
+  "group": "Steering wheel",
+  "mesh": 58,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   100.984,
+   590.11,
+   -937.252
+  ]
+ },
+ {
+  "key": "ps.wheel.060",
+  "group": "Steering wheel",
+  "mesh": 59,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   96.512,
+   585.029,
+   -939.213
+  ]
+ },
+ {
+  "key": "ps.wheel.061",
+  "group": "Steering wheel",
+  "mesh": 60,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   92.276,
+   579.776,
+   -941.24
+  ]
+ },
+ {
+  "key": "ps.wheel.062",
+  "group": "Steering wheel",
+  "mesh": 61,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   88.282,
+   574.36,
+   -943.329
+  ]
+ },
+ {
+  "key": "ps.wheel.063",
+  "group": "Steering wheel",
+  "mesh": 62,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   84.539,
+   568.791,
+   -945.478
+  ]
+ },
+ {
+  "key": "ps.wheel.064",
+  "group": "Steering wheel",
+  "mesh": 63,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   81.052,
+   563.078,
+   -947.682
+  ]
+ },
+ {
+  "key": "ps.wheel.065",
+  "group": "Steering wheel",
+  "mesh": 64,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   77.828,
+   557.233,
+   -949.938
+  ]
+ },
+ {
+  "key": "ps.wheel.066",
+  "group": "Steering wheel",
+  "mesh": 65,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   74.873,
+   551.265,
+   -952.241
+  ]
+ },
+ {
+  "key": "ps.wheel.067",
+  "group": "Steering wheel",
+  "mesh": 66,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   72.192,
+   545.186,
+   -954.586
+  ]
+ },
+ {
+  "key": "ps.wheel.068",
+  "group": "Steering wheel",
+  "mesh": 67,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   69.79,
+   539.006,
+   -956.971
+  ]
+ },
+ {
+  "key": "ps.wheel.069",
+  "group": "Steering wheel",
+  "mesh": 68,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   67.671,
+   532.736,
+   -959.39
+  ]
+ },
+ {
+  "key": "ps.wheel.070",
+  "group": "Steering wheel",
+  "mesh": 69,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   65.84,
+   526.388,
+   -961.839
+  ]
+ },
+ {
+  "key": "ps.wheel.071",
+  "group": "Steering wheel",
+  "mesh": 70,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   64.299,
+   519.973,
+   -964.315
+  ]
+ },
+ {
+  "key": "ps.wheel.072",
+  "group": "Steering wheel",
+  "mesh": 71,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   63.051,
+   513.504,
+   -966.811
+  ]
+ },
+ {
+  "key": "ps.wheel.073",
+  "group": "Steering wheel",
+  "mesh": 72,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   62.098,
+   506.99,
+   -969.324
+  ]
+ },
+ {
+  "key": "ps.wheel.074",
+  "group": "Steering wheel",
+  "mesh": 73,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   61.443,
+   500.445,
+   -971.85
+  ]
+ },
+ {
+  "key": "ps.wheel.075",
+  "group": "Steering wheel",
+  "mesh": 74,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   61.086,
+   493.879,
+   -974.383
+  ]
+ },
+ {
+  "key": "ps.wheel.076",
+  "group": "Steering wheel",
+  "mesh": 75,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   61.028,
+   487.306,
+   -976.919
+  ]
+ },
+ {
+  "key": "ps.wheel.077",
+  "group": "Steering wheel",
+  "mesh": 76,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   61.269,
+   480.736,
+   -979.454
+  ]
+ },
+ {
+  "key": "ps.wheel.078",
+  "group": "Steering wheel",
+  "mesh": 77,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   61.809,
+   474.181,
+   -981.984
+  ]
+ },
+ {
+  "key": "ps.wheel.079",
+  "group": "Steering wheel",
+  "mesh": 78,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   62.646,
+   467.654,
+   -984.502
+  ]
+ },
+ {
+  "key": "ps.wheel.080",
+  "group": "Steering wheel",
+  "mesh": 79,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   63.78,
+   461.166,
+   -987.006
+  ]
+ },
+ {
+  "key": "ps.wheel.081",
+  "group": "Steering wheel",
+  "mesh": 80,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   65.208,
+   454.728,
+   -989.49
+  ]
+ },
+ {
+  "key": "ps.wheel.082",
+  "group": "Steering wheel",
+  "mesh": 81,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   66.927,
+   448.353,
+   -991.949
+  ]
+ },
+ {
+  "key": "ps.wheel.083",
+  "group": "Steering wheel",
+  "mesh": 82,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   68.935,
+   442.052,
+   -994.381
+  ]
+ },
+ {
+  "key": "ps.wheel.084",
+  "group": "Steering wheel",
+  "mesh": 83,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   71.228,
+   435.836,
+   -996.779
+  ]
+ },
+ {
+  "key": "ps.wheel.085",
+  "group": "Steering wheel",
+  "mesh": 84,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   73.801,
+   429.716,
+   -999.141
+  ]
+ },
+ {
+  "key": "ps.wheel.086",
+  "group": "Steering wheel",
+  "mesh": 85,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   76.65,
+   423.704,
+   -1001.46
+  ]
+ },
+ {
+  "key": "ps.wheel.087",
+  "group": "Steering wheel",
+  "mesh": 86,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   79.771,
+   417.809,
+   -1003.735
+  ]
+ },
+ {
+  "key": "ps.wheel.088",
+  "group": "Steering wheel",
+  "mesh": 87,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   83.156,
+   412.044,
+   -1005.959
+  ]
+ },
+ {
+  "key": "ps.wheel.089",
+  "group": "Steering wheel",
+  "mesh": 88,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   86.801,
+   406.418,
+   -1008.13
+  ]
+ },
+ {
+  "key": "ps.wheel.090",
+  "group": "Steering wheel",
+  "mesh": 89,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   90.699,
+   400.942,
+   -1010.243
+  ]
+ },
+ {
+  "key": "ps.wheel.091",
+  "group": "Steering wheel",
+  "mesh": 90,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   94.842,
+   395.624,
+   -1012.295
+  ]
+ },
+ {
+  "key": "ps.wheel.092",
+  "group": "Steering wheel",
+  "mesh": 91,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   99.223,
+   390.476,
+   -1014.281
+  ]
+ },
+ {
+  "key": "ps.wheel.093",
+  "group": "Steering wheel",
+  "mesh": 92,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   103.835,
+   385.505,
+   -1016.199
+  ]
+ },
+ {
+  "key": "ps.wheel.094",
+  "group": "Steering wheel",
+  "mesh": 93,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   108.669,
+   380.722,
+   -1018.045
+  ]
+ },
+ {
+  "key": "ps.wheel.095",
+  "group": "Steering wheel",
+  "mesh": 94,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   113.715,
+   376.135,
+   -1019.815
+  ]
+ },
+ {
+  "key": "ps.wheel.096",
+  "group": "Steering wheel",
+  "mesh": 95,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   118.966,
+   371.751,
+   -1021.506
+  ]
+ },
+ {
+  "key": "ps.wheel.097",
+  "group": "Steering wheel",
+  "mesh": 96,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   124.412,
+   367.579,
+   -1023.116
+  ]
+ },
+ {
+  "key": "ps.wheel.098",
+  "group": "Steering wheel",
+  "mesh": 97,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   130.042,
+   363.627,
+   -1024.641
+  ]
+ },
+ {
+  "key": "ps.wheel.099",
+  "group": "Steering wheel",
+  "mesh": 98,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   135.848,
+   359.901,
+   -1026.079
+  ]
+ },
+ {
+  "key": "ps.wheel.100",
+  "group": "Steering wheel",
+  "mesh": 99,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   141.817,
+   356.408,
+   -1027.426
+  ]
+ },
+ {
+  "key": "ps.wheel.101",
+  "group": "Steering wheel",
+  "mesh": 100,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   147.94,
+   353.155,
+   -1028.682
+  ]
+ },
+ {
+  "key": "ps.wheel.102",
+  "group": "Steering wheel",
+  "mesh": 101,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   154.206,
+   350.147,
+   -1029.842
+  ]
+ },
+ {
+  "key": "ps.wheel.103",
+  "group": "Steering wheel",
+  "mesh": 102,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   160.602,
+   347.39,
+   -1030.906
+  ]
+ },
+ {
+  "key": "ps.wheel.104",
+  "group": "Steering wheel",
+  "mesh": 103,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   167.118,
+   344.889,
+   -1031.871
+  ]
+ },
+ {
+  "key": "ps.wheel.105",
+  "group": "Steering wheel",
+  "mesh": 104,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   173.743,
+   342.648,
+   -1032.736
+  ]
+ },
+ {
+  "key": "ps.wheel.106",
+  "group": "Steering wheel",
+  "mesh": 105,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   180.463,
+   340.672,
+   -1033.498
+  ]
+ },
+ {
+  "key": "ps.wheel.107",
+  "group": "Steering wheel",
+  "mesh": 106,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   187.267,
+   338.963,
+   -1034.158
+  ]
+ },
+ {
+  "key": "ps.wheel.108",
+  "group": "Steering wheel",
+  "mesh": 107,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   194.142,
+   337.525,
+   -1034.713
+  ]
+ },
+ {
+  "key": "ps.wheel.109",
+  "group": "Steering wheel",
+  "mesh": 108,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   201.077,
+   336.361,
+   -1035.162
+  ]
+ },
+ {
+  "key": "ps.wheel.110",
+  "group": "Steering wheel",
+  "mesh": 109,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   208.059,
+   335.472,
+   -1035.505
+  ]
+ },
+ {
+  "key": "ps.wheel.111",
+  "group": "Steering wheel",
+  "mesh": 110,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   215.075,
+   334.861,
+   -1035.741
+  ]
+ },
+ {
+  "key": "ps.wheel.112",
+  "group": "Steering wheel",
+  "mesh": 111,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   222.112,
+   334.528,
+   -1035.869
+  ]
+ },
+ {
+  "key": "ps.wheel.113",
+  "group": "Steering wheel",
+  "mesh": 112,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   229.158,
+   334.474,
+   -1035.89
+  ]
+ },
+ {
+  "key": "ps.wheel.114",
+  "group": "Steering wheel",
+  "mesh": 113,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   236.2,
+   334.699,
+   -1035.803
+  ]
+ },
+ {
+  "key": "ps.wheel.115",
+  "group": "Steering wheel",
+  "mesh": 114,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   243.225,
+   335.202,
+   -1035.609
+  ]
+ },
+ {
+  "key": "ps.wheel.116",
+  "group": "Steering wheel",
+  "mesh": 115,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   250.222,
+   335.984,
+   -1035.307
+  ]
+ },
+ {
+  "key": "ps.wheel.117",
+  "group": "Steering wheel",
+  "mesh": 116,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   257.176,
+   337.041,
+   -1034.899
+  ]
+ },
+ {
+  "key": "ps.wheel.118",
+  "group": "Steering wheel",
+  "mesh": 117,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   264.076,
+   338.373,
+   -1034.385
+  ]
+ },
+ {
+  "key": "ps.wheel.119",
+  "group": "Steering wheel",
+  "mesh": 118,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   270.909,
+   339.977,
+   -1033.766
+  ]
+ },
+ {
+  "key": "ps.wheel.120",
+  "group": "Steering wheel",
+  "mesh": 119,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   277.664,
+   341.851,
+   -1033.044
+  ]
+ },
+ {
+  "key": "ps.wheel.121",
+  "group": "Steering wheel",
+  "mesh": 120,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   284.326,
+   343.99,
+   -1032.218
+  ]
+ },
+ {
+  "key": "ps.wheel.122",
+  "group": "Steering wheel",
+  "mesh": 121,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   290.886,
+   346.39,
+   -1031.292
+  ]
+ },
+ {
+  "key": "ps.wheel.123",
+  "group": "Steering wheel",
+  "mesh": 122,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   297.33,
+   349.049,
+   -1030.266
+  ]
+ },
+ {
+  "key": "ps.wheel.124",
+  "group": "Steering wheel",
+  "mesh": 123,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   303.648,
+   351.96,
+   -1029.143
+  ]
+ },
+ {
+  "key": "ps.wheel.125",
+  "group": "Steering wheel",
+  "mesh": 124,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   309.827,
+   355.119,
+   -1027.924
+  ]
+ },
+ {
+  "key": "ps.wheel.126",
+  "group": "Steering wheel",
+  "mesh": 125,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   315.858,
+   358.519,
+   -1026.612
+  ]
+ },
+ {
+  "key": "ps.wheel.127",
+  "group": "Steering wheel",
+  "mesh": 126,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   321.728,
+   362.155,
+   -1025.209
+  ]
+ },
+ {
+  "key": "ps.wheel.128",
+  "group": "Steering wheel",
+  "mesh": 127,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   327.427,
+   366.021,
+   -1023.717
+  ]
+ },
+ {
+  "key": "ps.wheel.129",
+  "group": "Steering wheel",
+  "mesh": 128,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   332.946,
+   370.108,
+   -1022.14
+  ]
+ },
+ {
+  "key": "ps.wheel.130",
+  "group": "Steering wheel",
+  "mesh": 129,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   338.273,
+   374.411,
+   -1020.48
+  ]
+ },
+ {
+  "key": "ps.wheel.131",
+  "group": "Steering wheel",
+  "mesh": 130,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   343.4,
+   378.92,
+   -1018.74
+  ]
+ },
+ {
+  "key": "ps.wheel.132",
+  "group": "Steering wheel",
+  "mesh": 131,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   348.317,
+   383.629,
+   -1016.923
+  ]
+ },
+ {
+  "key": "ps.wheel.133",
+  "group": "Steering wheel",
+  "mesh": 132,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   353.016,
+   388.528,
+   -1015.033
+  ]
+ },
+ {
+  "key": "ps.wheel.134",
+  "group": "Steering wheel",
+  "mesh": 133,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   357.488,
+   393.608,
+   -1013.073
+  ]
+ },
+ {
+  "key": "ps.wheel.135",
+  "group": "Steering wheel",
+  "mesh": 134,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   361.724,
+   398.861,
+   -1011.046
+  ]
+ },
+ {
+  "key": "ps.wheel.136",
+  "group": "Steering wheel",
+  "mesh": 135,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   365.718,
+   404.277,
+   -1008.956
+  ]
+ },
+ {
+  "key": "ps.wheel.137",
+  "group": "Steering wheel",
+  "mesh": 136,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   369.461,
+   409.847,
+   -1006.807
+  ]
+ },
+ {
+  "key": "ps.wheel.138",
+  "group": "Steering wheel",
+  "mesh": 137,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   372.948,
+   415.559,
+   -1004.603
+  ]
+ },
+ {
+  "key": "ps.wheel.139",
+  "group": "Steering wheel",
+  "mesh": 138,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   376.172,
+   421.405,
+   -1002.348
+  ]
+ },
+ {
+  "key": "ps.wheel.140",
+  "group": "Steering wheel",
+  "mesh": 139,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   379.127,
+   427.372,
+   -1000.045
+  ]
+ },
+ {
+  "key": "ps.wheel.141",
+  "group": "Steering wheel",
+  "mesh": 140,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   381.808,
+   433.452,
+   -997.699
+  ]
+ },
+ {
+  "key": "ps.wheel.142",
+  "group": "Steering wheel",
+  "mesh": 141,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   384.21,
+   439.632,
+   -995.314
+  ]
+ },
+ {
+  "key": "ps.wheel.143",
+  "group": "Steering wheel",
+  "mesh": 142,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   386.329,
+   445.901,
+   -992.895
+  ]
+ },
+ {
+  "key": "ps.wheel.144",
+  "group": "Steering wheel",
+  "mesh": 143,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   388.16,
+   452.249,
+   -990.446
+  ]
+ },
+ {
+  "key": "ps.wheel.145",
+  "group": "Steering wheel",
+  "mesh": 144,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   389.701,
+   458.664,
+   -987.971
+  ]
+ },
+ {
+  "key": "ps.wheel.146",
+  "group": "Steering wheel",
+  "mesh": 145,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   390.949,
+   465.134,
+   -985.474
+  ]
+ },
+ {
+  "key": "ps.wheel.147",
+  "group": "Steering wheel",
+  "mesh": 146,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   391.902,
+   471.647,
+   -982.961
+  ]
+ },
+ {
+  "key": "ps.wheel.148",
+  "group": "Steering wheel",
+  "mesh": 147,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   392.557,
+   478.193,
+   -980.436
+  ]
+ },
+ {
+  "key": "ps.wheel.149",
+  "group": "Steering wheel",
+  "mesh": 148,
+  "material": 1,
+  "vertices": 34,
+  "originMM": [
+   392.914,
+   484.758,
+   -977.902
+  ]
+ },
+ {
+  "key": "ps.wheel.150",
+  "group": "Steering wheel",
+  "mesh": 149,
+  "material": 2,
+  "vertices": 52,
+  "originMM": [
+   142.5,
+   498.599,
+   -959.914
+  ]
+ },
+ {
+  "key": "ps.wheel.151",
+  "group": "Steering wheel",
+  "mesh": 150,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   142.5,
+   502.361,
+   -969.663
+  ]
+ },
+ {
+  "key": "ps.wheel.152",
+  "group": "Steering wheel",
+  "mesh": 151,
+  "material": 2,
+  "vertices": 52,
+  "originMM": [
+   311.5,
+   498.599,
+   -959.914
+  ]
+ },
+ {
+  "key": "ps.wheel.153",
+  "group": "Steering wheel",
+  "mesh": 152,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   311.5,
+   502.361,
+   -969.663
+  ]
+ },
+ {
+  "key": "ps.wheel.154",
+  "group": "Steering wheel",
+  "mesh": 153,
+  "material": 2,
+  "vertices": 52,
+  "originMM": [
+   227,
+   404.836,
+   -996.092
+  ]
+ },
+ {
+  "key": "ps.wheel.155",
+  "group": "Steering wheel",
+  "mesh": 154,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   227,
+   408.598,
+   -1005.842
+  ]
+ },
+ {
+  "key": "ps.wheel.156",
+  "group": "Steering wheel",
+  "mesh": 155,
+  "material": 2,
+  "vertices": 64,
+  "originMM": [
+   227,
+   485.071,
+   -965.134
+  ]
+ },
+ {
+  "key": "ps.wheel.157",
+  "group": "Steering wheel",
+  "mesh": 156,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   476.791,
+   -943.676
+  ]
+ },
+ {
+  "key": "ps.wheel.158",
+  "group": "Steering wheel",
+  "mesh": 157,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   227,
+   476.431,
+   -942.743
+  ]
+ },
+ {
+  "key": "ps.wheel.159",
+  "group": "Steering wheel",
+  "mesh": 158,
+  "material": 2,
+  "vertices": 1764,
+  "originMM": [
+   128,
+   505.253,
+   -971.602
+  ]
+ },
+ {
+  "key": "ps.wheel.160",
+  "group": "Steering wheel",
+  "mesh": 159,
+  "material": 1,
+  "vertices": 900,
+  "originMM": [
+   128,
+   498.235,
+   -982.028
+  ]
+ },
+ {
+  "key": "ps.wheel.161",
+  "group": "Steering wheel",
+  "mesh": 160,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   128,
+   499.063,
+   -984.173
+  ]
+ },
+ {
+  "key": "ps.wheel.162",
+  "group": "Steering wheel",
+  "mesh": 161,
+  "material": 1,
+  "vertices": 900,
+  "originMM": [
+   128,
+   507.844,
+   -978.32
+  ]
+ },
+ {
+  "key": "ps.wheel.163",
+  "group": "Steering wheel",
+  "mesh": 162,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   128,
+   508.672,
+   -980.466
+  ]
+ },
+ {
+  "key": "ps.wheel.164",
+  "group": "Steering wheel",
+  "mesh": 163,
+  "material": 1,
+  "vertices": 900,
+  "originMM": [
+   128,
+   517.454,
+   -974.612
+  ]
+ },
+ {
+  "key": "ps.wheel.165",
+  "group": "Steering wheel",
+  "mesh": 164,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   128,
+   518.282,
+   -976.758
+  ]
+ },
+ {
+  "key": "ps.wheel.166",
+  "group": "Steering wheel",
+  "mesh": 165,
+  "material": 2,
+  "vertices": 1764,
+  "originMM": [
+   326,
+   505.253,
+   -971.602
+  ]
+ },
+ {
+  "key": "ps.wheel.167",
+  "group": "Steering wheel",
+  "mesh": 166,
+  "material": 1,
+  "vertices": 900,
+  "originMM": [
+   326,
+   498.235,
+   -982.028
+  ]
+ },
+ {
+  "key": "ps.wheel.168",
+  "group": "Steering wheel",
+  "mesh": 167,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   326,
+   499.063,
+   -984.173
+  ]
+ },
+ {
+  "key": "ps.wheel.169",
+  "group": "Steering wheel",
+  "mesh": 168,
+  "material": 1,
+  "vertices": 900,
+  "originMM": [
+   326,
+   507.844,
+   -978.32
+  ]
+ },
+ {
+  "key": "ps.wheel.170",
+  "group": "Steering wheel",
+  "mesh": 169,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   326,
+   508.672,
+   -980.466
+  ]
+ },
+ {
+  "key": "ps.wheel.171",
+  "group": "Steering wheel",
+  "mesh": 170,
+  "material": 1,
+  "vertices": 900,
+  "originMM": [
+   326,
+   517.454,
+   -974.612
+  ]
+ },
+ {
+  "key": "ps.wheel.172",
+  "group": "Steering wheel",
+  "mesh": 171,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   326,
+   518.282,
+   -976.758
+  ]
+ },
+ {
+  "key": "ps.wheel.173",
+  "group": "Steering wheel",
+  "mesh": 172,
+  "material": 0,
+  "vertices": 220,
+  "originMM": [
+   227,
+   493.783,
+   -987.711
+  ]
+ },
+ {
+  "key": "ps.wheel.174",
+  "group": "Steering wheel",
+  "mesh": 173,
+  "material": 3,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   496.122,
+   -993.776
+  ]
+ },
+ {
+  "key": "ps.column.001",
+  "group": "Column & joints",
+  "mesh": 174,
+  "material": 1,
+  "vertices": 244,
+  "originMM": [
+   206,
+   139.866,
+   -151.501
+  ]
+ },
+ {
+  "key": "ps.column.002",
+  "group": "Column & joints",
+  "mesh": 175,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   191.09,
+   103.562,
+   -114.936
+  ]
+ },
+ {
+  "key": "ps.column.003",
+  "group": "Column & joints",
+  "mesh": 176,
+  "material": 3,
+  "vertices": 244,
+  "originMM": [
+   202.43,
+   131.174,
+   -142.746
+  ]
+ },
+ {
+  "key": "ps.column.004",
+  "group": "Column & joints",
+  "mesh": 177,
+  "material": 2,
+  "vertices": 244,
+  "originMM": [
+   213.56,
+   158.275,
+   -170.04
+  ]
+ },
+ {
+  "key": "ps.column.005",
+  "group": "Column & joints",
+  "mesh": 178,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   217.55,
+   167.99,
+   -179.825
+  ]
+ },
+ {
+  "key": "ps.column.006",
+  "group": "Column & joints",
+  "mesh": 179,
+  "material": 1,
+  "vertices": 244,
+  "originMM": [
+   227,
+   338.035,
+   -584.067
+  ]
+ },
+ {
+  "key": "ps.column.007",
+  "group": "Column & joints",
+  "mesh": 180,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   227,
+   233.64,
+   -313.509
+  ]
+ },
+ {
+  "key": "ps.column.008",
+  "group": "Column & joints",
+  "mesh": 181,
+  "material": 3,
+  "vertices": 244,
+  "originMM": [
+   227,
+   313.039,
+   -519.286
+  ]
+ },
+ {
+  "key": "ps.column.009",
+  "group": "Column & joints",
+  "mesh": 182,
+  "material": 2,
+  "vertices": 244,
+  "originMM": [
+   227,
+   390.968,
+   -721.251
+  ]
+ },
+ {
+  "key": "ps.column.010",
+  "group": "Column & joints",
+  "mesh": 183,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   227,
+   418.905,
+   -793.654
+  ]
+ },
+ {
+  "key": "ps.column.011",
+  "group": "Column & joints",
+  "mesh": 184,
+  "material": 1,
+  "vertices": 561,
+  "originMM": [
+   185,
+   88.733,
+   -100.002
+  ]
+ },
+ {
+  "key": "ps.column.012",
+  "group": "Column & joints",
+  "mesh": 185,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   185,
+   88.733,
+   -100.002
+  ]
+ },
+ {
+  "key": "ps.column.013",
+  "group": "Column & joints",
+  "mesh": 186,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   170,
+   88.733,
+   -100.002
+  ]
+ },
+ {
+  "key": "ps.column.014",
+  "group": "Column & joints",
+  "mesh": 187,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   200,
+   88.733,
+   -100.002
+  ]
+ },
+ {
+  "key": "ps.column.015",
+  "group": "Column & joints",
+  "mesh": 188,
+  "material": 1,
+  "vertices": 561,
+  "originMM": [
+   227,
+   191,
+   -203
+  ]
+ },
+ {
+  "key": "ps.column.016",
+  "group": "Column & joints",
+  "mesh": 189,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   227,
+   191,
+   -203
+  ]
+ },
+ {
+  "key": "ps.column.017",
+  "group": "Column & joints",
+  "mesh": 190,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   212,
+   191,
+   -203
+  ]
+ },
+ {
+  "key": "ps.column.018",
+  "group": "Column & joints",
+  "mesh": 191,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   242,
+   191,
+   -203
+  ]
+ },
+ {
+  "key": "ps.column.019",
+  "group": "Column & joints",
+  "mesh": 192,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   227,
+   323.332,
+   -545.96
+  ]
+ },
+ {
+  "key": "ps.column.020",
+  "group": "Column & joints",
+  "mesh": 193,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   227,
+   340.976,
+   -591.688
+  ]
+ },
+ {
+  "key": "ps.column.021",
+  "group": "Column & joints",
+  "mesh": 194,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   227,
+   423.316,
+   -805.086
+  ]
+ },
+ {
+  "key": "ps.column.022",
+  "group": "Column & joints",
+  "mesh": 195,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   227,
+   432.138,
+   -827.95
+  ]
+ },
+ {
+  "key": "ps.column.023",
+  "group": "Column & joints",
+  "mesh": 196,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   227,
+   440.96,
+   -850.814
+  ]
+ },
+ {
+  "key": "ps.column.024",
+  "group": "Column & joints",
+  "mesh": 197,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   227,
+   202.763,
+   -233.485
+  ]
+ },
+ {
+  "key": "ps.column.025",
+  "group": "Column & joints",
+  "mesh": 198,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   202.763,
+   -233.485
+  ]
+ },
+ {
+  "key": "ps.column.026",
+  "group": "Column & joints",
+  "mesh": 199,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   227,
+   208.644,
+   -248.728
+  ]
+ },
+ {
+  "key": "ps.column.027",
+  "group": "Column & joints",
+  "mesh": 200,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   208.644,
+   -248.728
+  ]
+ },
+ {
+  "key": "ps.column.028",
+  "group": "Column & joints",
+  "mesh": 201,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   227,
+   214.526,
+   -263.971
+  ]
+ },
+ {
+  "key": "ps.column.029",
+  "group": "Column & joints",
+  "mesh": 202,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   214.526,
+   -263.971
+  ]
+ },
+ {
+  "key": "ps.column.030",
+  "group": "Column & joints",
+  "mesh": 203,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   227,
+   290.984,
+   -462.125
+  ]
+ },
+ {
+  "key": "ps.column.031",
+  "group": "Column & joints",
+  "mesh": 204,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   290.984,
+   -462.125
+  ]
+ },
+ {
+  "key": "ps.column.032",
+  "group": "Column & joints",
+  "mesh": 205,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   227,
+   305.688,
+   -500.232
+  ]
+ },
+ {
+  "key": "ps.column.033",
+  "group": "Column & joints",
+  "mesh": 206,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   305.688,
+   -500.232
+  ]
+ },
+ {
+  "key": "ps.column.034",
+  "group": "Column & joints",
+  "mesh": 207,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   227,
+   352.739,
+   -622.174
+  ]
+ },
+ {
+  "key": "ps.column.035",
+  "group": "Column & joints",
+  "mesh": 208,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   352.739,
+   -622.174
+  ]
+ },
+ {
+  "key": "ps.column.036",
+  "group": "Column & joints",
+  "mesh": 209,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   227,
+   367.443,
+   -660.28
+  ]
+ },
+ {
+  "key": "ps.column.037",
+  "group": "Column & joints",
+  "mesh": 210,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   367.443,
+   -660.28
+  ]
+ },
+ {
+  "key": "ps.column.038",
+  "group": "Column & joints",
+  "mesh": 211,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   227,
+   454.193,
+   -885.11
+  ]
+ },
+ {
+  "key": "ps.column.039",
+  "group": "Column & joints",
+  "mesh": 212,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   454.193,
+   -885.11
+  ]
+ },
+ {
+  "key": "ps.column.040",
+  "group": "Column & joints",
+  "mesh": 213,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   227,
+   462.722,
+   -907.212
+  ]
+ },
+ {
+  "key": "ps.column.041",
+  "group": "Column & joints",
+  "mesh": 214,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   227,
+   462.722,
+   -907.212
+  ]
+ },
+ {
+  "key": "ps.column.042",
+  "group": "Column & joints",
+  "mesh": 215,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   191,
+   382.56,
+   -670.95
+  ]
+ },
+ {
+  "key": "ps.column.043",
+  "group": "Column & joints",
+  "mesh": 216,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   191,
+   382.56,
+   -670.95
+  ]
+ },
+ {
+  "key": "ps.column.044",
+  "group": "Column & joints",
+  "mesh": 217,
+  "material": 3,
+  "vertices": 244,
+  "originMM": [
+   209,
+   372.06,
+   -657.994
+  ]
+ },
+ {
+  "key": "ps.column.045",
+  "group": "Column & joints",
+  "mesh": 218,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   263,
+   382.56,
+   -670.95
+  ]
+ },
+ {
+  "key": "ps.column.046",
+  "group": "Column & joints",
+  "mesh": 219,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   263,
+   382.56,
+   -670.95
+  ]
+ },
+ {
+  "key": "ps.column.047",
+  "group": "Column & joints",
+  "mesh": 220,
+  "material": 3,
+  "vertices": 244,
+  "originMM": [
+   245,
+   372.06,
+   -657.994
+  ]
+ },
+ {
+  "key": "ps.column.048",
+  "group": "Column & joints",
+  "mesh": 221,
+  "material": 3,
+  "vertices": 244,
+  "originMM": [
+   218.5,
+   376.172,
+   -775.358
+  ]
+ },
+ {
+  "key": "ps.column.049",
+  "group": "Column & joints",
+  "mesh": 222,
+  "material": 2,
+  "vertices": 52,
+  "originMM": [
+   204,
+   339.231,
+   -798.736
+  ]
+ },
+ {
+  "key": "ps.column.050",
+  "group": "Column & joints",
+  "mesh": 223,
+  "material": 1,
+  "vertices": 76,
+  "originMM": [
+   161,
+   88.733,
+   -100.002
+  ]
+ },
+ {
+  "key": "ps.column.051",
+  "group": "Column & joints",
+  "mesh": 224,
+  "material": 1,
+  "vertices": 76,
+  "originMM": [
+   209,
+   88.733,
+   -100.002
+  ]
+ },
+ {
+  "key": "ps.column.052",
+  "group": "Column & joints",
+  "mesh": 225,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   185,
+   88.733,
+   -100.002
+  ]
+ },
+ {
+  "key": "ps.column.053",
+  "group": "Column & joints",
+  "mesh": 226,
+  "material": 1,
+  "vertices": 76,
+  "originMM": [
+   203,
+   191,
+   -203
+  ]
+ },
+ {
+  "key": "ps.column.054",
+  "group": "Column & joints",
+  "mesh": 227,
+  "material": 1,
+  "vertices": 76,
+  "originMM": [
+   251,
+   191,
+   -203
+  ]
+ },
+ {
+  "key": "ps.column.055",
+  "group": "Column & joints",
+  "mesh": 228,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   227,
+   191,
+   -203
+  ]
+ },
+ {
+  "key": "ps.column.056",
+  "group": "Column & joints",
+  "mesh": 229,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   242.7,
+   477.572,
+   -945.699
+  ]
+ },
+ {
+  "key": "ps.column.057",
+  "group": "Column & joints",
+  "mesh": 230,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   241.505,
+   483.177,
+   -943.537
+  ]
+ },
+ {
+  "key": "ps.column.058",
+  "group": "Column & joints",
+  "mesh": 231,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   238.102,
+   487.929,
+   -941.703
+  ]
+ },
+ {
+  "key": "ps.column.059",
+  "group": "Column & joints",
+  "mesh": 232,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   233.008,
+   491.105,
+   -940.478
+  ]
+ },
+ {
+  "key": "ps.column.060",
+  "group": "Column & joints",
+  "mesh": 233,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   227,
+   492.22,
+   -940.048
+  ]
+ },
+ {
+  "key": "ps.column.061",
+  "group": "Column & joints",
+  "mesh": 234,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   220.992,
+   491.105,
+   -940.478
+  ]
+ },
+ {
+  "key": "ps.column.062",
+  "group": "Column & joints",
+  "mesh": 235,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   215.898,
+   487.929,
+   -941.703
+  ]
+ },
+ {
+  "key": "ps.column.063",
+  "group": "Column & joints",
+  "mesh": 236,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   212.495,
+   483.177,
+   -943.537
+  ]
+ },
+ {
+  "key": "ps.column.064",
+  "group": "Column & joints",
+  "mesh": 237,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   211.3,
+   477.572,
+   -945.699
+  ]
+ },
+ {
+  "key": "ps.column.065",
+  "group": "Column & joints",
+  "mesh": 238,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   212.495,
+   471.967,
+   -947.862
+  ]
+ },
+ {
+  "key": "ps.column.066",
+  "group": "Column & joints",
+  "mesh": 239,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   215.898,
+   467.215,
+   -949.696
+  ]
+ },
+ {
+  "key": "ps.column.067",
+  "group": "Column & joints",
+  "mesh": 240,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   220.992,
+   464.04,
+   -950.921
+  ]
+ },
+ {
+  "key": "ps.column.068",
+  "group": "Column & joints",
+  "mesh": 241,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   227,
+   462.925,
+   -951.351
+  ]
+ },
+ {
+  "key": "ps.column.069",
+  "group": "Column & joints",
+  "mesh": 242,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   233.008,
+   464.04,
+   -950.921
+  ]
+ },
+ {
+  "key": "ps.column.070",
+  "group": "Column & joints",
+  "mesh": 243,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   238.102,
+   467.215,
+   -949.696
+  ]
+ },
+ {
+  "key": "ps.column.071",
+  "group": "Column & joints",
+  "mesh": 244,
+  "material": 4,
+  "vertices": 34,
+  "originMM": [
+   241.505,
+   471.967,
+   -947.862
+  ]
+ },
+ {
+  "key": "ps.drive.001",
+  "group": "Serpentine belt",
+  "mesh": 245,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -39.728,
+   188.839,
+   310
+  ]
+ },
+ {
+  "key": "ps.drive.002",
+  "group": "Serpentine belt",
+  "mesh": 246,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -39.728,
+   188.839,
+   297.8
+  ]
+ },
+ {
+  "key": "ps.drive.003",
+  "group": "Serpentine belt",
+  "mesh": 247,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -39.728,
+   188.839,
+   322.2
+  ]
+ },
+ {
+  "key": "ps.drive.004",
+  "group": "Serpentine belt",
+  "mesh": 248,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -39.728,
+   188.839,
+   325.3
+  ]
+ },
+ {
+  "key": "ps.drive.005",
+  "group": "Serpentine belt",
+  "mesh": 249,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -39.728,
+   188.839,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.006",
+  "group": "Serpentine belt",
+  "mesh": 250,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -39.728,
+   188.839,
+   328.7
+  ]
+ },
+ {
+  "key": "ps.drive.007",
+  "group": "Serpentine belt",
+  "mesh": 251,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -39.728,
+   188.839,
+   335
+  ]
+ },
+ {
+  "key": "ps.drive.008",
+  "group": "Serpentine belt",
+  "mesh": 252,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -98.982,
+   256.069,
+   310
+  ]
+ },
+ {
+  "key": "ps.drive.009",
+  "group": "Serpentine belt",
+  "mesh": 253,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -98.982,
+   256.069,
+   297.8
+  ]
+ },
+ {
+  "key": "ps.drive.010",
+  "group": "Serpentine belt",
+  "mesh": 254,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -98.982,
+   256.069,
+   322.2
+  ]
+ },
+ {
+  "key": "ps.drive.011",
+  "group": "Serpentine belt",
+  "mesh": 255,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -98.982,
+   256.069,
+   325.3
+  ]
+ },
+ {
+  "key": "ps.drive.012",
+  "group": "Serpentine belt",
+  "mesh": 256,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -98.982,
+   256.069,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.013",
+  "group": "Serpentine belt",
+  "mesh": 257,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -98.982,
+   256.069,
+   328.7
+  ]
+ },
+ {
+  "key": "ps.drive.014",
+  "group": "Serpentine belt",
+  "mesh": 258,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -98.982,
+   256.069,
+   335
+  ]
+ },
+ {
+  "key": "ps.drive.015",
+  "group": "Serpentine belt",
+  "mesh": 259,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -98.982,
+   256.069,
+   301.25
+  ]
+ },
+ {
+  "key": "ps.drive.016",
+  "group": "Serpentine belt",
+  "mesh": 260,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -98.982,
+   256.069,
+   304.75
+  ]
+ },
+ {
+  "key": "ps.drive.017",
+  "group": "Serpentine belt",
+  "mesh": 261,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -98.982,
+   256.069,
+   308.25
+  ]
+ },
+ {
+  "key": "ps.drive.018",
+  "group": "Serpentine belt",
+  "mesh": 262,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -98.982,
+   256.069,
+   311.75
+  ]
+ },
+ {
+  "key": "ps.drive.019",
+  "group": "Serpentine belt",
+  "mesh": 263,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -98.982,
+   256.069,
+   315.25
+  ]
+ },
+ {
+  "key": "ps.drive.020",
+  "group": "Serpentine belt",
+  "mesh": 264,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -98.982,
+   256.069,
+   318.75
+  ]
+ },
+ {
+  "key": "ps.drive.021",
+  "group": "Serpentine belt",
+  "mesh": 265,
+  "material": 3,
+  "vertices": 100,
+  "originMM": [
+   -98.982,
+   256.069,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.022",
+  "group": "Serpentine belt",
+  "mesh": 266,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -45.982,
+   256.069,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.023",
+  "group": "Serpentine belt",
+  "mesh": 267,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -53.083,
+   282.569,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.024",
+  "group": "Serpentine belt",
+  "mesh": 268,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -72.482,
+   301.968,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.025",
+  "group": "Serpentine belt",
+  "mesh": 269,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -98.982,
+   309.069,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.026",
+  "group": "Serpentine belt",
+  "mesh": 270,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -125.482,
+   301.968,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.027",
+  "group": "Serpentine belt",
+  "mesh": 271,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -144.881,
+   282.569,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.028",
+  "group": "Serpentine belt",
+  "mesh": 272,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -151.982,
+   256.069,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.029",
+  "group": "Serpentine belt",
+  "mesh": 273,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -144.881,
+   229.569,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.030",
+  "group": "Serpentine belt",
+  "mesh": 274,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -125.482,
+   210.17,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.031",
+  "group": "Serpentine belt",
+  "mesh": 275,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -98.982,
+   203.069,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.032",
+  "group": "Serpentine belt",
+  "mesh": 276,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -72.482,
+   210.17,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.033",
+  "group": "Serpentine belt",
+  "mesh": 277,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -53.083,
+   229.569,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.034",
+  "group": "Serpentine belt",
+  "mesh": 278,
+  "material": 3,
+  "vertices": 100,
+  "originMM": [
+   -98.982,
+   256.069,
+   200
+  ]
+ },
+ {
+  "key": "ps.drive.035",
+  "group": "Serpentine belt",
+  "mesh": 279,
+  "material": 3,
+  "vertices": 100,
+  "originMM": [
+   -98.982,
+   256.069,
+   216
+  ]
+ },
+ {
+  "key": "ps.drive.036",
+  "group": "Serpentine belt",
+  "mesh": 280,
+  "material": 3,
+  "vertices": 100,
+  "originMM": [
+   -98.982,
+   256.069,
+   277
+  ]
+ },
+ {
+  "key": "ps.drive.037",
+  "group": "Serpentine belt",
+  "mesh": 281,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   68.524,
+   232.139,
+   310
+  ]
+ },
+ {
+  "key": "ps.drive.038",
+  "group": "Serpentine belt",
+  "mesh": 282,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   68.524,
+   232.139,
+   297.8
+  ]
+ },
+ {
+  "key": "ps.drive.039",
+  "group": "Serpentine belt",
+  "mesh": 283,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   68.524,
+   232.139,
+   322.2
+  ]
+ },
+ {
+  "key": "ps.drive.040",
+  "group": "Serpentine belt",
+  "mesh": 284,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   68.524,
+   232.139,
+   325.3
+  ]
+ },
+ {
+  "key": "ps.drive.041",
+  "group": "Serpentine belt",
+  "mesh": 285,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   68.524,
+   232.139,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.042",
+  "group": "Serpentine belt",
+  "mesh": 286,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   68.524,
+   232.139,
+   328.7
+  ]
+ },
+ {
+  "key": "ps.drive.043",
+  "group": "Serpentine belt",
+  "mesh": 287,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   68.524,
+   232.139,
+   335
+  ]
+ },
+ {
+  "key": "ps.drive.044",
+  "group": "Serpentine belt",
+  "mesh": 288,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   97.309,
+   257.385,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.045",
+  "group": "Serpentine belt",
+  "mesh": 289,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   43.278,
+   260.924,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.046",
+  "group": "Serpentine belt",
+  "mesh": 290,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   39.739,
+   206.893,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.047",
+  "group": "Serpentine belt",
+  "mesh": 291,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   93.77,
+   203.354,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.048",
+  "group": "Serpentine belt",
+  "mesh": 292,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   68.524,
+   232.139,
+   301.25
+  ]
+ },
+ {
+  "key": "ps.drive.049",
+  "group": "Serpentine belt",
+  "mesh": 293,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   68.524,
+   232.139,
+   304.75
+  ]
+ },
+ {
+  "key": "ps.drive.050",
+  "group": "Serpentine belt",
+  "mesh": 294,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   68.524,
+   232.139,
+   308.25
+  ]
+ },
+ {
+  "key": "ps.drive.051",
+  "group": "Serpentine belt",
+  "mesh": 295,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   68.524,
+   232.139,
+   311.75
+  ]
+ },
+ {
+  "key": "ps.drive.052",
+  "group": "Serpentine belt",
+  "mesh": 296,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   68.524,
+   232.139,
+   315.25
+  ]
+ },
+ {
+  "key": "ps.drive.053",
+  "group": "Serpentine belt",
+  "mesh": 297,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   68.524,
+   232.139,
+   318.75
+  ]
+ },
+ {
+  "key": "ps.drive.054",
+  "group": "Serpentine belt",
+  "mesh": 298,
+  "material": 3,
+  "vertices": 100,
+  "originMM": [
+   68.524,
+   232.139,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.055",
+  "group": "Serpentine belt",
+  "mesh": 299,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   121.524,
+   232.139,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.056",
+  "group": "Serpentine belt",
+  "mesh": 300,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   114.423,
+   258.639,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.057",
+  "group": "Serpentine belt",
+  "mesh": 301,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   95.024,
+   278.038,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.058",
+  "group": "Serpentine belt",
+  "mesh": 302,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   68.524,
+   285.139,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.059",
+  "group": "Serpentine belt",
+  "mesh": 303,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   42.024,
+   278.038,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.060",
+  "group": "Serpentine belt",
+  "mesh": 304,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   22.625,
+   258.639,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.061",
+  "group": "Serpentine belt",
+  "mesh": 305,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   15.524,
+   232.139,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.062",
+  "group": "Serpentine belt",
+  "mesh": 306,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   22.625,
+   205.639,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.063",
+  "group": "Serpentine belt",
+  "mesh": 307,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   42.024,
+   186.24,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.064",
+  "group": "Serpentine belt",
+  "mesh": 308,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   68.524,
+   179.139,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.065",
+  "group": "Serpentine belt",
+  "mesh": 309,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   95.024,
+   186.24,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.066",
+  "group": "Serpentine belt",
+  "mesh": 310,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   114.423,
+   205.639,
+   242
+  ]
+ },
+ {
+  "key": "ps.drive.067",
+  "group": "Serpentine belt",
+  "mesh": 311,
+  "material": 3,
+  "vertices": 100,
+  "originMM": [
+   68.524,
+   232.139,
+   200
+  ]
+ },
+ {
+  "key": "ps.drive.068",
+  "group": "Serpentine belt",
+  "mesh": 312,
+  "material": 3,
+  "vertices": 100,
+  "originMM": [
+   68.524,
+   232.139,
+   216
+  ]
+ },
+ {
+  "key": "ps.drive.069",
+  "group": "Serpentine belt",
+  "mesh": 313,
+  "material": 3,
+  "vertices": 100,
+  "originMM": [
+   68.524,
+   232.139,
+   277
+  ]
+ },
+ {
+  "key": "ps.drive.070",
+  "group": "Serpentine belt",
+  "mesh": 314,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -73.913,
+   66.913,
+   310
+  ]
+ },
+ {
+  "key": "ps.drive.071",
+  "group": "Serpentine belt",
+  "mesh": 315,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -73.913,
+   66.913,
+   297.8
+  ]
+ },
+ {
+  "key": "ps.drive.072",
+  "group": "Serpentine belt",
+  "mesh": 316,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -73.913,
+   66.913,
+   322.2
+  ]
+ },
+ {
+  "key": "ps.drive.073",
+  "group": "Serpentine belt",
+  "mesh": 317,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -73.913,
+   66.913,
+   325.3
+  ]
+ },
+ {
+  "key": "ps.drive.074",
+  "group": "Serpentine belt",
+  "mesh": 318,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -73.913,
+   66.913,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.075",
+  "group": "Serpentine belt",
+  "mesh": 319,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -73.913,
+   66.913,
+   328.7
+  ]
+ },
+ {
+  "key": "ps.drive.076",
+  "group": "Serpentine belt",
+  "mesh": 320,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -73.913,
+   66.913,
+   335
+  ]
+ },
+ {
+  "key": "ps.drive.077",
+  "group": "Serpentine belt",
+  "mesh": 321,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -45.128,
+   92.159,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.078",
+  "group": "Serpentine belt",
+  "mesh": 322,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -99.159,
+   95.698,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.079",
+  "group": "Serpentine belt",
+  "mesh": 323,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -102.698,
+   41.667,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.080",
+  "group": "Serpentine belt",
+  "mesh": 324,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -48.667,
+   38.128,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.081",
+  "group": "Serpentine belt",
+  "mesh": 325,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -73.913,
+   66.913,
+   301.25
+  ]
+ },
+ {
+  "key": "ps.drive.082",
+  "group": "Serpentine belt",
+  "mesh": 326,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -73.913,
+   66.913,
+   304.75
+  ]
+ },
+ {
+  "key": "ps.drive.083",
+  "group": "Serpentine belt",
+  "mesh": 327,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -73.913,
+   66.913,
+   308.25
+  ]
+ },
+ {
+  "key": "ps.drive.084",
+  "group": "Serpentine belt",
+  "mesh": 328,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -73.913,
+   66.913,
+   311.75
+  ]
+ },
+ {
+  "key": "ps.drive.085",
+  "group": "Serpentine belt",
+  "mesh": 329,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -73.913,
+   66.913,
+   315.25
+  ]
+ },
+ {
+  "key": "ps.drive.086",
+  "group": "Serpentine belt",
+  "mesh": 330,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -73.913,
+   66.913,
+   318.75
+  ]
+ },
+ {
+  "key": "ps.drive.087",
+  "group": "Serpentine belt",
+  "mesh": 331,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -147.98,
+   139.841,
+   310
+  ]
+ },
+ {
+  "key": "ps.drive.088",
+  "group": "Serpentine belt",
+  "mesh": 332,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -147.98,
+   139.841,
+   297.8
+  ]
+ },
+ {
+  "key": "ps.drive.089",
+  "group": "Serpentine belt",
+  "mesh": 333,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -147.98,
+   139.841,
+   322.2
+  ]
+ },
+ {
+  "key": "ps.drive.090",
+  "group": "Serpentine belt",
+  "mesh": 334,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -147.98,
+   139.841,
+   325.3
+  ]
+ },
+ {
+  "key": "ps.drive.091",
+  "group": "Serpentine belt",
+  "mesh": 335,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -147.98,
+   139.841,
+   328
+  ]
+ },
+ {
+  "key": "ps.drive.092",
+  "group": "Serpentine belt",
+  "mesh": 336,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -147.98,
+   139.841,
+   328.7
+  ]
+ },
+ {
+  "key": "ps.drive.093",
+  "group": "Serpentine belt",
+  "mesh": 337,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -147.98,
+   139.841,
+   335
+  ]
+ },
+ {
+  "key": "ps.drive.094",
+  "group": "Serpentine belt",
+  "mesh": 338,
+  "material": 3,
+  "vertices": 244,
+  "originMM": [
+   -173.99,
+   99.421,
+   283
+  ]
+ },
+ {
+  "key": "ps.drive.095",
+  "group": "Serpentine belt",
+  "mesh": 339,
+  "material": 0,
+  "vertices": 3864,
+  "originMM": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.pump.001",
+  "group": "Power steering pump",
+  "mesh": 340,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -238,
+   231,
+   310
+  ]
+ },
+ {
+  "key": "ps.pump.002",
+  "group": "Power steering pump",
+  "mesh": 341,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -238,
+   231,
+   297.8
+  ]
+ },
+ {
+  "key": "ps.pump.003",
+  "group": "Power steering pump",
+  "mesh": 342,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -238,
+   231,
+   322.2
+  ]
+ },
+ {
+  "key": "ps.pump.004",
+  "group": "Power steering pump",
+  "mesh": 343,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -238,
+   231,
+   325.3
+  ]
+ },
+ {
+  "key": "ps.pump.005",
+  "group": "Power steering pump",
+  "mesh": 344,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -238,
+   231,
+   328
+  ]
+ },
+ {
+  "key": "ps.pump.006",
+  "group": "Power steering pump",
+  "mesh": 345,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -238,
+   231,
+   328.7
+  ]
+ },
+ {
+  "key": "ps.pump.007",
+  "group": "Power steering pump",
+  "mesh": 346,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -238,
+   231,
+   335
+  ]
+ },
+ {
+  "key": "ps.pump.008",
+  "group": "Power steering pump",
+  "mesh": 347,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -211.786,
+   253.992,
+   328
+  ]
+ },
+ {
+  "key": "ps.pump.009",
+  "group": "Power steering pump",
+  "mesh": 348,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -260.992,
+   257.214,
+   328
+  ]
+ },
+ {
+  "key": "ps.pump.010",
+  "group": "Power steering pump",
+  "mesh": 349,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -264.214,
+   208.008,
+   328
+  ]
+ },
+ {
+  "key": "ps.pump.011",
+  "group": "Power steering pump",
+  "mesh": 350,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -215.008,
+   204.786,
+   328
+  ]
+ },
+ {
+  "key": "ps.pump.012",
+  "group": "Power steering pump",
+  "mesh": 351,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -238,
+   231,
+   301.25
+  ]
+ },
+ {
+  "key": "ps.pump.013",
+  "group": "Power steering pump",
+  "mesh": 352,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -238,
+   231,
+   304.75
+  ]
+ },
+ {
+  "key": "ps.pump.014",
+  "group": "Power steering pump",
+  "mesh": 353,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -238,
+   231,
+   308.25
+  ]
+ },
+ {
+  "key": "ps.pump.015",
+  "group": "Power steering pump",
+  "mesh": 354,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -238,
+   231,
+   311.75
+  ]
+ },
+ {
+  "key": "ps.pump.016",
+  "group": "Power steering pump",
+  "mesh": 355,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -238,
+   231,
+   315.25
+  ]
+ },
+ {
+  "key": "ps.pump.017",
+  "group": "Power steering pump",
+  "mesh": 356,
+  "material": 1,
+  "vertices": 1053,
+  "originMM": [
+   -238,
+   231,
+   318.75
+  ]
+ },
+ {
+  "key": "ps.pump.018",
+  "group": "Power steering pump",
+  "mesh": 357,
+  "material": 3,
+  "vertices": 76,
+  "originMM": [
+   -238,
+   231,
+   242.4
+  ]
+ },
+ {
+  "key": "ps.pump.019",
+  "group": "Power steering pump",
+  "mesh": 358,
+  "material": 3,
+  "vertices": 76,
+  "originMM": [
+   -238,
+   231,
+   202
+  ]
+ },
+ {
+  "key": "ps.pump.020",
+  "group": "Power steering pump",
+  "mesh": 359,
+  "material": 1,
+  "vertices": 76,
+  "originMM": [
+   -238,
+   231,
+   211
+  ]
+ },
+ {
+  "key": "ps.pump.021",
+  "group": "Power steering pump",
+  "mesh": 360,
+  "material": 3,
+  "vertices": 76,
+  "originMM": [
+   -238,
+   231,
+   270.6
+  ]
+ },
+ {
+  "key": "ps.pump.022",
+  "group": "Power steering pump",
+  "mesh": 361,
+  "material": 3,
+  "vertices": 76,
+  "originMM": [
+   -238,
+   231,
+   281.2
+  ]
+ },
+ {
+  "key": "ps.pump.023",
+  "group": "Power steering pump",
+  "mesh": 362,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -208.089,
+   260.911,
+   241
+  ]
+ },
+ {
+  "key": "ps.pump.024",
+  "group": "Power steering pump",
+  "mesh": 363,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -208.089,
+   260.911,
+   198.6
+  ]
+ },
+ {
+  "key": "ps.pump.025",
+  "group": "Power steering pump",
+  "mesh": 364,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -267.911,
+   260.911,
+   241
+  ]
+ },
+ {
+  "key": "ps.pump.026",
+  "group": "Power steering pump",
+  "mesh": 365,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -267.911,
+   260.911,
+   198.6
+  ]
+ },
+ {
+  "key": "ps.pump.027",
+  "group": "Power steering pump",
+  "mesh": 366,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -267.911,
+   201.089,
+   241
+  ]
+ },
+ {
+  "key": "ps.pump.028",
+  "group": "Power steering pump",
+  "mesh": 367,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -267.911,
+   201.089,
+   198.6
+  ]
+ },
+ {
+  "key": "ps.pump.029",
+  "group": "Power steering pump",
+  "mesh": 368,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -208.089,
+   201.089,
+   241
+  ]
+ },
+ {
+  "key": "ps.pump.030",
+  "group": "Power steering pump",
+  "mesh": 369,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -208.089,
+   201.089,
+   198.6
+  ]
+ },
+ {
+  "key": "ps.pump.031",
+  "group": "Power steering pump",
+  "mesh": 370,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   -278.5,
+   221,
+   266.5
+  ]
+ },
+ {
+  "key": "ps.pump.032",
+  "group": "Power steering pump",
+  "mesh": 371,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   -264.5,
+   179.3,
+   244.5
+  ]
+ },
+ {
+  "key": "ps.pump.033",
+  "group": "Power steering pump",
+  "mesh": 372,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -291,
+   190,
+   263
+  ]
+ },
+ {
+  "key": "ps.pump.034",
+  "group": "Power steering pump",
+  "mesh": 373,
+  "material": 1,
+  "vertices": 24,
+  "originMM": [
+   -291,
+   188,
+   237
+  ]
+ },
+ {
+  "key": "ps.pump.035",
+  "group": "Power steering pump",
+  "mesh": 374,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   -197.5,
+   221,
+   266.5
+  ]
+ },
+ {
+  "key": "ps.pump.036",
+  "group": "Power steering pump",
+  "mesh": 375,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   -211.5,
+   179.3,
+   244.5
+  ]
+ },
+ {
+  "key": "ps.pump.037",
+  "group": "Power steering pump",
+  "mesh": 376,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -185,
+   190,
+   263
+  ]
+ },
+ {
+  "key": "ps.pump.038",
+  "group": "Power steering pump",
+  "mesh": 377,
+  "material": 1,
+  "vertices": 24,
+  "originMM": [
+   -185,
+   188,
+   237
+  ]
+ },
+ {
+  "key": "ps.pump.039",
+  "group": "Power steering pump",
+  "mesh": 378,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -238,
+   280,
+   230
+  ]
+ },
+ {
+  "key": "ps.pump.040",
+  "group": "Power steering pump",
+  "mesh": 379,
+  "material": 5,
+  "vertices": 1053,
+  "originMM": [
+   -238,
+   288.5,
+   230
+  ]
+ },
+ {
+  "key": "ps.pump.041",
+  "group": "Power steering pump",
+  "mesh": 380,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -238,
+   296,
+   230
+  ]
+ },
+ {
+  "key": "ps.pump.042",
+  "group": "Power steering pump",
+  "mesh": 381,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -281.8,
+   257.4,
+   230
+  ]
+ },
+ {
+  "key": "ps.pump.043",
+  "group": "Power steering pump",
+  "mesh": 382,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   -290.8,
+   257.4,
+   230
+  ]
+ },
+ {
+  "key": "ps.pump.044",
+  "group": "Power steering pump",
+  "mesh": 383,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -269.7,
+   277,
+   230
+  ]
+ },
+ {
+  "key": "ps.lines.001",
+  "group": "Reservoir & hoses",
+  "mesh": 384,
+  "material": 6,
+  "vertices": 2916,
+  "originMM": [
+   -418,
+   195,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.002",
+  "group": "Reservoir & hoses",
+  "mesh": 385,
+  "material": 6,
+  "vertices": 2916,
+  "originMM": [
+   -418,
+   155,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.003",
+  "group": "Reservoir & hoses",
+  "mesh": 386,
+  "material": 6,
+  "vertices": 2916,
+  "originMM": [
+   -418,
+   168,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.004",
+  "group": "Reservoir & hoses",
+  "mesh": 387,
+  "material": 6,
+  "vertices": 2916,
+  "originMM": [
+   -418,
+   172,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.005",
+  "group": "Reservoir & hoses",
+  "mesh": 388,
+  "material": 7,
+  "vertices": 2916,
+  "originMM": [
+   -418,
+   171,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.006",
+  "group": "Reservoir & hoses",
+  "mesh": 389,
+  "material": 6,
+  "vertices": 2916,
+  "originMM": [
+   -431,
+   199,
+   99
+  ]
+ },
+ {
+  "key": "ps.lines.007",
+  "group": "Reservoir & hoses",
+  "mesh": 390,
+  "material": 6,
+  "vertices": 2916,
+  "originMM": [
+   -410,
+   199,
+   99
+  ]
+ },
+ {
+  "key": "ps.lines.008",
+  "group": "Reservoir & hoses",
+  "mesh": 391,
+  "material": 6,
+  "vertices": 76,
+  "originMM": [
+   -459,
+   202,
+   68
+  ]
+ },
+ {
+  "key": "ps.lines.009",
+  "group": "Reservoir & hoses",
+  "mesh": 392,
+  "material": 6,
+  "vertices": 244,
+  "originMM": [
+   -459,
+   215.5,
+   68
+  ]
+ },
+ {
+  "key": "ps.lines.010",
+  "group": "Reservoir & hoses",
+  "mesh": 393,
+  "material": 6,
+  "vertices": 292,
+  "originMM": [
+   -500,
+   204,
+   70
+  ]
+ },
+ {
+  "key": "ps.lines.011",
+  "group": "Reservoir & hoses",
+  "mesh": 394,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -500,
+   212.5,
+   70
+  ]
+ },
+ {
+  "key": "ps.lines.012",
+  "group": "Reservoir & hoses",
+  "mesh": 395,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -500,
+   217,
+   70
+  ]
+ },
+ {
+  "key": "ps.lines.013",
+  "group": "Reservoir & hoses",
+  "mesh": 396,
+  "material": 6,
+  "vertices": 76,
+  "originMM": [
+   -389,
+   202,
+   47.5
+  ]
+ },
+ {
+  "key": "ps.lines.014",
+  "group": "Reservoir & hoses",
+  "mesh": 397,
+  "material": 6,
+  "vertices": 244,
+  "originMM": [
+   -389,
+   215.5,
+   47.5
+  ]
+ },
+ {
+  "key": "ps.lines.015",
+  "group": "Reservoir & hoses",
+  "mesh": 398,
+  "material": 6,
+  "vertices": 292,
+  "originMM": [
+   -360,
+   204,
+   29
+  ]
+ },
+ {
+  "key": "ps.lines.016",
+  "group": "Reservoir & hoses",
+  "mesh": 399,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -360,
+   212.5,
+   29
+  ]
+ },
+ {
+  "key": "ps.lines.017",
+  "group": "Reservoir & hoses",
+  "mesh": 400,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -360,
+   217,
+   29
+  ]
+ },
+ {
+  "key": "ps.lines.018",
+  "group": "Reservoir & hoses",
+  "mesh": 401,
+  "material": 6,
+  "vertices": 292,
+  "originMM": [
+   -418,
+   228.5,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.019",
+  "group": "Reservoir & hoses",
+  "mesh": 402,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -418,
+   234,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.020",
+  "group": "Reservoir & hoses",
+  "mesh": 403,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -418,
+   239,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.021",
+  "group": "Reservoir & hoses",
+  "mesh": 404,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -418,
+   243.9,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.022",
+  "group": "Reservoir & hoses",
+  "mesh": 405,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -388,
+   239.1,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.023",
+  "group": "Reservoir & hoses",
+  "mesh": 406,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -388.335,
+   239.1,
+   70.471
+  ]
+ },
+ {
+  "key": "ps.lines.024",
+  "group": "Reservoir & hoses",
+  "mesh": 407,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -389.333,
+   239.1,
+   74.843
+  ]
+ },
+ {
+  "key": "ps.lines.025",
+  "group": "Reservoir & hoses",
+  "mesh": 408,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -390.971,
+   239.1,
+   79.017
+  ]
+ },
+ {
+  "key": "ps.lines.026",
+  "group": "Reservoir & hoses",
+  "mesh": 409,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -393.213,
+   239.1,
+   82.9
+  ]
+ },
+ {
+  "key": "ps.lines.027",
+  "group": "Reservoir & hoses",
+  "mesh": 410,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -396.008,
+   239.1,
+   86.405
+  ]
+ },
+ {
+  "key": "ps.lines.028",
+  "group": "Reservoir & hoses",
+  "mesh": 411,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -399.295,
+   239.1,
+   89.455
+  ]
+ },
+ {
+  "key": "ps.lines.029",
+  "group": "Reservoir & hoses",
+  "mesh": 412,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -403,
+   239.1,
+   91.981
+  ]
+ },
+ {
+  "key": "ps.lines.030",
+  "group": "Reservoir & hoses",
+  "mesh": 413,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -407.04,
+   239.1,
+   93.926
+  ]
+ },
+ {
+  "key": "ps.lines.031",
+  "group": "Reservoir & hoses",
+  "mesh": 414,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -411.324,
+   239.1,
+   95.248
+  ]
+ },
+ {
+  "key": "ps.lines.032",
+  "group": "Reservoir & hoses",
+  "mesh": 415,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -415.758,
+   239.1,
+   95.916
+  ]
+ },
+ {
+  "key": "ps.lines.033",
+  "group": "Reservoir & hoses",
+  "mesh": 416,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -420.242,
+   239.1,
+   95.916
+  ]
+ },
+ {
+  "key": "ps.lines.034",
+  "group": "Reservoir & hoses",
+  "mesh": 417,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -424.676,
+   239.1,
+   95.248
+  ]
+ },
+ {
+  "key": "ps.lines.035",
+  "group": "Reservoir & hoses",
+  "mesh": 418,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -428.96,
+   239.1,
+   93.926
+  ]
+ },
+ {
+  "key": "ps.lines.036",
+  "group": "Reservoir & hoses",
+  "mesh": 419,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -433,
+   239.1,
+   91.981
+  ]
+ },
+ {
+  "key": "ps.lines.037",
+  "group": "Reservoir & hoses",
+  "mesh": 420,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -436.705,
+   239.1,
+   89.455
+  ]
+ },
+ {
+  "key": "ps.lines.038",
+  "group": "Reservoir & hoses",
+  "mesh": 421,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -439.992,
+   239.1,
+   86.405
+  ]
+ },
+ {
+  "key": "ps.lines.039",
+  "group": "Reservoir & hoses",
+  "mesh": 422,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -442.787,
+   239.1,
+   82.9
+  ]
+ },
+ {
+  "key": "ps.lines.040",
+  "group": "Reservoir & hoses",
+  "mesh": 423,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -445.029,
+   239.1,
+   79.017
+  ]
+ },
+ {
+  "key": "ps.lines.041",
+  "group": "Reservoir & hoses",
+  "mesh": 424,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -446.667,
+   239.1,
+   74.843
+  ]
+ },
+ {
+  "key": "ps.lines.042",
+  "group": "Reservoir & hoses",
+  "mesh": 425,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -447.665,
+   239.1,
+   70.471
+  ]
+ },
+ {
+  "key": "ps.lines.043",
+  "group": "Reservoir & hoses",
+  "mesh": 426,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -448,
+   239.1,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.044",
+  "group": "Reservoir & hoses",
+  "mesh": 427,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -447.665,
+   239.1,
+   61.529
+  ]
+ },
+ {
+  "key": "ps.lines.045",
+  "group": "Reservoir & hoses",
+  "mesh": 428,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -446.667,
+   239.1,
+   57.157
+  ]
+ },
+ {
+  "key": "ps.lines.046",
+  "group": "Reservoir & hoses",
+  "mesh": 429,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -445.029,
+   239.1,
+   52.983
+  ]
+ },
+ {
+  "key": "ps.lines.047",
+  "group": "Reservoir & hoses",
+  "mesh": 430,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -442.787,
+   239.1,
+   49.1
+  ]
+ },
+ {
+  "key": "ps.lines.048",
+  "group": "Reservoir & hoses",
+  "mesh": 431,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -439.992,
+   239.1,
+   45.595
+  ]
+ },
+ {
+  "key": "ps.lines.049",
+  "group": "Reservoir & hoses",
+  "mesh": 432,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -436.705,
+   239.1,
+   42.545
+  ]
+ },
+ {
+  "key": "ps.lines.050",
+  "group": "Reservoir & hoses",
+  "mesh": 433,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -433,
+   239.1,
+   40.019
+  ]
+ },
+ {
+  "key": "ps.lines.051",
+  "group": "Reservoir & hoses",
+  "mesh": 434,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -428.96,
+   239.1,
+   38.074
+  ]
+ },
+ {
+  "key": "ps.lines.052",
+  "group": "Reservoir & hoses",
+  "mesh": 435,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -424.676,
+   239.1,
+   36.752
+  ]
+ },
+ {
+  "key": "ps.lines.053",
+  "group": "Reservoir & hoses",
+  "mesh": 436,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -420.242,
+   239.1,
+   36.084
+  ]
+ },
+ {
+  "key": "ps.lines.054",
+  "group": "Reservoir & hoses",
+  "mesh": 437,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -415.758,
+   239.1,
+   36.084
+  ]
+ },
+ {
+  "key": "ps.lines.055",
+  "group": "Reservoir & hoses",
+  "mesh": 438,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -411.324,
+   239.1,
+   36.752
+  ]
+ },
+ {
+  "key": "ps.lines.056",
+  "group": "Reservoir & hoses",
+  "mesh": 439,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -407.04,
+   239.1,
+   38.074
+  ]
+ },
+ {
+  "key": "ps.lines.057",
+  "group": "Reservoir & hoses",
+  "mesh": 440,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -403,
+   239.1,
+   40.019
+  ]
+ },
+ {
+  "key": "ps.lines.058",
+  "group": "Reservoir & hoses",
+  "mesh": 441,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -399.295,
+   239.1,
+   42.545
+  ]
+ },
+ {
+  "key": "ps.lines.059",
+  "group": "Reservoir & hoses",
+  "mesh": 442,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -396.008,
+   239.1,
+   45.595
+  ]
+ },
+ {
+  "key": "ps.lines.060",
+  "group": "Reservoir & hoses",
+  "mesh": 443,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -393.213,
+   239.1,
+   49.1
+  ]
+ },
+ {
+  "key": "ps.lines.061",
+  "group": "Reservoir & hoses",
+  "mesh": 444,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -390.971,
+   239.1,
+   52.983
+  ]
+ },
+ {
+  "key": "ps.lines.062",
+  "group": "Reservoir & hoses",
+  "mesh": 445,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -389.333,
+   239.1,
+   57.157
+  ]
+ },
+ {
+  "key": "ps.lines.063",
+  "group": "Reservoir & hoses",
+  "mesh": 446,
+  "material": 8,
+  "vertices": 292,
+  "originMM": [
+   -388.335,
+   239.1,
+   61.529
+  ]
+ },
+ {
+  "key": "ps.lines.064",
+  "group": "Reservoir & hoses",
+  "mesh": 447,
+  "material": 8,
+  "vertices": 2916,
+  "originMM": [
+   -418,
+   239,
+   66
+  ]
+ },
+ {
+  "key": "ps.lines.065",
+  "group": "Reservoir & hoses",
+  "mesh": 448,
+  "material": 6,
+  "vertices": 244,
+  "originMM": [
+   -440,
+   152,
+   111
+  ]
+ },
+ {
+  "key": "ps.lines.066",
+  "group": "Reservoir & hoses",
+  "mesh": 449,
+  "material": 6,
+  "vertices": 292,
+  "originMM": [
+   -440,
+   152,
+   126
+  ]
+ },
+ {
+  "key": "ps.lines.067",
+  "group": "Reservoir & hoses",
+  "mesh": 450,
+  "material": 6,
+  "vertices": 292,
+  "originMM": [
+   -440,
+   152,
+   114
+  ]
+ },
+ {
+  "key": "ps.lines.068",
+  "group": "Reservoir & hoses",
+  "mesh": 451,
+  "material": 6,
+  "vertices": 244,
+  "originMM": [
+   -372,
+   200,
+   72
+  ]
+ },
+ {
+  "key": "ps.lines.069",
+  "group": "Reservoir & hoses",
+  "mesh": 452,
+  "material": 6,
+  "vertices": 292,
+  "originMM": [
+   -357,
+   200,
+   72
+  ]
+ },
+ {
+  "key": "ps.lines.070",
+  "group": "Reservoir & hoses",
+  "mesh": 453,
+  "material": 6,
+  "vertices": 292,
+  "originMM": [
+   -369,
+   200,
+   72
+  ]
+ },
+ {
+  "key": "ps.lines.071",
+  "group": "Reservoir & hoses",
+  "mesh": 454,
+  "material": 5,
+  "vertices": 1377,
+  "originMM": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.lines.072",
+  "group": "Reservoir & hoses",
+  "mesh": 455,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -438.758,
+   147.603,
+   135.215
+  ]
+ },
+ {
+  "key": "ps.lines.073",
+  "group": "Reservoir & hoses",
+  "mesh": 456,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -439.027,
+   149.938,
+   126.839
+  ]
+ },
+ {
+  "key": "ps.lines.074",
+  "group": "Reservoir & hoses",
+  "mesh": 457,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -438.758,
+   147.603,
+   135.215
+  ]
+ },
+ {
+  "key": "ps.lines.075",
+  "group": "Reservoir & hoses",
+  "mesh": 458,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -438.488,
+   145.269,
+   143.592
+  ]
+ },
+ {
+  "key": "ps.lines.076",
+  "group": "Reservoir & hoses",
+  "mesh": 459,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -297.292,
+   255.421,
+   230.201
+  ]
+ },
+ {
+  "key": "ps.lines.077",
+  "group": "Reservoir & hoses",
+  "mesh": 460,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -305.921,
+   254.32,
+   230.35
+  ]
+ },
+ {
+  "key": "ps.lines.078",
+  "group": "Reservoir & hoses",
+  "mesh": 461,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -297.292,
+   255.421,
+   230.201
+  ]
+ },
+ {
+  "key": "ps.lines.079",
+  "group": "Reservoir & hoses",
+  "mesh": 462,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -288.663,
+   256.522,
+   230.051
+  ]
+ },
+ {
+  "key": "ps.lines.080",
+  "group": "Reservoir & hoses",
+  "mesh": 463,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -439.086,
+   149.727,
+   127.544
+  ]
+ },
+ {
+  "key": "ps.lines.081",
+  "group": "Reservoir & hoses",
+  "mesh": 464,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -438.894,
+   148.671,
+   131.375
+  ]
+ },
+ {
+  "key": "ps.lines.082",
+  "group": "Reservoir & hoses",
+  "mesh": 465,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -291.878,
+   256.094,
+   230.105
+  ]
+ },
+ {
+  "key": "ps.lines.083",
+  "group": "Reservoir & hoses",
+  "mesh": 466,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -288.799,
+   256.535,
+   230.057
+  ]
+ },
+ {
+  "key": "ps.lines.084",
+  "group": "Reservoir & hoses",
+  "mesh": 467,
+  "material": 9,
+  "vertices": 1377,
+  "originMM": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.lines.085",
+  "group": "Reservoir & hoses",
+  "mesh": 468,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -239.628,
+   296.104,
+   231.886
+  ]
+ },
+ {
+  "key": "ps.lines.086",
+  "group": "Reservoir & hoses",
+  "mesh": 469,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -239.696,
+   289.605,
+   231.964
+  ]
+ },
+ {
+  "key": "ps.lines.087",
+  "group": "Reservoir & hoses",
+  "mesh": 470,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -239.628,
+   296.104,
+   231.886
+  ]
+ },
+ {
+  "key": "ps.lines.088",
+  "group": "Reservoir & hoses",
+  "mesh": 471,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -239.561,
+   302.604,
+   231.807
+  ]
+ },
+ {
+  "key": "ps.lines.089",
+  "group": "Reservoir & hoses",
+  "mesh": 472,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   164.961,
+   83.757,
+   35.622
+  ]
+ },
+ {
+  "key": "ps.lines.090",
+  "group": "Reservoir & hoses",
+  "mesh": 473,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   163.648,
+   83.359,
+   41.976
+  ]
+ },
+ {
+  "key": "ps.lines.091",
+  "group": "Reservoir & hoses",
+  "mesh": 474,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   164.961,
+   83.757,
+   35.622
+  ]
+ },
+ {
+  "key": "ps.lines.092",
+  "group": "Reservoir & hoses",
+  "mesh": 475,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   166.273,
+   84.156,
+   29.268
+  ]
+ },
+ {
+  "key": "ps.lines.093",
+  "group": "Reservoir & hoses",
+  "mesh": 476,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -132.378,
+   112.047,
+   114.128
+  ]
+ },
+ {
+  "key": "ps.lines.094",
+  "group": "Reservoir & hoses",
+  "mesh": 477,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -132.378,
+   120.747,
+   114.128
+  ]
+ },
+ {
+  "key": "ps.lines.095",
+  "group": "Reservoir & hoses",
+  "mesh": 478,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -89.333,
+   68.596,
+   85.655
+  ]
+ },
+ {
+  "key": "ps.lines.096",
+  "group": "Reservoir & hoses",
+  "mesh": 479,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -89.333,
+   77.296,
+   85.655
+  ]
+ },
+ {
+  "key": "ps.lines.097",
+  "group": "Reservoir & hoses",
+  "mesh": 480,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -238.908,
+   286.212,
+   231.052
+  ]
+ },
+ {
+  "key": "ps.lines.098",
+  "group": "Reservoir & hoses",
+  "mesh": 481,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -239.396,
+   291.267,
+   231.617
+  ]
+ },
+ {
+  "key": "ps.lines.099",
+  "group": "Reservoir & hoses",
+  "mesh": 482,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   167.444,
+   84.587,
+   5.9
+  ]
+ },
+ {
+  "key": "ps.lines.100",
+  "group": "Reservoir & hoses",
+  "mesh": 483,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   167.443,
+   84.666,
+   -12.731
+  ]
+ },
+ {
+  "key": "ps.lines.101",
+  "group": "Reservoir & hoses",
+  "mesh": 484,
+  "material": 10,
+  "vertices": 1377,
+  "originMM": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.lines.102",
+  "group": "Reservoir & hoses",
+  "mesh": 485,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   220.985,
+   79.783,
+   -33.768
+  ]
+ },
+ {
+  "key": "ps.lines.103",
+  "group": "Reservoir & hoses",
+  "mesh": 486,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   217.087,
+   79.485,
+   -38.834
+  ]
+ },
+ {
+  "key": "ps.lines.104",
+  "group": "Reservoir & hoses",
+  "mesh": 487,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   220.985,
+   79.783,
+   -33.768
+  ]
+ },
+ {
+  "key": "ps.lines.105",
+  "group": "Reservoir & hoses",
+  "mesh": 488,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   224.884,
+   80.082,
+   -28.701
+  ]
+ },
+ {
+  "key": "ps.lines.106",
+  "group": "Reservoir & hoses",
+  "mesh": 489,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -335.226,
+   194.154,
+   72.133
+  ]
+ },
+ {
+  "key": "ps.lines.107",
+  "group": "Reservoir & hoses",
+  "mesh": 490,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -329.369,
+   191.575,
+   72.12
+  ]
+ },
+ {
+  "key": "ps.lines.108",
+  "group": "Reservoir & hoses",
+  "mesh": 491,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -335.226,
+   194.154,
+   72.133
+  ]
+ },
+ {
+  "key": "ps.lines.109",
+  "group": "Reservoir & hoses",
+  "mesh": 492,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -341.084,
+   196.734,
+   72.145
+  ]
+ },
+ {
+  "key": "ps.lines.110",
+  "group": "Reservoir & hoses",
+  "mesh": 493,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -9.356,
+   51.595,
+   70.727
+  ]
+ },
+ {
+  "key": "ps.lines.111",
+  "group": "Reservoir & hoses",
+  "mesh": 494,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -9.356,
+   60.295,
+   70.727
+  ]
+ },
+ {
+  "key": "ps.lines.112",
+  "group": "Reservoir & hoses",
+  "mesh": 495,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -315.074,
+   56.321,
+   67.558
+  ]
+ },
+ {
+  "key": "ps.lines.113",
+  "group": "Reservoir & hoses",
+  "mesh": 496,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -315.074,
+   65.021,
+   67.558
+  ]
+ },
+ {
+  "key": "ps.lines.114",
+  "group": "Reservoir & hoses",
+  "mesh": 497,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   212.879,
+   78.88,
+   -43.225
+  ]
+ },
+ {
+  "key": "ps.lines.115",
+  "group": "Reservoir & hoses",
+  "mesh": 498,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   217.014,
+   79.378,
+   -38.543
+  ]
+ },
+ {
+  "key": "ps.lines.116",
+  "group": "Reservoir & hoses",
+  "mesh": 499,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -343.324,
+   196.475,
+   72.101
+  ]
+ },
+ {
+  "key": "ps.lines.117",
+  "group": "Reservoir & hoses",
+  "mesh": 500,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -348.273,
+   197.405,
+   72.062
+  ]
+ },
+ {
+  "key": "ps.rack.001",
+  "group": "Rack & piston",
+  "mesh": 501,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.002",
+  "group": "Rack & piston",
+  "mesh": 502,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   25,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.003",
+  "group": "Rack & piston",
+  "mesh": 503,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   36.6,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.004",
+  "group": "Rack & piston",
+  "mesh": 504,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   48.2,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.005",
+  "group": "Rack & piston",
+  "mesh": 505,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   59.8,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.006",
+  "group": "Rack & piston",
+  "mesh": 506,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   71.4,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.007",
+  "group": "Rack & piston",
+  "mesh": 507,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   83,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.008",
+  "group": "Rack & piston",
+  "mesh": 508,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   94.6,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.009",
+  "group": "Rack & piston",
+  "mesh": 509,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   106.2,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.010",
+  "group": "Rack & piston",
+  "mesh": 510,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   117.8,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.011",
+  "group": "Rack & piston",
+  "mesh": 511,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   129.4,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.012",
+  "group": "Rack & piston",
+  "mesh": 512,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   141,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.013",
+  "group": "Rack & piston",
+  "mesh": 513,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   152.6,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.014",
+  "group": "Rack & piston",
+  "mesh": 514,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   164.2,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.015",
+  "group": "Rack & piston",
+  "mesh": 515,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   175.8,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.016",
+  "group": "Rack & piston",
+  "mesh": 516,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   187.4,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.017",
+  "group": "Rack & piston",
+  "mesh": 517,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   199,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.018",
+  "group": "Rack & piston",
+  "mesh": 518,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   210.6,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.019",
+  "group": "Rack & piston",
+  "mesh": 519,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   222.2,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.020",
+  "group": "Rack & piston",
+  "mesh": 520,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   233.8,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.021",
+  "group": "Rack & piston",
+  "mesh": 521,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   245.4,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.022",
+  "group": "Rack & piston",
+  "mesh": 522,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   257,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.023",
+  "group": "Rack & piston",
+  "mesh": 523,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   268.6,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.024",
+  "group": "Rack & piston",
+  "mesh": 524,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   280.2,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.025",
+  "group": "Rack & piston",
+  "mesh": 525,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   291.8,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.026",
+  "group": "Rack & piston",
+  "mesh": 526,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   303.4,
+   12.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.027",
+  "group": "Rack & piston",
+  "mesh": 527,
+  "material": 5,
+  "vertices": 292,
+  "originMM": [
+   -140,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.028",
+  "group": "Rack & piston",
+  "mesh": 528,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -125,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.029",
+  "group": "Rack & piston",
+  "mesh": 529,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -155,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.030",
+  "group": "Rack & piston",
+  "mesh": 530,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -337,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.031",
+  "group": "Rack & piston",
+  "mesh": 531,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   334,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.032",
+  "group": "Rack & piston",
+  "mesh": 532,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -311,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.033",
+  "group": "Rack & piston",
+  "mesh": 533,
+  "material": 5,
+  "vertices": 292,
+  "originMM": [
+   -319,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.034",
+  "group": "Rack & piston",
+  "mesh": 534,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -324,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.035",
+  "group": "Rack & piston",
+  "mesh": 535,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   -329,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.036",
+  "group": "Rack & piston",
+  "mesh": 536,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -354,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.037",
+  "group": "Rack & piston",
+  "mesh": 537,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   311,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.038",
+  "group": "Rack & piston",
+  "mesh": 538,
+  "material": 5,
+  "vertices": 292,
+  "originMM": [
+   319,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.039",
+  "group": "Rack & piston",
+  "mesh": 539,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   324,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.040",
+  "group": "Rack & piston",
+  "mesh": 540,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   329,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.041",
+  "group": "Rack & piston",
+  "mesh": 541,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   354,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.042",
+  "group": "Rack & piston",
+  "mesh": 542,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   -158,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.043",
+  "group": "Rack & piston",
+  "mesh": 543,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   -122,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.044",
+  "group": "Rack & piston",
+  "mesh": 544,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -155,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.045",
+  "group": "Rack & piston",
+  "mesh": 545,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   188,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.046",
+  "group": "Rack & piston",
+  "mesh": 546,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -340,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.047",
+  "group": "Rack & piston",
+  "mesh": 547,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   -351,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.048",
+  "group": "Rack & piston",
+  "mesh": 548,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   -329,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.049",
+  "group": "Rack & piston",
+  "mesh": 549,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -290,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.050",
+  "group": "Rack & piston",
+  "mesh": 550,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   -301,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.051",
+  "group": "Rack & piston",
+  "mesh": 551,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   -279,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.052",
+  "group": "Rack & piston",
+  "mesh": 552,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   28,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.053",
+  "group": "Rack & piston",
+  "mesh": 553,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   17,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.054",
+  "group": "Rack & piston",
+  "mesh": 554,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   39,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.055",
+  "group": "Rack & piston",
+  "mesh": 555,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   184,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.056",
+  "group": "Rack & piston",
+  "mesh": 556,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   173,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.057",
+  "group": "Rack & piston",
+  "mesh": 557,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   195,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.058",
+  "group": "Rack & piston",
+  "mesh": 558,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   277,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.059",
+  "group": "Rack & piston",
+  "mesh": 559,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   266,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.060",
+  "group": "Rack & piston",
+  "mesh": 560,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   288,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.061",
+  "group": "Rack & piston",
+  "mesh": 561,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   342,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.062",
+  "group": "Rack & piston",
+  "mesh": 562,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   331,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.063",
+  "group": "Rack & piston",
+  "mesh": 563,
+  "material": 4,
+  "vertices": 292,
+  "originMM": [
+   353,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.064",
+  "group": "Rack & piston",
+  "mesh": 564,
+  "material": 1,
+  "vertices": 24,
+  "originMM": [
+   -292,
+   -10,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.065",
+  "group": "Rack & piston",
+  "mesh": 565,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -292,
+   -4,
+   -56
+  ]
+ },
+ {
+  "key": "ps.rack.066",
+  "group": "Rack & piston",
+  "mesh": 566,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -292,
+   13,
+   -56
+  ]
+ },
+ {
+  "key": "ps.rack.067",
+  "group": "Rack & piston",
+  "mesh": 567,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -292,
+   17,
+   -56
+  ]
+ },
+ {
+  "key": "ps.rack.068",
+  "group": "Rack & piston",
+  "mesh": 568,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -292,
+   -4,
+   56
+  ]
+ },
+ {
+  "key": "ps.rack.069",
+  "group": "Rack & piston",
+  "mesh": 569,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -292,
+   13,
+   56
+  ]
+ },
+ {
+  "key": "ps.rack.070",
+  "group": "Rack & piston",
+  "mesh": 570,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -292,
+   17,
+   56
+  ]
+ },
+ {
+  "key": "ps.rack.071",
+  "group": "Rack & piston",
+  "mesh": 571,
+  "material": 1,
+  "vertices": 24,
+  "originMM": [
+   278,
+   -10,
+   0
+  ]
+ },
+ {
+  "key": "ps.rack.072",
+  "group": "Rack & piston",
+  "mesh": 572,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   278,
+   -4,
+   -56
+  ]
+ },
+ {
+  "key": "ps.rack.073",
+  "group": "Rack & piston",
+  "mesh": 573,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   278,
+   13,
+   -56
+  ]
+ },
+ {
+  "key": "ps.rack.074",
+  "group": "Rack & piston",
+  "mesh": 574,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   278,
+   17,
+   -56
+  ]
+ },
+ {
+  "key": "ps.rack.075",
+  "group": "Rack & piston",
+  "mesh": 575,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   278,
+   -4,
+   56
+  ]
+ },
+ {
+  "key": "ps.rack.076",
+  "group": "Rack & piston",
+  "mesh": 576,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   278,
+   13,
+   56
+  ]
+ },
+ {
+  "key": "ps.rack.077",
+  "group": "Rack & piston",
+  "mesh": 577,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   278,
+   17,
+   56
+  ]
+ },
+ {
+  "key": "ps.pinion.001",
+  "group": "Pinion & control valve",
+  "mesh": 578,
+  "material": 5,
+  "vertices": 244,
+  "originMM": [
+   185,
+   50.804,
+   -30.702
+  ]
+ },
+ {
+  "key": "ps.pinion.002",
+  "group": "Pinion & control valve",
+  "mesh": 579,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   200.3,
+   34,
+   0
+  ]
+ },
+ {
+  "key": "ps.pinion.003",
+  "group": "Pinion & control valve",
+  "mesh": 580,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   197.871,
+   41.254,
+   3.97
+  ]
+ },
+ {
+  "key": "ps.pinion.004",
+  "group": "Pinion & control valve",
+  "mesh": 581,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   191.356,
+   46.206,
+   6.68
+  ]
+ },
+ {
+  "key": "ps.pinion.005",
+  "group": "Pinion & control valve",
+  "mesh": 582,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   182.823,
+   47.282,
+   7.269
+  ]
+ },
+ {
+  "key": "ps.pinion.006",
+  "group": "Pinion & control valve",
+  "mesh": 583,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   174.981,
+   44.141,
+   5.55
+  ]
+ },
+ {
+  "key": "ps.pinion.007",
+  "group": "Pinion & control valve",
+  "mesh": 584,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   170.32,
+   37.78,
+   2.069
+  ]
+ },
+ {
+  "key": "ps.pinion.008",
+  "group": "Pinion & control valve",
+  "mesh": 585,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   170.32,
+   30.22,
+   -2.069
+  ]
+ },
+ {
+  "key": "ps.pinion.009",
+  "group": "Pinion & control valve",
+  "mesh": 586,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   174.981,
+   23.859,
+   -5.55
+  ]
+ },
+ {
+  "key": "ps.pinion.010",
+  "group": "Pinion & control valve",
+  "mesh": 587,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   182.823,
+   20.718,
+   -7.269
+  ]
+ },
+ {
+  "key": "ps.pinion.011",
+  "group": "Pinion & control valve",
+  "mesh": 588,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   191.356,
+   21.794,
+   -6.68
+  ]
+ },
+ {
+  "key": "ps.pinion.012",
+  "group": "Pinion & control valve",
+  "mesh": 589,
+  "material": 5,
+  "vertices": 40,
+  "originMM": [
+   197.871,
+   26.746,
+   -3.97
+  ]
+ },
+ {
+  "key": "ps.pinion.013",
+  "group": "Pinion & control valve",
+  "mesh": 590,
+  "material": 1,
+  "vertices": 244,
+  "originMM": [
+   185,
+   49.604,
+   -28.509
+  ]
+ },
+ {
+  "key": "ps.pinion.014",
+  "group": "Pinion & control valve",
+  "mesh": 591,
+  "material": 5,
+  "vertices": 244,
+  "originMM": [
+   185,
+   61.366,
+   -50.001
+  ]
+ },
+ {
+  "key": "ps.pinion.015",
+  "group": "Pinion & control valve",
+  "mesh": 592,
+  "material": 3,
+  "vertices": 244,
+  "originMM": [
+   185,
+   67.128,
+   -60.527
+  ]
+ },
+ {
+  "key": "ps.pinion.016",
+  "group": "Pinion & control valve",
+  "mesh": 593,
+  "material": 1,
+  "vertices": 244,
+  "originMM": [
+   185,
+   77.21,
+   -78.949
+  ]
+ },
+ {
+  "key": "ps.pinion.017",
+  "group": "Pinion & control valve",
+  "mesh": 594,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   185,
+   52.724,
+   -34.211
+  ]
+ },
+ {
+  "key": "ps.pinion.018",
+  "group": "Pinion & control valve",
+  "mesh": 595,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   185,
+   55.365,
+   -39.036
+  ]
+ },
+ {
+  "key": "ps.pinion.019",
+  "group": "Pinion & control valve",
+  "mesh": 596,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   185,
+   60.31,
+   -48.071
+  ]
+ },
+ {
+  "key": "ps.pinion.020",
+  "group": "Pinion & control valve",
+  "mesh": 597,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   185,
+   63.287,
+   -53.51
+  ]
+ },
+ {
+  "key": "ps.pinion.021",
+  "group": "Pinion & control valve",
+  "mesh": 598,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   185,
+   69.528,
+   -64.913
+  ]
+ },
+ {
+  "key": "ps.pinion.022",
+  "group": "Pinion & control valve",
+  "mesh": 599,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   185,
+   74.329,
+   -73.685
+  ]
+ },
+ {
+  "key": "ps.pinion.023",
+  "group": "Pinion & control valve",
+  "mesh": 600,
+  "material": 0,
+  "vertices": 1053,
+  "originMM": [
+   185,
+   79.371,
+   -82.896
+  ]
+ },
+ {
+  "key": "ps.pinion.024",
+  "group": "Pinion & control valve",
+  "mesh": 601,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   203.8,
+   59.926,
+   -47.369
+  ]
+ },
+ {
+  "key": "ps.pinion.025",
+  "group": "Pinion & control valve",
+  "mesh": 602,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   198.294,
+   71.585,
+   -40.988
+  ]
+ },
+ {
+  "key": "ps.pinion.026",
+  "group": "Pinion & control valve",
+  "mesh": 603,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   185,
+   76.414,
+   -38.345
+  ]
+ },
+ {
+  "key": "ps.pinion.027",
+  "group": "Pinion & control valve",
+  "mesh": 604,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   171.706,
+   71.585,
+   -40.988
+  ]
+ },
+ {
+  "key": "ps.pinion.028",
+  "group": "Pinion & control valve",
+  "mesh": 605,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   166.2,
+   59.926,
+   -47.369
+  ]
+ },
+ {
+  "key": "ps.pinion.029",
+  "group": "Pinion & control valve",
+  "mesh": 606,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   171.706,
+   48.268,
+   -53.75
+  ]
+ },
+ {
+  "key": "ps.pinion.030",
+  "group": "Pinion & control valve",
+  "mesh": 607,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   185,
+   43.439,
+   -56.393
+  ]
+ },
+ {
+  "key": "ps.pinion.031",
+  "group": "Pinion & control valve",
+  "mesh": 608,
+  "material": 1,
+  "vertices": 52,
+  "originMM": [
+   198.294,
+   48.268,
+   -53.75
+  ]
+ },
+ {
+  "key": "ps.pinion.032",
+  "group": "Pinion & control valve",
+  "mesh": 609,
+  "material": 5,
+  "vertices": 292,
+  "originMM": [
+   185,
+   -16.5,
+   0
+  ]
+ },
+ {
+  "key": "ps.pinion.033",
+  "group": "Pinion & control valve",
+  "mesh": 610,
+  "material": 4,
+  "vertices": 1305,
+  "originMM": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.pinion.034",
+  "group": "Pinion & control valve",
+  "mesh": 611,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   185,
+   -54,
+   0
+  ]
+ },
+ {
+  "key": "ps.pinion.035",
+  "group": "Pinion & control valve",
+  "mesh": 612,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   185,
+   -60.8,
+   0
+  ]
+ },
+ {
+  "key": "ps.pinion.036",
+  "group": "Pinion & control valve",
+  "mesh": 613,
+  "material": 1,
+  "vertices": 244,
+  "originMM": [
+   185,
+   35.44,
+   -2.632
+  ]
+ },
+ {
+  "key": "ps.pinion.037",
+  "group": "Pinion & control valve",
+  "mesh": 614,
+  "material": 3,
+  "vertices": 244,
+  "originMM": [
+   185,
+   65.207,
+   -57.018
+  ]
+ },
+ {
+  "key": "ps.pinion.038",
+  "group": "Pinion & control valve",
+  "mesh": 615,
+  "material": 1,
+  "vertices": 244,
+  "originMM": [
+   185,
+   57.766,
+   -43.422
+  ]
+ },
+ {
+  "key": "ps.pinion.039",
+  "group": "Pinion & control valve",
+  "mesh": 616,
+  "material": 2,
+  "vertices": 244,
+  "originMM": [
+   185,
+   82.491,
+   -88.598
+  ]
+ },
+ {
+  "key": "ps.pinion.040",
+  "group": "Pinion & control valve",
+  "mesh": 617,
+  "material": 4,
+  "vertices": 1377,
+  "originMM": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.pinion.041",
+  "group": "Pinion & control valve",
+  "mesh": 618,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   164.061,
+   59.789,
+   -24.223
+  ]
+ },
+ {
+  "key": "ps.pinion.042",
+  "group": "Pinion & control valve",
+  "mesh": 619,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   161.869,
+   57.782,
+   -18.643
+  ]
+ },
+ {
+  "key": "ps.pinion.043",
+  "group": "Pinion & control valve",
+  "mesh": 620,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -312.54,
+   12.015,
+   20.485
+  ]
+ },
+ {
+  "key": "ps.pinion.044",
+  "group": "Pinion & control valve",
+  "mesh": 621,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -312.302,
+   11.387,
+   19.07
+  ]
+ },
+ {
+  "key": "ps.pinion.045",
+  "group": "Pinion & control valve",
+  "mesh": 622,
+  "material": 4,
+  "vertices": 1377,
+  "originMM": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.pinion.046",
+  "group": "Pinion & control valve",
+  "mesh": 623,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   164.091,
+   73.691,
+   -31.958
+  ]
+ },
+ {
+  "key": "ps.pinion.047",
+  "group": "Pinion & control valve",
+  "mesh": 624,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   161.924,
+   72.528,
+   -25.181
+  ]
+ },
+ {
+  "key": "ps.pinion.048",
+  "group": "Pinion & control valve",
+  "mesh": 625,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -12.41,
+   11.673,
+   20.481
+  ]
+ },
+ {
+  "key": "ps.pinion.049",
+  "group": "Pinion & control valve",
+  "mesh": 626,
+  "material": 3,
+  "vertices": 52,
+  "originMM": [
+   -12.229,
+   11.195,
+   19.068
+  ]
+ },
+ {
+  "key": "ps.pinion.050",
+  "group": "Pinion & control valve",
+  "mesh": 627,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -312,
+   16,
+   27
+  ]
+ },
+ {
+  "key": "ps.pinion.051",
+  "group": "Pinion & control valve",
+  "mesh": 628,
+  "material": 5,
+  "vertices": 1053,
+  "originMM": [
+   -312,
+   16,
+   32
+  ]
+ },
+ {
+  "key": "ps.pinion.052",
+  "group": "Pinion & control valve",
+  "mesh": 629,
+  "material": 1,
+  "vertices": 40,
+  "originMM": [
+   -12,
+   16,
+   27
+  ]
+ },
+ {
+  "key": "ps.pinion.053",
+  "group": "Pinion & control valve",
+  "mesh": 630,
+  "material": 5,
+  "vertices": 1053,
+  "originMM": [
+   -12,
+   16,
+   32
+  ]
+ },
+ {
+  "key": "ps.linkage.001",
+  "group": "Tie rods & boots",
+  "mesh": 631,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -385.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.002",
+  "group": "Tie rods & boots",
+  "mesh": 632,
+  "material": 4,
+  "vertices": 375,
+  "originMM": [
+   -400,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.003",
+  "group": "Tie rods & boots",
+  "mesh": 633,
+  "material": 4,
+  "vertices": 24,
+  "originMM": [
+   -352,
+   30.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.004",
+  "group": "Tie rods & boots",
+  "mesh": 634,
+  "material": 4,
+  "vertices": 24,
+  "originMM": [
+   -466,
+   18,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.005",
+  "group": "Tie rods & boots",
+  "mesh": 635,
+  "material": 2,
+  "vertices": 1053,
+  "originMM": [
+   -631,
+   19.5,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.006",
+  "group": "Tie rods & boots",
+  "mesh": 636,
+  "material": 2,
+  "vertices": 1053,
+  "originMM": [
+   -631,
+   24.5,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.007",
+  "group": "Tie rods & boots",
+  "mesh": 637,
+  "material": 2,
+  "vertices": 1053,
+  "originMM": [
+   -631,
+   30.4,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.008",
+  "group": "Tie rods & boots",
+  "mesh": 638,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -622.6,
+   58.5,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.009",
+  "group": "Tie rods & boots",
+  "mesh": 639,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -626.8,
+   58.5,
+   25.275
+  ]
+ },
+ {
+  "key": "ps.linkage.010",
+  "group": "Tie rods & boots",
+  "mesh": 640,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -635.2,
+   58.5,
+   25.275
+  ]
+ },
+ {
+  "key": "ps.linkage.011",
+  "group": "Tie rods & boots",
+  "mesh": 641,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -639.4,
+   58.5,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.012",
+  "group": "Tie rods & boots",
+  "mesh": 642,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -635.2,
+   58.5,
+   10.725
+  ]
+ },
+ {
+  "key": "ps.linkage.013",
+  "group": "Tie rods & boots",
+  "mesh": 643,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   -626.8,
+   58.5,
+   10.725
+  ]
+ },
+ {
+  "key": "ps.linkage.014",
+  "group": "Tie rods & boots",
+  "mesh": 644,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   -631.25,
+   56.9,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.015",
+  "group": "Tie rods & boots",
+  "mesh": 645,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   -648.1,
+   56.9,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.016",
+  "group": "Tie rods & boots",
+  "mesh": 646,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -474,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.017",
+  "group": "Tie rods & boots",
+  "mesh": 647,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -353,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.018",
+  "group": "Tie rods & boots",
+  "mesh": 648,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -353,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.019",
+  "group": "Tie rods & boots",
+  "mesh": 649,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -361.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.020",
+  "group": "Tie rods & boots",
+  "mesh": 650,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -361.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.021",
+  "group": "Tie rods & boots",
+  "mesh": 651,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -370.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.022",
+  "group": "Tie rods & boots",
+  "mesh": 652,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -370.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.023",
+  "group": "Tie rods & boots",
+  "mesh": 653,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -379.4,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.024",
+  "group": "Tie rods & boots",
+  "mesh": 654,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -379.4,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.025",
+  "group": "Tie rods & boots",
+  "mesh": 655,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -388.2,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.026",
+  "group": "Tie rods & boots",
+  "mesh": 656,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -388.2,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.027",
+  "group": "Tie rods & boots",
+  "mesh": 657,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -397,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.028",
+  "group": "Tie rods & boots",
+  "mesh": 658,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -397,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.029",
+  "group": "Tie rods & boots",
+  "mesh": 659,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -405.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.030",
+  "group": "Tie rods & boots",
+  "mesh": 660,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -405.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.031",
+  "group": "Tie rods & boots",
+  "mesh": 661,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -414.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.032",
+  "group": "Tie rods & boots",
+  "mesh": 662,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -414.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.033",
+  "group": "Tie rods & boots",
+  "mesh": 663,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -423.4,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.034",
+  "group": "Tie rods & boots",
+  "mesh": 664,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -423.4,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.035",
+  "group": "Tie rods & boots",
+  "mesh": 665,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -432.2,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.036",
+  "group": "Tie rods & boots",
+  "mesh": 666,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -432.2,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.037",
+  "group": "Tie rods & boots",
+  "mesh": 667,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -441,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.038",
+  "group": "Tie rods & boots",
+  "mesh": 668,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -441,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.039",
+  "group": "Tie rods & boots",
+  "mesh": 669,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -449.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.040",
+  "group": "Tie rods & boots",
+  "mesh": 670,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -449.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.041",
+  "group": "Tie rods & boots",
+  "mesh": 671,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   -458.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.042",
+  "group": "Tie rods & boots",
+  "mesh": 672,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   -458.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.043",
+  "group": "Tie rods & boots",
+  "mesh": 673,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -352,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.044",
+  "group": "Tie rods & boots",
+  "mesh": 674,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   -466,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.045",
+  "group": "Tie rods & boots",
+  "mesh": 675,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -516,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.046",
+  "group": "Tie rods & boots",
+  "mesh": 676,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -519.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.047",
+  "group": "Tie rods & boots",
+  "mesh": 677,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -523,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.048",
+  "group": "Tie rods & boots",
+  "mesh": 678,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -526.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.049",
+  "group": "Tie rods & boots",
+  "mesh": 679,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -530,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.050",
+  "group": "Tie rods & boots",
+  "mesh": 680,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -533.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.051",
+  "group": "Tie rods & boots",
+  "mesh": 681,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -537,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.052",
+  "group": "Tie rods & boots",
+  "mesh": 682,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -540.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.053",
+  "group": "Tie rods & boots",
+  "mesh": 683,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -544,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.054",
+  "group": "Tie rods & boots",
+  "mesh": 684,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -547.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.055",
+  "group": "Tie rods & boots",
+  "mesh": 685,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   -547,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.056",
+  "group": "Tie rods & boots",
+  "mesh": 686,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   -579,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.057",
+  "group": "Tie rods & boots",
+  "mesh": 687,
+  "material": 1,
+  "vertices": 196,
+  "originMM": [
+   -610.5,
+   5.5,
+   9
+  ]
+ },
+ {
+  "key": "ps.linkage.058",
+  "group": "Tie rods & boots",
+  "mesh": 688,
+  "material": 1,
+  "vertices": 244,
+  "originMM": [
+   -631,
+   10,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.059",
+  "group": "Tie rods & boots",
+  "mesh": 689,
+  "material": 0,
+  "vertices": 244,
+  "originMM": [
+   -631,
+   27,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.060",
+  "group": "Tie rods & boots",
+  "mesh": 690,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   -631,
+   42,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.061",
+  "group": "Tie rods & boots",
+  "mesh": 691,
+  "material": 3,
+  "vertices": 40,
+  "originMM": [
+   -631,
+   52,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.062",
+  "group": "Tie rods & boots",
+  "mesh": 692,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   385.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.063",
+  "group": "Tie rods & boots",
+  "mesh": 693,
+  "material": 4,
+  "vertices": 375,
+  "originMM": [
+   400,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.064",
+  "group": "Tie rods & boots",
+  "mesh": 694,
+  "material": 4,
+  "vertices": 24,
+  "originMM": [
+   352,
+   30.7,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.065",
+  "group": "Tie rods & boots",
+  "mesh": 695,
+  "material": 4,
+  "vertices": 24,
+  "originMM": [
+   466,
+   18,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.066",
+  "group": "Tie rods & boots",
+  "mesh": 696,
+  "material": 2,
+  "vertices": 1053,
+  "originMM": [
+   631,
+   19.5,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.067",
+  "group": "Tie rods & boots",
+  "mesh": 697,
+  "material": 2,
+  "vertices": 1053,
+  "originMM": [
+   631,
+   24.5,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.068",
+  "group": "Tie rods & boots",
+  "mesh": 698,
+  "material": 2,
+  "vertices": 1053,
+  "originMM": [
+   631,
+   30.4,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.069",
+  "group": "Tie rods & boots",
+  "mesh": 699,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   639.4,
+   58.5,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.070",
+  "group": "Tie rods & boots",
+  "mesh": 700,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   635.2,
+   58.5,
+   25.275
+  ]
+ },
+ {
+  "key": "ps.linkage.071",
+  "group": "Tie rods & boots",
+  "mesh": 701,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   626.8,
+   58.5,
+   25.275
+  ]
+ },
+ {
+  "key": "ps.linkage.072",
+  "group": "Tie rods & boots",
+  "mesh": 702,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   622.6,
+   58.5,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.073",
+  "group": "Tie rods & boots",
+  "mesh": 703,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   626.8,
+   58.5,
+   10.725
+  ]
+ },
+ {
+  "key": "ps.linkage.074",
+  "group": "Tie rods & boots",
+  "mesh": 704,
+  "material": 3,
+  "vertices": 24,
+  "originMM": [
+   635.2,
+   58.5,
+   10.725
+  ]
+ },
+ {
+  "key": "ps.linkage.075",
+  "group": "Tie rods & boots",
+  "mesh": 705,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   630.75,
+   56.9,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.076",
+  "group": "Tie rods & boots",
+  "mesh": 706,
+  "material": 4,
+  "vertices": 1053,
+  "originMM": [
+   613.9,
+   56.9,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.077",
+  "group": "Tie rods & boots",
+  "mesh": 707,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   474,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.078",
+  "group": "Tie rods & boots",
+  "mesh": 708,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   353,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.079",
+  "group": "Tie rods & boots",
+  "mesh": 709,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   353,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.080",
+  "group": "Tie rods & boots",
+  "mesh": 710,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   361.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.081",
+  "group": "Tie rods & boots",
+  "mesh": 711,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   361.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.082",
+  "group": "Tie rods & boots",
+  "mesh": 712,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   370.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.083",
+  "group": "Tie rods & boots",
+  "mesh": 713,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   370.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.084",
+  "group": "Tie rods & boots",
+  "mesh": 714,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   379.4,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.085",
+  "group": "Tie rods & boots",
+  "mesh": 715,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   379.4,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.086",
+  "group": "Tie rods & boots",
+  "mesh": 716,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   388.2,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.087",
+  "group": "Tie rods & boots",
+  "mesh": 717,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   388.2,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.088",
+  "group": "Tie rods & boots",
+  "mesh": 718,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   397,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.089",
+  "group": "Tie rods & boots",
+  "mesh": 719,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   397,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.090",
+  "group": "Tie rods & boots",
+  "mesh": 720,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   405.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.091",
+  "group": "Tie rods & boots",
+  "mesh": 721,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   405.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.092",
+  "group": "Tie rods & boots",
+  "mesh": 722,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   414.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.093",
+  "group": "Tie rods & boots",
+  "mesh": 723,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   414.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.094",
+  "group": "Tie rods & boots",
+  "mesh": 724,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   423.4,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.095",
+  "group": "Tie rods & boots",
+  "mesh": 725,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   423.4,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.096",
+  "group": "Tie rods & boots",
+  "mesh": 726,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   432.2,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.097",
+  "group": "Tie rods & boots",
+  "mesh": 727,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   432.2,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.098",
+  "group": "Tie rods & boots",
+  "mesh": 728,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   441,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.099",
+  "group": "Tie rods & boots",
+  "mesh": 729,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   441,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.100",
+  "group": "Tie rods & boots",
+  "mesh": 730,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   449.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.101",
+  "group": "Tie rods & boots",
+  "mesh": 731,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   449.8,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.102",
+  "group": "Tie rods & boots",
+  "mesh": 732,
+  "material": 0,
+  "vertices": 292,
+  "originMM": [
+   458.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.103",
+  "group": "Tie rods & boots",
+  "mesh": 733,
+  "material": 2,
+  "vertices": 292,
+  "originMM": [
+   458.6,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.104",
+  "group": "Tie rods & boots",
+  "mesh": 734,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   352,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.105",
+  "group": "Tie rods & boots",
+  "mesh": 735,
+  "material": 3,
+  "vertices": 292,
+  "originMM": [
+   466,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.106",
+  "group": "Tie rods & boots",
+  "mesh": 736,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   516,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.107",
+  "group": "Tie rods & boots",
+  "mesh": 737,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   519.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.108",
+  "group": "Tie rods & boots",
+  "mesh": 738,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   523,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.109",
+  "group": "Tie rods & boots",
+  "mesh": 739,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   526.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.110",
+  "group": "Tie rods & boots",
+  "mesh": 740,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   530,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.111",
+  "group": "Tie rods & boots",
+  "mesh": 741,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   533.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.112",
+  "group": "Tie rods & boots",
+  "mesh": 742,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   537,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.113",
+  "group": "Tie rods & boots",
+  "mesh": 743,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   540.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.114",
+  "group": "Tie rods & boots",
+  "mesh": 744,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   544,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.115",
+  "group": "Tie rods & boots",
+  "mesh": 745,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   547.5,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.116",
+  "group": "Tie rods & boots",
+  "mesh": 746,
+  "material": 4,
+  "vertices": 40,
+  "originMM": [
+   547,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.117",
+  "group": "Tie rods & boots",
+  "mesh": 747,
+  "material": 1,
+  "vertices": 292,
+  "originMM": [
+   579,
+   0,
+   0
+  ]
+ },
+ {
+  "key": "ps.linkage.118",
+  "group": "Tie rods & boots",
+  "mesh": 748,
+  "material": 1,
+  "vertices": 196,
+  "originMM": [
+   610.5,
+   5.5,
+   9
+  ]
+ },
+ {
+  "key": "ps.linkage.119",
+  "group": "Tie rods & boots",
+  "mesh": 749,
+  "material": 1,
+  "vertices": 244,
+  "originMM": [
+   631,
+   10,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.120",
+  "group": "Tie rods & boots",
+  "mesh": 750,
+  "material": 0,
+  "vertices": 244,
+  "originMM": [
+   631,
+   27,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.121",
+  "group": "Tie rods & boots",
+  "mesh": 751,
+  "material": 4,
+  "vertices": 244,
+  "originMM": [
+   631,
+   42,
+   18
+  ]
+ },
+ {
+  "key": "ps.linkage.122",
+  "group": "Tie rods & boots",
+  "mesh": 752,
+  "material": 3,
+  "vertices": 40,
+  "originMM": [
+   631,
+   52,
+   18
+  ]
+ }
+]
