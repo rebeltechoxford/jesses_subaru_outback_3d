@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 02 subframes
+
+- Published 0634e34 to the existing private Site. Added an independent [structure preview](screenshots/frames-390.png), front cradle, rack seats, H6 mounts, transmission support, rear subframe, inspection controls and catalog evidence. All positions remain estimates.
+
 ## 2026-12-18 UTC · Front optics
 
 - Published 41c0c8b to the existing private Site. Reshaped the hood and nose, cut headlamp openings and built separate lenses, projectors, reflector cups and indicators. Added 512-pixel PBR tiles, daylight and studio controls, a Lamp close-up and repeatable [front comparisons](documentation/exterior-reference.md#front-contour-and-optical-review).

@@ -1,5 +1,11 @@
 # Measurements that would improve the model
 
+## Subframe registration
+
+Record the front and rear cradle attachment centers and mounting-face heights relative to the vehicle datums, including left/right and diagonal separation. Record rack mounting axes, clamp spacing, bore diameters and pinion angle independently. Confirm the H6 center eye axis, both engine stud centers and transmission support offsets. Identify the rear subframe revision from the actual vehicle or a build-specific lookup. The month alone is ambiguous. Keep identifying material private.
+
+The 22 model anchors in Subframes.blend are estimated construction points. They are excluded from the measured register. Geometry around the holes and fasteners is illustrative and unsuitable for fit checks.
+
 ## Front lighting and fascia
 
 The [two fitted pictures](documentation/exterior-reference.md#front-contour-and-optical-review) constrain appearance. Record lamp-to-hood and bumper gaps, lens perimeter and depth, reflector center spacing, fog bezel and mounting tabs separately if accessible. A matching paint code, calibrated diffuse and grazing-light photos, lens condition, tire sidewall evidence and a known scale would support the actual vehicle layer. Keep identifying photos private.

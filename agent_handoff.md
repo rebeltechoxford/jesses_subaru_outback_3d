@@ -1,5 +1,11 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Current Phase 02 structure preview · 2026-12-18 UTC
+
+0634e34 is the implementation on the private Site at `#frames`. [Open the study instructions](blender/README.md#phase-02-front-and-rear-structure). The master links three system libraries and opens with the speculative subframes and unregistered steering excluded. The visible MCP session has a separate BR | Structure scene. The study uses [ten catalog groups](frame-parts.json), 332 unique meshes and 22 estimated points. The 55 steering catalog entries remain separate. [Status](PROJECT_STATUS.md) records the test results.
+
+**Next task** Map underbody shields and structural bracket footprints to the 36D/5EAT configuration. Compare the four front and four rear mounting centers to independent dimensional evidence before moving any rack-local geometry. Keep both rear revisions pending identification. Continue the exterior review below alongside this work.
+
 ## Phase 02 front-end preview · 2026-12-18 UTC
 
 Implementation 41c0c8b was tested and published to the private Site at #structure. Use `git rev-parse HEAD` for the documentation revision. Read [status](PROJECT_STATUS.md), [rebuild instructions](blender/README.md) and [projection comparisons](documentation/exterior-reference.md#front-contour-and-optical-review). The Blender paths below remain current. The visible MCP build now has separate exterior.py and exterior_finish.py steps. Apply each once in sequence, then package the isolated snapshot. Never promote a combined working file directly.

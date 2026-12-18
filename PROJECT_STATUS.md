@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 02 structure preview
+
+The [subframe overview](screenshots/frames-1350.png) is live on the existing private Site at `#frames` from implementation 0634e34. Select Front, 5EAT or Rear, then select a component or tap a mesh. Use Isolate and Underside to inspect it. Body switches to the exterior. This adds 332 meshes, ten selectable groups and 22 estimated reference points in a separate linked library. The body, steering and dimension register are unchanged.
+
+The master reopened with three relative libraries and no missing objects. A small Blender allocation warning appeared on exit after packaging. The Node 24 build and tests passed, including anchor bounds and symmetry. Chrome interactions passed at 1350 × 900, 1024 × 768 and 390 × 844, including the prior exterior, steering and inlet checks. No device, XR or physical fit tests were performed. Phase 02 remains open for underbody panels, bracket refinement, mounting surveys and registration. The rear subframe revision is unresolved.
+
 ## 2026-12-18 UTC · Phase 02 front contour and material preview
 
 The existing private Site now serves 41c0c8b. The 644 body mesh occurrences include recessed headlight assemblies, the revised hood, bumper, grille and skid garnish. Nine mapped finishes use 21 generated textures. Compare [the two camera fits](documentation/exterior-reference.md#front-contour-and-optical-review). Daylight and Studio can be inspected from the Lamp preset. The linked steering assembly still has 729 meshes. The register retains seven A and seventeen E dimensions.

@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Front and rear support study · 2026-12-18 UTC
+
+The 2010 SubaruPartsDeal [chassis frame](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/chassis_frame.html) supplies the Outback cradle and stiffeners. The [engine mounting diagrams](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/engine_mounting.html) show the 36D center and side cushions and automatic transmission support. The [steering gear](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/steering_system_cable/power_steering_gear_box.html) supplies the bush and clamp references. The [rear suspension catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/suspension_axle_brake/rear_suspension.html) lists 20152AJ00A through February 2010 and 20152AJ00B from that month. Both lead to 20152AJ00C as a service replacement. Neither original has been verified on the vehicle.
+
+See the [component register](frame-parts.json) for group associations. Exploded diagrams inform approximate relationships only. The meshes, placement, fastener details and material appearance are estimates. No vendor illustrations ship in the app.
+
 For the front optics pass, [silver views 510 and 512](documentation/exterior-reference.md#front-contour-and-optical-review) supplied manual marks. White and gray vehicle photos provided additional shape checks. Reference images stay outside the distribution. [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy) supplies the local daylight environment under [CC0](https://polyhaven.com/license). The hardcoat and surface textures are procedural.
 
 The [exterior evidence index](documentation/exterior-reference.md) links the manual, MotorTrend profile, three Victory Motors of Colorado listings and 51 individual exterior and wheel views. The manual governs principal dimensions. Photograph proportions are estimated. No seller images are distributed with the app. The [Poly Haven Studio Small 08](https://polyhaven.com/a/studio_small_08) environment is [CC0](https://polyhaven.com/license). The remaining exterior map pairs are generated in blender/scripts/exterior.py.
