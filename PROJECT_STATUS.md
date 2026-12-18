@@ -1,5 +1,15 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 03 surface pairs
+
+**Phase 03 review remains open. Phase 04 is on hold pending Jesse’s approval.** Implementation `3e2a1c9` is live at `#contacts` on the existing private Site. The audience is unchanged and all 11 distribution files matched the checked build. See the [report](documentation/phase03-fits.md), [pair register](documentation/phase03-pairs.csv) and [per-part contacts](documentation/phase03-contacts.csv).
+
+- Reviewed 2,181 original pairs. Revised 364 running gear meshes to clear 584 faulty pairs. Classified 1,597 intentional interfaces and details. Audited 26 additional casting contacts. Current surface pair count is 1,539. Fully buried details fell from eight in the intermediate pass to zero.
+- The master `blender/master/Subaru_Outback_2010_Master.blend` loaded its four libraries from `blender/systems/`. BodyReference has 644 meshes, Subframes 906, Suspension 1,350 and Steering 729, totaling 3,629 mesh occurrences. Blender reported 656 residual allocations totaling 0.002502 MB at shutdown after master validation. No subsystem received final approval.
+- Dimension evidence remains at 22 scoped factory values, 73 structure points without paired constraints and 28 estimated pivot centers. No new physical measurements were supplied. The revised local clearances and sections are estimates. Twelve frame overlaps use temporary end caps for volume estimation.
+- Source and GLB passed 38,740 directional checks each plus topology, proximity and the 528 rigid samples, 480 valve rotations and 48 spoke tests. There were 31 source and 40 export reverse-ray hits with no winding flags. The containment pass screened 4,034 candidates. Node 24 build and tests and Chrome checks at three sizes passed. Physical devices and XR remain untested.
+- Next compare the rear upper ball socket section and lower fork dimensions at the pin axis against a measured component. The rack still needs registration in the vehicle frame for linked travel. See [measurements needed](MEASUREMENTS_NEEDED.md).
+
 ## 2026-12-18 UTC · Phase 03 component inspection
 
 **Hold Phase 04 until Jesse authorizes it.** Implementation 4083785 is deployed on the existing private Site at `#review`. The audience stayed the same and all ten distribution files matched. No subsystem received final approval. See the [inspection report](documentation/phase03-review.md) and [contact register](documentation/phase03-contacts.csv).

@@ -1,5 +1,7 @@
 # Phase 03 • Running gear inspection
 
+**Historical inspection.** The [surface pair review](phase03-fits.md) supersedes the contact and reverse-ray counts below. The linked per-part register now describes the revised geometry.
+
 **Model review remains open.** This is a geometry review of the February 2010 US Outback 3.6R Limited AWD study. Phase 04 is on hold until Jesse authorizes it.
 
 Open `#review` to choose an axle, side and component. The arrow buttons step through the list. Switch between three-quarter, outboard, inboard, front, rear, above and below. Drag to orbit freely. **Show assembly** highlights the selected part in orange and draws nearby parts in translucent gray. **Isolate** returns to the individual part. Use `#wells` for the surrounding sheet metal and `#clearance` for the steering sweep.

@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 03 surface pairs
+
+**Hold Phase 04 until Jesse gives explicit approval.** The private Site now has `#contacts`. Use the [pair review](documentation/phase03-fits.md) and [pair register](documentation/phase03-pairs.csv) to reproduce the latest pass. Do not treat the 1,539 current triangle contacts as 1,539 defects. The fit classifications refer to 584 earlier interferences that now have no shared volume. Source and export passed the sampled clearance and enclosure checks. Next compare the rear upper ball socket and lower fork sections with measured parts before deriving coupled motion. The rack is unregistered. No new physical measurements were received.
+
 ## 2026-12-18 UTC · Phase 03 component inspection
 
 Phase 04 remains on hold until Jesse signs off on the model and explicitly authorizes moving on. The private Site serves `#review`, `#wells` and `#clearance`. [Phase 03 inspection](documentation/phase03-review.md) supersedes the wheelhouse preview for the arm fits, wheel bore and valve work. The complete Phase 03 study has 1,350 running-gear meshes and 140 fitted wheel occurrences. Check the [contact register](documentation/phase03-contacts.csv) before working on the links, caliper hardware or springs. The next task is a physical section comparison and linked motion review, beginning at the rear upper joint and lower fork. No vehicle measurements have been supplied. The hydraulic rack still uses a separate origin.

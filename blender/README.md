@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 03 fitted interfaces
+
+After `finish_running.py`, run `scripts/interface_fits.py` via the visible Blender MCP in BR | Brake survey. Preserve the source scenes and start from a clean pre-fit snapshot if reopening. The temporary stock meshes used to repeat the edits are local to the live session. The code exports the GLB and brake-source copy only after its manifold check. Use `package_suspension.py` on the copy. Repeat the source and export checks and the [intersection and containment tests](../documentation/phase03-fits.md#reproduction).
+
 ## 2026-12-18 UTC · Phase 03 component inspection
 
 Start from the original surface review in a visible Blender 4.5.3 session with the mount and brake surveys generated as below. Apply wheelhouses.py, wheel_solids.py, machine_fits.py and finish_running.py in order. These run on the authoring scenes. Use clean snapshots when starting a new iteration and preserve edits before regeneration. The last pass leaves BR | Brake survey active. Package disposable copies of frames-source, body-v3 and brake-source using package_frames.py, package_body.py and package_suspension.py. The final counts are 644 body, 906 structure and 1,350 running-gear meshes. See the [inspection steps](../documentation/phase03-review.md) for the mesh checks and CSV. The valve exception in the older notes is resolved.

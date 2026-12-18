@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 03 interface classification
+
+[Contact classifications and evidence](documentation/phase03-fits.md#works-cited) link the US chassis sheets FS-3, RS-3, DS-5, DS-6, BR-4, BR-5 and PB-2 to the assembly review. Their exploded views inform the intended order and connections. The numeric intersection volumes come from the GLBs. [Classification rules](scripts/interface-rules.json) map the repeated part names to the disposition in the [pair register](documentation/phase03-pairs.csv).
+
 ## 2026-12-18 UTC · Phase 03 component inspection
 
 See the [Phase 03 inspection](documentation/phase03-review.md) for the FS-3, RS-3, DS-5, DS-6, BR-4, BR-5 and PB-2 drawings and photographs of the arm, rotors and front caliper. The [per-part register](documentation/phase03-contacts.csv) is generated from the source and viewer checks.

@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 03 fits
+
+Measure the rear upper joint and lower fork at the pin axis, including jaw separation, eye thickness, bushing shoulder and travel stops. Then check the caliper mounting face offsets, guide pin bores and brake support castings, damper rod shoulder, spring pan heights and bearing seal stack. See the [modeled fits](documentation/phase03-fits.md). Register the rack and joint coordinates in the same body datum before solving the linked suspension.
+
 ## 2026-12-18 UTC · Phase 03 component inspection
 
 Compare actual joint sections to the [contact register](documentation/phase03-contacts.csv), starting with the rear outer eye and fork, upper ball seats, brake carriers, bearing shoulder and spring seats. Measure valve bore size and angle, the arm pivots and the subframe-to-hub transform. Check the real casting sections before inferring service fits from these digital surfaces.

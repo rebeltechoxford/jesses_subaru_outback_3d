@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 03 surface pairs
+
+Published the [surface pair review](documentation/phase03-fits.md) to the existing private Site. Revised 364 running gear meshes, cleared 584 faulty interfaces, checked 26 added contacts and resolved eight fully enclosed details. Added the paired 3D inspection mode and CSV export. Repeated the full rigid sweep, rotation samples, topology checks and Chrome regressions. Phase 04 remains on hold.
+
 ## 2026-12-18 UTC · Phase 03 component inspection
 
 Published the private [Phase 03 inspection](documentation/phase03-review.md) preview. Closed wheel and suspension surfaces, cut valve and fastener passages, revised arm and stabilizer paths, and added 56 modeled attachments. Added per-part selection and directional views. Ran the 528 clearance samples and 480 valve rotation tests. Phase 04 remains on hold until Jesse signs off on the model and explicitly authorizes moving on.
