@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 04 electronic parking brake
+
+Use the [parking study reproduction steps](../documentation/epb.md#reproduction). In the visible Blender MCP session retain `BR | Brake survey` as input and build `BR | Parking drive`. Package the generated snapshot in background Blender. The [189-mesh package](systems/ParkingBrake.blend) includes four variant parts whose replaces keys suppress the originals in this view.
+
 ## 2026-12-18 UTC · Phase 04 ABS and brake lines
 
 Use the [routing reproduction steps](../documentation/abs.md#reproduction). The visible `BR | ABS and lines` scene is independent. `systems/BrakeRouting.blend` and the neutral GLB contain only the 214 new occurrences. The viewer combines them with the existing studies and reads solved paths from `dist/assets/abs-travel.bin`.

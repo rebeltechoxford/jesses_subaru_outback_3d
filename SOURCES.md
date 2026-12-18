@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 04 electronic parking brake
+
+[Parking brake evidence](documentation/epb.md#evidence-and-scope) covers PB-2, PB-3, PB-5 to PB-7 and PB-10, the February 2010 catalog match, used assembly photographs and a genuine cable clamp photo. The catalog and family images cannot identify an installed replacement.
+
 ## 2026-12-18 UTC · Phase 04 ABS and brake lines
 
 See the [engineering report](documentation/abs.md) for VDC-2, VDC-3, VDC-5, VDC-7/8, VDC-20 and VDC-22 through 24, BR-7/8, BR-36/37, and the Outback-specific piping and ABS catalogs. Photographs of the pump, block and sensor ends were used for appearance and connection type. Route coordinates and harness lengths remain estimates.

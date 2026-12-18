@@ -1,5 +1,7 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
+Open `#epb` for the [electronic parking brake preview](documentation/epb.md). Inspect the actuator and mounting brackets, follow both cables or look inside either drum. From Cables or Drum, **Closest** marks the smallest modeled free span gap on the selected side. Change rear travel to follow it. [Download all 32 results](dist/epb-sweep.csv).
+
 Open `#abs` for [Phase 04 braking and wheel speed sensors](documentation/abs.md). Select one of six hydraulic connections, trace the assembled lines or replay each wheel. **Closest** shows the minimum sampled tire or barrel clearance of that corner’s hose or lead. Download the [sweep](dist/abs-sweep.csv).
 
 Open `#brake-control` to inspect the [Phase 04 brake controls](documentation/brake-control.md). Select the automatic pedal, rod, booster, master cylinder or tank. Use **Spread** to separate parts, **Reverse** to inspect the other side and **Reset** to return to the assembly. The controls are in a local coordinate system.

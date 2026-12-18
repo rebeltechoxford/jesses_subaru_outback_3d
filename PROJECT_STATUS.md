@@ -1,5 +1,14 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 electronic parking brake
+
+**Phase 04 is active.** The [electronic parking brake preview](documentation/epb.md) from `9dc527a` is live at `#epb` with private access unchanged. All 19 packaged files matched the checked distribution.
+
+- `blender/systems/ParkingBrake.blend` has 189 meshes with four substitutions for the installed study. BrakeRouting retains 214, BrakeControls 157, LinkedTravel 1,499 and the unchanged vehicle master 3,629. These are independent packages.
+- PB-2 provides four dimensional reference values for the existing drum and linings. No new measured placement dimensions. Two cable routes, two free lengths, four clip stations, three mounting seats, two gland positions and two lever axes are estimates. Keep the prior 22 scoped body values, 73 unconstrained structure points and 30 inferred pivot centers on record.
+- The regression passed 552 wheel poses, 1,296 axle combinations and 72,864 rotation samples. The additional parking study checked all 32 rear poses and 4,224 relevant rotation samples. Right free span to link stud reached 7.577 mm at +50 mm. Node build and tests passed, including CSV and witness distances. Chrome checked desktop, phone and tablet sizes. Physical devices, XR and the actual vehicle remain unverified.
+- Next verify the tank and heat shield envelope at the drive, clip seats and cable entries. Check the routing against actual lengths and bend radii. The [Phase 03 watchlist](documentation/phase03-watchlist.md) stays open.
+
 ## 2026-12-18 UTC · Phase 04 ABS and brake lines
 
 **Phase 04 remains open.** Viewer implementation `3933216` is live at `#abs` with private access unchanged. All 17 packaged files matched the checked distribution. The corrected CSV exporter and [reproduction steps](documentation/abs.md) are on main.

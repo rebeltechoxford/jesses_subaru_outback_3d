@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 04 electronic parking brake
+
+Added `#epb` with the drive, brackets, two routed cables, bored plate and web variants and secondary shoe levers. **Closest** marks both ends of the measured mesh gap. Added a [CSV](dist/epb-sweep.csv) and checks for cable length, gland continuity, mounting interfaces, ABS clearance and rear rotation.
+
 ## 2026-12-18 UTC · Phase 04 ABS and brake lines
 
 Published the [ABS and brake routing study](documentation/abs.md) on the existing private Site. Added the VDC unit, hydraulic connections, flexible hoses, pickups and leads. Revised the pedal placement, block exits, line bends, mounting paths and pickup depth. Repeated the coupled sweep, wheel rotations and browser regressions. Corrected CSV line-ending handling in the reproducible exporter.

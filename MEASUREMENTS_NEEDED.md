@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 04 electronic parking brake
+
+Record the fitted actuator label, its three mounting seats and the tank and shield sections in a shared datum. Locate the cable clips and gland centers, measure exposed length and minimum bend radius through travel, and register the secondary lever, inner wire guide and strut interface. Prioritize the right cable near the link stud at compression. Check actual clearances and the [Phase 03 watchlist](documentation/phase03-watchlist.md).
+
 ## 2026-12-18 UTC · Phase 04 ABS and brake lines
 
 Verify the [six sheet crossings and two VDC mounting feet](documentation/abs.md) with sections and fastener locations. Confirm the installed module, outlet clocking, actual encoder faces, hose free lengths on both sides of clips, cable slack and bend radii at full steering and travel. Check the master cylinder datum and connector assignment against the car. Carry forward the [Phase 03 watchlist](documentation/phase03-watchlist.md).
