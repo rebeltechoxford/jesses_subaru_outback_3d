@@ -1,5 +1,13 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 02 exterior preview
+
+The [profile and material review](documentation/exterior-reference.md) covers 51 exterior and wheel images, side view comparisons and 16 embedded surface maps. The [current browser image](screenshots/body-1350.png) shows the published silver reference. There are 567 body occurrences and 729 steering meshes. The dimension register remains at seven A and seventeen E values. The glass, seats and dashboard are visual approximations. No subsystem has passed every engineering check.
+
+Build, tests, two Chrome widths, packed body file and linked master reopen passed at deb83ef. A small allocation warning appeared on Blender shutdown after successful link validation. The Site kept its existing audience. Remaining work includes calibrated multi-view fitting, close-up textures, optical surfaces, underbody and mounting geometry, owner-specific condition, hardware testing, offline downloads and sync.
+
+## Earlier previews
+
 ## 2026-12-18 UTC · Phase 02 started, Phase 01 inlet preview live
 
 Sites now serves the **Body reference** and **Power steering pump → Inspect inlet** previews. Chrome passed desktop and narrow viewport checks at 1350 × 900 and 390 × 844. The narrow viewport is a simulation. Physical device, AR, offline download and cloud sync checks remain open.

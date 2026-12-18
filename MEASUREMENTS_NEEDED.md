@@ -1,5 +1,11 @@
 # Measurements that would improve the model
 
+## Exterior surface validation
+
+- Confirm the actual color, wheel finish, tire markings, roof options, trim, bumper accessories and visible condition separately from the silver factory reference.
+- For precise comparisons, record level side, straight front, straight rear and both front corners at known camera heights and focal lengths. Keep the whole vehicle in frame and note tire loading. Keep owner evidence and identifying details outside the repository.
+- Check front and rear overhang split, wheel center to arch lip, rocker height, flare widths, grille corners, lamp tip stations, D-pillar break and mirror projection. Measure grain and texture repeat with a scale in frame. The [image checks](documentation/exterior-reference.md) only compare proportions.
+
 Record units, endpoints, method, uncertainty and date. Keep original owner photos and identifying records in private/ outside Git. Use existing service access and removed parts when available.
 
 1. Pump face and side views with a scale in the same plane. Measure pulley OD, groove pitch, face opening diameter and center spacing, shaft bore and offset to the mounting face.

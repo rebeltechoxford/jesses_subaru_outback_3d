@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-18 UTC · Exterior
+
+- 7471df5 introduced curved panels, separate glazing and lamp optics, shared wheel assemblies, eight mapped PBR finishes, HDR illumination, rotating light and parallel inspection views.
+- deb83ef refined the rear quarter profile and both bumper returns. Published the revised preview to the existing private Site. See the [evidence and limits](documentation/exterior-reference.md).
+
 ## 2026-12-18 UTC
 
 - Published an eight-part H6 inlet inspection and an independent Phase 02 body reference on the existing private Site. Added local inspection persistence, the bolt-and-washer listing, geometry checks and desktop and phone-width screenshots. Preserved the steering download.

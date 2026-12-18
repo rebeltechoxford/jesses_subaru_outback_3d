@@ -1,5 +1,16 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Current exterior checkpoint · 2026-12-18 UTC
+
+The tested implementation at deb83ef follows 7471df5. Run `git rev-parse HEAD` for the documentation tip. The existing private Site serves the revised model at #structure. Read [release policy](AGENTS.md), [status](PROJECT_STATUS.md), [photo comparisons](documentation/exterior-reference.md) and [rebuild notes](blender/README.md). The approved direction prioritizes visual fidelity. No system is fully accepted.
+
+- Blender files are blender/master/Subaru_Outback_2010_Master.blend, blender/systems/BodyReference.blend and blender/systems/Steering.blend. Work visibly in MCP. The generated scene in the review file is temporary. Do not overwrite the libraries from a combined session. Use blender/scripts/exterior.py for a fresh build and package_body.py for isolated packaging.
+- The 567 body mesh occurrences include shell, lamps, wheels, glass, cabin silhouettes and guides. Steering remains independently linked and unregistered with 729 meshes. Catalog has 55 entries. Seven A and seventeen E dimensions. Preserve the steering and evidence separation.
+- Node 24 build and tests passed. Chrome at 1350 × 900 and 390 × 844 passed rotation, lighting, view switching, body and wheel toggles, inlet inspection and restoration. Blender reopened the packed body and both linked libraries. No real headset or iOS device checks. The estimated surfaces cannot establish fit. Some panel breaks, lamp inserts, undertray edges and trim still need work at close range.
+- **Next task** Match a three-quarter camera to photo 510 and a front camera to 512 using wheel centers and track. Check projection error at the hood seam, inner and outer lamp corners, valance and A-pillars. Improve continuity there before adding high-resolution, scale-checked material maps. Keep the manufacturing geometry, condition and paint of the actual car pending separate observations. Resume the independent crossmember and pump work after exterior review.
+
+## Earlier notes
+
 ## Current engineering checkpoint · 2026-12-18 UTC
 
 Implementation c578819 added the Phase 01 inlet and began the Phase 02 reference body. The private Site serves both previews at #inlet and #structure. Read [release policy](AGENTS.md), [status](PROJECT_STATUS.md), [evidence](documentation/phase-01-02.md) and [Blender workflow](blender/README.md). Use git rev-parse HEAD for the current packaging and documentation revision.

@@ -1,5 +1,7 @@
 # Evidence for the 2010 Outback 3.6R
 
+The [exterior evidence index](documentation/exterior-reference.md) links the manual, MotorTrend profile, three Victory Motors of Colorado listings and 51 individual exterior and wheel views. The manual governs principal dimensions. Photograph proportions are estimated. No seller images are distributed with the app. The [Poly Haven Studio Small 08](https://polyhaven.com/a/studio_small_08) environment is [CC0](https://polyhaven.com/license). The remaining exterior map pairs are generated in blender/scripts/exterior.py.
+
 The service manual controls the routing and service values. Catalog illustrations establish component identity and relationships. Product photos help with shape. None of those images supply the missing three-dimensional mounting coordinates.
 
 The two parts.subaru.com pages blocked automated checks with HTTP 403. Alternate catalog links appear alongside them. Each seller URL in parts.json points to an individual product. Availability, package contents and final fitment can change.
