@@ -921,3 +921,60 @@ console.log(
     "Refined travel · 4190 corner poses and 558 FS-2 tire cases passed.",
   );
 }
+{
+  const front = await load("upstream", 285);
+  const study = JSON.parse(fs.readFileSync("upstream-report.json"));
+  assert.equal(study.connected, front.size);
+  for (const side of ["LH", "RH"]) {
+    for (const [id, material] of [
+      ["front.converter", "Case"],
+      ["rear.converter", "Case"],
+      ["front.pipe", "Pipe"],
+      ["return.pipe", "Pipe"],
+      ["converter.upper", "Press"],
+      ["converter.lower", "Press"],
+    ]) {
+      finishCheck(front.get("h6." + side + "." + id), material);
+    }
+    for (const id of [
+      "head.flange",
+      "af.probe",
+      "oxygen.probe",
+      "port.1.runner",
+      "port.2.runner",
+      "port.3.runner",
+    ])
+      assert.ok(front.has("h6." + side + "." + id));
+  }
+  for (const m of front.values()) {
+    assert.equal(m.userData.confidence, "E");
+    assert.equal(m.userData.finish, m.material.name);
+    assert.equal(m.userData.drawing, "EX-02586");
+    assert.ok(!m.material.userData.surface_sample);
+  }
+  const entries = fs
+    .readFileSync("dist/upstream-sweep.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map((s) => s.split(","));
+  assert.equal(new Set(entries.map((r) => r.slice(0, 3).join(","))).size, 520);
+  for (const r of entries) {
+    assert.ok(front.has(r[4]) && +r[3] > 0 && +r[6] > 0 && +r[7] > 0);
+    assert.ok(
+      Math.abs(
+        Math.hypot(...r.slice(8, 11).map((x, i) => +x - Number(r[i + 11]))) -
+          Number(r[3]),
+      ) < 0.001,
+    );
+  }
+  assert.equal(Math.min(...entries.map((r) => +r[3])), study.closest.mm);
+  assert.ok(study.gaps.floorShield.mm > 0 && study.gaps.transmission.mm > 0);
+  assert.ok(
+    study.substituted.every(([a, b]) => front.has(a) && b === "ref.shield10"),
+  );
+  assert.equal(study.joint.length, 4);
+  console.log(
+    "Upstream H6 · 285 connected solids, two banks, four converter cases and 520 front poses passed.",
+  );
+}

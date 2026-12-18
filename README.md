@@ -1,5 +1,7 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
+Open `#front-exhaust` for the [H6 converter and front pipe study](documentation/front-exhaust.md) and `#linked` for the [Phase 03 alignment review](documentation/phase03-watchlist.md). Unresolved physical checks are consolidated in [Phase 16](documentation/phase16.md).
+
 Open `#epb-exhaust` for [the installed H6 finishes](documentation/thermal.md#installed-h6-finishes). Select a pipe, chamber, muffler or heat shield to see its finish and supporting reference.
 
 Open `#epb-wrap` to try [woven exhaust wrap and embossed heat shielding](documentation/thermal.md) in close-up or installed view.

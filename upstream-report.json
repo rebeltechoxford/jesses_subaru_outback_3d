@@ -1,0 +1,158 @@
+{
+  "gaps": {
+    "body": {
+      "mm": 4.4421,
+      "source": "h6.LH.return.pipe",
+      "target": "structure.ub.tunnel.hem",
+      "points": [
+        [
+          149.5091,
+          604.3717,
+          399.1036
+        ],
+        [
+          151.0098,
+          606.2602,
+          402.8337
+        ]
+      ]
+    },
+    "crossmember": {
+      "mm": 62.3715,
+      "source": "h6.RH.front.pipe",
+      "target": "structure.bridge",
+      "points": [
+        [
+          -150.8801,
+          228.945,
+          379.3409
+        ],
+        [
+          -154.8202,
+          211.8484,
+          319.4878
+        ]
+      ]
+    },
+    "transmission": {
+      "mm": 18.8728,
+      "source": "h6.LH.return.pipe",
+      "target": "structure.gear.support.rib1",
+      "points": [
+        [
+          138.3469,
+          781.8724,
+          334.2034
+        ],
+        [
+          140.6993,
+          781.6404,
+          315.4793
+        ]
+      ]
+    },
+    "floorShield": {
+      "mm": 4.4421,
+      "source": "h6.LH.return.pipe",
+      "target": "structure.ub.tunnel.hem",
+      "points": [
+        [
+          149.5091,
+          604.3717,
+          399.1036
+        ],
+        [
+          151.0098,
+          606.2602,
+          402.8337
+        ]
+      ]
+    },
+    "hydraulics": {
+      "mm": 60.9661,
+      "source": "h6.RH.port.1.stud.1",
+      "target": "abs.RR.brake.pipe",
+      "points": [
+        [
+          -280.8272,
+          -328.1181,
+          490.0
+        ],
+        [
+          -263.9938,
+          -333.482,
+          548.35
+        ]
+      ]
+    }
+  },
+  "connected": 285,
+  "substituted": [
+    [
+      "h6.LH.converter.lower",
+      "ref.shield10"
+    ],
+    [
+      "h6.LH.converter.upper",
+      "ref.shield10"
+    ],
+    [
+      "h6.LH.rear.converter",
+      "ref.shield10"
+    ],
+    [
+      "h6.RH.converter.lower",
+      "ref.shield10"
+    ],
+    [
+      "h6.RH.converter.upper",
+      "ref.shield10"
+    ],
+    [
+      "h6.RH.rear.converter",
+      "ref.shield10"
+    ]
+  ],
+  "joint": [
+    [
+      "h6.joint.outlet.gasket",
+      "epb.H6.centre.pipe"
+    ],
+    [
+      "h6.joint.outlet.gasket",
+      "epb.H6.inlet.joint"
+    ],
+    [
+      "h6.joint.spring.joint.-1.shaft",
+      "epb.H6.right.stud"
+    ],
+    [
+      "h6.joint.spring.joint.1.shaft",
+      "epb.H6.left.stud"
+    ]
+  ],
+  "closest": {
+    "side": "LH",
+    "z": -25,
+    "angle": -576,
+    "spin": 167.697,
+    "flex": 272.4668,
+    "mm": 20.912,
+    "source": "h6.RH.front.pipe",
+    "target": "running.front.pair.rack",
+    "points": [
+      [
+        -146.8801,
+        183.6242,
+        401.3119
+      ],
+      [
+        -146.8801,
+        172.0,
+        383.9282
+      ]
+    ]
+  },
+  "spin": 155.085,
+  "flex": 260.637
+}

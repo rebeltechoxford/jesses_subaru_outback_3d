@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
+
+Jesse authorized intelligent estimates and moved physical validation to [Phase 16](documentation/phase16.md). Phase 03 is closed for this digital milestone. Stay in Phase 04. Start at `#front-exhaust` and read [the H6 front study](documentation/front-exhaust.md) before changing the linked exhaust. Rebuild it after changing installed materials or upstream geometry. The master is unchanged. Historical open items below are superseded by this register.
+
 ## 2026-12-18 UTC · Phase 04 installed exhaust finishes
 
 Start at `#epb-exhaust` and read [the installed material table](documentation/thermal.md#installed-h6-finishes). Keep optional samples distinct. Reapply the material pass after a geometry rebuild. The existing chamber has a simplified section with normal-mapped ribs. Verify its stamped profile, both rear covers, the tank shield surface and the 4.969 mm gap on registered references. The upstream catalytic converter covers still need a separate study. Stay in Phase 04.

@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
+
+Phase 03 is complete for the estimated digital model at `0dc20c4`. The [refined checks](documentation/phase03-watchlist.md) cover 4,190 poses and 558 alignment cases. Physical acceptance and corrections move to [Phase 16](documentation/phase16.md) at Jesse's direction. Phase 04 remains active.
+
+The [front exhaust preview](documentation/front-exhaust.md) adds an isolated 285-part study, 520 direct front sweep checks and inspection controls. All new solids passed package and contact connectivity checks. The full linked, spin, ABS and parking regressions passed. Chrome passed at 390, 1,024 and 1,350 px. Prioritize the 4.4421 mm cold gap at the front tunnel shield and 4.969 mm cold gap at the rear support during physical verification.
+
 ## 2026-12-18 UTC · Phase 04 installed exhaust finishes
 
 **Phase 04 remains open.** The [installed appearance study](documentation/thermal.md#installed-h6-finishes) covers all four heat shields and 42 rear exhaust parts in `#epb-exhaust`. Converter geometry is upstream of this study. Both optional samples remain separate. Exact alloys and vehicle condition are estimates.

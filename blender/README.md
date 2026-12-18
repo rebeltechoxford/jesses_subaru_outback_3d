@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
+
+[FrontExhaust.blend](systems/FrontExhaust.blend) contains 285 parts and packed PBR textures. Regenerate after the installed H6 materials. [Reproduction and validation](../documentation/front-exhaust.md#reproduction).
+
 ## 2026-12-18 UTC · Phase 04 installed exhaust finishes
 
 After rebuilding either study, follow [the installed finishes procedure](../documentation/thermal.md#reproduce-the-installed-materials). Subframes and ParkingBrake contain the packed installed PBR surfaces. The separate Thermal library contains optional samples.

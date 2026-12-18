@@ -1,5 +1,7 @@
 # Thermal surface materials
 
+The [front exhaust study](front-exhaust.md) extends this rear assembly to the cylinder head flanges. The scope notes below concern the rear package.
+
 ## Installed H6 finishes
 
 Open `#epb-exhaust` for the [installed assembly](../screenshots/finish-overview-1350.png). **Lift shields** removes the four covers from the view. In the selector, choose one of seven installed details and use **Show context** or **Reverse**. The two separate optional samples remain under **Optional samples**. Original photos stay on the source sites.

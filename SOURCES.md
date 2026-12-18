@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
+
+See [FS-2 and PS-2](documentation/phase03-watchlist.md) for the alignment cases and [EX-02586, EX-02538, EX-02539 and photos](documentation/front-exhaust.md) for upstream equipment. No physical registration was supplied.
+
 ## 2026-12-18 UTC · Phase 04 installed exhaust finishes
 
 [Component table and sources](documentation/thermal.md#installed-h6-finishes) include EX-2/3, EI-25, BS-28, FU-58, body and exhaust catalogs, 2011 and 2013 H6 undercarriage photographs and a removed right muffler. Photographs inform appearance only.

@@ -1,5 +1,7 @@
 # Phase 03 • Coupled steering and suspension
 
+The [Phase 03 digital milestone](phase03-watchlist.md) adds FS-2 rear tire cases and finer steering checks. See [Phase 16](phase16.md) for physical acceptance.
+
 **Engineering preview • 18 December 2026 UTC.** [Open Phase 03 checks](phase03-watchlist.md) carry into Phase 04. This is a kinematic model. It cannot certify tire clearance or establish a safe service limit on the actual car.
 
 [Neutral axle](../screenshots/linked-1350.png) · [Steering lock](../screenshots/lock-1350.png) · [Split travel](../screenshots/roll-390.png) · [Rear axle](../screenshots/rear-linked-1350.png) · [Solved matrices, contacts and gaps](../linked-report.json) · [Blender assembly](../blender/systems/LinkedTravel.blend)

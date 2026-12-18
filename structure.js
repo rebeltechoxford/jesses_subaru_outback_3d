@@ -1,3 +1,4 @@
+import { upstreamStudy } from "./upstream.js";
 import { parkingStudy } from "./parking.js";
 import { absStudy } from "./abs.js";
 import { brakeStudy } from "./brake-control.js";
@@ -150,6 +151,7 @@ export function structureViewer({
   const brakes = brakeStudy({ scene, side, frame, draw });
   const abs = absStudy({ scene, side, frame, draw });
   const parking = parkingStudy({ scene, side, frame, draw });
+  const upstream = upstreamStudy({ scene, side, frame, draw });
   let running = suspension;
   let onRunning = false;
   let inspectingFrames = false;
@@ -269,26 +271,32 @@ export function structureViewer({
       gear === "epb-tank" ||
       gear === "epb-exhaust" ||
       gear === "epb-wrap";
-    const controls = epb || hydraulics || gear === "brake-control";
-    const current = epb
-      ? parking
-      : hydraulics
-        ? abs
-        : controls
-          ? brakes
-          : suspension;
+    const upstreamOn = gear === "front-exhaust";
+    const controls =
+      upstreamOn || epb || hydraulics || gear === "brake-control";
+    const current = upstreamOn
+      ? upstream
+      : epb
+        ? parking
+        : hydraulics
+          ? abs
+          : controls
+            ? brakes
+            : suspension;
     const button = gear ? current.nav : frames ? study.nav : nav;
-    const label = epb
-      ? "<span>14</span>Parking brake"
-      : hydraulics
-        ? "<span>13</span>ABS &amp; brake lines"
-        : controls
-          ? "<span>12</span>Brake controls"
-          : gear
-            ? "<span>11</span>Suspension"
-            : frames
-              ? "<span>10</span>Subframes"
-              : "<span>09</span>Body reference";
+    const label = upstreamOn
+      ? "<span>15</span>Front exhaust"
+      : epb
+        ? "<span>14</span>Parking brake"
+        : hydraulics
+          ? "<span>13</span>ABS &amp; brake lines"
+          : controls
+            ? "<span>12</span>Brake controls"
+            : gear
+              ? "<span>11</span>Suspension"
+              : frames
+                ? "<span>10</span>Subframes"
+                : "<span>09</span>Body reference";
     button.disabled = true;
     button.textContent = controls
       ? "Loading controls…"
@@ -333,13 +341,15 @@ export function structureViewer({
       if (window.location.hash !== next)
         window.history.replaceState(null, "", next);
       if (root) root.visible = !frames && !gear;
-      document.querySelector("h1").textContent = controls
-        ? "Outback brakes"
-        : gear
-          ? "Outback suspension"
-          : frames
-            ? "Outback underbody"
-            : "Outback body study";
+      document.querySelector("h1").textContent = upstreamOn
+        ? "Outback exhaust"
+        : controls
+          ? "Outback brakes"
+          : gear
+            ? "Outback suspension"
+            : frames
+              ? "Outback underbody"
+              : "Outback body study";
       active = true;
       objects.forEach((o) => (o.visible = false));
       side
@@ -384,6 +394,7 @@ export function structureViewer({
     }
   }
   nav.onclick = () => open();
+  upstream.nav.onclick = () => open(false, false, false, "front-exhaust");
   parking.nav.onclick = () => open(false, false, false, "epb");
   abs.nav.onclick = () => open(false, false, false, "abs");
   brakes.nav.onclick = () => open(false, false, false, "brake-control");
@@ -460,6 +471,7 @@ export function structureViewer({
           "#epb-tank",
           "#epb-exhaust",
           "#epb-wrap",
+          "#front-exhaust",
         ].includes(window.location.hash)
       )
         window.history.replaceState(

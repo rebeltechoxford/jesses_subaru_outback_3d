@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
+
+Track remaining work together in [Phase 16](documentation/phase16.md). The nearest new modeled gap is 4.4421 mm at the left return pipe and front tunnel shield. Check hanger and engine movement against measured positions.
+
 ## 2026-12-18 UTC · Phase 04 rear exhaust, tank dimensions and mount contacts
 
 Locate the tank seam, sump, rear step, saddle and extremities relative to the band seats and body datums. Identify what the catalog sizes include. Confirm thickness, internal displacement and vapor space. Measure the 15 centers and axes independently of the [model contacts](dist/epb-mounts.csv). Obtain minimum cable bend radii and loaded traces. Prioritize the cold and hot movement envelope at the center pipe below the rear crossmember, the right flange near the anti-roll bar and the forward shield tab beside the left casing.
