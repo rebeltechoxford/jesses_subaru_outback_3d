@@ -1,5 +1,17 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 · Phase 06 crank and piston
+
+From the [2010 H6 engine section](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=110) (PDF page = printed ME page + 108):
+
+- ME-2 to ME-5: bore, stroke, firing order, piston, pin, rod and crank tables.
+- ME-15, figure ME-03958: crank and piston exploded view.
+- ME-31 and ME-32: bank identity and service rotation.
+- ME-96 to ME-105: block split, rod pairs, ring and piston marks.
+- ME-110 to ME-115: inspection, ME-00585 and ME-00600.
+
+Rod length comes from a secondary forum derivation, [NASIOC t=2794771](https://forums.nasioc.com/forums/showthread.php?t=2794771). Bore pitch stays the secondary [australiancar.reviews](https://australiancar.reviews/subaru-ez36d-engine/) value. An independent manual read was reconciled; see [Phase 06](documentation/phase06.md).
+
 [Phase 05 mounting and wiring sources](documentation/phase05-handoff.md) include BS-86/87, ME-44/45, FU-8/9/10, FS-3, 5AT-18/44, parts photos, diagrams and an EZ36 donor. Measurements inferred from photos remain estimates.
 
 ## 2026-12-18 UTC · Engine dimensions and cover fit

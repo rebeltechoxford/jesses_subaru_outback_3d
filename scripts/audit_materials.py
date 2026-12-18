@@ -59,7 +59,8 @@ for file in sorted(Path('dist/assets').glob('*.glb')):
    rough*=float(packed[:,:,1].mean())
    metal*=float(packed[:,:,2].mean())
   rows.append([file.stem,m['name'],usage[i],width,'Map' if 'baseColorTexture' in q else 'Factor',round(metal,4),round(rough,4),'Estimated'])
-assert len(seen)==13 and mapped==1644
+# 14th GLB: Phase 06 ez36-internals, uniform PBR only, so mapped stays 1644.
+assert len(seen)==14 and mapped==1644
 with open('dist/materials.csv','w',encoding='utf-8',newline='') as out:
  writer=csv.writer(out,lineterminator='\n')
  writer.writerow(['Asset','Finish','Mesh primitives','Normal and packed map width (px)','Base color','Mean metallic','Mean roughness','Appearance'])

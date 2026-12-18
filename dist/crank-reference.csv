@@ -1,0 +1,29 @@
+item,value,units,confidence,source,meshes
+strokeMM,91,mm,A,"ME(H6DO)-2 specification, bore × stroke 92 × 91","ezi.crank.pin.*, all pistons"
+throwMM,45.5,mm,D,Half of the 91 mm stroke,ezi.crank.pin.*
+boreMM,92,mm,A,ME(H6DO)-2; ME-110 grades A/B 91.995–92.015,ezi.cyl.*.ring.*
+deckMM,202,mm,A,"ME(H6DO)-3 and ME-110, cylinder block standard height 202 mm",ezi.cyl.*.piston.crown
+mainJournalDiaMM,64,mm,A,"ME(H6DO)-5 and ME-115, journals #1–#7 standard 63.992–64.016",ezi.crank.journal.*
+crankpinDiaMM,52,mm,A,"ME(H6DO)-5 and ME-113, crank pin standard 51.976–52.000",ezi.crank.pin.*
+pistonPinDiaMM,22,mm,A,"ME(H6DO)-4, piston pin OD 21.994–22.000","ezi.cyl.*.pin, ezi.cyl.*.rod.bush"
+mainShellMM,2.0,mm,A,ME(H6DO)-5 standard main bearing thickness at centre 1.992–2.013,ezi.main.*
+rodShellMM,1.5,mm,A,ME(H6DO)-4 standard rod bearing thickness at centre 1.489–1.505,ezi.cyl.*.rod.bearing.*
+mainCount,7,,A,"ME(H6DO)-5 journals #1, #3, #5, #7 and #2, #4, #6; ME-15 figure ME-03958 items 15, 16, 17","ezi.crank.journal.*, ezi.main.*"
+firingOrder,1-6-3-2-5-4,,A,ME(H6DO)-2 ignition order 1-6-3-2-5-4,ezi.crank.pin.* phase
+pinPitchMM,49.2,mm,D,"Seven mains for six pins put a main between every pin, so pins alternate banks at equal spacing. Half of the 98.4 mm bore pitch. Bore pitch is secondary (australiancar.reviews).",all station Y positions
+rodLengthMM,125,mm,S,"NASIOC thread t=2794771: EZ30 rod 131.5 mm with the same 202 mm deck, giving ~125 mm for the 91 mm stroke if the pin height is unchanged. Not a Subaru value.",ezi.cyl.*.rod*
+deckClearanceMM,0.5,mm,E,Piston crown below the deck at TDC. Assumed.,
+compressionHeightMM,31,mm,D,202 − 45.5 − 125 − 0.5. Inherits the rod-length uncertainty.,ezi.cyl.*.piston*
+pistonPinOffsetMM,0,mm,E,No offset found in the manual. Front mark direction is documented (ME-105) but the offset is not.,
+rotation,clockwise viewed from the front (positive about +Y),,D,"ME(H6DO)-32 valve clearance steps turn the crankshaft clockwise from the front. A service direction, not a stated running direction. ME-67: sprocket Top mark at 12 o'clock is #1 TDC.",cycle angle sign
+caseSplit,"x = 0 plane, LH and RH block halves",,A,ME(H6DO)-100 and -101: cylinder block (RH) and (LH) separate; crankshaft stays in the LH half,ezi.main.*.LH/RH
+thrust,not modelled,,E,"ME-115 text measures thrust at the centre bearing (#4). ME-03958 draws only item 17 (#7) with flanges, ME-00600 beside that text shows the gauge at an end journal, and ME-5 lists #7 with its own thickness. Independent review favours #7. Conflict kept open.",none yet
+mainWidthMM,16,mm,E,Fits inside the 49.2 mm pitch with the pin and two webs,ezi.crank.journal.*
+pinWidthMM,18,mm,E,"Rod big end 17.8 mm leaves 0.2 mm, inside the 0.070–0.330 ME-4 rod thrust clearance band",ezi.crank.pin.*
+counterweightRadiusMM,56,mm,E,Chosen to clear an estimated skirt at BDC. Counterweight count and shape not documented.,ezi.crank.web.*
+cylinder 1,"RH bank, pin -123 mm aft, phase 180 deg","mm, deg",D,Phase 05 liner at -107.4 mm. Stagger from the 7-main layout.,"ezi.cyl.1.*, ezi.crank.pin.1"
+cylinder 2,"LH bank, pin -73.8 mm aft, phase 0 deg","mm, deg",D,Phase 05 liner at -89.4 mm. Stagger from the 7-main layout.,"ezi.cyl.2.*, ezi.crank.pin.2"
+cylinder 3,"RH bank, pin -24.6 mm aft, phase 60 deg","mm, deg",D,Phase 05 liner at -9 mm. Stagger from the 7-main layout.,"ezi.cyl.3.*, ezi.crank.pin.3"
+cylinder 4,"LH bank, pin 24.6 mm aft, phase 240 deg","mm, deg",D,Phase 05 liner at 9 mm. Stagger from the 7-main layout.,"ezi.cyl.4.*, ezi.crank.pin.4"
+cylinder 5,"RH bank, pin 73.8 mm aft, phase 300 deg","mm, deg",D,Phase 05 liner at 89.4 mm. Stagger from the 7-main layout.,"ezi.cyl.5.*, ezi.crank.pin.5"
+cylinder 6,"LH bank, pin 123 mm aft, phase 120 deg","mm, deg",D,Phase 05 liner at 107.4 mm. Stagger from the 7-main layout.,"ezi.cyl.6.*, ezi.crank.pin.6"

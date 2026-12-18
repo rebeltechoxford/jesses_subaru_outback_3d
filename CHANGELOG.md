@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 · Phase 06 crank and piston preview
+
+Added `crank-reference.json`, the internals generator and isolated Blender study, `ez36-internals.glb`, the Blender interference and kinematic sweep (`crank-report.json`, `crank-sweep.csv`, `crank-reference.csv`), `crank.mjs` and the **Crank and pistons · Phase 06** engine view. The view has a 720° scrubber, TDC/BDC stops, Turn, four case display modes, Phase 05 liner axes, revised bore axes and the case split plane. Added the `#engine-crank` route and the `stage-claude-preview.cjs` preview packaging. The engine test selects the detail menu by label because the panel now has two selects. The material audit and milestone counts include the 14th GLB. Two failing sweeps of the first geometry are kept in `documentation/phase06-evidence/`.
+
 ## 2026-12-18 · Phase 05 digital exterior closeout
 
 [Full model on private Sites](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/) opens the 5,035-part assembly. [Read the Phase 05 handoff first](documentation/phase05-handoff.md). Version 34 replaces the earlier 1.7549 mm result. The revised clamp minimum is 22.6246 mm across the crank-axis samples. Moving corners clear 3,640 tests. Both assumed axes expose separate fixed interference risks. Installed geometry and physical checks remain with [Phase 16](documentation/phase16.md). Stop here. Phase 06 internals are next when Jesse resumes. Earlier status entries below are historical.

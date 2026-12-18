@@ -1,0 +1,292 @@
+"""Phase 06 · EZ36D crank, rods and pistons as an isolated internal study.
+
+Run from the project root:
+  blender -b --factory-startup --python blender/scripts/ez36_internals.py
+
+Every number comes from crank-reference.json. Each rigid body (crank, rod n,
+piston n, main bearings) is built in its own local frame and placed at cycle
+0 degrees, so the viewer and the sweep can drive the exported objects directly.
+Shafts use inscribed polygons and bores circumscribed ones, so tessellation
+cannot create a contact between parts that turn against each other.
+"""
+import bpy, bmesh, json, math
+from math import cos, sin, tau, radians
+from pathlib import Path
+from mathutils import Matrix, Vector as V
+
+ROOT = Path(__file__).resolve().parents[2]
+REF = json.loads((ROOT / 'crank-reference.json').read_text(encoding='utf-8'))
+val = {k: v['value'] for k, v in REF['values'].items()}
+r, L, Hc = val['throwMM'], val['rodLengthMM'], val['compressionHeightMM']
+pitch = val['pinPitchMM']
+wM, wP = val['mainWidthMM'], val['pinWidthMM']
+RJ, RP = val['mainJournalDiaMM'] / 2, val['crankpinDiaMM'] / 2
+RPIN = val['pistonPinDiaMM'] / 2
+RB = val['boreMM'] / 2
+CW = val['counterweightRadiusMM']
+
+title = 'BR | EZ36 internals'
+for s in list(bpy.data.scenes):
+    if s.name == title: bpy.data.scenes.remove(s)
+S = bpy.data.scenes.new(title)
+bpy.context.window.scene = S
+S.unit_settings.system = 'METRIC'
+S.unit_settings.length_unit = 'MILLIMETERS'
+X, Y, Z = V((1, 0, 0)), V((0, 1, 0)), V((0, 0, 1))
+
+mats = {}
+for key, label, rgb, metal, rough in [
+    ('crank', 'Forged crank steel', (.42, .43, .45), 1, .45),
+    ('ground', 'Ground journal', (.80, .81, .82), 1, .16),
+    ('rod', 'Forged rod steel', (.30, .31, .33), 1, .5),
+    ('shell', 'Bearing alloy', (.74, .63, .42), 1, .3),
+    ('piston', 'Cast piston alloy', (.70, .71, .72), .85, .4),
+    ('ring', 'Ring and pin steel', (.22, .22, .24), 1, .32),
+    ('bolt', 'Black oxide bolt', (.07, .07, .08), .9, .45),
+]:
+    m = bpy.data.materials.new('EZ36 internals / ' + label)
+    m.use_nodes = True
+    p = m.node_tree.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = (*rgb, 1)
+    p.inputs['Metallic'].default_value = metal
+    p.inputs['Roughness'].default_value = rough
+    m.diffuse_color = (*rgb, 1)
+    mats[key] = m
+
+parts = []
+body = None  # dict describing the current rigid body
+
+
+def add(name, pts, faces, mat, **props):
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata([V(p) * .001 for p in pts], [], faces)
+    mesh.materials.append(mats[mat])
+    o = bpy.data.objects.new(name, mesh)
+    S.collection.objects.link(o)
+    o.location = V(body['origin']) * .001
+    o.rotation_mode = 'XYZ'
+    o.rotation_euler = (0, radians(body['rotY']), 0)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    for f in bm.faces: f.smooth = True
+    for e in bm.edges: e.smooth = e.calc_face_angle(0) < .64
+    assert all(e.is_manifold for e in bm.edges) and bm.calc_volume() > 0, name
+    bm.to_mesh(mesh)
+    bm.free()
+    o['phase06'] = True
+    o['body'] = body['id']
+    o['part'] = body['part']
+    o['feature'] = props.pop('feature')
+    o['occurrence'] = props.pop('occurrence')
+    o['groupID'] = 'internal'
+    o['channel'] = body['channel']
+    o['drawing'] = 'ME-03958'
+    o['finish'] = mats[mat].name
+    o['confidence'] = props.pop('confidence', 'E')
+    o['basis'] = props.pop('basis')
+    o['moveMM'] = [0, 0, 0]
+    for k, v in props.items(): o[k] = v
+    parts.append(o)
+    return o
+
+
+def loft(name, rows, mat, loop=False, **props):
+    n = len(rows[0])
+    faces = [] if loop else [list(reversed(range(n))), list(range((len(rows) - 1) * n, len(rows) * n))]
+    for j in range(len(rows) if loop else len(rows) - 1):
+        k = (j + 1) % len(rows)
+        for i in range(n):
+            q = (i + 1) % n
+            faces.append((j * n + i, j * n + q, k * n + q, k * n + i))
+    return add(name, [p for row in rows for p in row], faces, mat, **props)
+
+
+def frame(axis):
+    a = V(axis).normalized()
+    u = (Z if abs(a.z) < .9 else X).cross(a).normalized()
+    return a, u, a.cross(u)
+
+
+def tube(name, c, axis, t0, t1, rout, rin, mat, n=96, **props):
+    """Closed annulus. Outer polygon inscribed, inner polygon circumscribed."""
+    a, u, v = frame(axis)
+    ring = lambda t, rad: [V(c) + a * t + rad * (u * cos(tau * i / n) + v * sin(tau * i / n)) for i in range(n)]
+    rin_c = rin / cos(math.pi / n)
+    return loft(name, [ring(t0, rout), ring(t1, rout), ring(t1, rin_c), ring(t0, rin_c)], mat, loop=True, **props)
+
+
+def shaft(name, c, axis, profile, mat, n=96, **props):
+    """Solid of revolution from (t, radius) rows, vertices on the nominal radius."""
+    a, u, v = frame(axis)
+    return loft(name, [[V(c) + a * t + rad * (u * cos(tau * i / n) + v * sin(tau * i / n)) for i in range(n)] for t, rad in profile], mat, **props)
+
+
+def prism(name, outline, y0, y1, mat, **props):
+    """Outline in the X-Z plane (x, z), extruded along Y."""
+    return loft(name, [[V((x, y, z)) for x, z in outline] for y in (y0, y1)], mat, **props)
+
+
+def arc_band(name, rin, rout, y0, y1, a0, a1, mat, n=48, center=(0, 0), **props):
+    """Half shell or half eye in the X-Z plane between angles a0..a1 (deg)."""
+    cx, cz = center
+    rin_c = rin / cos(math.pi / (n * 360 / abs(a1 - a0)))
+    ang = [radians(a0 + (a1 - a0) * i / n) for i in range(n + 1)]
+    outline = [(cx + rout * cos(t), cz + rout * sin(t)) for t in ang] + [(cx + rin_c * cos(t), cz + rin_c * sin(t)) for t in reversed(ang)]
+    return prism(name, outline, y0, y1, mat, **props)
+
+
+def hull(points):
+    pts = sorted(set(points))
+    def half(seq):
+        out = []
+        for p in seq:
+            while len(out) > 1 and (out[-1][0] - out[-2][0]) * (p[1] - out[-2][1]) - (out[-1][1] - out[-2][1]) * (p[0] - out[-2][0]) <= 0:
+                out.pop()
+            out.append(p)
+        return out
+    lo, hi = half(pts), half(reversed(pts))
+    return lo[:-1] + hi[:-1]
+
+
+def setbody(id, part, channel, origin=(0, 0, 0), rotY=0):
+    global body
+    body = dict(id=id, part=part, channel=channel, origin=origin, rotY=rotY)
+
+
+src = lambda key: REF['values'][key]['source']
+cyls = REF['cylinders']
+pinY = {c['n']: -2.5 * pitch + (c['n'] - 1) * pitch for c in cyls}
+mainY = [(j - 4) * pitch for j in range(1, 8)]
+
+# ---- Crankshaft, one forged part shown as journals, pins, webs and ends
+setbody('crank', 'Crankshaft', 'centre')
+for j, y in enumerate(mainY, 1):
+    tube('Main journal %d' % j, (0, y - wM / 2, 0), Y, 0, wM, RJ, 0.001, 'ground', n=96,
+         occurrence='ezi.crank.journal.%d' % j, feature='Main journal #%d' % j, station=j,
+         confidence='A', basis='Ø64 per ' + src('mainJournalDiaMM') + '. Width estimated. Position: ' + src('pinPitchMM'))
+for c in cyls:
+    n, phi = c['n'], radians(c['phaseDeg'])
+    pc = V((r * cos(phi), pinY[n], r * sin(phi)))
+    tube('Crankpin %d' % n, pc - Y * wP / 2, Y, 0, wP, RP, 0.001, 'ground', n=96,
+         occurrence='ezi.crank.pin.%d' % n, feature='Crankpin #%d' % n, station=n, cylinder=n,
+         confidence='A', basis='Ø52 per ' + src('crankpinDiaMM') + '. Phase from firing order and boxer opposition (D). Width estimated.')
+    opp = phi + math.pi
+    outline = [(pc.x + 31 * cos(t), pc.z + 31 * sin(t)) for t in [tau * i / 64 for i in range(64)]]
+    outline += [(37 * cos(t), 37 * sin(t)) for t in [tau * i / 64 for i in range(64)]]
+    outline += [(CW * cos(opp + radians(a)), CW * sin(opp + radians(a))) for a in range(-55, 56, 5)]
+    shape = hull([(round(x, 4), round(z, 4)) for x, z in outline])
+    for side, (y0, y1) in [('front', (pinY[n] - pitch / 2 + wM / 2, pinY[n] - wP / 2)), ('rear', (pinY[n] + wP / 2, pinY[n] + pitch / 2 - wM / 2))]:
+        prism('Web %d %s' % (n, side), shape, y0, y1, 'crank', occurrence='ezi.crank.web.%d.%s' % (n, side),
+              feature='Web and counterweight · pin %d %s' % (n, side), station=n,
+              basis='Shape, thickness and counterweight estimated. ' + src('counterweightRadiusMM'))
+front = mainY[0] - wM / 2
+shaft('Crank nose', (0, 0, 0), Y, [(front, 0.001), (front, 30), (-182, 30), (-182, 28.99), (-214, 28.99), (-214, 0.001)], 'crank',
+      occurrence='ezi.crank.nose', feature='Nose to oil seal (sprocket seat)', basis='Joins the Phase 05 crank snout at y = -214. Diameters estimated.')
+rear = mainY[-1] + wM / 2
+shaft('Crank tail', (0, 0, 0), Y, [(rear, 0.001), (rear, 37.99), (187, 37.99), (187, 44), (193, 44), (193, 0.001)], 'crank',
+      occurrence='ezi.crank.tail', feature='Rear seal land and drive plate flange', basis='Seal land matches Phase 05 rear seal bore 38 at y = 182. Flange estimated.')
+
+# ---- Main bearing shells. LH and RH halves because the case splits at x = 0.
+for j, y in enumerate(mainY, 1):
+    setbody('mains', 'Main bearings', 'centre', origin=(0, y, 0))
+    for side, (a0, a1) in [('LH', (-90, 90)), ('RH', (90, 270))]:
+        arc_band('Main shell %d %s' % (j, side), RJ + .01, RJ + val['mainShellMM'], -(wM - 1) / 2, (wM - 1) / 2, a0, a1, 'shell',
+                 occurrence='ezi.main.%d.%s' % (j, side), feature='Main bearing #%d %s half' % (j, side), station=j,
+                 confidence='A', basis='Thickness per ' + src('mainShellMM') + '. Type %s in ME-03958. Width estimated. Halves follow the x = 0 case split.' % ('17' if j == 7 else '15' if j % 2 else '16'))
+
+
+def rod_state(c, theta):
+    b = 1 if c['bank'] == 'LH' else -1
+    phi = radians(c['phaseDeg'] - theta)
+    P = V((r * cos(phi), pinY[c['n']], r * sin(phi)))
+    s = b * P.x + math.sqrt(L * L - P.z * P.z)
+    W = V((b * s, pinY[c['n']], 0))
+    d = W - P
+    return P, W, math.degrees(math.atan2(-d.z, d.x)), b
+
+
+# ---- Rods, caps, bolts and shells per station. Local: +X toward small end.
+for c in cyls:
+    n = c['n']
+    P, W, psi, b = rod_state(c, 0)
+    trace = n == 1
+    setbody('rod.%d' % n, 'Connecting rod #%d' % n, c['bank'], origin=tuple(P), rotY=psi)
+    hw = (wP - .2) / 2
+    note = 'Rod length %s mm (%s). ' % (L, REF['values']['rodLengthMM']['confidence'])
+    arc_band('Rod %d big end' % n, RP + val['rodShellMM'], 38, -hw, hw, -90, 90, 'rod', occurrence='ezi.cyl.%d.rod' % n,
+             feature='Rod big end', cylinder=n, trace=trace, lengthMM=L, basis=note + src('rodLengthMM'))
+    prism('Rod %d shank' % n, [(33, -10), (L - 13, -7), (L - 13, 7), (33, 10)], -6, 6, 'rod', occurrence='ezi.cyl.%d.rod.shank' % n,
+          feature='Rod shank', cylinder=n, trace=trace, basis=note + 'Section estimated.')
+    tube('Rod %d small end' % n, (L, -8.5, 0), Y, 0, 17, 16, 12.5, 'rod', n=48, occurrence='ezi.cyl.%d.rod.eye' % n,
+         feature='Rod small end', cylinder=n, trace=trace, basis=note + 'Eye estimated.')
+    tube('Rod %d bushing' % n, (L, -8.5, 0), Y, 0, 17, 12.5, RPIN + .011, 'shell', n=48, occurrence='ezi.cyl.%d.rod.bush' % n,
+         feature='Small end bushing', cylinder=n, trace=trace, confidence='A',
+         basis='Bore for the Ø22 pin per ' + src('pistonPinDiaMM') + '. Pin to bushing 0–0.022 mm (ME-4).')
+    arc_band('Rod %d cap' % n, RP + val['rodShellMM'], 38, -hw, hw, 90, 270, 'rod', occurrence='ezi.cyl.%d.rod.cap' % n,
+             feature='Rod cap', cylinder=n, trace=trace, basis='Cap and front mark per ME-98. Split line estimated.')
+    # Heads seat on the cap outside the pin: at |x| >= 8 the 26 mm pin reaches |z| <= 24.7.
+    for k, z in enumerate([-32.5, 32.5]):
+        shaft('Rod %d bolt %d' % (n, k), (0, 0, z), X, [(-14, 0.001), (-14, 6), (-8, 6), (-8, 4), (20, 4), (20, 0.001)], 'bolt', n=24,
+              occurrence='ezi.cyl.%d.rod.bolt.%d' % (n, k), feature='Rod cap bolt', cylinder=n, trace=trace,
+              basis='Two TORX E12 bolts per ME-98. Length estimated. Torque deliberately not modelled.')
+    for half, (a0, a1) in [('rod', (-90, 90)), ('cap', (90, 270))]:
+        arc_band('Rod %d shell %s' % (n, half), RP + .01, RP + val['rodShellMM'], -(wP - 2.5) / 2, (wP - 2.5) / 2, a0, a1, 'shell',
+                 occurrence='ezi.cyl.%d.rod.bearing.%s' % (n, half), feature='Rod bearing %s half' % half, cylinder=n, trace=trace,
+                 confidence='A', basis='Thickness per ' + src('rodShellMM') + '. Width estimated.')
+
+# ---- Pistons, pins, clips and rings. Local: +X toward crown, pin along Y.
+for c in cyls:
+    n = c['n']
+    P, W, psi, b = rod_state(c, 0)
+    trace = n == 1
+    setbody('piston.%d' % n, 'Piston #%d' % n, c['bank'], origin=tuple(W), rotY=0 if b > 0 else 180)
+    pb = 'Crown %s mm above the pin (%s). Skirt and grooves estimated.' % (Hc, REF['values']['compressionHeightMM']['confidence'])
+    grooves = [(16.6, 19.4), (22.3, 23.7), (26.8, 28.2)]
+    # Full-round ring belt above x = 14, slipper skirt below on the thrust faces only.
+    # A full-round skirt reaches the neighbouring bank's crankpin at BDC (first sweep).
+    prof = [(14, 45.95)]
+    for g0, g1 in grooves: prof += [(g0, 45.95), (g0, 42.2), (g1, 42.2), (g1, 45.95)]
+    prof += [(30.4, 45.95), (Hc, 45.3)]
+    a, u, v = frame(X)
+    nseg = 96
+    ring = lambda t, rad: [a * t + rad * (u * cos(tau * i / nseg) + v * sin(tau * i / nseg)) for i in range(nseg)]
+    loft('Piston %d body' % n, [ring(t, rad) for t, rad in prof] + [ring(Hc - 1, 39), ring(14, 39)], 'piston', loop=True,
+         occurrence='ezi.cyl.%d.piston' % n, feature='Piston ring belt', cylinder=n, trace=trace, basis=pb)
+    for side, zc in [('upper', 1), ('lower', -1)]:
+        ang = [radians(90 * zc + d) for d in range(-35, 36, 5)]
+        arc = lambda rad: [(rad * cos(t), rad * sin(t)) for t in ang]
+        outline = arc(45.95) + list(reversed(arc(43.2)))
+        loft('Piston %d skirt %s' % (n, side), [[V((x, y, z)) for y, z in outline] for x in (-19.5, 14.2)], 'piston',
+             occurrence='ezi.cyl.%d.piston.skirt.%s' % (n, side), feature='Slipper skirt, %s thrust face' % side, cylinder=n, trace=trace,
+             basis='Slipper skirt ±35° on the thrust faces. Shape estimated; ME-03958 draws a relieved skirt. ' + pb)
+    shaft('Piston %d crown' % n, (0, 0, 0), X, [(Hc - 7, 0.001), (Hc - 7, 39.6), (Hc - .6, 39.6), (Hc - .6, 0.001)], 'piston',
+          occurrence='ezi.cyl.%d.piston.crown' % n, feature='Piston crown (valve reliefs omitted)', cylinder=n, trace=trace, basis=pb)
+    for side, (y0, y1) in [('front', (-29.2, -9.2)), ('rear', (9.2, 29.2))]:
+        tube('Piston %d boss %s' % (n, side), (0, y0, 0), Y, 0, y1 - y0, 16, RPIN + .003, 'piston', n=48,
+             occurrence='ezi.cyl.%d.piston.boss.%s' % (n, side), feature='Pin boss %s' % side, cylinder=n, trace=trace,
+             confidence='A', basis='Pin hole 22.000–22.006 per ME-4. Boss shape estimated.')
+    tube('Piston %d pin' % n, (0, -30, 0), Y, 0, 60, RPIN, 6.5, 'ring', n=48, occurrence='ezi.cyl.%d.pin' % n,
+         feature='Piston pin', cylinder=n, trace=trace, confidence='A', basis='Ø22 per ' + src('pistonPinDiaMM') + '. Length 60 mm estimated, about 0.65 x bore. 74 mm reached the next web in sweep 2.')
+    for side, y in [('front', -30.9), ('rear', 30.1)]:
+        tube('Piston %d clip %s' % (n, side), (0, y, 0), Y, 0, .8, 11.6, 9.2, 'ring', n=48, occurrence='ezi.cyl.%d.clip.%s' % (n, side),
+             feature='Snap ring', cylinder=n, trace=trace, basis='Snap rings per ME-03958 item 7, replace on reassembly. Size estimated.')
+    for (g0, g1), key, label in zip(grooves, ['oil', 'second', 'top'], ['Oil ring', 'Second ring', 'Top ring']):
+        tube('Piston %d %s ring' % (n, key), (0, 0, 0), X, g0 + .1, g1 - .1, RB, 42.3, 'ring', n=96, occurrence='ezi.cyl.%d.ring.%s' % (n, key),
+             feature=label + ' (gap not modelled)', cylinder=n, trace=trace,
+             basis='Two pressure rings and one oil ring per ME-2. Gap positions are in ME-105 and not yet modelled.')
+
+assert len(parts) == len({o['occurrence'] for o in parts})
+bpy.context.view_layer.update()
+bpy.ops.object.select_all(action='DESELECT')
+for o in parts: o.select_set(True)
+out = ROOT / 'dist/assets/ez36-internals.glb'
+bpy.ops.export_scene.gltf(filepath=str(out), use_selection=True, use_active_scene=True, export_extras=True, export_yup=True, export_format='GLB')
+for s in list(bpy.data.scenes):
+    if s != S: bpy.data.scenes.remove(s)
+for ob in list(bpy.data.objects):
+    if not ob.get('phase06'): bpy.data.objects.remove(ob, do_unlink=True)
+bpy.ops.outliner.orphans_purge(do_recursive=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / 'blender/systems/EngineInternals.blend'), compress=True)
+print('Exported EZ36 internals', len(parts), out.stat().st_size)

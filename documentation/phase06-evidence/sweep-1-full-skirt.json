@@ -1,0 +1,791 @@
+{
+ "reference": "crank-reference.json",
+ "meshes": 155,
+ "bodies": [
+  "crank",
+  "mains",
+  "piston.1",
+  "piston.2",
+  "piston.3",
+  "piston.4",
+  "piston.5",
+  "piston.6",
+  "rod.1",
+  "rod.2",
+  "rod.3",
+  "rod.4",
+  "rod.5",
+  "rod.6"
+ ],
+ "crankAxis": {
+  "pulleyHub": [
+   0.0,
+   -268.0,
+   0.0
+  ],
+  "rearSeal": [
+   0.0,
+   182.0,
+   0.0
+  ],
+  "offAxisMM": 0.0
+ },
+ "kinematics": {
+  "samples": 4326,
+  "cycleDeg": [
+   0,
+   720
+  ],
+  "maxRodLengthErrorMM": 5.554357714743219e-05,
+  "maxWristToEyeMM": 7.173293877523558e-05,
+  "maxBoreAxisDriftMM": 5.0187110929300616e-06,
+  "minDeckClearanceMM": 0.5,
+  "maxStepPerDegreeMM": 0.8457,
+  "wraparound": "360 and 720 equal 0",
+  "firingOrderFromTDC": [
+   1,
+   2,
+   5,
+   6,
+   3,
+   4
+  ]
+ },
+ "deadCentres": {
+  "1": {
+   "tdcDeg": 0,
+   "bdcDeg": 180,
+   "strokeMM": 91.0
+  },
+  "2": {
+   "tdcDeg": 0,
+   "bdcDeg": 180,
+   "strokeMM": 91.0
+  },
+  "3": {
+   "tdcDeg": 240,
+   "bdcDeg": 60,
+   "strokeMM": 91.0
+  },
+  "4": {
+   "tdcDeg": 240,
+   "bdcDeg": 60,
+   "strokeMM": 91.0
+  },
+  "5": {
+   "tdcDeg": 120,
+   "bdcDeg": 300,
+   "strokeMM": 91.0
+  },
+  "6": {
+   "tdcDeg": 120,
+   "bdcDeg": 300,
+   "strokeMM": 91.0
+  }
+ },
+ "interference": {
+  "stepDeg": 2,
+  "frames": 180,
+  "pairsWithContact": 54,
+  "contacts": {
+   "ezi.crank.pin.1 | ezi.cyl.1.rod.bolt.0": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.1 | ezi.cyl.1.rod.bolt.1": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.1 | ezi.cyl.2.piston": [
+    150,
+    152,
+    154,
+    156,
+    158,
+    "\u202631 frames"
+   ],
+   "ezi.crank.pin.2 | ezi.cyl.1.piston": [
+    150,
+    152,
+    154,
+    156,
+    158,
+    "\u202631 frames"
+   ],
+   "ezi.crank.pin.2 | ezi.cyl.2.rod.bolt.0": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.2 | ezi.cyl.2.rod.bolt.1": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.3 | ezi.cyl.3.rod.bolt.0": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.3 | ezi.cyl.3.rod.bolt.1": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.3 | ezi.cyl.4.piston": [
+    30,
+    32,
+    34,
+    36,
+    38,
+    "\u202631 frames"
+   ],
+   "ezi.crank.pin.4 | ezi.cyl.3.piston": [
+    30,
+    32,
+    34,
+    36,
+    38,
+    "\u202631 frames"
+   ],
+   "ezi.crank.pin.4 | ezi.cyl.4.rod.bolt.0": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.4 | ezi.cyl.4.rod.bolt.1": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.5 | ezi.cyl.5.rod.bolt.0": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.5 | ezi.cyl.5.rod.bolt.1": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.5 | ezi.cyl.6.piston": [
+    270,
+    272,
+    274,
+    276,
+    278,
+    "\u202631 frames"
+   ],
+   "ezi.crank.pin.6 | ezi.cyl.5.piston": [
+    270,
+    272,
+    274,
+    276,
+    278,
+    "\u202631 frames"
+   ],
+   "ezi.crank.pin.6 | ezi.cyl.6.rod.bolt.0": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.pin.6 | ezi.cyl.6.rod.bolt.1": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    "\u2026180 frames"
+   ],
+   "ezi.crank.web.1.rear | ezi.cyl.2.clip.front": [
+    160,
+    162,
+    164,
+    166,
+    168,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.1.rear | ezi.cyl.2.pin": [
+    160,
+    162,
+    164,
+    166,
+    168,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.1.rear | ezi.cyl.2.piston": [
+    142,
+    144,
+    146,
+    148,
+    150,
+    "\u202639 frames"
+   ],
+   "ezi.crank.web.1.rear | ezi.cyl.2.piston.boss.front": [
+    154,
+    156,
+    158,
+    160,
+    162,
+    "\u202627 frames"
+   ],
+   "ezi.crank.web.2.front | ezi.cyl.1.clip.rear": [
+    160,
+    162,
+    164,
+    166,
+    168,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.2.front | ezi.cyl.1.pin": [
+    160,
+    162,
+    164,
+    166,
+    168,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.2.front | ezi.cyl.1.piston": [
+    142,
+    144,
+    146,
+    148,
+    150,
+    "\u202639 frames"
+   ],
+   "ezi.crank.web.2.front | ezi.cyl.1.piston.boss.rear": [
+    154,
+    156,
+    158,
+    160,
+    162,
+    "\u202627 frames"
+   ],
+   "ezi.crank.web.3.rear | ezi.cyl.4.clip.front": [
+    40,
+    42,
+    44,
+    46,
+    48,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.3.rear | ezi.cyl.4.pin": [
+    40,
+    42,
+    44,
+    46,
+    48,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.3.rear | ezi.cyl.4.piston": [
+    22,
+    24,
+    26,
+    28,
+    30,
+    "\u202639 frames"
+   ],
+   "ezi.crank.web.3.rear | ezi.cyl.4.piston.boss.front": [
+    34,
+    36,
+    38,
+    40,
+    42,
+    "\u202627 frames"
+   ],
+   "ezi.crank.web.4.front | ezi.cyl.3.clip.rear": [
+    40,
+    42,
+    44,
+    46,
+    48,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.4.front | ezi.cyl.3.pin": [
+    40,
+    42,
+    44,
+    46,
+    48,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.4.front | ezi.cyl.3.piston": [
+    22,
+    24,
+    26,
+    28,
+    30,
+    "\u202639 frames"
+   ],
+   "ezi.crank.web.4.front | ezi.cyl.3.piston.boss.rear": [
+    34,
+    36,
+    38,
+    40,
+    42,
+    "\u202627 frames"
+   ],
+   "ezi.crank.web.5.rear | ezi.cyl.6.clip.front": [
+    280,
+    282,
+    284,
+    286,
+    288,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.5.rear | ezi.cyl.6.pin": [
+    280,
+    282,
+    284,
+    286,
+    288,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.5.rear | ezi.cyl.6.piston": [
+    262,
+    264,
+    266,
+    268,
+    270,
+    "\u202639 frames"
+   ],
+   "ezi.crank.web.5.rear | ezi.cyl.6.piston.boss.front": [
+    274,
+    276,
+    278,
+    280,
+    282,
+    "\u202627 frames"
+   ],
+   "ezi.crank.web.6.front | ezi.cyl.5.clip.rear": [
+    280,
+    282,
+    284,
+    286,
+    288,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.6.front | ezi.cyl.5.pin": [
+    280,
+    282,
+    284,
+    286,
+    288,
+    "\u202621 frames"
+   ],
+   "ezi.crank.web.6.front | ezi.cyl.5.piston": [
+    262,
+    264,
+    266,
+    268,
+    270,
+    "\u202639 frames"
+   ],
+   "ezi.crank.web.6.front | ezi.cyl.5.piston.boss.rear": [
+    274,
+    276,
+    278,
+    280,
+    282,
+    "\u202627 frames"
+   ],
+   "ezi.cyl.1.piston | ezi.cyl.2.rod.bearing.cap": [
+    148,
+    150,
+    152,
+    154,
+    156,
+    "\u202633 frames"
+   ],
+   "ezi.cyl.1.piston | ezi.cyl.2.rod.cap": [
+    138,
+    140,
+    142,
+    144,
+    146,
+    "\u202643 frames"
+   ],
+   "ezi.cyl.1.rod.bearing.cap | ezi.cyl.2.piston": [
+    148,
+    150,
+    152,
+    154,
+    156,
+    "\u202633 frames"
+   ],
+   "ezi.cyl.1.rod.cap | ezi.cyl.2.piston": [
+    138,
+    140,
+    142,
+    144,
+    146,
+    "\u202643 frames"
+   ],
+   "ezi.cyl.3.piston | ezi.cyl.4.rod.bearing.cap": [
+    28,
+    30,
+    32,
+    34,
+    36,
+    "\u202633 frames"
+   ],
+   "ezi.cyl.3.piston | ezi.cyl.4.rod.cap": [
+    18,
+    20,
+    22,
+    24,
+    26,
+    "\u202643 frames"
+   ],
+   "ezi.cyl.3.rod.bearing.cap | ezi.cyl.4.piston": [
+    28,
+    30,
+    32,
+    34,
+    36,
+    "\u202633 frames"
+   ],
+   "ezi.cyl.3.rod.cap | ezi.cyl.4.piston": [
+    18,
+    20,
+    22,
+    24,
+    26,
+    "\u202643 frames"
+   ],
+   "ezi.cyl.5.piston | ezi.cyl.6.rod.bearing.cap": [
+    268,
+    270,
+    272,
+    274,
+    276,
+    "\u202633 frames"
+   ],
+   "ezi.cyl.5.piston | ezi.cyl.6.rod.cap": [
+    258,
+    260,
+    262,
+    264,
+    266,
+    "\u202643 frames"
+   ],
+   "ezi.cyl.5.rod.bearing.cap | ezi.cyl.6.piston": [
+    268,
+    270,
+    272,
+    274,
+    276,
+    "\u202633 frames"
+   ],
+   "ezi.cyl.5.rod.cap | ezi.cyl.6.piston": [
+    258,
+    260,
+    262,
+    264,
+    266,
+    "\u202643 frames"
+   ]
+  },
+  "minClearanceMM": {
+   "piston.3 | rod.4": {
+    "mm": 0.003,
+    "atDeg": 36
+   },
+   "piston.4 | rod.3": {
+    "mm": 0.003,
+    "atDeg": 84
+   },
+   "piston.1 | rod.2": {
+    "mm": 0.003,
+    "atDeg": 156
+   },
+   "piston.2 | rod.1": {
+    "mm": 0.003,
+    "atDeg": 204
+   },
+   "piston.5 | rod.6": {
+    "mm": 0.003,
+    "atDeg": 276
+   },
+   "piston.6 | rod.5": {
+    "mm": 0.003,
+    "atDeg": 324
+   },
+   "crank | piston.3": {
+    "mm": 0.007,
+    "atDeg": 66
+   },
+   "crank | piston.6": {
+    "mm": 0.007,
+    "atDeg": 294
+   },
+   "crank | piston.5": {
+    "mm": 0.008,
+    "atDeg": 298
+   },
+   "crank | piston.4": {
+    "mm": 0.01,
+    "atDeg": 48
+   },
+   "crank | piston.1": {
+    "mm": 0.01,
+    "atDeg": 150
+   },
+   "crank | piston.2": {
+    "mm": 0.01,
+    "atDeg": 210
+   },
+   "crank | rod.1": {
+    "mm": 0.024,
+    "atDeg": 290
+   },
+   "crank | rod.2": {
+    "mm": 0.024,
+    "atDeg": 290
+   },
+   "crank | rod.3": {
+    "mm": 0.024,
+    "atDeg": 310
+   },
+   "crank | rod.4": {
+    "mm": 0.024,
+    "atDeg": 310
+   },
+   "crank | rod.5": {
+    "mm": 0.024,
+    "atDeg": 300
+   },
+   "crank | rod.6": {
+    "mm": 0.024,
+    "atDeg": 300
+   },
+   "crank | mains": {
+    "mm": 0.027,
+    "atDeg": 0
+   },
+   "piston.1 | rod.1": {
+    "mm": 0.035,
+    "atDeg": 180
+   },
+   "piston.2 | rod.2": {
+    "mm": 0.035,
+    "atDeg": 180
+   },
+   "piston.3 | rod.3": {
+    "mm": 0.035,
+    "atDeg": 240
+   },
+   "piston.4 | rod.4": {
+    "mm": 0.035,
+    "atDeg": 240
+   },
+   "piston.5 | rod.5": {
+    "mm": 0.035,
+    "atDeg": 300
+   },
+   "piston.6 | rod.6": {
+    "mm": 0.035,
+    "atDeg": 300
+   },
+   "piston.3 | piston.5": {
+    "mm": 6.4,
+    "atDeg": 358
+   },
+   "piston.4 | piston.6": {
+    "mm": 6.4,
+    "atDeg": 358
+   },
+   "piston.1 | piston.3": {
+    "mm": 6.4,
+    "atDeg": 306
+   },
+   "piston.2 | piston.4": {
+    "mm": 6.4,
+    "atDeg": 306
+   },
+   "mains | rod.1": {
+    "mm": 8.2,
+    "atDeg": 358
+   },
+   "mains | rod.2": {
+    "mm": 8.2,
+    "atDeg": 358
+   },
+   "mains | rod.3": {
+    "mm": 8.2,
+    "atDeg": 0
+   },
+   "mains | rod.4": {
+    "mm": 8.2,
+    "atDeg": 0
+   },
+   "mains | rod.5": {
+    "mm": 8.2,
+    "atDeg": 358
+   },
+   "mains | rod.6": {
+    "mm": 8.2,
+    "atDeg": 358
+   }
+  }
+ },
+ "linerWall": {
+  "note": "Moving parts (not the own piston) found 46-52 mm from each bore axis. A plain liner must end farther from the crank than this, or be notched.",
+  "needsBottomAtLeastMM": {
+   "1": 78.21,
+   "2": 78.21,
+   "3": 78.21,
+   "4": 78.21,
+   "5": 78.21,
+   "6": 78.21
+  },
+  "phase05LinerBottomMM": {
+   "1": 36.0,
+   "2": 36.0,
+   "3": 36.0,
+   "4": 36.0,
+   "5": 36.0,
+   "6": 36.0
+  }
+ },
+ "phase05": {
+  "linerAxes": {
+   "1": {
+    "y": -107.4,
+    "z": 0.0,
+    "revisedY": -123.0,
+    "deltaMM": -15.6,
+    "boreMM": 92.0
+   },
+   "2": {
+    "y": -89.4,
+    "z": 0.0,
+    "revisedY": -73.8,
+    "deltaMM": 15.6,
+    "boreMM": 92.0
+   },
+   "3": {
+    "y": -9.0,
+    "z": 0.0,
+    "revisedY": -24.6,
+    "deltaMM": -15.6,
+    "boreMM": 92.0
+   },
+   "4": {
+    "y": 9.0,
+    "z": 0.0,
+    "revisedY": 24.6,
+    "deltaMM": 15.6,
+    "boreMM": 92.0
+   },
+   "5": {
+    "y": 89.4,
+    "z": 0.0,
+    "revisedY": 73.8,
+    "deltaMM": -15.6,
+    "boreMM": 92.0
+   },
+   "6": {
+    "y": 107.4,
+    "z": 0.0,
+    "revisedY": 123.0,
+    "deltaMM": 15.6,
+    "boreMM": 92.0
+   }
+  },
+  "placeholderOverlapsAtZero": {
+   "ez.LH.crankcase": [
+    "crank",
+    "mains",
+    "piston.2",
+    "piston.4",
+    "piston.6",
+    "rod.2",
+    "rod.3",
+    "rod.4",
+    "rod.5",
+    "rod.6"
+   ],
+   "ez.RH.crankcase": [
+    "crank",
+    "mains",
+    "piston.1",
+    "piston.3",
+    "piston.5",
+    "rod.1",
+    "rod.3",
+    "rod.4",
+    "rod.5",
+    "rod.6"
+   ],
+   "ez.LH.cylinder.liner.1": [
+    "crank",
+    "piston.2"
+   ],
+   "ez.LH.cylinder.liner.2": [
+    "crank",
+    "piston.2",
+    "piston.4",
+    "rod.3"
+   ],
+   "ez.LH.cylinder.liner.3": [
+    "crank",
+    "piston.4",
+    "piston.6",
+    "rod.5"
+   ],
+   "ez.RH.cylinder.liner.1": [
+    "crank",
+    "piston.1",
+    "piston.3"
+   ],
+   "ez.RH.cylinder.liner.2": [
+    "crank",
+    "piston.3",
+    "piston.5",
+    "rod.4"
+   ],
+   "ez.RH.cylinder.liner.3": [
+    "crank",
+    "piston.5",
+    "rod.6"
+   ]
+  },
+  "note": "The Phase 05 crankcase is a solid placeholder with no crank cavity. These overlaps are expected and are not suppressed."
+ }
+}

@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 · Phase 06 crank and piston preview (preview, not accepted)
+
+[Phase 06](documentation/phase06.md) adds a separate 167-mesh crank, rod, piston and main bearing study at `#engine-crank`, driven over the 720° cycle from factory stroke, bore, journal, pin and firing order. Checks: 0 contacts across all rigid-body pairs in 180 frames (refined at 0.25° under 3 mm); rod length error ≤ 6e‑5 mm; stroke 91.000 on all six; Python and browser kinematics agree on 4,326 rows. Open conflict: seven mains need about 49 mm bank stagger, and the unchanged Phase 05 exterior has 18 mm. Phase 16 items 06-A to 06-C. `npm test`, `test-engine.cjs` (1350/390/1024) and `test-anatomy.cjs` (1350/390) pass. The material audit now covers 14 GLBs and 158 slots, with 1,644 mapped geometries unchanged.
+
 ## 2026-12-18 · Phase 05 digital exterior closeout
 
 [Full model on private Sites](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/) opens the 5,035-part assembly. [Read the Phase 05 handoff first](documentation/phase05-handoff.md). Version 34 replaces the earlier 1.7549 mm result. The revised clamp minimum is 22.6246 mm across the crank-axis samples. Moving corners clear 3,640 tests. Both assumed axes expose separate fixed interference risks. Installed geometry and physical checks remain with [Phase 16](documentation/phase16.md). Stop here. Phase 06 internals are next when Jesse resumes. Earlier status entries below are historical.

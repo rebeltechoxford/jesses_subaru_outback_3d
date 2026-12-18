@@ -1241,8 +1241,13 @@ const finishRows = fs
   .trim()
   .split("\n")
   .slice(1);
-assert.equal(finishRows.length, 151);
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 13);
+// 151 Phase 05 slots plus 7 uniform finishes on the Phase 06 internals.
+assert.equal(finishRows.length, 158);
+assert.equal(
+  finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
+  7,
+);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 14);
 console.log(
   "Materials ·",
   checkedGeometries.size,
@@ -1308,4 +1313,101 @@ assert.equal(supports.checks.length, 10);
 assert.ok(Math.abs(supports.checks.at(-1).differenceMM + 15.1385) < 0.01);
 console.log(
   "Mount survey · 10 spans, 3,640 coupled states and four flagged crank-axis angles confirmed.",
+);
+
+// Phase 06 · crank, rods and pistons. Separate asset, never part of the 1,184 exterior.
+const { crankKinematics } = await import("../crank.mjs");
+const crankRef = JSON.parse(fs.readFileSync("crank-reference.json", "utf8"));
+const kin = crankKinematics(crankRef);
+const inner = await load("ez36-internals", 167);
+for (const [id, m] of inner) {
+  const d = m.userData;
+  assert.ok(
+    id.startsWith("ezi.") && d.phase06 && d.body && d.part && d.feature,
+  );
+  assert.ok(["A", "D", "S", "E"].includes(d.confidence) && d.basis, id);
+  assert.ok(!engine.has(id));
+}
+const body = (n) => [...inner.values()].filter((m) => m.userData.body === n);
+assert.equal(body("crank").length, 27);
+assert.equal(body("mains").length, 14);
+for (let n = 1; n <= 6; n++) {
+  assert.equal(body("rod." + n).length, 9);
+  assert.equal(body("piston." + n).length, 12);
+}
+// Factory diameters and stations measured from the exported geometry.
+for (let j = 1; j <= 7; j++) {
+  const b = bounds(inner.get("ezi.crank.journal." + j)),
+    s = b.getSize(new Vector3());
+  close(Math.round(s.x * 1e4) / 10, 64);
+  close(Math.round(-b.getCenter(new Vector3()).z * 1e5) / 100, (j - 4) * 49.2);
+}
+const st0 = kin.state(0);
+for (const c of kin.cylinders) {
+  const pin = bounds(inner.get("ezi.crank.pin." + c.n)),
+    centre = pin.getCenter(new Vector3()).multiplyScalar(1000),
+    [x, y, z] = st0[c.n - 1].pin;
+  assert.ok(Math.hypot(centre.x - x, centre.y - z, -centre.z - y) < 0.05, c.n);
+  close(Math.round(pin.getSize(new Vector3()).y * 1e4) / 10, 52);
+  // Piston at the kinematic wrist pin at cycle 0.
+  const p = inner.get("ezi.cyl." + c.n + ".piston");
+  const w = st0[c.n - 1].wrist;
+  assert.ok(
+    p.position.distanceTo(
+      new Vector3(w[0], w[2], -w[1]).multiplyScalar(0.001),
+    ) < 1e-6,
+  );
+}
+// Python sweep and JavaScript kinematics agree row by row.
+const sweep = fs
+  .readFileSync("dist/crank-sweep.csv", "utf8")
+  .trim()
+  .split("\n")
+  .slice(1)
+  .map((r) => r.split(","));
+assert.equal(sweep.length, 721 * 6);
+for (const r of sweep) {
+  const s = kin.state(+r[0])[+r[1] - 1];
+  assert.ok(Math.abs(s.travelMM - +r[3]) < 1e-3, r.join());
+  assert.ok(
+    Math.abs(s.wrist[0] - +r[4]) < 1e-3 && Math.abs(s.pin[2] - +r[9]) < 1e-3,
+  );
+  assert.ok(Math.abs(s.rodAngleDeg - +r[10]) < 1e-3, r.join());
+  assert.ok(+r[11] < 1e-3 && +r[12] < 1e-3 && +r[13] >= 0.5 - 1e-6);
+}
+const crank = JSON.parse(fs.readFileSync("dist/crank-report.json"));
+assert.equal(crank.meshes, 167);
+assert.equal(crank.crankAxis.offAxisMM, 0);
+assert.equal(crank.interference.pairsWithContact, 0);
+assert.deepEqual(crank.kinematics.sharedTDCPairs, [
+  [1, 2],
+  [3, 4],
+  [5, 6],
+]);
+assert.deepEqual(crank.kinematics.firingTDCDeg, {
+  1: 0,
+  6: 120,
+  3: 240,
+  2: 360,
+  5: 480,
+  4: 600,
+});
+for (const n of ["1", "2", "3", "4", "5", "6"]) {
+  assert.equal(crank.deadCentres[n].strokeMM, 91);
+  // The Phase 05 exterior conflict stays visible until the exterior is revised.
+  assert.equal(Math.abs(crank.phase05.linerAxes[n].deltaMM), 15.6);
+  assert.ok(
+    crank.phase05.placeholderOverlapsAtZero["ez.LH.crankcase"].includes(
+      "crank",
+    ),
+  );
+  assert.ok(
+    crank.linerWall.needsBottomAtLeastMM[n] >
+      crank.linerWall.phase05LinerBottomMM[n],
+  );
+}
+for (const f of crank.interference.history)
+  assert.ok(fs.existsSync(f.split(":")[0]), f);
+console.log(
+  "Phase 06 · 167 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );

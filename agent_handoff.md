@@ -1,5 +1,15 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 · Phase 06 crank and piston preview (Claude, branch `claude/phase-06-crank-reference`)
+
+Started from 880e0b3. Read [Phase 06](documentation/phase06.md) first. Open `#engine-crank` locally. The private preview for this trial is a claude.ai Artifact; the OpenAI Sites v34 release was left untouched for comparison. The default screen is still Full model. The Phase 05 exterior, the master and the 5,035-mesh assembly are unchanged.
+
+**What exists.** `crank-reference.json` is the single source of truth. It feeds `blender/scripts/ez36_internals.py` (167 meshes, `blender/systems/EngineInternals.blend`, `dist/assets/ez36-internals.glb`), `scripts/check_crank.py` (Blender sweep and reports), `crank.mjs` (browser kinematics) and the tests.
+
+**What it found.** Seven main journals (ME-5, ME-03958) require about 49 mm bank stagger. Phase 05 uses 18 mm. An independent read of the manual agreed. The exterior was deliberately not moved. Phase 16 items 06-A to 06-C list what to measure.
+
+**Next.** Settle 06-A. Then either revise the exterior bore stations with every Phase 05 report rerun, or explain the 18 mm. Hollow the solid crankcase placeholder with before and after evidence. Then add the timing drive and oil pump. Keep the preview labelled educational.
+
 ## 2026-12-18 · Phase 05 digital exterior closeout
 
 [Full model on private Sites](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/) opens the 5,035-part assembly. [Read the Phase 05 handoff first](documentation/phase05-handoff.md). Version 34 replaces the earlier 1.7549 mm result. The revised clamp minimum is 22.6246 mm across the crank-axis samples. Moving corners clear 3,640 tests. Both assumed axes expose separate fixed interference risks. Installed geometry and physical checks remain with [Phase 16](documentation/phase16.md). Stop here. Phase 06 internals are next when Jesse resumes. Earlier status entries below are historical.

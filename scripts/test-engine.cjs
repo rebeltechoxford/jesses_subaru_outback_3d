@@ -25,7 +25,7 @@ server.listen(8325, "127.0.0.1");
 
       await p.goto("http://127.0.0.1:8325/#engine");
       const panel = p.locator(".engine-panel"),
-        sel = panel.locator("select");
+        sel = panel.locator('select[aria-label="Engine detail"]');
       await panel.waitFor();
       const snap = async (name) => {
         await p.waitForTimeout(360);
@@ -182,6 +182,99 @@ server.listen(8325, "127.0.0.1");
           await snap(key + "-lift");
         }
       }
+      // Phase 06 crank and pistons
+      await sel.selectOption("crank");
+      await p.waitForFunction(
+        () => document.querySelector(".engine-panel").dataset.cycle === "0",
+      );
+      assert.match(await panel.innerText(), /Phase 06 · Preview/);
+      assert.match(await panel.locator(".frame-info").innerText(), /#1 power/);
+      assert.equal(
+        await panel.locator("label[for=eng-split]").innerText(),
+        "Crank",
+      );
+      await snap("crank-open");
+      const cyc = panel.locator("input");
+      for (const [deg, travel] of [
+        ["180", "91.000"],
+        ["90", "54.075"],
+        ["720", "0.000"],
+      ]) {
+        await cyc.fill(deg);
+        assert.equal(await panel.getAttribute("data-travel1"), travel);
+        assert.equal(await panel.locator("output").innerText(), deg + "°");
+      }
+      await press("#1 BDC");
+      assert.equal(await panel.getAttribute("data-travel1"), "91.000");
+      await press("#1 TDC");
+      assert.equal(await panel.getAttribute("data-travel1"), "0.000");
+      await press("Turn");
+      await p.waitForFunction(
+        () => document.querySelector(".engine-panel").dataset.cycle !== "0",
+      );
+      await press("Turn");
+      await cyc.fill("90");
+      for (const mode of ["ghost", "none", "solid", "open"]) {
+        await panel.locator("[data-shell]").selectOption(mode);
+        if (width === 1350 || mode === "ghost") await snap("crank-" + mode);
+      }
+      await panel.locator("[data-shell]").selectOption("none");
+      await press("Top");
+      if (width === 1350) {
+        await snap("crank-top");
+        await press("Front");
+        await snap("crank-front");
+        await p.mouse.click(815, 280);
+        await p.waitForTimeout(180);
+        assert.match(
+          await panel.locator(".frame-info").innerText(),
+          /Crankshaft · .*Confidence [ADSE]/s,
+        );
+        await cyc.fill("200");
+        assert.match(
+          await panel.locator(".frame-info").innerText(),
+          /Crankshaft/,
+        );
+        await snap("crank-pick");
+      }
+      for (const [name, file] of [
+        ["Checks", "crank-report.json"],
+        ["Sweep", "crank-sweep.csv"],
+        ["Sources", "crank-reference.csv"],
+        ["GLB", "ez36-internals.glb"],
+      ]) {
+        const dl = p.waitForEvent("download");
+        await panel.getByText(name, { exact: true }).click();
+        const download = await dl,
+          fs = require("node:fs");
+        assert.equal(download.suggestedFilename(), file);
+        assert.ok(
+          fs
+            .readFileSync(await download.path())
+            .equals(
+              fs.readFileSync(
+                "dist/" + (file.endsWith(".glb") ? "assets/" : "") + file,
+              ),
+            ),
+        );
+      }
+      assert.match(
+        await panel.locator("[data-ref]").getAttribute("href"),
+        /#page=123$/,
+      );
+      await p.goto("http://127.0.0.1:8325/?detail=crank&cycle=180#engine");
+      await panel.waitFor();
+      await p.waitForFunction(
+        () =>
+          document.querySelector(".engine-panel").dataset.travel1 === "91.000",
+      );
+      assert.equal(await sel.inputValue(), "crank");
+      await p.goto("http://127.0.0.1:8325/#engine-crank");
+      await panel.waitFor();
+      await p.waitForFunction(
+        () => document.querySelector(".engine-panel").dataset.cycle === "0",
+      );
+      assert.equal(await sel.inputValue(), "crank");
       await press("Reset");
       await panel.locator("input").fill("90");
       await snap("spread");

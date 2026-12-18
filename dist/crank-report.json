@@ -1,0 +1,469 @@
+{
+ "reference": "crank-reference.json",
+ "meshes": 167,
+ "bodies": [
+  "crank",
+  "mains",
+  "piston.1",
+  "piston.2",
+  "piston.3",
+  "piston.4",
+  "piston.5",
+  "piston.6",
+  "rod.1",
+  "rod.2",
+  "rod.3",
+  "rod.4",
+  "rod.5",
+  "rod.6"
+ ],
+ "crankAxis": {
+  "pulleyHub": [
+   0.0,
+   -268.0,
+   0.0
+  ],
+  "rearSeal": [
+   0.0,
+   182.0,
+   0.0
+  ],
+  "offAxisMM": 0.0
+ },
+ "kinematics": {
+  "samples": 4326,
+  "cycleDeg": [
+   0,
+   720
+  ],
+  "maxRodLengthErrorMM": 5.554357714743219e-05,
+  "maxWristToEyeMM": 7.173293877523558e-05,
+  "maxBoreAxisDriftMM": 5.0187110929300616e-06,
+  "minDeckClearanceMM": 0.5,
+  "maxStepPerDegreeMM": 0.8457,
+  "wraparound": "360 and 720 equal 0",
+  "firingTDCDeg": {
+   "1": 0,
+   "6": 120,
+   "3": 240,
+   "2": 360,
+   "5": 480,
+   "4": 600
+  },
+  "sharedTDCPairs": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ]
+ },
+ "deadCentres": {
+  "1": {
+   "tdcDeg": 0,
+   "bdcDeg": 180,
+   "strokeMM": 91.0
+  },
+  "2": {
+   "tdcDeg": 0,
+   "bdcDeg": 180,
+   "strokeMM": 91.0
+  },
+  "3": {
+   "tdcDeg": 240,
+   "bdcDeg": 60,
+   "strokeMM": 91.0
+  },
+  "4": {
+   "tdcDeg": 240,
+   "bdcDeg": 60,
+   "strokeMM": 91.0
+  },
+  "5": {
+   "tdcDeg": 120,
+   "bdcDeg": 300,
+   "strokeMM": 91.0
+  },
+  "6": {
+   "tdcDeg": 120,
+   "bdcDeg": 300,
+   "strokeMM": 91.0
+  }
+ },
+ "interference": {
+  "stepDeg": 2,
+  "frames": 180,
+  "pairsWithContact": 0,
+  "refinedQuarterDegree": {
+   "crank | rod.1": {
+    "coarseMM": 0.024,
+    "refinedMM": 0.024,
+    "atDeg": 290.0
+   },
+   "crank | rod.2": {
+    "coarseMM": 0.024,
+    "refinedMM": 0.024,
+    "atDeg": 290.0
+   },
+   "crank | rod.3": {
+    "coarseMM": 0.024,
+    "refinedMM": 0.024,
+    "atDeg": 310.0
+   },
+   "crank | rod.4": {
+    "coarseMM": 0.024,
+    "refinedMM": 0.024,
+    "atDeg": 310.0
+   },
+   "crank | rod.5": {
+    "coarseMM": 0.024,
+    "refinedMM": 0.024,
+    "atDeg": 300.0
+   },
+   "crank | rod.6": {
+    "coarseMM": 0.024,
+    "refinedMM": 0.024,
+    "atDeg": 300.0
+   },
+   "piston.1 | rod.1": {
+    "coarseMM": 0.035,
+    "refinedMM": 0.035,
+    "atDeg": 180.0
+   },
+   "piston.2 | rod.2": {
+    "coarseMM": 0.035,
+    "refinedMM": 0.035,
+    "atDeg": 180.0
+   },
+   "piston.3 | rod.3": {
+    "coarseMM": 0.035,
+    "refinedMM": 0.035,
+    "atDeg": 240.0
+   },
+   "piston.4 | rod.4": {
+    "coarseMM": 0.035,
+    "refinedMM": 0.035,
+    "atDeg": 240.0
+   },
+   "piston.5 | rod.5": {
+    "coarseMM": 0.035,
+    "refinedMM": 0.035,
+    "atDeg": 300.0
+   },
+   "piston.6 | rod.6": {
+    "coarseMM": 0.035,
+    "refinedMM": 0.035,
+    "atDeg": 300.0
+   },
+   "crank | piston.3": {
+    "coarseMM": 1.7,
+    "refinedMM": 1.7,
+    "atDeg": 81.25
+   },
+   "crank | piston.4": {
+    "coarseMM": 1.7,
+    "refinedMM": 1.7,
+    "atDeg": 81.25
+   },
+   "crank | piston.1": {
+    "coarseMM": 1.7,
+    "refinedMM": 1.7,
+    "atDeg": 201.25
+   },
+   "crank | piston.2": {
+    "coarseMM": 1.7,
+    "refinedMM": 1.7,
+    "atDeg": 160.0
+   },
+   "crank | piston.5": {
+    "coarseMM": 1.7,
+    "refinedMM": 1.7,
+    "atDeg": 280.0
+   },
+   "crank | piston.6": {
+    "coarseMM": 1.7,
+    "refinedMM": 1.7,
+    "atDeg": 321.25
+   }
+  },
+  "method": "BVH triangle overlap between rigid bodies; clearance is vertex-to-surface (upper bound). Pairs under 3 mm resampled at 0.25 deg with every vertex.",
+  "history": [
+   "documentation/phase06-evidence/sweep-1-full-skirt.json: 54 contact pairs (bolt heads in own pin, full skirts hit opposed pins)",
+   "documentation/phase06-evidence/sweep-2-long-pin.json: 18 pairs (74 mm pin and bosses hit the next web)"
+  ],
+  "contacts": {},
+  "minClearanceMM": {
+   "crank | rod.1": {
+    "mm": 0.024,
+    "atDeg": 290.0
+   },
+   "crank | rod.2": {
+    "mm": 0.024,
+    "atDeg": 290.0
+   },
+   "crank | rod.3": {
+    "mm": 0.024,
+    "atDeg": 310.0
+   },
+   "crank | rod.4": {
+    "mm": 0.024,
+    "atDeg": 310.0
+   },
+   "crank | rod.5": {
+    "mm": 0.024,
+    "atDeg": 300.0
+   },
+   "crank | rod.6": {
+    "mm": 0.024,
+    "atDeg": 300.0
+   },
+   "crank | mains": {
+    "mm": 0.027,
+    "atDeg": 0
+   },
+   "piston.1 | rod.1": {
+    "mm": 0.035,
+    "atDeg": 180.0
+   },
+   "piston.2 | rod.2": {
+    "mm": 0.035,
+    "atDeg": 180.0
+   },
+   "piston.3 | rod.3": {
+    "mm": 0.035,
+    "atDeg": 240.0
+   },
+   "piston.4 | rod.4": {
+    "mm": 0.035,
+    "atDeg": 240.0
+   },
+   "piston.5 | rod.5": {
+    "mm": 0.035,
+    "atDeg": 300.0
+   },
+   "piston.6 | rod.6": {
+    "mm": 0.035,
+    "atDeg": 300.0
+   },
+   "crank | piston.3": {
+    "mm": 1.7,
+    "atDeg": 81.25
+   },
+   "crank | piston.4": {
+    "mm": 1.7,
+    "atDeg": 81.25
+   },
+   "crank | piston.1": {
+    "mm": 1.7,
+    "atDeg": 201.25
+   },
+   "crank | piston.2": {
+    "mm": 1.7,
+    "atDeg": 160
+   },
+   "crank | piston.5": {
+    "mm": 1.7,
+    "atDeg": 280
+   },
+   "crank | piston.6": {
+    "mm": 1.7,
+    "atDeg": 321.25
+   },
+   "piston.3 | piston.5": {
+    "mm": 6.4,
+    "atDeg": 358
+   },
+   "piston.4 | piston.6": {
+    "mm": 6.4,
+    "atDeg": 358
+   },
+   "piston.1 | piston.3": {
+    "mm": 6.4,
+    "atDeg": 306
+   },
+   "piston.2 | piston.4": {
+    "mm": 6.4,
+    "atDeg": 306
+   },
+   "mains | rod.1": {
+    "mm": 8.2,
+    "atDeg": 358
+   },
+   "mains | rod.2": {
+    "mm": 8.2,
+    "atDeg": 358
+   },
+   "mains | rod.3": {
+    "mm": 8.2,
+    "atDeg": 0
+   },
+   "mains | rod.4": {
+    "mm": 8.2,
+    "atDeg": 0
+   },
+   "mains | rod.5": {
+    "mm": 8.2,
+    "atDeg": 358
+   },
+   "mains | rod.6": {
+    "mm": 8.2,
+    "atDeg": 358
+   },
+   "piston.3 | rod.4": {
+    "mm": 9.4,
+    "atDeg": 30
+   },
+   "piston.4 | rod.3": {
+    "mm": 9.4,
+    "atDeg": 30
+   },
+   "piston.1 | rod.2": {
+    "mm": 9.4,
+    "atDeg": 208
+   },
+   "piston.2 | rod.1": {
+    "mm": 9.4,
+    "atDeg": 208
+   },
+   "piston.5 | rod.6": {
+    "mm": 9.4,
+    "atDeg": 328
+   },
+   "piston.6 | rod.5": {
+    "mm": 9.4,
+    "atDeg": 328
+   }
+  }
+ },
+ "linerWall": {
+  "note": "Moving parts (not the own piston) found 46-52 mm from each bore axis. A plain liner must end farther from the crank than this, or be notched.",
+  "needsBottomAtLeastMM": {
+   "1": 80.15,
+   "2": 80.15,
+   "3": 80.15,
+   "4": 80.15,
+   "5": 80.15,
+   "6": 80.15
+  },
+  "phase05LinerBottomMM": {
+   "1": 36.0,
+   "2": 36.0,
+   "3": 36.0,
+   "4": 36.0,
+   "5": 36.0,
+   "6": 36.0
+  }
+ },
+ "phase05": {
+  "linerAxes": {
+   "1": {
+    "y": -107.4,
+    "z": 0.0,
+    "revisedY": -123.0,
+    "deltaMM": -15.6,
+    "boreMM": 92.0
+   },
+   "2": {
+    "y": -89.4,
+    "z": 0.0,
+    "revisedY": -73.8,
+    "deltaMM": 15.6,
+    "boreMM": 92.0
+   },
+   "3": {
+    "y": -9.0,
+    "z": 0.0,
+    "revisedY": -24.6,
+    "deltaMM": -15.6,
+    "boreMM": 92.0
+   },
+   "4": {
+    "y": 9.0,
+    "z": 0.0,
+    "revisedY": 24.6,
+    "deltaMM": 15.6,
+    "boreMM": 92.0
+   },
+   "5": {
+    "y": 89.4,
+    "z": 0.0,
+    "revisedY": 73.8,
+    "deltaMM": -15.6,
+    "boreMM": 92.0
+   },
+   "6": {
+    "y": 107.4,
+    "z": 0.0,
+    "revisedY": 123.0,
+    "deltaMM": 15.6,
+    "boreMM": 92.0
+   }
+  },
+  "placeholderOverlapsAtZero": {
+   "ez.LH.crankcase": [
+    "crank",
+    "mains",
+    "piston.2",
+    "piston.4",
+    "piston.6",
+    "rod.2",
+    "rod.3",
+    "rod.4",
+    "rod.5",
+    "rod.6"
+   ],
+   "ez.RH.crankcase": [
+    "crank",
+    "mains",
+    "piston.1",
+    "piston.3",
+    "piston.5",
+    "rod.1",
+    "rod.3",
+    "rod.4",
+    "rod.5",
+    "rod.6"
+   ],
+   "ez.LH.cylinder.liner.1": [
+    "crank",
+    "piston.2"
+   ],
+   "ez.LH.cylinder.liner.2": [
+    "crank",
+    "piston.2",
+    "piston.4",
+    "rod.3"
+   ],
+   "ez.LH.cylinder.liner.3": [
+    "crank",
+    "piston.4",
+    "piston.6",
+    "rod.5"
+   ],
+   "ez.RH.cylinder.liner.1": [
+    "crank",
+    "piston.1",
+    "piston.3"
+   ],
+   "ez.RH.cylinder.liner.2": [
+    "crank",
+    "piston.3",
+    "piston.5",
+    "rod.4"
+   ],
+   "ez.RH.cylinder.liner.3": [
+    "crank",
+    "piston.5",
+    "rod.6"
+   ]
+  },
+  "note": "The Phase 05 crankcase is a solid placeholder with no crank cavity. These overlaps are expected and are not suppressed."
+ }
+}
