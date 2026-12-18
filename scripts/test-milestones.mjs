@@ -269,6 +269,43 @@ console.log(
   Math.max(...errors).toFixed(3),
 );
 const running = await load("suspension", 1350);
+const brakeCounts = {};
+for (const m of running.values()) {
+  const finish = m.userData.brakeFinish;
+  if (!finish) continue;
+  assert.equal(m.material.userData.brakeSurface, finish);
+  brakeCounts[finish] = (brakeCounts[finish] || 0) + 1;
+  for (const k of ["map", "normalMap", "metalnessMap", "roughnessMap"])
+    assert.equal(m.material[k]?.image.width, finish === "Disc" ? 1024 : 512);
+}
+assert.deepEqual(brakeCounts, {
+  Disc: 8,
+  Lining: 20,
+  Casting: 86,
+  Backing: 14,
+});
+for (const end of ["front", "rear"])
+  for (const side of ["LH", "RH"]) {
+    const wheel = (id) => running.get("running." + end + "." + side + "." + id);
+    for (const key of ["friction0", "friction1"])
+      assert.equal(wheel(key).userData.brakeFinish, "Disc");
+    for (const key of ["backplate", "fold", "pressing"])
+      assert.equal(wheel(key).userData.brakeFinish, "Backing");
+    for (const key of ["pot0", "bridge0"])
+      assert.equal(wheel(key).userData.brakeFinish, "Casting");
+    for (const key of [
+      "pad0.-1",
+      "pad0.1",
+      "pad1.-1",
+      "pad1.1",
+      ...(end === "rear" ? ["liner0", "liner1"] : []),
+    ])
+      assert.equal(wheel(key).userData.brakeFinish, "Lining");
+    assert.ok(
+      wheel("boot0").material.metalness < 0.1 &&
+        wheel("piston0").material.metalness > 0.75,
+    );
+  }
 for (const end of ["front", "rear"])
   for (const side of ["LH", "RH"]) {
     const id = end + "." + side + ".";
@@ -1031,7 +1068,15 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-assert.equal(checkedGeometries.size, 304);
+assert.equal(checkedGeometries.size, 432);
+assert.equal(texturedTriangles, 500484);
+const finishRows = fs
+  .readFileSync("dist/materials.csv", "utf8")
+  .trim()
+  .split("\n")
+  .slice(1);
+assert.equal(finishRows.length, 129);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 11);
 console.log(
   "Materials ·",
   checkedGeometries.size,

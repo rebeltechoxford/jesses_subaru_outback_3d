@@ -1,6 +1,6 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
-Start with the [material checkpoint and transfer notes](documentation/material-checkpoint.md) for current release evidence and how to review later edits.
+Start with the [Phase 04 closeout](documentation/phase04.md) for current release evidence, the PBR audit and how to review later edits.
 
 Open `#front-exhaust` for the [H6 converter and front pipe study](documentation/front-exhaust.md) and `#linked` for the [Phase 03 alignment review](documentation/phase03-watchlist.md). Unresolved physical checks are consolidated in [Phase 16](documentation/phase16.md).
 
@@ -22,7 +22,7 @@ Open `#linked` for the [Phase 03 steering and suspension preview](documentation/
 
 Open `#contacts` for the [Phase 03 surface pair review](documentation/phase03-fits.md). Filter by contact type, switch sides and swap the translucent part. The [pair register](documentation/phase03-pairs.csv) records 2,181 initial pairs and 26 additional contacts. The 584 corrected pairs all measure zero shared volume in the current export.
 
-**Phase 04 is active.** Jesse authorized the braking system on 18 December 2026. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
+**Phase 04 is complete for the estimated digital model. Phase 05 is paused at Jesse’s request.** Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
 
 Open `#review` for the [component inspector](documentation/phase03-review.md). Switch between an isolated part and its assembly, select a viewing angle, or drag to orbit. The [contact register](documentation/phase03-contacts.csv) includes all 1,490 inspected occurrences.
 

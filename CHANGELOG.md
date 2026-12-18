@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 04 digital model complete
+
+Added 128 textured wheel-brake components, a downloadable material inventory and [automated PBR checks](scripts/audit_materials.py). Repeated ABS, parking and front exhaust checks. See the [Phase 04 closeout](documentation/phase04.md).
+
 ## 2026-12-18 UTC · Phase 04 stopping point
 
 Fixed 4,201 additional UV failures, including removal of 16 degenerate backrest triangles, and expanded regression coverage to all eleven GLBs. See the [material checkpoint and transfer notes](documentation/material-checkpoint.md).

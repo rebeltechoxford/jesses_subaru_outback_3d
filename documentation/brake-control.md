@@ -1,6 +1,6 @@
 # Phase 04 · Brake controls
 
-**Engineering preview · 18 December 2026 UTC.** Jesse authorized the transition from suspension to brakes. The [Phase 03 watchlist](phase03-watchlist.md) remains open. This assembly is local to the booster. It has no verified body position, pedal kinematics, vacuum response or hydraulic pressure model.
+**Digital model · 18 December 2026 UTC.** Jesse authorized the transition from suspension to brakes. The [Phase 03 watchlist](phase03-watchlist.md) remains open. This assembly is local to the booster. It has no verified body position, pedal kinematics, vacuum response or hydraulic pressure model.
 
 [Assembled](../screenshots/brake-control-1350.png) · [Spread](../screenshots/bc-spread-1350.png) · [Pedal](../screenshots/bc-pedal-390.png) · [Reservoir](../screenshots/bc-tank-390.png) · [Blender source](../blender/systems/BrakeControls.blend) · [GLB](../dist/assets/brake-control.glb)
 
@@ -38,6 +38,8 @@ npm test
 
 The source and packaged scene each passed the manifold, winding, volume and face checks. After welding seam vertices the export passed volume and triangle checks, proximity connectivity at 0.52 mm and local clearance checks around the pin, mounting studs and pivot cheeks. Proximity is a screen for detached geometry. The controls were exercised in Chrome at 390, 1024 and 1350 px, including selection, exploded views, reset, and switching to the existing wheel and travel studies. The Phase 03 regression suite used stored travel results. The unchanged suspension did not undergo a new dynamics run.
 
-## Next
+## Historical follow-up
+
+See [the completed routing study](abs.md), [parking brake](epb.md) and [Phase 04 closeout](phase04.md). The original plan follows.
 
 Trace both outlet circuits against [BR-7 and BR-8](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/6.%20Chassis%20Section.pdf#page=337) and the VDC drawings. Establish the hydraulic unit port identities and bracket orientation before routing pipes. Register the booster and pedal against the firewall and steering column. Add wheel-speed sensors, leads, flexible hoses and attachments to the moving collision model. Confirm parking actuator and cable routing, then audit the previous wheel-end hardware and all connections. Retain the [watchlist](phase03-watchlist.md) through integration.

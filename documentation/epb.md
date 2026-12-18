@@ -1,4 +1,4 @@
-# Electronic parking brake · Phase 04 preview
+# Electronic parking brake · Phase 04 model
 
 Open `#epb` and choose **Actuator**, **Brackets**, **Cables** or **Drum**. In Cables or Drum choose a side and select **Closest**. Yellow marks the nearest pair of sampled surface points. Change travel to follow the gap from the cable to the knuckle or link stud. **Reverse** changes the viewing direction. **Real finish** restores materials. [Download the sweep](../dist/epb-sweep.csv).
 

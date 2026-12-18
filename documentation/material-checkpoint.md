@@ -1,6 +1,6 @@
 # Material checkpoint and handoff · 18 December 2026
 
-**Stop here in Phase 04.** The target is a February 2010 US Outback 3.6R Limited. Read [AGENTS](../AGENTS.md), [status](../PROJECT_STATUS.md) and [handoff](../agent_handoff.md). Keep the current master, identifiers, shared wheel instances, factory baseline and observed vehicle data separate. No Phase 05 work or unattended chat automation is running. Jesse requested a wrap-up at the 40% credit floor. Check the available balance before a new work session if the client exposes it.
+**Historical checkpoint at 85460fd.** Superseded by the [Phase 04 closeout](phase04.md). The target is a February 2010 US Outback 3.6R Limited. Read [AGENTS](../AGENTS.md), [status](../PROJECT_STATUS.md) and [handoff](../agent_handoff.md). Keep the current master, identifiers, shared wheel instances, factory baseline and observed vehicle data separate. No Phase 05 work or unattended chat automation is running. Jesse requested a wrap-up at the 40% credit floor. Check the available balance before a new work session if the client exposes it.
 
 ## What shipped
 

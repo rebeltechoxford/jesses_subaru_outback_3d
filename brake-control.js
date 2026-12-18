@@ -45,7 +45,7 @@ export function brakeStudy({ scene, side, frame, draw }) {
   side.append(nav);
   const references = document.createElement("details");
   references.innerHTML =
-    "<summary>Brake controls · Phase 04</summary><p>Local study of the automatic pedal and hydraulic controls. Hose routing, ABS and installed geometry remain open.</p>";
+    "<summary>Brake controls · Phase 04</summary><p>Automatic pedal and hydraulic controls. Open ABS for pipe routing and Parking brake for the rear cables. Mounts and finishes are estimated.</p>";
   for (const [name, href] of [
     ["Specifications · BR-2", manual + "#page=332"],
     ["Master cylinder · BR-6", manual + "#page=336"],
@@ -67,11 +67,11 @@ export function brakeStudy({ scene, side, frame, draw }) {
   document.querySelector("#detail details").before(references);
   const panel = document.createElement("div");
   panel.className = "frame-panel brake-panel";
-  panel.innerHTML = `<div class="ref-title"><strong>Brake controls</strong><span>Phase 04 · Preview</span></div>
+  panel.innerHTML = `<div class="ref-title"><strong>Brake controls</strong><span>Phase 04 · Model</span></div>
  <div class="ref-row"><button data-show="all">All</button><button data-show="pedal">Pedal</button><button data-show="linkage">Rod</button><button data-show="booster">Booster</button><button data-show="master">Cylinder</button><button data-show="reservoir">Tank</button></div>
  <div class="ref-row"><label for="brake-spread">Spread</label><input style="min-width:40px;flex:2;accent-color:#ffa44c" id="brake-spread" type="range" min="0" max="100" value="0"><button data-flip>Reverse</button><button data-zero>Reset</button></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-drawing target="_blank" rel="noopener"></a><a data-parts target="_blank" rel="noopener">Parts ↗</a></div><span></span></div>
- <div class="ref-row" style="font-size:13px"><a href="#brakes">Wheel brakes</a><a href="#linked">Linked travel</a><a href="./assets/brake-control.glb" download>GLB ↓</a></div>`;
+ <div class="ref-row" style="font-size:13px"><a href="#brakes">Wheel brakes</a><a href="#linked">Linked travel</a><a href="./assets/brake-control.glb" download>GLB ↓</a><a href="./materials.csv" download>All finishes</a></div>`;
   const get = (s) => panel.querySelector(s),
     spread = get("input");
   const items = [];

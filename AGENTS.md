@@ -1,6 +1,6 @@
 # Outback project releases
 
-**Phase 04 is active.** Jesse authorized the braking system on 18 December 2026. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
+**Phase 04 is complete for the estimated digital model. Phase 05 is paused at Jesse’s request.** Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
 
 Read agent_handoff.md and PROJECT_STATUS.md before continuing. Keep the February 2010 US 3.6R Limited configuration and the visible Blender MCP workflow.
 

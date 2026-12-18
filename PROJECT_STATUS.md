@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 digital model complete
+
+The [Phase 04 closeout](documentation/phase04.md) covers brakes, parking, exhaust clearances and PBR inspection. The 11 GLBs pass checks on 129 material slots and 500,484 textured triangles. Phase 05 is paused. Keep actual vehicle fit and unresolved ABS passages in [Phase 16](documentation/phase16.md).
+
 ## 2026-12-18 UTC · Phase 04 stopping point
 
 Paused in Phase 04. The [material checkpoint and transfer notes](documentation/material-checkpoint.md) cover all 11 viewer GLBs. Build and tests passed for 304 textured geometries and 431,128 UV triangles. Actual measurements stay in [Phase 16](documentation/phase16.md).

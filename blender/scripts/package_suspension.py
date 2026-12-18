@@ -41,11 +41,18 @@ def verify_wheels(s):
 verify_wheels(s)
 for other in list(bpy.data.scenes):
     if other!=s:bpy.data.scenes.remove(other)
+for mat in bpy.data.materials:
+    if mat.get('surface_sample') and mat.asset_data:
+        mat.asset_clear()
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 assert len(bpy.data.objects)==1350
 c.name='03 | Suspension'
 assert c.name=='03 | Suspension'
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'blender/systems/Suspension.blend'),compress=True)
+import sys
+if '--isolated' in sys.argv:
+    print('PASS isolated suspension package')
+    raise SystemExit(0)
 master=root/'blender/master/Subaru_Outback_2010_Master.blend'
 bpy.ops.wm.open_mainfile(filepath=str(master))
 s=bpy.context.scene

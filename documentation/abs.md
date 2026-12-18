@@ -1,6 +1,6 @@
 # Phase 04 · ABS and brake routing
 
-**Engineering preview · 18 December 2026 UTC.** The February 2010 US Outback 3.6R Limited model uses a vehicle-frame study of the VDC hydraulic unit and braking connections. It combines [local brake controls](brake-control.md) with [linked wheel travel](linked.md). No physical survey or hydraulic validation is implied.
+**Digital model · 18 December 2026 UTC.** The February 2010 US Outback 3.6R Limited model uses a vehicle-frame study of the VDC hydraulic unit and braking connections. It combines [local brake controls](brake-control.md) with [linked wheel travel](linked.md). No physical survey or hydraulic validation is implied.
 
 [Ports](../screenshots/abs-unit-1350.png) · [Pipe runs](../screenshots/abs-lines-1350.png) · [Front](../screenshots/abs-front-390.png) · [Rear](../screenshots/abs-rear-390.png) · [Blender](../blender/systems/BrakeRouting.blend) · [Neutral GLB](../dist/assets/abs.glb) · [552 results](../dist/abs-sweep.csv) · [Contact records](../abs-report.json)
 

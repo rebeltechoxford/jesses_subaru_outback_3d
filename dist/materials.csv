@@ -1,0 +1,130 @@
+Asset,Finish,Mesh primitives,Normal and packed map width (px),Base color,Mean metallic,Mean roughness,Appearance
+abs,VDC blue,2,0,Factor,0.08,0.4,Estimated
+abs,VDC cap,40,0,Factor,0.04,0.38,Estimated
+abs,VDC cast,1,0,Factor,0.78,0.38,Estimated
+abs,VDC enamel,10,0,Factor,0.54,0.38,Estimated
+abs,VDC green,1,0,Factor,0.04,0.41,Estimated
+abs,VDC nickel,16,0,Factor,0.87,0.21,Estimated
+abs,VDC pipe,6,0,Factor,0.55,0.35,Estimated
+abs,VDC plate,73,0,Factor,0.78,0.29,Estimated
+abs,VDC red,1,0,Factor,0.05,0.38,Estimated
+abs,VDC rubber,21,0,Factor,0.04,0.69,Estimated
+abs,VDC shell,2,0,Factor,0.56,0.28,Estimated
+abs,VDC tread,5,0,Factor,0.03,0.57,Estimated
+abs,VDC zinc,36,0,Factor,0.8,0.29,Estimated
+brake-control,BC cap,9,0,Factor,0.04,0.38,Estimated
+brake-control,BC cast,10,0,Factor,0.78,0.38,Estimated
+brake-control,BC enamel,6,0,Factor,0.54,0.38,Estimated
+brake-control,BC ivory,6,0,Factor,0.03,0.32,Estimated
+brake-control,BC mark,3,0,Factor,0.035,0.38,Estimated
+brake-control,BC nickel,7,0,Factor,0.87,0.21,Estimated
+brake-control,BC nylon,7,0,Factor,0.01,0.37,Estimated
+brake-control,BC plate,24,0,Factor,0.78,0.29,Estimated
+brake-control,BC rubber,7,0,Factor,0.04,0.69,Estimated
+brake-control,BC shell,1,0,Factor,0.56,0.28,Estimated
+brake-control,BC switch,1,0,Factor,0.04,0.39,Estimated
+brake-control,BC tread,63,0,Factor,0.03,0.57,Estimated
+brake-control,BC zinc,13,0,Factor,0.8,0.29,Estimated
+epb,BR | Chamber with pressings,1,512,Map,0.8335,0.4606,Estimated
+epb,BR | Crimped seam,6,0,Factor,0.82,0.39,Estimated
+epb,BR | Flange plate,11,0,Factor,0.73,0.49,Estimated
+epb,BR | Folded shield edge,18,0,Factor,0.79,0.42,Estimated
+epb,BR | Heat affected weld,2,0,Factor,0.68,0.52,Estimated
+epb,BR | Heat tinted tube,6,512,Map,0.8323,0.555,Estimated
+epb,BR | Pressed shield sheet,1,512,Map,0.839,0.4201,Estimated
+epb,BR | Rolled silencer case,2,512,Map,0.8361,0.4179,Estimated
+epb,BR | Tail collar,2,0,Factor,0.88,0.25,Estimated
+epb,EPB blue,1,0,Factor,0.08,0.4,Estimated
+epb,EPB cap,39,0,Factor,0.04,0.38,Estimated
+epb,EPB enamel,36,0,Factor,0.54,0.38,Estimated
+epb,EPB guard,8,0,Factor,0.15,0.53,Estimated
+epb,EPB ivory,1,0,Factor,0.03,0.32,Estimated
+epb,EPB mark,2,0,Factor,0.035,0.38,Estimated
+epb,EPB nickel,2,0,Factor,0.87,0.21,Estimated
+epb,EPB plate,70,0,Factor,0.78,0.29,Estimated
+epb,EPB red,2,0,Factor,0.05,0.38,Estimated
+epb,EPB rubber,26,0,Factor,0.04,0.69,Estimated
+epb,EPB shell,25,0,Factor,0.56,0.28,Estimated
+epb,EPB tank,1,0,Factor,0.71,0.37,Estimated
+epb,EPB tread,2,0,Factor,0.03,0.57,Estimated
+epb,EPB zinc,60,0,Factor,0.8,0.29,Estimated
+frames,BR / Bonded isolator.019,76,0,Factor,0,0.68,Estimated
+frames,BR / Boxed reinforcement.017,217,0,Factor,0.62,0.39,Estimated
+frames,BR / Cast steel.019,109,0,Factor,0.71,0.46,Estimated
+frames,BR / E-coat graphite.019,59,0,Factor,0.68,0.36,Estimated
+frames,BR / Folded seams.019,157,0,Factor,0.64,0.33,Estimated
+frames,BR / Grained graphite composite.017,21,0,Factor,0.06,0.55,Estimated
+frames,BR / Injection edge.017,71,0,Factor,0.08,0.43,Estimated
+frames,BR / Passivated sleeve.019,24,0,Factor,0.79,0.32,Estimated
+frames,BR / Recess.019,34,0,Factor,0,0.88,Estimated
+frames,BR / Underfloor sealer.017,18,0,Factor,0.35,0.54,Estimated
+frames,BR / Zinc plate.019,114,0,Factor,0.82,0.28,Estimated
+frames,BR | Folded shield edge,3,0,Factor,0.79,0.42,Estimated
+frames,BR | Pressed shield sheet,3,512,Map,0.839,0.4201,Estimated
+inlet,Black oxide | pulley,1,0,Factor,0.76,0.32,Estimated
+inlet,Cast aluminum,2,0,Factor,0.85,0.49,Estimated
+inlet,EPDM hose,1,0,Factor,0,0.66,Estimated
+inlet,Machined steel,2,0,Factor,0.93,0.24,Estimated
+inlet,Material_1,8,0,Factor,0.86,0.44,Estimated
+inlet,Material_3,8,0,Factor,0.86,0.52,Estimated
+inlet,Material_4,7,0,Factor,0.86,0.24,Estimated
+inlet,Material_5,1,0,Factor,0.86,0.24,Estimated
+inlet,Nitrile seal,1,0,Factor,0,0.59,Estimated
+inlet,Zinc plated steel,2,0,Factor,0.9,0.3,Estimated
+motion,BR / Black phosphate.012,18,0,Factor,0.59,0.42,Estimated
+motion,BR / Boot rubber.012,48,0,Factor,0.04,0.62,Estimated
+motion,BR / Cast housing.012,28,0,Factor,0.68,0.43,Estimated
+motion,BR / Machined steel.012,12,0,Factor,0.88,0.25,Estimated
+motion,BR / Spring enamel.012,3,0,Factor,0.66,0.23,Estimated
+motion,BR / Warm zinc.012,12,0,Factor,0.78,0.35,Estimated
+pulley,Black oxide | pulley,1,0,Factor,0.76,0.32,Estimated
+structure,BR / Amber lens,46,256,Factor,0.3216,0.2102,Estimated
+structure,BR / Badge enamel,4,0,Factor,0.47,0.16,Estimated
+structure,BR / Black lacquer,32,0,Factor,0.24,0.21,Estimated
+structure,BR / Brushed steel,51,256,Factor,0.851,0.3605,Estimated
+structure,BR / Chrome,84,0,Factor,0.975,0.125,Estimated
+structure,BR / Clear coated alloy,15,256,Factor,0.7804,0.2618,Estimated
+structure,BR / Datums,3,0,Factor,0.15,0.38,Estimated
+structure,BR / Fender liner,20,0,Factor,0,0.73,Estimated
+structure,BR / Frosted reflector,6,256,Factor,0.4196,0.285,Estimated
+structure,BR / Grained cladding,47,512,Map,0.051,0.5048,Estimated
+structure,BR / Ice silver metallic,38,512,Map,0.6588,0.259,Estimated
+structure,BR / Polished reflector,75,0,Factor,0.9,0.205,Estimated
+structure,BR / Polycarbonate lens,2,256,Factor,0.2588,0.1284,Estimated
+structure,BR / Privacy glass,7,0,Factor,0.19,0.145,Estimated
+structure,BR / Projector glass,2,0,Factor,0.38,0.14,Estimated
+structure,BR / Refractor,4,0,Factor,0.71,0.24,Estimated
+structure,BR / Ruby lens,13,256,Factor,0.2902,0.1902,Estimated
+structure,BR / Shadow,56,0,Factor,0.16,0.84,Estimated
+structure,BR / Solar glass,3,0,Factor,0.24,0.128,Estimated
+structure,BR / Tire,7,512,Map,0.0,0.6519,Estimated
+suspension,BR / Bearing seal.012,8,0,Factor,0.08,0.55,Estimated
+suspension,BR / Black phosphate.012,84,0,Factor,0.59,0.42,Estimated
+suspension,BR / Boot rubber.012,160,0,Factor,0.04,0.62,Estimated
+suspension,BR / Burnished edge.008,14,0,Factor,0.93,0.23,Estimated
+suspension,BR / Cast housing.012,186,0,Factor,0.68,0.43,Estimated
+suspension,BR / Machined steel.012,402,0,Factor,0.88,0.25,Estimated
+suspension,BR / Rotor iron.008,180,0,Factor,0.76,0.52,Estimated
+suspension,BR / Spring enamel.012,6,0,Factor,0.66,0.23,Estimated
+suspension,BR / Spring inspection paint.012,4,0,Factor,0.12,0.42,Estimated
+suspension,BR / Tempered hardware.008,8,0,Factor,0.75,0.37,Estimated
+suspension,BR / Turned friction surface.008,4,0,Factor,0.8,0.36,Estimated
+suspension,BR / Warm zinc.012,166,0,Factor,0.78,0.35,Estimated
+suspension,BR | Pad and shoe compound,20,512,Map,0.0767,0.778,Estimated
+suspension,BR | Stamped shield finish,14,512,Map,0.251,0.4863,Estimated
+suspension,BR | Textured caliper casting,86,512,Map,0.651,0.5476,Estimated
+suspension,BR | Turned brake track,8,1024,Map,0.8784,0.3388,Estimated
+thermal,BR | Basalt twill · spiral lap,1,1024,Map,0.0235,0.6857,Estimated
+thermal,BR | Embossed alloy · heat shield,2,1024,Map,0.9032,0.3637,Estimated
+upstream,BR | Crimped seam,49,0,Factor,0.82,0.39,Estimated
+upstream,BR | Flange plate,69,0,Factor,0.73,0.49,Estimated
+upstream,BR | Heat affected weld,14,0,Factor,0.68,0.52,Estimated
+upstream,BR | Heat tinted tube,13,512,Map,0.8323,0.555,Estimated
+upstream,H6 / Heat tinted converter,4,512,Map,0.8361,0.4802,Estimated
+upstream,H6 / Stamped heat shield,46,512,Map,0.837,0.4507,Estimated
+upstream,H6 / ceramic,4,0,Factor,0.03,0.39,Estimated
+upstream,H6 / gasket,8,0,Factor,0.61,0.56,Estimated
+upstream,H6 / socket,4,0,Factor,0.21,0.48,Estimated
+upstream,H6 / steel,18,0,Factor,0.83,0.31,Estimated
+upstream,H6 / wire,8,0,Factor,0.09,0.68,Estimated
+upstream,H6 / zinc,48,0,Factor,0.8,0.39,Estimated

@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 digital model complete
+
+Stop before Phase 05. Read the [Phase 04 closeout](documentation/phase04.md) and the [Phase 16 list](documentation/phase16.md). Prior pause and preview entries are historical. Compare any intervening agent work with this milestone before continuing. Jesse requests wrap-up at 40% remaining account usage.
+
 ## 2026-12-18 UTC · Phase 04 stopping point
 
 Read the [material checkpoint and transfer notes](documentation/material-checkpoint.md) first. Jesse requested a stop for credit conservation. On return, compare any intervening agent edits against this commit and independently validate them before resuming. No automatic continuation is scheduled.

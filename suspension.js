@@ -537,6 +537,15 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     const group = select.value,
       hub = group === "hub",
       front = axle === "front";
+    const wheelBrake = ["brakes", "rotor", "caliper", "parking"].includes(
+      group,
+    );
+    get(".ref-title strong").textContent = wheelBrake
+      ? "Wheel brakes"
+      : "Suspension";
+    get(".ref-title span").textContent = wheelBrake
+      ? "Phase 04 · Model"
+      : "Phase 03 · Model review";
     const linked = group === "linked";
     get("[data-joints]").hidden = !linked;
     const brakes = group === "brakes",

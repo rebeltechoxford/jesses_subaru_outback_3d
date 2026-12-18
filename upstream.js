@@ -19,7 +19,7 @@ export function upstreamStudy({ scene, side, frame, draw }) {
   side.append(nav);
   const panel = document.createElement("div");
   panel.className = "frame-panel brake-panel epb-panel upstream-panel";
-  panel.innerHTML = `<div class="ref-title"><strong>H6 front exhaust</strong><span>Phase 04 · Preview</span></div>
+  panel.innerHTML = `<div class="ref-title"><strong>H6 front exhaust</strong><span>Phase 04 · Model</span></div>
  <div class="ref-row frame-actions"><button data-bank="pair">Both banks</button><button data-bank="LH">Left</button><button data-bank="RH">Right</button><button data-reverse>Reverse</button></div>
  <div class="ref-row frame-actions"><select aria-label="Exhaust detail"><option value="all">Front assembly</option><option value="ports">Cylinder head flanges</option><option value="cats">Catalytic converters</option><option value="sensors">Oxygen sensors</option><option value="merge">Crossover and hanger</option><option value="spring">Spring joint</option><option value="system">Full exhaust layout</option><option value="gap">Tunnel shield clearance</option></select><button data-hide>Lift shields</button></div>
  <label class="ref-row ref-light" data-separate>Split covers<input type="range" min="0" max="100" value="0" aria-label="Separate converter covers"><span>0%</span></label>
