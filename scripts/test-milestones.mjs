@@ -658,3 +658,75 @@ console.log(
     "Six ABS ports, four pickup gaps, constant span lengths, all 552 linked samples and sweep CSV passed.",
   );
 }
+
+{
+  const meshes = await load("epb", 189);
+  const evidence = JSON.parse(fs.readFileSync("epb-report.json"));
+  const linked = JSON.parse(fs.readFileSync("linked-report.json"));
+  const csv = fs
+    .readFileSync("dist/epb-sweep.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1);
+  assert.equal(csv.length, 32);
+  assert.equal(
+    [...meshes.values()].filter((m) => m.userData.replaces).length,
+    4,
+  );
+  for (const side of ["LH", "RH"]) {
+    const sign = side === "LH" ? 1 : -1;
+    const k = "epb." + side + ".";
+    assert.equal(
+      meshes.get(k + "cable.back.plate").userData.replaces,
+      "running.rear." + side + ".shoePlate",
+    );
+    assert.equal(
+      meshes.get(k + "secondary.web").userData.replaces,
+      "running.rear." + side + ".web0",
+    );
+    for (const part of [
+      "inner.wire",
+      "cable.nipple",
+      "operating.lever",
+      "lever.pin",
+      "plate.spigot",
+    ])
+      assert.equal(meshes.get(k + part).userData.role, "hub");
+    const { samples, rotations, contacts } = evidence[side];
+    assert.equal(rotations, 2112);
+    assert.equal(samples.length, 16);
+    assert.equal(
+      contacts.filter(([a, b, n]) => a === "span" && n === 16).length,
+      2,
+    );
+    for (const [
+      i,
+      { line, z, nearest, wheel, obstacle, points },
+    ] of samples.entries()) {
+      const s = linked[side].rear.samples[i];
+      assert.equal(z, s.z);
+      assert.equal(z, i * 5 - 25);
+      assert.ok(
+        Math.abs(v(...points[0]).distanceTo(v(...points[1])) - nearest) < 0.001,
+      );
+      assert.ok(nearest > 7.5 && wheel > 23.6);
+      assert.ok(
+        csv.includes([side, z, 291, wheel, nearest, obstacle].join(",")),
+      );
+      assert.deepEqual(line[0], [592 * sign, 2450, 366]);
+      const r = s.transforms.hub;
+      for (let j = 0; j < 12; j += 4)
+        close(
+          line.at(-1)[j / 4],
+          r[j] * 736 * sign + r[j + 1] * 2667 + r[j + 2] * 379 + r[j + 3],
+        );
+      let mm = 0;
+      for (let j = 1; j < line.length; j++)
+        mm += v(...line[j]).distanceTo(v(...line[j - 1]));
+      assert.ok(Math.abs(mm - 291) < 0.001);
+    }
+  }
+  console.log(
+    "EPB · 189 solids, 32 rear poses, 4,224 rotation checks and constant casing length",
+  );
+}

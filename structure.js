@@ -1,3 +1,4 @@
+import { parkingStudy } from "./parking.js";
 import { absStudy } from "./abs.js";
 import { brakeStudy } from "./brake-control.js";
 import { suspensionStudy } from "./suspension.js";
@@ -148,6 +149,7 @@ export function structureViewer({
   const suspension = suspensionStudy({ scene, side, frame, draw });
   const brakes = brakeStudy({ scene, side, frame, draw });
   const abs = absStudy({ scene, side, frame, draw });
+  const parking = parkingStudy({ scene, side, frame, draw });
   let running = suspension;
   let onRunning = false;
   let inspectingFrames = false;
@@ -262,18 +264,27 @@ export function structureViewer({
     view(0);
     const token = ++run;
     const hydraulics = gear === "abs";
-    const controls = hydraulics || gear === "brake-control";
-    const current = hydraulics ? abs : controls ? brakes : suspension;
+    const epb = gear === "epb";
+    const controls = epb || hydraulics || gear === "brake-control";
+    const current = epb
+      ? parking
+      : hydraulics
+        ? abs
+        : controls
+          ? brakes
+          : suspension;
     const button = gear ? current.nav : frames ? study.nav : nav;
-    const label = hydraulics
-      ? "<span>13</span>ABS &amp; brake lines"
-      : controls
-        ? "<span>12</span>Brake controls"
-        : gear
-          ? "<span>11</span>Suspension"
-          : frames
-            ? "<span>10</span>Subframes"
-            : "<span>09</span>Body reference";
+    const label = epb
+      ? "<span>14</span>Parking brake"
+      : hydraulics
+        ? "<span>13</span>ABS &amp; brake lines"
+        : controls
+          ? "<span>12</span>Brake controls"
+          : gear
+            ? "<span>11</span>Suspension"
+            : frames
+              ? "<span>10</span>Subframes"
+              : "<span>09</span>Body reference";
     button.disabled = true;
     button.textContent = controls
       ? "Loading controls…"
@@ -369,6 +380,7 @@ export function structureViewer({
     }
   }
   nav.onclick = () => open();
+  parking.nav.onclick = () => open(false, false, false, "epb");
   abs.nav.onclick = () => open(false, false, false, "abs");
   brakes.nav.onclick = () => open(false, false, false, "brake-control");
   suspension.nav.onclick = () => open(false, false, false, true);
@@ -440,6 +452,7 @@ export function structureViewer({
           "#linked",
           "#brake-control",
           "#abs",
+          "#epb",
         ].includes(window.location.hash)
       )
         window.history.replaceState(

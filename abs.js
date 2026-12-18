@@ -32,7 +32,7 @@ const colors = {
   RL: 0x3d84ed,
   RR: 0xd93b61,
 };
-function span(mesh, coords, desc, idx) {
+export function span(mesh, coords, desc, idx) {
   const [offset, count, radius] = desc;
   const path = [];
   for (let j = 0; j < count; j++) {
@@ -111,7 +111,7 @@ export function absStudy({ side, scene, frame, draw }) {
  <div class="ref-row frame-actions"><select aria-label="Brake circuit"></select><button data-color>Finish</button><button data-context>Hide hardware</button></div>
  <div class="ref-row frame-actions" data-motion hidden><label class="ref-light">Steer<input style="accent-color:#ffa14d;width:85px" type="range" min="-32" max="32" value="0" aria-label="Steering wheel angle"><output></output></label><select aria-label="Hub travel"></select><button data-min>Closest</button></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-sheet target="_blank" rel="noopener"></a><a data-oe target="_blank" rel="noopener">Parts ↗</a></div><span></span></div>
- <div class="ref-row" style="font-size:13px"><a href="#brake-control">Pedal</a><a href="#linked">Travel</a><a href="./assets/abs.glb" download>GLB ↓</a><a href="./abs-sweep.csv" download>Sweep ↓</a></div>`;
+ <div class="ref-row" style="font-size:13px"><a href="#brake-control">Pedal</a><a href="#epb">Parking</a><a href="#linked">Travel</a><a href="./assets/abs.glb" download>GLB ↓</a><a href="./abs-sweep.csv" download>Sweep ↓</a></div>`;
   const get = (s) => panel.querySelector(s),
     select = get("select"),
     turn = get("input"),

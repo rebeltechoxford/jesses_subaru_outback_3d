@@ -1300,6 +1300,7 @@ function openMilestone() {
       "#linked",
       "#brake-control",
       "#abs",
+      "#epb",
     ].includes(window.location.hash)
   )
     structure.open(false, false, false, window.location.hash.slice(1));
