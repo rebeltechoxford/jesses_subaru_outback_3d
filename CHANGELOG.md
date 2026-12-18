@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 04 ABS and brake lines
+
+Published the [ABS and brake routing study](documentation/abs.md) on the existing private Site. Added the VDC unit, hydraulic connections, flexible hoses, pickups and leads. Revised the pedal placement, block exits, line bends, mounting paths and pickup depth. Repeated the coupled sweep, wheel rotations and browser regressions. Corrected CSV line-ending handling in the reproducible exporter.
+
 ## 2026-12-18 UTC · Phase 04 brake controls
 
 Jesse released the Phase 04 hold. Recorded the [Phase 03 watchlist](documentation/phase03-watchlist.md). Published the [brake controls preview](documentation/brake-control.md) to the existing private Site. Added 157 mesh occurrences, six selectable views, part identification, exploded inspection, a GLB download and links back to wheel brakes and linked travel.

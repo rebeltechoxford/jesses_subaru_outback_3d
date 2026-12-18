@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 ABS and brake lines
+
+**Phase 04 remains active.** Inspect `#abs` and [the report](documentation/abs.md) before editing the lines. The Blender package is `blender/systems/BrakeRouting.blend`. Follow the current exporter on main. Check panel sections, pump bracket placement, leads and physical hose bends. The next braking task is the remote parking actuator, cable paths, brackets and connections to the existing rear shoes. Include them in the suspension checks. Keep [Phase 03 measurements](documentation/phase03-watchlist.md) open. No new vehicle measurements or final approval were received.
+
 ## 2026-12-18 UTC · Phase 04 brake controls
 
 **Phase 04 is active by Jesse’s instruction.** This supersedes the historical holds below. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open. Inspect `#brake-control` and the separate [brake study](documentation/brake-control.md) from implementation `ec4154c`. Visible Blender MCP generated `BR | Pedal and hydraulics`. Reopen `blender/systems/BrakeControls.blend` for the packaged version. Next trace both master cylinder outlets from BR-7 and BR-8 to the ABS/VDC unit. Confirm the six hydraulic port identities against the applicable drawings before routing lines. Locate its bracket and register the brake controls to the firewall. Recheck moving hoses, wiring and nearby frame surfaces during wheel travel. No vehicle measurements or subsystem sign-off arrived with this transition.

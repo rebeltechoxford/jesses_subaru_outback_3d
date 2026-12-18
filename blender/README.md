@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 04 ABS and brake lines
+
+Use the [routing reproduction steps](../documentation/abs.md#reproduction). The visible `BR | ABS and lines` scene is independent. `systems/BrakeRouting.blend` and the neutral GLB contain only the 214 new occurrences. The viewer combines them with the existing studies and reads solved paths from `dist/assets/abs-travel.bin`.
+
 ## 2026-12-18 UTC · Phase 04 brake controls
 
 Generate the [brake control preview](../documentation/brake-control.md) with `scripts/brake_control.py` via visible Blender MCP. The script builds a separate scene in local coordinates and writes a disposable copy for `scripts/package_control.py`. Only run the packager in background Blender on that copy or its isolated output `systems/BrakeControls.blend`. The master vehicle and suspension remain unchanged.

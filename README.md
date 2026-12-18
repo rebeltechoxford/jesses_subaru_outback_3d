@@ -1,5 +1,7 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
+Open `#abs` for [Phase 04 braking and wheel speed sensors](documentation/abs.md). Select one of six hydraulic connections, trace the assembled lines or replay each wheel. **Closest** shows the minimum sampled tire or barrel clearance of that corner’s hose or lead. Download the [sweep](dist/abs-sweep.csv).
+
 Open `#brake-control` to inspect the [Phase 04 brake controls](documentation/brake-control.md). Select the automatic pedal, rod, booster, master cylinder or tank. Use **Spread** to separate parts, **Reverse** to inspect the other side and **Reset** to return to the assembly. The controls are in a local coordinate system.
 
 Open `#linked` for the [Phase 03 steering and suspension preview](documentation/linked.md). Steer both front wheels on a shared rack and vary left and right travel independently. **Closest** shows the tightest sampled tire gap for the selected axle or side. **Joints ↓** downloads the [joint evidence register](dist/joint-register.csv). The pivot coordinates are estimates. Previous rigid and static views remain available for comparison.

@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 04 ABS and brake lines
+
+Verify the [six sheet crossings and two VDC mounting feet](documentation/abs.md) with sections and fastener locations. Confirm the installed module, outlet clocking, actual encoder faces, hose free lengths on both sides of clips, cable slack and bend radii at full steering and travel. Check the master cylinder datum and connector assignment against the car. Carry forward the [Phase 03 watchlist](documentation/phase03-watchlist.md).
+
 ## 2026-12-18 UTC · Phase 04 brake controls
 
 Carry the [Phase 03 watchlist](documentation/phase03-watchlist.md) through the braking work. Establish the booster face and axis, stud pattern and clocking relative to the firewall and column. Locate the pedal pivot, floor reference, rest angle and switch. Confirm master casting and reservoir envelopes, threaded outlets, vacuum path, VDC bracket and port layout. Verify brake hose anchors, steering travel, droop and compression with the installed parts before accepting routing.

@@ -39,5 +39,5 @@ for key in index['corners']:
             assert b.startswith('abs.'+key+'.') and a.startswith(('hose.','lead.')),(a,b)
     assert d['rotations']==len(d['samples'])*132
 Path('abs-report.json').write_text(json.dumps(evidence,separators=(',',':'))+'\n',newline='\n')
-Path('dist/abs-sweep.csv').write_bytes(('\n'.join(rows)+'\n',newline='\n').encode())
+Path('dist/abs-sweep.csv').write_bytes(('\n'.join(rows)+'\n').encode())
 print(len(rows)-1,'corner samples')

@@ -1,5 +1,14 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 ABS and brake lines
+
+**Phase 04 remains open.** Viewer implementation `3933216` is live at `#abs` with private access unchanged. All 17 packaged files matched the checked distribution. The corrected CSV exporter and [reproduction steps](documentation/abs.md) are on main.
+
+- The VDC hydraulic unit, two feeds, four outlet runs, four hoses and four wheel speed pickups with local leads add 214 mesh occurrences in `blender/systems/BrakeRouting.blend`. `BrakeControls.blend` retains 157. `LinkedTravel.blend` retains 1,499. The master `blender/master/Subaru_Outback_2010_Master.blend` remains unchanged with 3,629 occurrences. Do not sum the separate studies.
+- Six port identities and two sensor gap ranges have factory references. Four pickup gaps target 1.10 mm against a proxy. Six sheet crossings, two bracket feet and all route placements need measurement. The previous 22 scoped body values, 73 unconstrained structure points and 30 estimated joint centers remain unchanged. No new measurements were supplied.
+- Repeated 552 solved wheel poses, 1,296 axle combinations and 72,864 valve and spoke rotations. The smallest hose and wire distances to the tire or rim barrel were 13.24 and 8.06 mm front and 24.52 and 53.66 mm rear. Verified Blender source and package, neutral GLB, Node 24 build and tests, CSV and Chrome at three sizes. Physical devices and XR remain untested.
+- Phase 03 tire gaps and rear toe remain open. The new fixed mounting and panel contacts require section checks. No material strain or hydraulic simulation. Next fit the remote parking brake hardware and cable paths and repeat the affected clearance checks.
+
 ## 2026-12-18 UTC · Phase 04 brake controls
 
 **Phase 04 is active.** Jesse authorized the transition. The previous Phase 03 holds are historical. The [watchlist](documentation/phase03-watchlist.md) remains open for measurement and integration. Implementation `ec4154c` is live at `#brake-control` on the existing private Site. All 14 packaged files matched the local distribution and the audience is unchanged. See the [brake controls report](documentation/brake-control.md).
