@@ -3,6 +3,46 @@ import fs from "node:fs";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Box3, Vector3, Raycaster } from "three";
 
+const checkedGeometries = new Set();
+let texturedTriangles = 0;
+function inspectFinish(m) {
+  const { metalness, roughness } = m.material;
+  assert.ok(
+    m.material.name &&
+      metalness >= 0 &&
+      metalness <= 1 &&
+      roughness >= 0 &&
+      roughness <= 1,
+    m.name,
+  );
+  if (
+    m.material.map ||
+    m.material.normalMap ||
+    m.material.roughnessMap ||
+    m.material.metalnessMap
+  ) {
+    const { uv } = m.geometry.attributes,
+      ix = m.geometry.index;
+    assert.ok(
+      uv &&
+        m.material.normalMap &&
+        m.material.metalnessMap &&
+        m.material.roughnessMap,
+    );
+    if (checkedGeometries.has(m.geometry)) return;
+    checkedGeometries.add(m.geometry);
+    texturedTriangles += ix.count / 3;
+    for (let j = 0; j < ix.count; j += 3) {
+      const a = ix.getX(j),
+        b = ix.getX(j + 1),
+        c = ix.getX(j + 2);
+      const det =
+        (uv.getX(b) - uv.getX(a)) * (uv.getY(c) - uv.getY(a)) -
+        (uv.getX(c) - uv.getX(a)) * (uv.getY(b) - uv.getY(a));
+      assert.ok(Math.abs(det) > 1e-11, m.name + " collapsed UV at " + j / 3);
+    }
+  }
+}
 async function load(name, count) {
   const data = fs.readFileSync("dist/assets/" + name + ".glb");
   const { scene } = await new GLTFLoader().parseAsync(
@@ -13,6 +53,7 @@ async function load(name, count) {
   const meshes = new Map();
   scene.traverse((m) => {
     if (!m.isMesh) return;
+    inspectFinish(m);
     const key = m.userData.occurrence;
     assert.ok(key && !meshes.has(key), key);
     meshes.set(key, m);
@@ -63,7 +104,9 @@ globalThis.createImageBitmap = async (blob) => {
   assert.equal(data.getUint32(0), 0x89504e47);
   const width = data.getUint32(16),
     height = data.getUint32(20);
-  assert.ok((width === 256 || width === 512) && width === height);
+  assert.ok(
+    (width === 256 || width === 512 || width === 1024) && width === height,
+  );
   return { width, height };
 };
 const ref = await load("structure", 644);
@@ -951,25 +994,6 @@ console.log(
     assert.equal(m.userData.finish, m.material.name);
     assert.equal(m.userData.drawing, "EX-02586");
     assert.ok(!m.material.userData.surface_sample);
-    if (m.material.map) {
-      const { uv } = m.geometry.attributes,
-        ix = m.geometry.index;
-      assert.ok(
-        uv &&
-          m.material.normalMap &&
-          m.material.metalnessMap &&
-          m.material.roughnessMap,
-      );
-      for (let j = 0; j < ix.count; j += 3) {
-        const a = ix.getX(j),
-          b = ix.getX(j + 1),
-          c = ix.getX(j + 2);
-        const det =
-          (uv.getX(b) - uv.getX(a)) * (uv.getY(c) - uv.getY(a)) -
-          (uv.getX(c) - uv.getX(a)) * (uv.getY(b) - uv.getY(a));
-        assert.ok(Math.abs(det) > 1e-11, m.name + " collapsed UV at " + j / 3);
-      }
-    }
   }
   const entries = fs
     .readFileSync("dist/upstream-sweep.csv", "utf8")
@@ -997,3 +1021,21 @@ console.log(
     "Upstream H6 · 285 connected solids, two banks, four converter cases and 520 front poses passed.",
   );
 }
+for (const key of ["thermal", "pulley"]) {
+  const raw = fs.readFileSync("dist/assets/" + key + ".glb");
+  const { scene } = await new GLTFLoader().parseAsync(
+    raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length),
+    "",
+  );
+  scene.traverse((m) => {
+    if (m.isMesh) inspectFinish(m);
+  });
+}
+assert.equal(checkedGeometries.size, 304);
+console.log(
+  "Materials ·",
+  checkedGeometries.size,
+  "mapped geometries,",
+  texturedTriangles,
+  "triangles with nonzero UV area.",
+);

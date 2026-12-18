@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 stopping point
+
+Read the [material checkpoint and transfer notes](documentation/material-checkpoint.md) first. Jesse requested a stop for credit conservation. On return, compare any intervening agent edits against this commit and independently validate them before resuming. No automatic continuation is scheduled.
+
 ## 2026-12-18 UTC · Phase 04 finish inspection
 
 See [the material audit](documentation/front-exhaust.md#front-exhaust-material-audit). Regenerate the maps before building FrontExhaust and refresh the material CSV after exporting the GLB. Keep actual alloy and aging checks in Phase 16.

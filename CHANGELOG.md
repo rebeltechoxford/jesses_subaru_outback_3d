@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 04 stopping point
+
+Fixed 4,201 additional UV failures, including removal of 16 degenerate backrest triangles, and expanded regression coverage to all eleven GLBs. See the [material checkpoint and transfer notes](documentation/material-checkpoint.md).
+
 ## 2026-12-18 · Front exhaust materials
 
 Separated converter and shield finishes from the rear exhaust, fixed 1,024 collapsed texture triangles and added tap-to-inspect material information and CSV export to Front exhaust. Added automated checks for mapped UVs and packed PBR data.

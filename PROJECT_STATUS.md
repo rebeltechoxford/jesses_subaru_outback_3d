@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 stopping point
+
+Paused in Phase 04. The [material checkpoint and transfer notes](documentation/material-checkpoint.md) cover all 11 viewer GLBs. Build and tests passed for 304 textured geometries and 431,128 UV triangles. Actual measurements stay in [Phase 16](documentation/phase16.md).
+
 ## 2026-12-18 UTC · Phase 04 front exhaust materials
 
 [285 assignments](dist/upstream-materials.csv) reviewed across 12 finishes. Dedicated converter and shield textures and corrected UVs pass [the front exhaust audit](documentation/front-exhaust.md#front-exhaust-material-audit). The geometry and the 520 front checks are unchanged. Physical finish and clearance verification remain in [Phase 16](documentation/phase16.md).

@@ -13,6 +13,10 @@ assert all(o.type == 'MESH' for o in study.all_objects)
 for other in list(bpy.data.scenes):
     if other != scene:
         bpy.data.scenes.remove(other)
+# Exclude the standalone thermal samples retained in the live working file.
+for mat in bpy.data.materials:
+    if mat.get('surface_sample') and mat.asset_data:
+        mat.asset_clear()
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 assert len(bpy.data.objects) == 644
 scene.name = '02 | Body study'
