@@ -39,8 +39,8 @@ function floorShadow(wheels) {
         spot(x, z, 1.3, 1.4, 0.9);
       }
   } else {
-    spot(0, 0, 14, 29.2, 0.61);
-    for (const z of [-14, 0, 14]) spot(0, z, 11, 12.2, 0.82);
+    spot(0, 0, 14, 29.2, 0.7);
+    for (const z of [-14, 0, 14]) spot(0, z, 11, 12.2, 0.95);
   }
   const plane = new Mesh(
     new PlaneGeometry(32, 64),
@@ -74,6 +74,23 @@ export function structureViewer({
   const original = scene.environment,
     strength = scene.environmentIntensity;
   let floor, contact, sky;
+  const lighting = new Map();
+  function environment(key) {
+    if (!lighting.has(key)) {
+      const request = new RGBELoader()
+        .loadAsync("./assets/" + key + ".hdr")
+        .then((map) => {
+          map.mapping = EquirectangularReflectionMapping;
+          return map;
+        })
+        .catch(() => {
+          lighting.delete(key);
+          return null;
+        });
+      lighting.set(key, request);
+    }
+    return lighting.get(key);
+  }
   let root,
     loading,
     active = false,
@@ -83,12 +100,35 @@ export function structureViewer({
   panel.id = "structure";
   panel.hidden = true;
   panel.innerHTML = `<div class="ref-title"><strong>Body reference</strong> <span>3.6R Limited · Estimated surfaces</span></div>
-  <div class="ref-row"><button>Orbit</button><button>Front</button><button>Side</button><button>Rear</button><button>Top</button><button>Axles</button></div>
-  <label class="ref-light">Studio light <input type="range" min="-314" max="314" step="1" value="100"/></label>
+  <div class="ref-row"><button>Orbit</button><button>Front</button><button>Lamp</button><button>Side</button><button>Rear</button><button>Top</button><button>Axles</button></div>
+  <div class="ref-light"><select aria-label="Environment"><option value="daylight">Daylight</option><option value="studio">Studio</option></select><label for="light-angle">Light angle</label><input id="light-angle" type="range" min="-314" max="314" step="1" value="-70"/></div>
   <div class="ref-data">4,780 × 1,820 × 1,670 mm · Rails stowed</div>
   <div class="ref-row"><button data-body>Hide body</button><button data-wheels>Hide wheels</button><a target="_blank" rel="noopener" href="https://www.carmanualsonline.info/subaru-legacy-2010-5-g-owners-manual/40/">Manual 12-2</a></div>`;
   art.append(panel);
   const rotation = panel.querySelector(".ref-light input");
+  const mode = panel.querySelector("select");
+  const lightingStatus = panel.querySelector(".ref-title span");
+  function setLight(texture) {
+    sky = texture;
+    scene.environment = sky || original;
+    scene.environmentIntensity = sky ? 0.74 : strength;
+    scene.environmentRotation.y = sky ? rotation.valueAsNumber / 100 : 0;
+    rotation.disabled = !sky;
+    for (const [light, power] of lights)
+      light.intensity = power * (sky?.isTexture ? 0.17 : 1);
+    lightingStatus.textContent = sky
+      ? "3.6R Limited · Estimated surfaces"
+      : "Room lighting · Estimated surfaces";
+  }
+  mode.onchange = async () => {
+    const key = mode.value,
+      token = run;
+    lightingStatus.textContent = "Loading light…";
+    const texture = await environment(key);
+    if (token !== run || !active || mode.value !== key) return;
+    setLight(texture);
+    draw();
+  };
   rotation.oninput = () => {
     if (active && sky) {
       scene.environmentRotation.y = rotation.valueAsNumber / 100;
@@ -146,22 +186,31 @@ export function structureViewer({
   }
   function fit() {
     const direction = {
-      Orbit: [36, 6, 39],
+      Orbit: [39, 4.5, 36],
       Front: [0, 2, 44],
+      Lamp: [28, 3, 36],
       Rear: [-0.001, 2, -44],
       Side: [42, 0, 0],
       Top: [0, 45, 0.001],
       Axles: [0, 45, 0.001],
     }[preset];
     frame(
-      new Vector3(
-        preset === "Orbit" ? -3.6 : 0,
-        preset === "Axles" ? 0 : 8,
-        -14.7,
-      ),
-      { Axles: 32, Orbit: 52.5, Front: 31, Rear: 31, Side: 55, Top: 32 }[
-        preset
-      ],
+      preset === "Lamp"
+        ? new Vector3(6.67, 8.2, 6.42)
+        : new Vector3(
+            preset === "Orbit" ? -3.6 : 0,
+            preset === "Axles" ? 0 : 8,
+            -14.7,
+          ),
+      {
+        Axles: 32,
+        Orbit: 53.5,
+        Lamp: 9.4,
+        Front: 31,
+        Rear: 31,
+        Side: 55,
+        Top: 32,
+      }[preset],
       new Vector3(...direction),
     );
   }
@@ -175,6 +224,10 @@ export function structureViewer({
       draw();
     };
   body.onclick = () => {
+    if (preset === "Lamp") {
+      preset = "Front";
+      fit();
+    }
     showBody = !showBody;
     if (showBody && preset === "Axles") preset = "Top";
     if (!showBody) showWheels = true;
@@ -190,11 +243,11 @@ export function structureViewer({
     nav.disabled = true;
     nav.textContent = "Loading body…";
     try {
-      loading ??= Promise.all([
-        new GLTFLoader().loadAsync("./assets/structure.glb"),
-        new RGBELoader().loadAsync("./assets/studio.hdr").catch(() => null),
+      loading ??= new GLTFLoader().loadAsync("./assets/structure.glb");
+      const [glb, light] = await Promise.all([
+        loading,
+        environment(mode.value),
       ]);
-      const [glb, environment] = await loading;
       if (token !== run) return;
       if (!root) {
         root = glb.scene;
@@ -202,16 +255,8 @@ export function structureViewer({
         floor = floorShadow(false);
         contact = floorShadow(true);
         scene.add(root, floor, contact);
-        sky = environment;
-        if (sky) sky.mapping = EquirectangularReflectionMapping;
       }
-      rotation.disabled = !sky;
-      if (sky) {
-        scene.environment = sky;
-        scene.environmentIntensity = 0.74;
-        scene.environmentRotation.y = rotation.valueAsNumber / 100;
-        for (const [light, power] of lights) light.intensity = power * 0.17;
-      }
+      setLight(light);
       root.visible = true;
       document.querySelector("h1").textContent = "Outback body study";
       active = true;
@@ -240,13 +285,14 @@ export function structureViewer({
   nav.onclick = open;
   return {
     get camera() {
-      if (!active || preset !== "Orbit") return cam;
-      const distance = 82;
+      if (!active || !["Orbit", "Lamp"].includes(preset)) return cam;
+      const lamp = preset === "Lamp";
+      const distance = lamp ? 19 : 82;
       camera.position
         .copy(cam.position)
         .addScaledVector(
           cam.getWorldDirection(new Vector3()),
-          Math.hypot(36, 6, 39) - distance,
+          (lamp ? Math.hypot(28, 3, 36) : Math.hypot(39, 4.5, 36)) - distance,
         );
       camera.quaternion.copy(cam.quaternion);
       camera.aspect = cam.right / cam.top;
@@ -255,9 +301,15 @@ export function structureViewer({
       return camera;
     },
     get verticalSpan() {
-      return { Axles: 48, Orbit: 30, Front: 24, Rear: 24, Side: 25, Top: 55 }[
-        preset
-      ];
+      return {
+        Axles: 48,
+        Orbit: 30,
+        Lamp: 5.6,
+        Front: 24,
+        Rear: 24,
+        Side: 25,
+        Top: 55,
+      }[preset];
     },
     open,
     fit,

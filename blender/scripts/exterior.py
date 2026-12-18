@@ -66,19 +66,19 @@ def mat(name,rgb,metal=0,rough=.35,coat=0):
         bs.inputs[k].default_value=val
     return m
 def materials():
-    paint=mat('Ice silver metallic',(.38,.413,.445),.67,.244,.8)
-    glass=mat('Solar glass',(.021,.045,.058),.33,.109,.71)
-    darkglass=mat('Privacy glass',(.007,.014,.021),.28,.14,.79)
-    chrome=mat('Chrome',(.83,.84,.86),.98,.14,.13)
+    paint=mat('Ice silver metallic',(.433,.445,.461),.66,.262,.82)
+    glass=mat('Solar glass',(.021,.045,.05),.24,.128,.59)
+    darkglass=mat('Privacy glass',(.009,.014,.017),.19,.145,.51)
+    chrome=mat('Chrome',(.82,.83,.85),.975,.125,.17)
     steel=mat('Brushed steel',(.32,.35,.37),.85,.36)
     rim=mat('Clear coated alloy',(.59,.615,.64),.78,.265,.42)
-    black=mat('Shadow',(.002,.0026,.003),.04,.61)
+    black=mat('Shadow',(.0009,.001,.0013),.16,.84)
     liner=mat('Fender liner',(.012,.014,.016),0,.73)
     absMat=mat('Grained cladding',(.012,.013,.015),.05,.505)
-    rubber=mat('Tire',(.017,.019,.023),0,.58)
+    rubber=mat('Tire',(.010,.011,.012),0,.652)
     wire=mat('Black lacquer',(.006,.008,.012),.24,.21,.65)
     red=mat('Ruby lens',(.38,.004,.006),.29,.19,.68)
-    lens=mat('Refractor',(.49,.52,.54),.53,.185,.88)
+    lens=mat('Refractor',(.53,.56,.59),.71,.24,.61)
     reflect=mat('Polished reflector',(.84,.85,.87),.9,.205,.8)
     white=mat('Frosted reflector',(.68,.71,.76),.42,.285,.7)
     amber=mat('Amber lens',(.86,.154,.007),.32,.21,.85)
@@ -107,11 +107,16 @@ def grid(name,rows,m,out=None,loop=False,wrap=False,soft=True):
     n=len(rows[0])
     N=len(rows)
     fs=[]
+    aperture = lampHole() if name in ('front.1','LH.skin','RH.skin') else []
     for j in range(N if wrap else N-1):
         a=j*n
         b=(j+1)%N*n
         for i in range(n if loop else n-1):
             k=(i+1)%n
+            if aperture:
+                v=(V(rows[j][i])+V(rows[j+1][k]))*.5
+                if v.y< -300 and v.z>700 and v.z<975 and abs(v.x)>425:
+                    if insideLamp(aperture,abs(v.x)+v.y,v.z):continue
             fs.append((a+i,a+k,b+k,b+i))
     return mesh(name,[v for row in rows for v in row],fs,m,out,soft)
 def tube(name,path,r,m,n=8):
@@ -154,13 +159,13 @@ def viewport(pos,dist=4.2,focus=(0,1.4,.8)):
 # The y station increases rearward. The door skins, fenders and arches
 # share the same transverse function, so trim follows the actual curvature.
 def belt(x):
-    xs,vs=zip(*[(-520,929),(-320,970),(0,1027),(380,1061),(630,1067),(1600,1087),(2400,1117),(2900,1144),(3250,1160),(3460,1143)])
+    xs,vs=zip(*[(-520,941),(-320,977),(0,1019),(380,1056),(630,1067),(1600,1087),(2400,1117),(2900,1144),(3250,1160),(3460,1143)])
     return hermite(xs,vs,x)
 def width(x):
-    xs,vs=zip(*[(-520,858),(-310,882),(0,887),(510,870),(1150,864),(1750,867),(2280,877),(2680,888),(3100,891),(3460,865)])
+    xs,vs=zip(*[(-520,846),(-439,847),(-310,870),(0,887),(510,870),(1150,864),(1750,867),(2280,877),(2680,888),(3100,891),(3460,865)])
     return hermite(xs,vs,x)
 def floor(x):
-    xs,vs=zip(*[(-520,294),(0,307),(460,294),(1800,297),(2340,303),(2740,315),(3140,337),(3460,326)])
+    xs,vs=zip(*[(-520,288),(0,307),(460,294),(1800,297),(2340,303),(2740,315),(3140,337),(3460,326)])
     return hermite(xs,vs,x)
 def edgeZ(y):
     d=min(abs(y),abs(y-2740))
@@ -169,39 +174,54 @@ def sideX(y,z):
     t=belt(y)-z
     r=math.hypot(min(abs(y),abs(y-2740)),z-350.9)
     x=width(y)-.000147*(z-792)**2
-    x+=10*bell((t-84)/72)-6*bell((t-25)/24)-14*bell(t/17)
-    x+=12*bell((z-448)/56)-6*bell((z-491)/24)
-    x+=30*bell((r-447)/82)+3*bell((r-438)/15)-3*bell((r-510)/26)
+    x+=12*bell((t-92)/67)-3*bell((t-27)/22)-13*bell(t/25)
+    x+=6*bell((z-464)/62)-4*bell((z-535)/58)-5*bell((z-680)/148)
+    x+=33*bell((r-450)/84)+4*bell((r-439)/21)-5*bell((r-521)/29)
     # Softly limit flare at the factory half-width.
-    return min(910,x)
+    x-=40*clamp((z-808)/156)**2*bell((y+493)/310)
+    # Keep curvature through the flare instead of clipping a flat patch.
+    return .5*(x+910-sqrt((x-910)**2+162))
 def skin(sign,y,z,offset=0):
     return (sign*(sideX(y,z)+offset),y,z)
 def face(x,z,rear=False,off=0):
     y=3460 if rear else -520
     w=sideX(y,z)
-    a=min(.99999,abs(x)/w)
     if rear:
         m=3860-51*bell((z-856)/218)-59*bell((z-1143)/140)-34*bell((z-353)/64)-65*exp(-((x/352)**6+((z-805)/128)**6))
     else:
-        m=-920+23*bell((z-902)/142)+16*bell((z-415)/81)-11*bell((z-584)/59)-10*bell((z-456)/25)+10*bell((z-639)/24)+55*clamp((z-849)/80)**2
+        # Two distinct folds in the cover. The lateral one sweeps up
+        # towards the wing. In plan the bumper changes direction at x=440.
+        zfold=620+68*clamp((abs(x)-416)/423)
+        z0=z- (zfold-620)*clamp((z-482)/110)
+        m=hermite([270,343,415,458,473,481,610,619,627,660,701,810,873,917,941],
+                  [-870,-872,-873,-882,-899,-909,-916,-915,-908,-875,-854,-825,-793,-742,-669],z0)
+        if z>735:
+            m=mix(m,hermite([730,813,871,907,932,941],[-841,-824,-800,-758,-699,-663],z),clamp((z-735)/103))
+        w0=max(1,w-430)
+        k=clamp((abs(x)-430)/w0)
+        # Keep a narrow chamfer between frontal and swept planes.
+        shoulder=1-(1-k)**.42*(1-.508*k)
+        f=.045*(min(1,abs(x)/430))**2+.955*shoulder
+        f+=.008*bell((abs(x)-431)/14)
+        return (x,mix(m,-520,clamp(f))-off,z)
     return (x,y+(m-y)*max(0,1-(abs(x)/w)**3.8)**.41+(off if rear else -off),z)
 def front(x,z,d=0):return face(x,z,False,d)
 def back(x,z,d=0):return face(x,z,True,d)
 def crown(y,u):
     a=abs(u)
     if y<550:
-        return (49*(1-a*a)+18*bell((a-.74)/.138)+6*bell((a-.58)/.052))*(1-.28*clamp((y+170)/620))
+        return (22*(1-a*a)+23*bell((a-.74)/.148)+4*bell((a-.58)/.045))*(1-.28*clamp((y+170)/620))
     return 40*(1-a*a)
 def hood(u,t,rear=False):
     end=3460 if rear else -520
-    last=3450 if rear else 522
+    last=3450 if rear else 476
     z=belt(end)
     x=sideX(end,z)*u
     f=face(x,z,rear)
     y=mix(f[1],last,t)
     edge=clamp((abs(u)-.65)/.35)**2
     return (mix(mix(x,sideX(last,belt(last))*u,t),sideX(y,belt(y))*u,edge),y,
-        mix(mix(z,belt(last),t) + (0 if rear else 20*sin(pi*t)),belt(y),edge) + (crown(y,u)-edge*crown(y,1))*(1-(1-t)**4))
+        mix(mix(z,belt(last),t) + (0 if rear else 15*sin(pi*t)),belt(y),edge) + (crown(y,u)-edge*crown(y,1))*(1-(1-t)**4)+(0 if rear else 19*t**5*(1-u*u)))
 def shell():
     for sign,L in [(1,'LH'),(-1,'RH')]:
         normal=(sign,0,0)
@@ -217,7 +237,7 @@ def shell():
             for y in ys:
                 base=edgeZ(y)
                 top=belt(y)
-                cut=max(base+.03,456-37*bell((y+510)/95)-49*bell((y-3290)/232)+.009*y)
+                cut=max(base+.03,456-104*bell((y+510)/220)-49*bell((y-3290)/232)+.009*y)
                 a,b=(base,cut) if not k else (cut,top)
                 rows.append([S(y,mix(a,b,t)) for t in seq(10 if not k else 54)])
             grid(L+('.skin' if k else '.cladding'),rows,material,normal)
@@ -245,7 +265,7 @@ def shell():
             [(498,302),(509,493),(494,856),(506,1010),(570,1065)],
             [(1610,305),(1624,565),(1626,946),(1614,1087)],
             [(2261,311),(2275,467),(2343,593),(2490,735),(2567,817),(2600,934),(2560,1121)],
-            [(-494,815),(-435,770),(-335,737),(-254,715)],
+            [(-522,799),(-414,734),(-347,708),(-226,714)],
             [(2984,709),(3177,735),(3343,752),(3459,792)]
         ]):
             tube(L+'.gap'+str(j),[S(y,z,1) for y,z in smooth(points,12)],2.6,black)
@@ -264,11 +284,18 @@ def shell():
         bottom=floor(end)
         top=belt(end)
         for j,matl in enumerate([absMat,paint]):
-            cut=452 if not rear else 443
+            cut=474 if not rear else 443
             rows=[]
             for t in seq(20 if j==0 else 56):
                 z=mix(*((bottom,cut) if not j else (cut,top)),t)
-                rows.append([face(sideX(end,z)*sin(pi*(a-.5)),z,rear) for a in seq(112)])
+                row=[]
+                for a in seq(112):
+                    u=sin(pi*(a-.5))
+                    x=sideX(end,z)*u
+                    h=0 if rear else (18*bell((abs(x)-700)/120)-118*clamp((abs(x)-735)/104)**1.5)*clamp((z-287)/187)*clamp((708-z)/234)
+                    X,Y,Z=face(sideX(end,z+h)*u,z+h,rear)
+                    row.append((X,Y,Z))
+                rows.append(row)
             grid(label+'.'+str(j),rows,matl,(0,1 if rear else -1,0))
         grid(label+'.deck',[[hood(sin(pi*(a-.5)),t,rear) for a in seq(112)] for t in seq(52)],paint,(0,0,1))
     # Roll the moulded bumper edges underneath the car to their lower returns.
@@ -281,7 +308,10 @@ def shell():
             rows.append([(x*k,mix(p[1],end,t),z+dz) for k,t,dz in [(1,0,0),(1.001,.027,-14),(.994,.071,-22),(.965,.225,-29),(.756,.95,-22)]])
         grid('return'+str(int(rear)),rows,absMat,(0,0,-1))
     for sign in (-1,1):
-        tube('hood.reveal'+str(sign),[hood(sign*(.69+.091*t),t) for t in seq(56)],2.5,black)
+        # Continue the shut line directly out of the headlamp brow.
+        edge=[lampPoint(sign,687,930,13)]
+        edge.extend(hood(sign*(.866-.063*t),t) for t in seq(60))
+        tube('hood.reveal'+str(sign),edge,2.1,black)
     # Underbody dark closure between the wheelhouses
     for i,(y0,y1) in enumerate([(-638,-421),(425,2315),(3163,3540)]):
         section=[(-752,381),(-733,314),(-634,283),(-496,251),(496,251),(634,283),(733,314),(752,381)]
@@ -309,6 +339,7 @@ def greenhouse():
     def topPanel(key,a,b,m):
         grid(key,[[cabpoint(u,y) for u in [2*t-1 for t in seq(56)]] for y in [mix(a,b,t) for t in seq(36)]],m,(0,0,1))
     topPanel('windshield',430,1130,glass)
+    grid('cowl',[[cabpoint(u,y,d) for y,d in [(435,-41),(444,-15),(460,-12),(497,-22),(511,-55)]] for u in [2*t-1 for t in seq(56)]],liner,(0,0,1))
     topPanel('roof',1130,3120,paint)
     topPanel('hatch.glass',3120,3570,darkglass)
     for j,x in enumerate([-.69,-.46,-.23,0,.23,.46,.69]):
@@ -316,7 +347,7 @@ def greenhouse():
     for j in range(12):
         y=3172+j*27
         tube('demister'+str(j),[cabpoint(u,y,-2) for u in [1.81*t-.905 for t in seq(28)]],.76,steel,5)
-    for label,y in [('windshield.lower',486),('windshield.top',1129),('hatch.top',3122),('hatch.lower',3510)]:
+    for label,y in [('windshield.lower',462),('windshield.top',1129),('hatch.top',3122),('hatch.lower',3510)]:
         tube(label,[cabpoint(2*t-1,y) for t in seq(64)],9,wire)
     for j,y in enumerate((486,501)):
         tube('wiper'+str(j),[cabpoint(-.86+j*.89+t*.72,y+16*sin(pi*t),5) for t in seq(18)],6,absMat)
@@ -377,7 +408,7 @@ def greenhouse():
 
 def cabin():
     # Only silhouettes visible through the glass. No cabin survey implied.
-    for m,alpha in [(glass,.62),(darkglass,.87)]:
+    for m,alpha in [(glass,.55),(darkglass,.84)]:
         m.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value=alpha
         m.surface_render_method='BLENDED'
     for sig,L in [(1,'LH.'),(-1,'RH.')]:
@@ -442,55 +473,194 @@ def emblem(rear,z,span,y):
         panel(k+'.star'+str(j),path,reflect,(0,direction,0))
 def optics(k,s,x,z,r,depth,fog=False):
     p=V(wrap((s*x,z),False,depth))
-    axis=V((s*(.56 if fog else .42 if x>660 else .19),-1,.12)).normalized()
+    if fog:p.y-=13
+    axis=V((s*(.41 if fog else .42 if x>660 else .19),-1,.12)).normalized()
     lathe(k+'.bezel',p,axis,[(r*.94,-22),(r,0),(r*.95,6),(r*.8,7),(r*.78,1),(.01,0)],black,48)
     lathe(k+'.ring',p,axis,[(r*.98,3),(r*.94,9),(r*.84,11),(r*.77,6),(r*.74,2)],chrome,64)
     lathe(k+'.bowl',p,axis,[(r*.72,5),(r*.63,7),(r*.44,10),(.01,9)],steel,32,False)
     lathe(k+'.optic',p,axis,[(r*.605,8),(r*.58,14),(r*.47,18),(r*.3,21),(.01,23)],darkglass if x>660 else lens)
     lathe(k+'.pupil',p,axis,[(r*.42,19),(r*.34,22),(.01,24)],wire if x>660 else reflect)
     lathe(k+'.lip',p,axis,[(r*.63,10),(r*.62,14),(r*.58,15)],reflect)
+def lampPoint(sign,u,h,depth=0):
+    # Unwrapped lamp stations from the inboard corner to the wing.
+    x,y,z=wrap((sign*u,h),False,0)
+    a=clamp((u-440)/590)
+    # Smoothly carry the reflector across the corner rather than inheriting
+    # the bumper break and the bonnet's rolled leading edge.
+    if u>488:
+        xx=hermite([488,630,700,760,830,900,990,1070,1160],[488,630,700,760,810,838,855,868,883],u)
+        yy=hermite([488,630,700,760,830,900,990,1070,1160],[-786,-688,-641,-601,-569,-540,-507,-456,-350],u)
+        xx-=clamp((u-685)/195)*45*clamp((h-820)/130)**2
+        yy+=(h-815)*.125+42*clamp((h-855)/79)**2*(1-clamp((u-670)/230))
+        t=.85*sin(pi*clamp((u-478)/719))**.61
+        x=mix(x,sign*xx,t)
+        y=mix(y,yy,t)
+    return V((x+sign*depth*sin(a*1.56),y-depth*cos(a*1.56),z))
+def lampRim():
+    border=[(426,698),(435,726),(470,792),(481,815),(575,856),
+            (645,896),(692,930),(752,944),(892,948),(1025,955),(1157,969),
+            (1158,951),(1101,862),(1031,802),(922,769),(813,747),
+            (742,737),(710,746),(683,741),(570,724),(461,705)]
+    outline=smooth(border,5,True)[:-1]
+    return outline
+def lampHole():
+    # Cut the aperture in the bumper and wing by projecting along their
+    # common outward diagonal. Leave an overlap under the perimeter gasket.
+    path=[]
+    for u,z in lampRim():
+        x,y,h=lampPoint(1,u,z,10)
+        path.append((mix(x+y,50,.067),mix(h,826,.12)))
+    return path
+def insideLamp(path,x,y):
+    inside=False
+    a,b=path[-1]
+    for c0,d in path:
+        if (b>y)!=(d>y) and x<(c0-a)*(y-b)/(d-b)+a:inside=not inside
+        a,b=c0,d
+    return inside
+def lampAssembly(sign,L,clear,optic):
+    # Upper aperture is the continuation of the bonnet cut line.
+    outline=lampRim()
+    hint=(sign*.57,-1,.15)
+    def Q(u,z,d=0):return lampPoint(sign,u,z,d)
+    def outlineLayer(key,mt,depth,dome,inset,pts,ctr):
+        rows=[]
+        for f in [.001,.12,.23,.34,.44,.54,.64,.71,.78,.83,.88,.92,.96,.99,1]:
+            row=[]
+            for point in pts:
+                u,z=mix(ctr,point,f)
+                d=depth+dome*(1-f*f)
+                if inset:
+                    d-=38*bell((u-682)/65)*bell((z-813)/58)
+                    d-=33*bell((u-556)/49)*bell((z-780)/47)
+                pt=Q(u,z,d)
+                if inset:
+                    # Carry recess depth along the optical axis. Fade it
+                    # before the gasket, leaving the outer lens unchanged.
+                    well=31*bell(((u-686)/85)**2)*bell(((z-808)/67)**2)
+                    well+=39*bell(((u-547)/69)**2)*bell(((z-779)/58)**2)
+                    pt.y+=well*clamp((1-f)*6)
+                row.append(pt)
+            rows.append(row)
+        grid(L+key,rows,mt,hint,True)
+    # Continuous transparent capsule over a silvered bucket with two wells.
+    outlineLayer('lamp',lens,7,5,True,outline,V((732,834)))
+    outlineLayer('lamp.cover',clear,15,32,False,outline,V((732,834)))
+    grid(L+'lamp.gasket',[[Q(u,z,d) for d in (-5,2,10,14)] for u,z in outline],wire,hint,False,True)
+    # Skirt below the seal closes the cut even under oblique inspection.
+    grid(L+'lamp.return',[[Q(u,z,-35+33*clamp((z-888)/52)),Q(u,z,-3),Q(u,z,8)] for u,z in outline],liner,hint,False,True)
+    tube(L+'lamp.reveal',[Q(u,z,12) for u,z in outline+[outline[0]]],4,black,10)
+    tube(L+'lamp.rim',[Q(u,z,15) for u,z in outline+[outline[0]]],2.15,reflect)
+    for k,ps,r,m,d in [
+        ('top',[(483,797),(560,838),(634,879),(693,917),(775,932),(937,936),(1114,954)],5,white,14),
+        ('bottom',[(450,712),(546,730),(695,750),(745,744),(878,768),(1006,801)],4,reflect,12),
+        ('divider',[(598,742),(607,798),(639,866)],5,steel,16),
+        ('divider.flash',[(589,740),(598,793),(630,862)],3,chrome,17)]:
+        tube(L+'lamp.'+k,[Q(u,z,d) for u,z in smooth(ps,8)],r,m)
+    # Faceted high beam cup, cylindrical projector and retaining rings.
+    for j,(u,z,r) in enumerate([(684,805,57),(546,780,41)]):
+        name=L+('low' if not j else 'high')
+        p=Q(u,z,-6 if not j else 2)
+        p.y+=27 if not j else 32
+        axis=V((sign*(.36 if not j else .39),-1,.10)).normalized()
+        lathe(name+'.bucket',p,axis,[(r*1.05,-19),(r*1.11,-9),(r*1.075,6),(r,10),(r*.97,8),(r*.84,-3),(.1,-9)],steel,72)
+        lathe(name+'.ring',p,axis,[(r,6),(r*1.011,10),(r*.977,13),(r*.91,14),(r*.885,12),(r*.875,8)],reflect,72)
+        rot=V((0,0,1)).rotation_difference(axis)
+        rows=[]
+        count=32 if j else 52
+        for k in range(count):
+            for b,offset in [(0,-.6),(.17,.4),(.85,1.1)]:
+                a=tau*(k+b)/count
+                rows.append([p+rot@V((r*t*cos(a),r*t*sin(a),h+offset)) for t,h in [(.31,2),(.45,3),(.72,6),(.86,12),(.92,13)]])
+        grid(name+'.scallops',rows,chrome,axis,False,True,False)
+        if not j:
+            lathe(name+'.mask',p,axis,[(54,7),(51,15),(47,18),(44,17),(42,13),(.1,12)],wire,72)
+            lathe(name+'.inner',p,axis,[(48,13),(47,18),(43,19),(42,16)],chrome,72)
+            lathe(name+'.iris',p,axis,[(39,14),(37,17),(31,19),(.1,20)],blue,64)
+            lathe(name+'.lens',p,axis,[(42,16),(41,20),(38,24),(33,28),(26,31),(18,33),(9,34),(.02,34.5)],optic,72)
+        else:
+            disc(name+'.socket',p+axis*8,axis,15,11,steel)
+            lathe(name+'.bulb',p,axis,[(10,7),(11,13),(9,17),(6,20),(.1,21)],white)
+            lathe(name+'.cap',p,axis,[(10,18),(10,21),(7,23),(.1,24)],chrome)
+    # Flutes stamped into the triangular return above the two reflectors.
+    for n in range(11):
+        u=704+13*n
+        tube(L+'prism.return'+str(n),[Q(u+t*9,916-15*((n-4)/10)**2+t*13,13) for t in seq(4)],1.14,reflect,6)
+    grid(L+'lamp.upper.shelf',[[Q(u,v,d) for v,d in [(900-18*(t-.3)**2,7),(911,14),(921,11),(931,9)]] for t in seq(24) for u in [700+t*158]],reflect,hint)
+    path=[(771,749),(803,798),(827,865),(853,937)]
+    tube(L+'marker.split',[Q(u,z,11) for u,z in smooth(path,8)],3.7,chrome,10)
+    # Upper turn signal and wraparound amber side reflector, independent optics.
+    border=smooth([(833,813),(862,861),(918,868),(1031,877),(1093,891),
+                   (1033,822),(965,801),(875,798)],4,True)[:-1]
+    outlineLayer('indicator',amber,11,5,False,border,V((937,834)))
+    tube(L+'marker.bezel',[Q(u,z,13) for u,z in border+[border[0]]],3,reflect)
+    for i in range(21):
+        u=862+8*i
+        tube(L+'marker.prism'+str(i),[Q(u+14*t,811+max(0,i-10)*2.2+43*t,16) for t in seq(4)],1.45,amber,5)
+    p=Q(934,897,8)
+    axis=V((sign*.81,-1,.29)).normalized()
+    lathe(L+'signal.cup',p,axis,[(34,-13),(34,1),(32,8),(29,9),(24,6),(11,4),(.1,1)],chrome,24,False)
+    lathe(L+'signal.bulb',p,axis,[(15,3),(15,9),(12,12),(7,14),(.1,18)],amber,36)
+    for j in range(7):
+        u=481+j*14
+        tube(L+'lamp.flute'+str(j),[Q(u+8*t,724+(u-481)*.14+13*t,10) for t in seq(4)],1.4,reflect,5)
 def fascia():
-    grille=[(-463,826),(-409,857),(-245,866),(0,869),(245,866),(409,857),(463,826),(449,751),(416,660),(381,642),(0,631),(-381,642),(-416,660),(-449,751)]
-    relief('grille.recess',grille,black,False,6,2,chrome,11)
-    strip('bonnet.parting',[(-550,814),(-468,826),(-413,864),(0,876),(413,864),(468,826),(550,814)],3.2,black,False,16)
-    for i,(w,z,h,sag) in enumerate([(464,847,62,17),(446,758,24,35),(425,695,22,28)]):
-        band('blade'+str(i),[(-w,z-12),(-w*.84,z),(0,z-sag),(w*.84,z),(w,z-12)],
-            [(-w+15,z-h-4),(-w*.84,z-h),(0,z-sag-h),(w*.84,z-h),(w-15,z-h-4)],chrome if i==0 else rim,False,16,12)
-    emblem(False,796,103,-934)
-    relief('lower.intake',[(-509,459),(-384,465),(0,464),(384,465),(509,459),(468,355),(397,337),(-397,337),(-468,355)],black,False,4,1,absMat,5)
+    clear=mat('Polycarbonate lens',(.44,.507,.55),.26,.128,.76)
+    optic=mat('Projector glass',(.079,.087,.099),.38,.14,.92)
+    for m,alpha in [(clear,.29),(optic,.81)]:
+        bs=m.node_tree.nodes.get('Principled BSDF')
+        bs.inputs['Alpha'].default_value=alpha
+        bs.inputs['IOR'].default_value=1.585 if m==clear else 1.515
+        m.surface_render_method='BLENDED'
+        m.use_backface_culling=True
+    grille=[(-392,810),(-353,852),(-265,861),(0,865),(265,861),(353,852),(392,810),(374,736),(347,662),(318,651),(0,647),(-318,651),(-347,662),(-374,736)]
+    relief('grille.recess',grille,black,False,8,4,chrome,9)
+    grid('grille.return',[[front(x,z,d) for d in (-8,4,11)] for x,z in smooth(grille,6,True)[:-1]],steel,None,False,True)
+    strip('bonnet.parting',[(-392,816),(-379,833),(-350,857),(-250,866),(0,869),(250,866),(350,857),(379,833),(392,816)],3.4,black,False,18)
+    for i,(w,z,h,sag) in enumerate([(391,841,56,7),(374,763,20,16),(357,709,18,12)]):
+        rows=[]
+        for u in [2*t-1 for t in seq(80)]:
+            x=u*w
+            tip=abs(u)**9
+            a=z-sag*(1-u*u)-tip*(12 if i==0 else -6)
+            b=a-h+(11 if i==0 else -3)*tip
+            out=19 if i==0 else 13
+            rows.append([front(x*(1-.042*f),mix(a,b,f),d) for f,d in [(0,3),(0,out),(.05,out+4),(.2,out+9),(.78,out+9),(.94,out+7),(1,out+4),(1,2)]])
+        grid('blade'+str(i),rows,chrome if i==0 else rim,(0,-1,0))
+        for side,row in enumerate((rows[0],rows[-1])):
+            panel('blade.end'+str(i)+str(side),row,steel,(-1+side*2,0,0))
+    ell('grille.pad',(0,-846,792),(92,29,39),wire,48,16)
+    emblem(False,791,84,-866)
+    relief('lower.intake',[(-421,461),(-331,470),(0,470),(331,470),(421,461),(389,355),(339,337),(-339,337),(-389,355)],black,False,4,1,absMat,5)
     for i,z in enumerate((379,402,425,448)):
-        strip('intake.rib'+str(i),[(-460,z),(0,z),(460,z)],3,absMat)
+        strip('intake.rib'+str(i),[(-394,z),(0,z),(394,z)],3,absMat)
     # Ribbed aluminium-coloured lower garnish.
-    grid('valance', [[front(x,z,d-6*sum(bell((x-k)/34)**4 for k in [-240,0,240])) for z,d in [(290,-26),(293,1),(302,17),(344,23),(361,12),(372,0)]] for x in [mix(-433,433,t) for t in seq(112)]],rim,(0,-1,0))
+    # Three recessed trapezoidal channels in a continuous rolled skid garnish.
+    rows=[]
+    for x in [mix(-364,364,t) for t in seq(180)]:
+        g=sum(exp(-((x-k)/36)**6) for k in [-194,0,194])
+        rows.append([front(x,z-g*dz,d-g*r) for z,d,r,dz in [(285,-5,0,0),(288,14,8,0),(295,29,22,0),(302,32,23,0),(341,33,22,2),(347,30,19,5),(355,21,7,3),(368,6,0,0),(374,0,0,0)]])
+    grid('valance',rows,rim,(0,-1,0))
+    for side,row in enumerate((rows[0],rows[-1])):
+        panel('valance.end'+str(side),row,rim,(-1+2*side,0,0))
     for sign,L in [(1,'LH.'),(-1,'RH.')]:
         def P(ps):return [(sign*x,z) for x,z in ps]
-        # Lift the cat-eye above the shoulder onto the fender.
-        head=P([(506,668),(548,797),(589,820),(687,858),(773,906),(905,927),(1033,947),(1162,954),(1101,809),(1013,762),(855,728),(686,703)])
-        relief(L+'lamp',head,lens,False,9,13,wire,4)
-        strip(L+'brow',P([(537,773),(577,808),(690,851),(780,896),(903,916),(1032,925)]),5,reflect,False,20)
-        strip(L+'lightguide',P([(524,694),(689,711),(839,736),(971,759),(1080,805)]),6,reflect,False,19)
-        # Fluted reflectors and segmented chrome dividers inside the lens.
-        for i in range(9):
-            x=551+i*13
-            strip(L+'lamp.facet'+str(i),P([(x,704+(x-551)*.1),(x+17,794+(x-551)*.31)]),2.6,white,False,23)
-        strip(L+'cutoff',P([(661,712),(675,780),(695,843)]),5,chrome,False,28)
-        optics(L+'low',sign,741,803,70,23)
-        optics(L+'high',sign,601,758,50,22)
-        relief(L+'indicator',P([(870,830),(900,885),(1032,900),(1105,909),(1043,835),(949,817)]),amber,False,21,5,reflect,3)
-        for i in range(8):
-            x=905+i*16
-            strip(L+'prism'+str(i),P([(x,833),(x+14,879)]),1.6,white,False,28)
-        pod=P([(553,349),(577,461),(626,496),(786,505),(919,481),(929,377),(889,350),(776,337)])
-        relief(L+'fog.recess',pod,absMat,False,10,4,black,7)
-        relief(L+'fog.insert',P([(593,354),(612,453),(713,477),(841,478),(856,382),(794,362)]),steel,False,17,6,rim,5)
-        optics(L+'fog',sign,738,425,54,19,True)
-        strip(L+'bumper.cut',P([(553,332),(750,321),(900,346),(1000,383)]),7,absMat)
-
-        strip(L+'hood.seam',P([(452,819),(507,822),(546,813)]),2.3,black)
-    relief('tow.cap',[(356,513),(356,559),(411,559),(411,512)],paint,False,2,0,steel,1)
-    relief('front.mount',[(-146,478),(-146,536),(-94,540),(94,540),(146,536),(146,478),(94,476),(-94,476)],absMat,False,10)
-    for j,x in enumerate([-108,108]):disc('fastener'+str(j),front(x,509,14),(0,-1,0),6,5,steel,6)
-
+        lampAssembly(sign,L,clear,optic)
+        pod=P([(491,344),(520,432),(542,466),(688,494),(787,500),(834,466),(845,384),(801,366),(614,344)])
+        relief(L+'fog.recess',pod,absMat,False,7,4,black,5)
+        relief(L+'fog.insert',P([(536,360),(552,445),(661,472),(754,488),(793,472),(807,399),(755,379)]),rim,False,17,11,steel,4)
+        optics(L+'fog',sign,709,431,50,25,True)
+        strip(L+'bumper.cut',P([(465,327),(640,341),(807,365),(977,369)]),6,absMat)
+        strip(L+'hood.seam',P([(394,816),(445,811),(487,814)]),2.4,black,False,14)
+    relief('tow.cap',[(-455,512),(-451,566),(-401,566),(-403,514)],paint,False,2,0,steel,1)
+    # Flat plate bracket spanning the bumper step, no registration marks.
+    plate=[(-149,431),(-149,554),(-145,561),(-138,562),(138,562),(145,561),(149,554),(149,431),(145,424),(138,423),(-138,423),(-145,424)]
+    plane=[(x,-924,z) for x,z in plate]
+    panel('front.mount',plane,absMat,(0,-1,0))
+    grid('front.mount.return',[[front(x,z,-2),(x,-923,z)] for x,z in plate],black,None,False,True)
+    tube('front.mount.edge',plane+[plane[0]],3.5,wire)
+    for j,x in enumerate([-108,108]):
+        disc('fastener'+str(j),(x,-928,544),(0,-1,0),6,5,steel,6)
 def tail():
     emblem(True,1041,84,3814)
     strip('liftgate.lower',[(-746,1119),(-739,920),(-699,673),(-643,588),(-475,576),(0,572),(475,576),(643,588),(699,673),(739,920),(746,1119)],3,black,True,4)
@@ -651,92 +821,19 @@ def calibrate():
             n=(a[-113+i]+b[i]).normalized()
             a[-113+i]=n
             b[i]=n
+        # End columns share the wing tangent. Avoid an artificial vertical
+        # highlight where the front cap and side shell are separate objects.
+        for j in range(len(a)//113):
+            for idx,sign in [(113*j,-1),(113*j+112,1)]:
+                _,y,z=noseMesh.vertices[idx].co
+                sy=3460 if end=='rear' else -520
+                h=1000*z
+                dy=(sideX(sy+2,h)-sideX(sy-2,h))/4
+                dh=(sideX(sy,h+2)-sideX(sy,h-2))/4
+                a[idx]=V((sign,-dy,-dh)).normalized()
         noseMesh.normals_split_custom_set_from_vertices(a)
         hoodMesh.normals_split_custom_set_from_vertices(b)
     bpy.context.view_layer.update()
-def bitmap(label,n,buf):
-    im=bpy.data.images.new('BR '+label,width=n,height=n,alpha=False,float_buffer=False)
-    im.colorspace_settings.name='Non-Color'
-    im.pixels.foreach_set(buf)
-    im.update()
-    im.pack()
-    return im
-def finish(m,label,grain,tone,scale,kind):
-    # Deterministic, periodic two-scale micro-height field, GL tangent normal
-    # and linear roughness/metalness. Texture density is in meters per repeat.
-    n=256
-    random.seed(417+kind)
-    a=[random.random()-.5 for _ in range(n*n)]
-    b=[random.random()-.5 for _ in range(n*n)]
-    bs=m.node_tree.nodes.get('Principled BSDF')
-    rough=bs.inputs['Roughness'].default_value
-    metal=bs.inputs['Metallic'].default_value
-    heights=[]
-    orm=[]
-    for y in range(n):
-        for x in range(n):
-            j=y*n+x
-            x0=x//8
-            y0=y//8
-            k=x0+y0*32
-            u=.5-.5*cos(pi*(x%8)/8)
-            v=.5-.5*cos(pi*(y%8)/8)
-            p=mix(mix(b[k],b[y0*32+(x0+1)%32],u),mix(b[(k+32)%1024],b[(y0+1)%32*32+(x0+1)%32],u),v)
-            h=a[j]+p*.8
-            if kind==1:h=.28*a[j]+p*2.2
-            if kind==2:h=.12*a[j]+.8*abs(sin(x*pi/16)*sin(y*pi/16))
-            if kind==3:h=.21*a[j]+.5*b[x]+.2*p
-            if kind==4:h=.09*a[j]+.7*cos(x*pi/4)+.5*cos(y*pi/4)
-            heights.append(h)
-            orm.extend((1,clamp(rough+tone*(p+.67*a[j])),metal,1))
-    buf=[]
-    for y in range(n):
-        for x in range(n):
-            dx=heights[y*n+(x-1)%n]-heights[y*n+(x+1)%n]
-            dy=heights[((y-1)%n)*n+x]-heights[((y+1)%n)*n+x]
-            d=V((dx*grain,dy*grain,1)).normalized()
-            buf.extend((.5+.5*d.x,.5+.5*d.y,.5+.5*d.z,1))
-    nodes=m.node_tree.nodes
-    links=m.node_tree.links
-    for typ,buf0,row in [('Normal',buf,-345),('ORM',orm,140)]:
-        tex=nodes.new('ShaderNodeTexImage')
-        tex.image=bitmap(label+' '+typ,n,buf0)
-        tex.location=(-630,row)
-        if typ=='Normal':
-            process=nodes.new('ShaderNodeNormalMap')
-            links.new(tex.outputs[0],process.inputs['Color'])
-            links.new(process.outputs[0],bs.inputs['Normal'])
-        else:
-            process=nodes.new('ShaderNodeSeparateColor')
-            links.new(tex.outputs[0],process.inputs[0])
-            links.new(process.outputs[1],bs.inputs['Roughness'])
-            links.new(process.outputs[2],bs.inputs['Metallic'])
-        process.location=(-275,row)
-    for o in c.objects:
-        data=o.data
-        if data.materials[0]!=m or data.uv_layers:continue
-        coords=[]
-        for f in data.polygons:
-            x,y,z=f.normal
-            for idx in f.vertices:
-                p=data.vertices[idx].co
-                if abs(z)>=max(abs(x),abs(y)):u,v=p.x,p.y
-                elif abs(x)>=abs(y):u,v=p.y,p.z
-                else:u,v=p.x,p.z
-                coords.extend((u/scale,v/scale))
-        uv=data.uv_layers.new(name='UVMap')
-        uv.data.foreach_set('uv',coords)
-        data.update()
-def textures():
-    finish(paint,'Flake and clearcoat',.028,.039,.152,1)
-    finish(absMat,'Moulded polymer',.46,.126,.087,0)
-    finish(rubber,'Vulcanised rubber',.17,.09,.18,0)
-    finish(steel,'Brushed metal',.11,.13,.206,3)
-    finish(rim,'Cast alloy',.043,.071,.178,1)
-    finish(red,'Tail lamp prisms',.32,.044,.134,4)
-    finish(white,'Reflector array',.52,.053,.109,2)
-    finish(amber,'Amber prisms',.41,.07,.133,4)
-
 s,c=begin()
 paint,glass,darkglass,chrome,steel,rim,black,liner,absMat,rubber,wire,red,lens,reflect,white,amber,blue,guide=materials()
 layer='shell'
@@ -750,10 +847,5 @@ wheels()
 layer='datum'
 datums()
 calibrate()
-textures()
 viewport((3,-4,1),3.95)
-bpy.ops.object.select_all(action='DESELECT')
-for ob in c.objects:ob.select_set(True)
-bpy.ops.export_scene.gltf(filepath=R+'dist/assets/structure.glb',use_selection=True,export_extras=True,export_yup=True,export_format='GLB')
-bpy.ops.object.select_all(action='DESELECT')
-bpy.ops.wm.save_as_mainfile(filepath=R+'.work/body-v3.blend',copy=True,compress=True)
+# Continue with exterior_finish.py in the same scene.

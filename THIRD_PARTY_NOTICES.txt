@@ -66,4 +66,9 @@ SOFTWARE.
 Studio Small 08 | Poly Haven
 https://polyhaven.com/a/studio_small_08
 CC0 1.0 public domain dedication, https://polyhaven.com/license
-Distributed as assets/studio.hdr (1K) and packed in the Blender body library.
+Distributed as assets/studio.hdr (1K).
+
+Kloofendal 48d Partly Cloudy | Poly Haven
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy
+CC0 1.0 public domain dedication, https://polyhaven.com/license
+Distributed as assets/daylight.hdr (1K) and packed in the Blender body library.

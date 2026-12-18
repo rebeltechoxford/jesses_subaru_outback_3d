@@ -39,7 +39,7 @@ holder['alignment']='Pending physical rack mount survey. Do not infer vehicle cl
 body_path = root/'blender/systems/BodyReference.blend'
 with bpy.data.libraries.load(str(body_path),link=True) as (source,target):
     target.collections=['02 | Body reference']
-assert len(target.collections[0].all_objects)==567
+assert len(target.collections[0].all_objects)==644
 s.collection.children.link(target.collections[0])
 # Open on the vehicle reference. The unregistered steering remains accessible separately.
 layer=bpy.context.view_layer.layer_collection.children[holder.name]

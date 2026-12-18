@@ -59,9 +59,14 @@ for (const [x, z] of [
 globalThis.self = globalThis;
 globalThis.createImageBitmap = async (blob) => {
   assert.ok(blob.size > 512);
-  return { width: 256, height: 256 };
+  const data = new DataView(await blob.arrayBuffer());
+  assert.equal(data.getUint32(0), 0x89504e47);
+  const width = data.getUint32(16),
+    height = data.getUint32(20);
+  assert.ok((width === 256 || width === 512) && width === height);
+  return { width, height };
 };
-const ref = await load("structure", 567);
+const ref = await load("structure", 644);
 const mapped = new Set();
 for (const mesh of ref.values()) {
   if (mesh.material.normalMap) {
@@ -70,7 +75,33 @@ for (const mesh of ref.values()) {
     mapped.add(mesh.material.name);
   }
 }
-assert.equal(mapped.size, 8);
+assert.equal(mapped.size, 9);
+for (const key of ["LH.skin", "LH.cladding", "front.LH.tire"]) {
+  const material = ref.get("ref." + key).material;
+  for (const map of [material.map, material.normalMap, material.roughnessMap])
+    assert.equal(map.image.width, 512);
+}
+for (const side of ["LH", "RH"]) {
+  const lamp = (name) => ref.get("ref." + side + "." + name);
+  const cover = lamp("lamp.cover");
+  assert.ok(
+    cover.material.transparent &&
+      cover.material.clearcoat > 0.5 &&
+      cover.material.normalMap,
+  );
+  assert.ok(lamp("low.lens").material.transparent);
+  const envelope = bounds(cover);
+  for (const name of ["low.lens", "high.bulb", "signal.bulb", "indicator"]) {
+    assert.ok(
+      envelope.containsPoint(bounds(lamp(name)).getCenter(v())),
+      side + " " + name,
+    );
+  }
+}
+for (const light of ["daylight", "studio"]) {
+  const hdr = fs.readFileSync("dist/assets/" + light + ".hdr");
+  assert.match(hdr.subarray(0, 256).toString(), /-Y 512 \+X 1024/);
+}
 assert.ok(ref.get("ref.LH.mirror.cap").userData.layer === "mirror");
 assert.ok(ref.get("ref.windshield").material.transparent);
 assert.ok(ref.get("ref.LH.skin").material.clearcoat > 0);
