@@ -14,6 +14,8 @@ The steering module is reconstructed. No subsystem has passed the full completio
 
 ## Validation
 
+The private Sites deployment succeeded on December 18, 2026 UTC. The pump pulley is a component preview. Phase 00 and Phase 01 remain open. Use the existing Site for every phase release as described in [AGENTS.md](AGENTS.md).
+
 Node 24.24.0 installation, build, DOM and GLB checks passed. The belt path measured 1,627.988 mm in the model. Chrome on Windows exercised the preview, hide, restore, isolate, return and rack cutaway. The pulley test raycasts four openings and four solid webs and checks its exported placement, ID and dimensions.
 
 Blender 4.5.3 LTS ran visibly via MCP. Baseline checks covered 753 unique IDs, group membership, materials and polygon presence across 256,092 polygons. The new pulley had zero nonmanifold edges. Isolated batch validation checked all 736 retained origins within 0.003 mm of the original export, packaged the linked master and exported six starter materials. The master reopened with 737 meshes. Transfer tolerances describe software checks only.
