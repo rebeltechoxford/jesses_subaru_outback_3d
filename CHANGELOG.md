@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 04 tank and parking brake fit
+
+Corrected the cable route and clamp count, added the tank, protectors, two bands and tunnel shield, and verified the [installed sweep](documentation/epb.md). The tank view displays five fixed gaps with surface markers and exports mount and distance tables.
+
 ## 2026-12-18 UTC · Phase 04 electronic parking brake
 
 Added `#epb` with the drive, brackets, two routed cables, bored plate and web variants and secondary shoe levers. **Closest** marks both ends of the measured mesh gap. Added a [CSV](dist/epb-sweep.csv) and checks for cable length, gland continuity, mounting interfaces, ABS clearance and rear rotation.

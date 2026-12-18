@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 04 tank and parking brake fit
+
+Resolve the [envelope discrepancy](documentation/epb.md#tank-installation-and-mounting-checks) with an installed tank scan or dimensioned drawing in the existing body coordinate frame. Check the shell seam, service covers, tunnel profile, exhaust sweep and band seats. Register the [15 modeled interfaces](dist/epb-mounts.csv). Prioritize the bracket bolt, left casing at the shield tab and right free span at the link stud. No drilling or routing decisions from estimated coordinates.
+
 ## 2026-12-18 UTC · Phase 04 electronic parking brake
 
 Record the fitted actuator label, its three mounting seats and the tank and shield sections in a shared datum. Locate the cable clips and gland centers, measure exposed length and minimum bend radius through travel, and register the secondary lever, inner wire guide and strut interface. Prioritize the right cable near the link stud at compression. Check actual clearances and the [Phase 03 watchlist](documentation/phase03-watchlist.md).

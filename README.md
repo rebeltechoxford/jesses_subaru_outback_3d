@@ -1,5 +1,7 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
+Open `#epb-tank` to inspect [the fuel tank, protectors and heat shield](documentation/epb.md#tank-installation-and-mounting-checks). **Lift guards** reveals the bands. Choose an estimated gap to mark both endpoints. Download [15 modeled mounts](dist/epb-mounts.csv), [fixed gaps](dist/epb-fixed.csv) or the [travel sweep](dist/epb-sweep.csv).
+
 Open `#epb` for the [electronic parking brake preview](documentation/epb.md). Inspect the actuator and mounting brackets, follow both cables or look inside either drum. From Cables or Drum, **Closest** marks the smallest modeled free span gap on the selected side. Change rear travel to follow it. [Download all 32 results](dist/epb-sweep.csv).
 
 Open `#abs` for [Phase 04 braking and wheel speed sensors](documentation/abs.md). Select one of six hydraulic connections, trace the assembled lines or replay each wheel. **Closest** shows the minimum sampled tire or barrel clearance of that corner’s hose or lead. Download the [sweep](dist/abs-sweep.csv).

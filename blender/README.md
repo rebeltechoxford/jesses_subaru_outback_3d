@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 04 tank and parking brake fit
+
+Regenerate the six-clamp routes before running [parking_study.py](scripts/parking_study.py) in visible Blender. Use [the reproduction steps](../documentation/epb.md#reproduction). Verify 282 meshes in the isolated package, then run both `parking_sweep.py` and `parking_register.py`.
+
 ## 2026-12-18 UTC · Phase 04 electronic parking brake
 
 Use the [parking study reproduction steps](../documentation/epb.md#reproduction). In the visible Blender MCP session retain `BR | Brake survey` as input and build `BR | Parking drive`. Package the generated snapshot in background Blender. The [189-mesh package](systems/ParkingBrake.blend) includes four variant parts whose replaces keys suppress the originals in this view.

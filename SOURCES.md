@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 04 tank and parking brake fit
+
+[Installation notes](documentation/epb.md#tank-installation-and-mounting-checks) link PB-00171, PB-00173, H6 FU-05148, FU-04997/8, FU-05004, replacement photos and catalog cross-check. The H6 manual distinguishes the central shield and handed protectors. The aftermarket dimensions do not establish factory mounting positions.
+
 ## 2026-12-18 UTC · Phase 04 electronic parking brake
 
 [Parking brake evidence](documentation/epb.md#evidence-and-scope) covers PB-2, PB-3, PB-5 to PB-7 and PB-10, the February 2010 catalog match, used assembly photographs and a genuine cable clamp photo. The catalog and family images cannot identify an installed replacement.

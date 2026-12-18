@@ -1,5 +1,14 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 tank and parking brake fit
+
+**Phase 04 remains open.** Implementation `1b703f0` is live at `#epb-tank`. All 21 packaged files matched the verified distribution. Private access is unchanged.
+
+- [ParkingBrake.blend](blender/systems/ParkingBrake.blend) now has 282 meshes including four replacements. Two extra clip stations bring the cable layout to six. Added the tank envelope, bands, two guards and tunnel shield. The 3,629-occurrence master and independent studies remain unchanged.
+- Checked 15 modeled mount interfaces and 12 fixed clearances. The actuator bracket bolt to tank is 9.459 mm and the left casing to the front shield attachment is 9.718 mm. The minimum right free span to link stud remains 7.577 mm at +50 mm. The old planar shell closure and apron extension conflict with the tank and are superseded only in the installed check.
+- No new measured dimensions. All 15 coordinates are estimates. Factory evidence identifies six clamp locations by layout and four band mounting positions. A 902 × 639 × 319 mm fitted envelope differs from an aftermarket 1,041 × 787 × 343 mm catalog entry. Check actual dimensions, usable volume, thermal expansion, cable movement and the provisional tank bracket seat. The earlier 22 scoped body values, 73 unconstrained structure points and 30 estimated joint centers remain unchanged.
+- Passed Blender source and package, linked 552 poses and 1,296 combinations, 72,864 rotation samples, ABS replay and all 32 rear EPB poses with 4,224 relevant rotations. Node build, tests, three CSV downloads and Chrome at three viewport sizes passed. Physical devices, XR and vehicle fit remain untested.
+
 ## 2026-12-18 UTC · Phase 04 electronic parking brake
 
 **Phase 04 is active.** The [electronic parking brake preview](documentation/epb.md) from `9dc527a` is live at `#epb` with private access unchanged. All 19 packaged files matched the checked distribution.

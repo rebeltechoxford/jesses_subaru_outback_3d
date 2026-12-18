@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 tank and parking brake fit
+
+**Stay in Phase 04.** Start at `#epb-tank`, implementation `1b703f0`. Read the [installation checks and open measurements](documentation/epb.md) before changing `blender/systems/ParkingBrake.blend`. Next reconcile the tank shape with the floor, center exhaust and shield using a dimensioned or scanned reference. Check actual mount axes and cable bend radii before carrying the substitutions into the master. Keep [Phase 03](documentation/phase03-watchlist.md) open. Rerun linked, spin, ABS, parking sweep and mount exports after revisions.
+
 ## 2026-12-18 UTC · Phase 04 electronic parking brake
 
 **Continue Phase 04.** The [parking brake report](documentation/epb.md) and `#epb` correspond to implementation `9dc527a`. Keep `blender/systems/ParkingBrake.blend` independent from the body master. Start by registering the fuel tank, heat shield and floor mounting sections against the drive and cable clips. Recheck the cable gland axes and lever connection, then replay the linked, ABS and parking sweeps. Preserve the [Phase 03 watchlist](documentation/phase03-watchlist.md). No physical fit or holding force sign-off.
