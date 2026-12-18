@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## Front lighting and fascia
+
+The [two fitted pictures](documentation/exterior-reference.md#front-contour-and-optical-review) constrain appearance. Record lamp-to-hood and bumper gaps, lens perimeter and depth, reflector center spacing, fog bezel and mounting tabs separately if accessible. A matching paint code, calibrated diffuse and grazing-light photos, lens condition, tire sidewall evidence and a known scale would support the actual vehicle layer. Keep identifying photos private.
+
 ## Exterior surface validation
 
 - Confirm the actual color, wheel finish, tire markings, roof options, trim, bumper accessories and visible condition separately from the silver factory reference.

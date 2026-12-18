@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 02 front contour and material preview
+
+The existing private Site now serves 41c0c8b. The 644 body mesh occurrences include recessed headlight assemblies, the revised hood, bumper, grille and skid garnish. Nine mapped finishes use 21 generated textures. Compare [the two camera fits](documentation/exterior-reference.md#front-contour-and-optical-review). Daylight and Studio can be inspected from the Lamp preset. The linked steering assembly still has 729 meshes. The register retains seven A and seventeen E dimensions.
+
+Node 24 build, tests and Chrome interactions passed at 1350 × 900, 1024 × 768 and 390 × 844. Blender validated the packed body and both master links. The repeatable small shutdown allocation warning followed successful reopen. Physical devices, surface measurement, fitment and optical validation are outstanding. No subsystem has passed all acceptance checks.
+
 ## 2026-12-18 UTC · Phase 02 exterior preview
 
 The [profile and material review](documentation/exterior-reference.md) covers 51 exterior and wheel images, side view comparisons and 16 embedded surface maps. The [current browser image](screenshots/body-1350.png) shows the published silver reference. There are 567 body occurrences and 729 steering meshes. The dimension register remains at seven A and seventeen E values. The glass, seats and dashboard are visual approximations. No subsystem has passed every engineering check.

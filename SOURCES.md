@@ -1,5 +1,7 @@
 # Evidence for the 2010 Outback 3.6R
 
+For the front optics pass, [silver views 510 and 512](documentation/exterior-reference.md#front-contour-and-optical-review) supplied manual marks. White and gray vehicle photos provided additional shape checks. Reference images stay outside the distribution. [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy) supplies the local daylight environment under [CC0](https://polyhaven.com/license). The hardcoat and surface textures are procedural.
+
 The [exterior evidence index](documentation/exterior-reference.md) links the manual, MotorTrend profile, three Victory Motors of Colorado listings and 51 individual exterior and wheel views. The manual governs principal dimensions. Photograph proportions are estimated. No seller images are distributed with the app. The [Poly Haven Studio Small 08](https://polyhaven.com/a/studio_small_08) environment is [CC0](https://polyhaven.com/license). The remaining exterior map pairs are generated in blender/scripts/exterior.py.
 
 The service manual controls the routing and service values. Catalog illustrations establish component identity and relationships. Product photos help with shape. None of those images supply the missing three-dimensional mounting coordinates.

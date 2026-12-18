@@ -1,5 +1,15 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 02 front-end preview · 2026-12-18 UTC
+
+Implementation 41c0c8b was tested and published to the private Site at #structure. Use `git rev-parse HEAD` for the documentation revision. Read [status](PROJECT_STATUS.md), [rebuild instructions](blender/README.md) and [projection comparisons](documentation/exterior-reference.md#front-contour-and-optical-review). The Blender paths below remain current. The visible MCP build now has separate exterior.py and exterior_finish.py steps. Apply each once in sequence, then package the isolated snapshot. Never promote a combined working file directly.
+
+There are 644 body occurrences, 21 surface maps, 729 steering meshes, 55 catalog entries, seven A and seventeen E values. No complete systems. See status for the three Chrome widths, packed texture and reopen checks. The Lamp preset and environment selector are in structure.js. Camera estimates rely on manual picks. The oblique fog lamp and skid garnish still miss their targets, and close inspection can expose simplified housing interfaces. The clear covers approximate optics.
+
+**Next task** Use views 410/412 and 610/612 as independent checks on the fitted silver car. Mark projector, high beam, lower lamp notch, A-pillar and bumper crease. Fit each camera on separate anchors, check both sides and record discrepancies before refining additional surfaces. Preserve the stock versus observed distinction. The outstanding pump and rack work below remains independent.
+
+## Prior work
+
 ## Current exterior checkpoint · 2026-12-18 UTC
 
 The tested implementation at deb83ef follows 7471df5. Run `git rev-parse HEAD` for the documentation tip. The existing private Site serves the revised model at #structure. Read [release policy](AGENTS.md), [status](PROJECT_STATUS.md), [photo comparisons](documentation/exterior-reference.md) and [rebuild notes](blender/README.md). The approved direction prioritizes visual fidelity. No system is fully accepted.

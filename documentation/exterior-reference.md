@@ -4,7 +4,7 @@
 
 ## What changed
 
-The original 118-mesh envelope is retained in version history. The current reference contains 567 mesh occurrences including 3 construction guides. The wheels share their geometry. A trim stroke, a screw and a lens can each be separate meshes. This count has no direct correspondence to the service parts catalog.
+The original 118-mesh envelope is retained in version history. The current reference contains 644 mesh occurrences including 3 construction guides. The wheels share their geometry. A trim stroke, a screw and a lens can each be separate meshes. This count has no direct correspondence to the service parts catalog.
 
 - [Manual, section 12-2](https://www.carmanualsonline.info/subaru-legacy-2010-5-g-owners-manual/40/) supplies the length, width excluding mirrors, height with bars stowed, axle spacing and track. The checked body box is 4,780 × 1,820 × 1,670 mm. Wheel centers sit at ±775 mm, 2,740 mm apart longitudinally. The 920 and 1,120 mm front and rear overhangs and 350.9 mm unloaded tire radius remain estimates.
 - [MotorTrend profile](https://www.motortrend.com/reviews/2010-subaru-outback-november-update) and views 402/408, 502/508 and 602/608 informed the shoulder, fender flare, glass outline, roof rack, hatch slope and door shut lines. Compare wheel centers before comparing widths. Camera perspective and ride height differ.
@@ -48,17 +48,44 @@ Compare [the Side preset](../screenshots/body-side.png) with the mirrored MotorT
 
 For reproduction, the 820 × 460 fitted MotorTrend image had hubs near (607,315) and (235,315), the 650 × 390 fitted 508 image near (156,245) and (464,250). In the 1,350 × 900 viewer screenshot, hubs sit near (527,473) and (1061,473). Landmark placement uncertainty of a few pixels can move these ratios by about 0.01. Do not convert the differences into vehicle survey measurements. The second pass also tightens the hatch corner and adds lower bumper returns to cover exposed end edges.
 
+## Front contour and optical review
+
+See the [current headlamp in Blender](../screenshots/headlamp.png) and [browser close-up](../screenshots/body-lamp-1350.png). Choose **Lamp** and switch between **Daylight** and **Studio**. The angle slider changes the direction of the reflections.
+
+| Silver listing | Earlier geometry | Revised geometry |
+|---|---|---|
+| [Three-quarter 510](https://cdn.dealrimages.com/7C/WM/C6/YQYIQAJHZARQ6O.jpg?h=1000) | ![Old oblique](../screenshots/front-510-before.png) | ![Revised oblique](../screenshots/front-510-after.png) |
+| [Front 512](https://cdn.dealrimages.com/A4/IZ/HB/OK1S38SEAYW99N.jpg?h=1000) | ![Old front](../screenshots/front-512-before.png) | ![Revised front](../screenshots/front-512-after.png) |
+
+Both render pairs use the same camera and studio light within each row, with the floor shadow disabled. The camera estimates come from a weighted pinhole fit to hand-marked points in 900 × 600 reference frames. Oblique anchors included the visible hub caps, estimated tire contact points, plate, emblem, mirror and rails. The frontal fit used contacts, body width, mirror and rack positions, emblem and approximate plate dimensions. Depth, camera intrinsics, distortion and ride height remain uncertain. The high beam center in the reference is partly obscured by glare.
+
+Run `node scripts/check-exterior-fit.mjs` to project the current GLB. Pass an alternate GLB path to compare an earlier revision. The earlier mesh was from 8026373. The [fit source](../scripts/fit-exterior.py) records the approximate anchors, weights and camera solution using NumPy and SciPy. Errors are absolute image pixels, using center-to-center distance for rings and a single coordinate for edges. Measurements are on the driver side except for the full grille and skid trim. These points informed the adjustments, so they are a fitting check only.
+
+| Landmark | 510 earlier | 510 revised | 512 earlier | 512 revised |
+|---|---:|---:|---:|---:|
+| Low beam ring | 23.9 | 3.7 | 63.5 | 1.3 |
+| High beam ring | 28.9 | 7.9 | 57.4 | 7.5 |
+| Fog lamp ring | 5.5 | 6.9 | 32.9 | 3.9 |
+| Grille right edge | 0.1 | 0.2 | 54.7 | 9.7 |
+| Lamp inner edge | 4.5 | 1.8 | 46.8 | 2.7 |
+| Grille bottom | 10.5 | 7.0 | 11.9 | 2.4 |
+| Skid trim bottom | 2.7 | 2.9 | 0.2 | 1.4 |
+| Lamp top | 1.9 | 0.7 | 5.7 | 3.6 |
+
+The oblique fog position and lower trim still differ, and the straight view overestimates grille width. The revised mesh has openings for the lamps, dark returns, reflector cups, projector lenses, amber optics and separate clear covers. The covers use alpha blending and a fine hardcoat texture. There is no physical beam, refraction or aiming simulation. No fitment claim follows from the image errors.
+
 ## Material inspection
 
-Move **Studio light** across its range in Orbit, then compare front and side elevations. The perspective camera applies to Orbit. Other presets preserve parallel projection. Floor occlusion is an approximate ground shadow. The packaged [Poly Haven Studio Small 08](https://polyhaven.com/a/studio_small_08) 1K HDR panorama provides real reflected light under [CC0](https://polyhaven.com/license). The earlier room environment remains available when loading the HDR fails.
+Move **Light angle** across its range in Orbit, then compare front and side elevations. The perspective camera applies to Orbit. Other presets preserve parallel projection. Floor occlusion is an approximate ground shadow. The default [Kloofendal daylight panorama](https://polyhaven.com/a/kloofendal_48d_partly_cloudy) is packed in the Blender file. The optional [Poly Haven Studio Small 08](https://polyhaven.com/a/studio_small_08) 1K HDR panorama provides real reflected light under [CC0](https://polyhaven.com/license). Both are local CC0 assets. The room environment remains available if the selected HDR fails to load.
 
-The model uses Principled materials, including clearcoat and tinted alpha-blended glass. Eight finishes have packed, deterministic normal and roughness/metalness maps. Each map is a repeating 256 × 256 texture. The repeat lengths below are provisional, in millimeters. UVs use axis projection, so scale and seams need checking at curved transitions.
+The model uses Principled materials, including clearcoat and tinted alpha-blended glass. Nine finishes have packed normal and metal/roughness maps. The paint, polymer and rubber each add an sRGB color map for a total of 21 images. These three finishes use 512 × 512 tiles. Other maps use 256 × 256 tiles. The repeat lengths below are provisional, in millimeters. UVs use axis projection, so scale and seams need checking at curved transitions.
 
 | Surface | Repeat | Main effect |
 |---|---:|---|
-| Metallic paint | 152 | Fine flake and clearcoat breakup |
-| Polymer | 87 | Mold grain |
-| Rubber | 180 | Sidewall texture |
+| Metallic paint | 164 | Fine flake and clearcoat breakup |
+| Polymer | 155 | Mold grain |
+| Rubber | 214 | Sidewall texture |
+| Headlamp cover | 112 | Hardcoat grain and faint wipe marks |
 | Steel | 206 | Directional brushing |
 | Alloy | 178 | Subtle cast texture |
 | Ruby, amber, clear reflectors | 134, 133, 109 | Lens structure |
@@ -67,4 +94,4 @@ The model uses Principled materials, including clearcoat and tinted alpha-blende
 
 Reopen both Blender libraries. In Chrome test Orbit and all five parallel views, the lighting range, visibility toggles and return to steering. Verify the independent steering assembly still opens and inspection selections persist. Read the actual dimensions from the GLB by running `npm test`. These checks cannot establish repair clearance.
 
-The cabin is simplified behind the glazing. The underfloor closes the silhouette. Lamp bowls, badges, panel interfaces, wheels and optical behavior need close-range refinement. No photogrammetric surface, measured paint response, tire lettering, actual damage or factory mount survey has been incorporated. The next exterior test is to fit a perspective camera per reference using the wheel centers, compare projected silhouettes at the hood, lamp tips, roof and hatch, and record residuals before refining those stations. Keep owner observations separate from the factory model.
+The cabin is simplified behind the glazing. The underfloor closes the silhouette. Lamp bowls, badges, panel interfaces, wheels and optical behavior need close-range refinement. No photogrammetric surface, measured paint response, tire lettering, actual damage or factory mount survey has been incorporated. Next, match the independent white and gray references with the same landmark method and assess the front bumper chamfer and outer lens taper. Keep owner observations separate from the factory model.
