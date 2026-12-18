@@ -1,18 +1,37 @@
-"""Validate and package the visible body study from an isolated snapshot."""
+"""Isolate and verify the visible surface study on a disposable snapshot."""
 from pathlib import Path
 import bpy
 
 root = Path.cwd()
-assert Path(bpy.data.filepath) == root / ".work/body-source.blend"
+assert Path(bpy.data.filepath) == root / ".work/body-v3.blend"
 scene = bpy.context.scene
-assert scene.name == "02 | Body study"
-study = scene.collection.children["02 | Body reference"]
-assert len(study.all_objects) == 118
-assert all(o.type == "MESH" and o.get("occurrence") for o in study.all_objects)
-assert len(bpy.data.scenes) == 2
-other = bpy.data.scenes["Outback 2010 | Hydraulic steering"]
-assert other != scene
-bpy.data.scenes.remove(other)
+assert scene.get('study') == 'BR exterior v3'
+study = scene.collection.children['BR | Exterior']
+assert len(study.all_objects) == 565
+assert len({o['occurrence'] for o in study.all_objects}) == 565
+assert all(o.type == 'MESH' for o in study.all_objects)
+for other in list(bpy.data.scenes):
+    if other != scene:
+        bpy.data.scenes.remove(other)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-assert len(bpy.data.objects) == 118
-bpy.ops.wm.save_as_mainfile(filepath=str(root / "blender/systems/BodyReference.blend"), compress=True)
+assert len(bpy.data.objects) == 565
+scene.name = '02 | Body study'
+study.name = '02 | Body reference'
+for ob in study.objects:
+    ob.name = ob['occurrence']
+    if ob['layer']=='datum':
+        ob.hide_set(True)
+        ob.hide_render = True
+textures = {n.image for ob in study.objects for n in ob.active_material.node_tree.nodes if n.type=='TEX_IMAGE'}
+assert len(textures)==16 and all(im.packed_file and im.size[0]==256 for im in textures)
+for image in textures:
+    image.name = image.name.split('.')[0]
+env = scene.world.node_tree.nodes.new('ShaderNodeTexEnvironment')
+env.location = (-570,300)
+env.image = bpy.data.images.load(str(root/'dist/assets/studio.hdr'))
+env.image.pack()
+env.image.filepath = '//../../dist/assets/studio.hdr'
+bg = scene.world.node_tree.nodes.get('Background')
+scene.world.node_tree.links.new(env.outputs[0], bg.inputs[0])
+bg.inputs[1].default_value = .74
+bpy.ops.wm.save_as_mainfile(filepath=str(root / "blender/systems/BodyReference.blend"), compress=True, relative_remap=False)

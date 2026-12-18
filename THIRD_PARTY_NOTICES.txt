@@ -62,3 +62,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Studio Small 08 | Poly Haven
+https://polyhaven.com/a/studio_small_08
+CC0 1.0 public domain dedication, https://polyhaven.com/license
+Distributed as assets/studio.hdr (1K) and packed in the Blender body library.

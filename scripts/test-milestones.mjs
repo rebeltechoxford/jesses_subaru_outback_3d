@@ -55,10 +55,33 @@ for (const [x, z] of [
     0,
   );
 }
-const ref = await load("structure", 118);
+// Node inspects the GLB and texture bindings. Chrome checks image decoding.
+globalThis.self = globalThis;
+globalThis.createImageBitmap = async (blob) => {
+  assert.ok(blob.size > 512);
+  return { width: 256, height: 256 };
+};
+const ref = await load("structure", 565);
+const mapped = new Set();
+for (const mesh of ref.values()) {
+  if (mesh.material.normalMap) {
+    assert.ok(mesh.material.roughnessMap && mesh.material.metalnessMap);
+    assert.ok(mesh.geometry.getAttribute("uv"));
+    mapped.add(mesh.material.name);
+  }
+}
+assert.equal(mapped.size, 8);
+assert.ok(ref.get("ref.LH.mirror.cap").userData.layer === "mirror");
+assert.ok(ref.get("ref.windshield").material.transparent);
+assert.ok(ref.get("ref.LH.skin").material.clearcoat > 0);
+assert.equal(
+  ref.get("ref.front.LH.tire").geometry,
+  ref.get("ref.rear.RH.tire").geometry,
+);
 const box = new Box3();
 for (const mesh of ref.values())
-  if (mesh.userData.layer !== "datum") box.union(bounds(mesh));
+  if (!["datum", "mirror"].includes(mesh.userData.layer))
+    box.union(bounds(mesh));
 close(box.max.y, 1.67);
 close(box.getSize(v()).x, 1.82);
 close(box.getSize(v()).z, 4.78);

@@ -1197,7 +1197,7 @@ function draw() {
     el.style.top = (1 - p.y) * 50 + "%";
   });
 
-  renderer.render(scene, cam);
+  renderer.render(scene, structure.camera);
   structure.labels();
   pins.forEach((b, i) => {
     let p = (i == 3 ? V(-0.739, 0.669, 3.1) : data[i][1]).clone().project(cam);
