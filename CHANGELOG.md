@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 · Front exhaust materials
+
+Separated converter and shield finishes from the rear exhaust, fixed 1,024 collapsed texture triangles and added tap-to-inspect material information and CSV export to Front exhaust. Added automated checks for mapped UVs and packed PBR data.
+
 ## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
 
 Added selectable rear tire alignment cases, [Phase 16 register](documentation/phase16.md) and [front H6 study](documentation/front-exhaust.md) with split covers, two banks, close-ups, a full exhaust layout and downloadable clearance tables.

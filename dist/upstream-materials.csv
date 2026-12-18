@@ -1,0 +1,286 @@
+ID,Bank,Part,Finish,Map set,Metallic (mean),Roughness (mean),Textured triangles,Confidence
+h6.LH.af.bung,LH,AF bung,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.LH.af.harness,LH,AF harness,H6 / wire,Uniform,0.09,0.68,0,Estimated
+h6.LH.af.hex,LH,AF hex,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.af.insulator,LH,AF insulator,H6 / ceramic,Uniform,0.03,0.39,0,Estimated
+h6.LH.af.latch,LH,AF latch,H6 / wire,Uniform,0.09,0.68,0,Estimated
+h6.LH.af.plug,LH,AF plug,H6 / socket,Uniform,0.21,0.48,0,Estimated
+h6.LH.af.probe,LH,AF probe,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.LH.af.ridge.0,LH,AF ridge 0,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.af.ridge.1,LH,AF ridge 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.af.ridge.2,LH,AF ridge 2,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.af.seal,LH,AF seal,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.LH.clamp.fastener.0,LH,Clamp fastener 0,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.clamp.fastener.1,LH,Clamp fastener 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.clamp.liner.0,LH,Clamp liner 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.clamp.liner.1,LH,Clamp liner 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.collector,LH,Collector,BR | Heat tinted tube,Pipe,0.8323,0.555,1152,Estimated
+h6.LH.collector.ear.0,LH,Collector ear 0,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.collector.ear.1,LH,Collector ear 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.collector.ear.2,LH,Collector ear 2,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.collector.lower,LH,Collector lower,H6 / Stamped heat shield,HotSheet,0.837,0.4507,1144,Estimated
+h6.LH.collector.screw.0,LH,Collector screw 0,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.collector.screw.1,LH,Collector screw 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.collector.screw.2,LH,Collector screw 2,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.converter.lower,LH,Converter lower,H6 / Stamped heat shield,HotSheet,0.837,0.4507,2948,Estimated
+h6.LH.converter.upper,LH,Converter upper,H6 / Stamped heat shield,HotSheet,0.837,0.4507,2948,Estimated
+h6.LH.front.collar.0,LH,Front collar 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.front.collar.1,LH,Front collar 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.front.converter,LH,Front converter,H6 / Heat tinted converter,Converter,0.8361,0.4802,1536,Estimated
+h6.LH.front.pipe,LH,Front pipe,BR | Heat tinted tube,Pipe,0.8323,0.555,8208,Estimated
+h6.LH.front.weld.0,LH,Front weld 0,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.LH.front.weld.1,LH,Front weld 1,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.LH.head.flange,LH,Head flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.oxygen.bung,LH,Oxygen bung,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.LH.oxygen.harness,LH,Oxygen harness,H6 / wire,Uniform,0.09,0.68,0,Estimated
+h6.LH.oxygen.hex,LH,Oxygen hex,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.oxygen.insulator,LH,Oxygen insulator,H6 / ceramic,Uniform,0.03,0.39,0,Estimated
+h6.LH.oxygen.latch,LH,Oxygen latch,H6 / wire,Uniform,0.09,0.68,0,Estimated
+h6.LH.oxygen.plug,LH,Oxygen plug,H6 / socket,Uniform,0.21,0.48,0,Estimated
+h6.LH.oxygen.probe,LH,Oxygen probe,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.LH.oxygen.ridge.0,LH,Oxygen ridge 0,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.oxygen.ridge.1,LH,Oxygen ridge 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.oxygen.ridge.2,LH,Oxygen ridge 2,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.oxygen.seal,LH,Oxygen seal,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.LH.pipe.clamp.0,LH,Pipe clamp 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.pipe.clamp.1,LH,Pipe clamp 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.pipe.clamp.boss.0,LH,Pipe clamp boss 0,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.LH.pipe.clamp.boss.1,LH,Pipe clamp boss 1,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.LH.pipe.upper,LH,Pipe upper,H6 / Stamped heat shield,HotSheet,0.837,0.4507,1308,Estimated
+h6.LH.port.1.fire.ring,LH,Port 1 fire ring,H6 / gasket,Uniform,0.61,0.56,0,Estimated
+h6.LH.port.1.nut.-1,LH,Port 1 nut -1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.port.1.nut.-1.flange,LH,Port 1 nut -1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.1.nut.1,LH,Port 1 nut 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.port.1.nut.1.flange,LH,Port 1 nut 1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.1.runner,LH,Port 1 runner,BR | Heat tinted tube,Pipe,0.8323,0.555,3456,Estimated
+h6.LH.port.1.stud.-1,LH,Port 1 stud -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.1.stud.1,LH,Port 1 stud 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.2.fire.ring,LH,Port 2 fire ring,H6 / gasket,Uniform,0.61,0.56,0,Estimated
+h6.LH.port.2.nut.-1,LH,Port 2 nut -1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.port.2.nut.-1.flange,LH,Port 2 nut -1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.2.nut.1,LH,Port 2 nut 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.port.2.nut.1.flange,LH,Port 2 nut 1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.2.runner,LH,Port 2 runner,BR | Heat tinted tube,Pipe,0.8323,0.555,3456,Estimated
+h6.LH.port.2.stud.-1,LH,Port 2 stud -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.2.stud.1,LH,Port 2 stud 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.3.fire.ring,LH,Port 3 fire ring,H6 / gasket,Uniform,0.61,0.56,0,Estimated
+h6.LH.port.3.nut.-1,LH,Port 3 nut -1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.port.3.nut.-1.flange,LH,Port 3 nut -1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.3.nut.1,LH,Port 3 nut 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.port.3.nut.1.flange,LH,Port 3 nut 1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.3.runner,LH,Port 3 runner,BR | Heat tinted tube,Pipe,0.8323,0.555,3456,Estimated
+h6.LH.port.3.stud.-1,LH,Port 3 stud -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.3.stud.1,LH,Port 3 stud 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.port.lip.0,LH,Port lip 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.port.lip.1,LH,Port lip 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.port.lip.2,LH,Port lip 2,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.port.skirt.0,LH,Port skirt 0,H6 / Stamped heat shield,HotSheet,0.837,0.4507,576,Estimated
+h6.LH.port.skirt.1,LH,Port skirt 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,576,Estimated
+h6.LH.port.skirt.2,LH,Port skirt 2,H6 / Stamped heat shield,HotSheet,0.837,0.4507,576,Estimated
+h6.LH.rear.collar.0,LH,Rear collar 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.rear.collar.1,LH,Rear collar 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.rear.converter,LH,Rear converter,H6 / Heat tinted converter,Converter,0.8361,0.4802,1536,Estimated
+h6.LH.rear.ear,LH,Rear ear,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.rear.screw,LH,Rear screw,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.rear.sleeve,LH,Rear sleeve,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.rear.strap,LH,Rear strap,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.rear.weld.0,LH,Rear weld 0,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.LH.rear.weld.1,LH,Rear weld 1,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.LH.return.pipe,LH,Return pipe,BR | Heat tinted tube,Pipe,0.8323,0.555,14544,Estimated
+h6.LH.return.upper,LH,Return upper,H6 / Stamped heat shield,HotSheet,0.837,0.4507,652,Estimated
+h6.LH.shield.support.0,LH,Shield support 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.shield.support.1,LH,Shield support 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.skirt.bead.0,LH,Skirt bead 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.skirt.bead.1,LH,Skirt bead 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.skirt.bead.2,LH,Skirt bead 2,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.tab.0.-1.head,LH,Tab 0 -1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.tab.0.-1.lip.-1,LH,Tab 0 -1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.0.-1.lip.1,LH,Tab 0 -1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.0.-1.screw,LH,Tab 0 -1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.tab.0.-1.seat,LH,Tab 0 -1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.tab.0.1.head,LH,Tab 0 1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.tab.0.1.lip.-1,LH,Tab 0 1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.0.1.lip.1,LH,Tab 0 1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.0.1.screw,LH,Tab 0 1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.tab.0.1.seat,LH,Tab 0 1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.tab.1.-1.head,LH,Tab 1 -1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.tab.1.-1.lip.-1,LH,Tab 1 -1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.1.-1.lip.1,LH,Tab 1 -1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.1.-1.screw,LH,Tab 1 -1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.tab.1.-1.seat,LH,Tab 1 -1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.tab.1.1.head,LH,Tab 1 1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.tab.1.1.lip.-1,LH,Tab 1 1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.1.1.lip.1,LH,Tab 1 1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.1.1.screw,LH,Tab 1 1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.tab.1.1.seat,LH,Tab 1 1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.tab.2.-1.head,LH,Tab 2 -1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.tab.2.-1.lip.-1,LH,Tab 2 -1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.2.-1.lip.1,LH,Tab 2 -1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.2.-1.screw,LH,Tab 2 -1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.tab.2.-1.seat,LH,Tab 2 -1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.LH.tab.2.1.head,LH,Tab 2 1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.LH.tab.2.1.lip.-1,LH,Tab 2 1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.2.1.lip.1,LH,Tab 2 1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.LH.tab.2.1.screw,LH,Tab 2 1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.LH.tab.2.1.seat,LH,Tab 2 1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.af.bung,RH,AF bung,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.RH.af.harness,RH,AF harness,H6 / wire,Uniform,0.09,0.68,0,Estimated
+h6.RH.af.hex,RH,AF hex,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.af.insulator,RH,AF insulator,H6 / ceramic,Uniform,0.03,0.39,0,Estimated
+h6.RH.af.latch,RH,AF latch,H6 / wire,Uniform,0.09,0.68,0,Estimated
+h6.RH.af.plug,RH,AF plug,H6 / socket,Uniform,0.21,0.48,0,Estimated
+h6.RH.af.probe,RH,AF probe,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.RH.af.ridge.0,RH,AF ridge 0,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.af.ridge.1,RH,AF ridge 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.af.ridge.2,RH,AF ridge 2,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.af.seal,RH,AF seal,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.RH.clamp.fastener.0,RH,Clamp fastener 0,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.clamp.fastener.1,RH,Clamp fastener 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.clamp.liner.0,RH,Clamp liner 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.clamp.liner.1,RH,Clamp liner 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.collector,RH,Collector,BR | Heat tinted tube,Pipe,0.8323,0.555,1152,Estimated
+h6.RH.collector.ear.0,RH,Collector ear 0,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.collector.ear.1,RH,Collector ear 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.collector.ear.2,RH,Collector ear 2,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.collector.lower,RH,Collector lower,H6 / Stamped heat shield,HotSheet,0.837,0.4507,1144,Estimated
+h6.RH.collector.screw.0,RH,Collector screw 0,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.collector.screw.1,RH,Collector screw 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.collector.screw.2,RH,Collector screw 2,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.converter.lower,RH,Converter lower,H6 / Stamped heat shield,HotSheet,0.837,0.4507,2948,Estimated
+h6.RH.converter.upper,RH,Converter upper,H6 / Stamped heat shield,HotSheet,0.837,0.4507,2948,Estimated
+h6.RH.front.collar.0,RH,Front collar 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.front.collar.1,RH,Front collar 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.front.converter,RH,Front converter,H6 / Heat tinted converter,Converter,0.8361,0.4802,1536,Estimated
+h6.RH.front.pipe,RH,Front pipe,BR | Heat tinted tube,Pipe,0.8323,0.555,8208,Estimated
+h6.RH.front.weld.0,RH,Front weld 0,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.RH.front.weld.1,RH,Front weld 1,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.RH.head.flange,RH,Head flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.oxygen.bung,RH,Oxygen bung,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.RH.oxygen.harness,RH,Oxygen harness,H6 / wire,Uniform,0.09,0.68,0,Estimated
+h6.RH.oxygen.hex,RH,Oxygen hex,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.oxygen.insulator,RH,Oxygen insulator,H6 / ceramic,Uniform,0.03,0.39,0,Estimated
+h6.RH.oxygen.latch,RH,Oxygen latch,H6 / wire,Uniform,0.09,0.68,0,Estimated
+h6.RH.oxygen.plug,RH,Oxygen plug,H6 / socket,Uniform,0.21,0.48,0,Estimated
+h6.RH.oxygen.probe,RH,Oxygen probe,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.RH.oxygen.ridge.0,RH,Oxygen ridge 0,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.oxygen.ridge.1,RH,Oxygen ridge 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.oxygen.ridge.2,RH,Oxygen ridge 2,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.oxygen.seal,RH,Oxygen seal,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.RH.pipe.clamp.0,RH,Pipe clamp 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.pipe.clamp.1,RH,Pipe clamp 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.pipe.clamp.boss.0,RH,Pipe clamp boss 0,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.RH.pipe.clamp.boss.1,RH,Pipe clamp boss 1,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.RH.pipe.upper,RH,Pipe upper,H6 / Stamped heat shield,HotSheet,0.837,0.4507,1308,Estimated
+h6.RH.port.1.fire.ring,RH,Port 1 fire ring,H6 / gasket,Uniform,0.61,0.56,0,Estimated
+h6.RH.port.1.nut.-1,RH,Port 1 nut -1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.port.1.nut.-1.flange,RH,Port 1 nut -1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.1.nut.1,RH,Port 1 nut 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.port.1.nut.1.flange,RH,Port 1 nut 1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.1.runner,RH,Port 1 runner,BR | Heat tinted tube,Pipe,0.8323,0.555,3456,Estimated
+h6.RH.port.1.stud.-1,RH,Port 1 stud -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.1.stud.1,RH,Port 1 stud 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.2.fire.ring,RH,Port 2 fire ring,H6 / gasket,Uniform,0.61,0.56,0,Estimated
+h6.RH.port.2.nut.-1,RH,Port 2 nut -1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.port.2.nut.-1.flange,RH,Port 2 nut -1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.2.nut.1,RH,Port 2 nut 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.port.2.nut.1.flange,RH,Port 2 nut 1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.2.runner,RH,Port 2 runner,BR | Heat tinted tube,Pipe,0.8323,0.555,3456,Estimated
+h6.RH.port.2.stud.-1,RH,Port 2 stud -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.2.stud.1,RH,Port 2 stud 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.3.fire.ring,RH,Port 3 fire ring,H6 / gasket,Uniform,0.61,0.56,0,Estimated
+h6.RH.port.3.nut.-1,RH,Port 3 nut -1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.port.3.nut.-1.flange,RH,Port 3 nut -1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.3.nut.1,RH,Port 3 nut 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.port.3.nut.1.flange,RH,Port 3 nut 1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.3.runner,RH,Port 3 runner,BR | Heat tinted tube,Pipe,0.8323,0.555,3456,Estimated
+h6.RH.port.3.stud.-1,RH,Port 3 stud -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.3.stud.1,RH,Port 3 stud 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.port.lip.0,RH,Port lip 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.port.lip.1,RH,Port lip 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.port.lip.2,RH,Port lip 2,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.port.skirt.0,RH,Port skirt 0,H6 / Stamped heat shield,HotSheet,0.837,0.4507,576,Estimated
+h6.RH.port.skirt.1,RH,Port skirt 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,576,Estimated
+h6.RH.port.skirt.2,RH,Port skirt 2,H6 / Stamped heat shield,HotSheet,0.837,0.4507,576,Estimated
+h6.RH.rear.collar.0,RH,Rear collar 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.rear.collar.1,RH,Rear collar 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.rear.converter,RH,Rear converter,H6 / Heat tinted converter,Converter,0.8361,0.4802,1536,Estimated
+h6.RH.rear.ear,RH,Rear ear,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.rear.screw,RH,Rear screw,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.rear.sleeve,RH,Rear sleeve,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.rear.strap,RH,Rear strap,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.rear.weld.0,RH,Rear weld 0,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.RH.rear.weld.1,RH,Rear weld 1,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.RH.return.pipe,RH,Return pipe,BR | Heat tinted tube,Pipe,0.8323,0.555,11376,Estimated
+h6.RH.return.upper,RH,Return upper,H6 / Stamped heat shield,HotSheet,0.837,0.4507,652,Estimated
+h6.RH.shield.support.0,RH,Shield support 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.shield.support.1,RH,Shield support 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.skirt.bead.0,RH,Skirt bead 0,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.skirt.bead.1,RH,Skirt bead 1,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.skirt.bead.2,RH,Skirt bead 2,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.tab.0.-1.head,RH,Tab 0 -1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.tab.0.-1.lip.-1,RH,Tab 0 -1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.0.-1.lip.1,RH,Tab 0 -1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.0.-1.screw,RH,Tab 0 -1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.tab.0.-1.seat,RH,Tab 0 -1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.tab.0.1.head,RH,Tab 0 1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.tab.0.1.lip.-1,RH,Tab 0 1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.0.1.lip.1,RH,Tab 0 1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.0.1.screw,RH,Tab 0 1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.tab.0.1.seat,RH,Tab 0 1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.tab.1.-1.head,RH,Tab 1 -1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.tab.1.-1.lip.-1,RH,Tab 1 -1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.1.-1.lip.1,RH,Tab 1 -1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.1.-1.screw,RH,Tab 1 -1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.tab.1.-1.seat,RH,Tab 1 -1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.tab.1.1.head,RH,Tab 1 1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.tab.1.1.lip.-1,RH,Tab 1 1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.1.1.lip.1,RH,Tab 1 1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.1.1.screw,RH,Tab 1 1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.tab.1.1.seat,RH,Tab 1 1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.tab.2.-1.head,RH,Tab 2 -1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.tab.2.-1.lip.-1,RH,Tab 2 -1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.2.-1.lip.1,RH,Tab 2 -1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.2.-1.screw,RH,Tab 2 -1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.tab.2.-1.seat,RH,Tab 2 -1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.RH.tab.2.1.head,RH,Tab 2 1 head,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.RH.tab.2.1.lip.-1,RH,Tab 2 1 lip -1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.2.1.lip.1,RH,Tab 2 1 lip 1,H6 / Stamped heat shield,HotSheet,0.837,0.4507,300,Estimated
+h6.RH.tab.2.1.screw,RH,Tab 2 1 screw,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.RH.tab.2.1.seat,RH,Tab 2 1 seat,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.joint.bank.union.bolt.-1,joint,Bank union bolt -1,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.joint.bank.union.bolt.1,joint,Bank union bolt 1,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.joint.bank.union.fastener.-1,joint,Bank union fastener -1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.joint.bank.union.fastener.1,joint,Bank union fastener 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.joint.bank.union.gasket,joint,Bank union gasket,H6 / gasket,Uniform,0.61,0.56,0,Estimated
+h6.joint.bank.union.lug.-1.-1,joint,Bank union lug -1 -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.bank.union.lug.-1.1,joint,Bank union lug -1 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.bank.union.lug.1.-1,joint,Bank union lug 1 -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.bank.union.lug.1.1,joint,Bank union lug 1 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.bank.union.nut.-1,joint,Bank union nut -1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.joint.bank.union.nut.-1.flange,joint,Bank union nut -1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.bank.union.nut.1,joint,Bank union nut 1,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.joint.bank.union.nut.1.flange,joint,Bank union nut 1 flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.bank.union.plate.-1,joint,Bank union plate -1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.bank.union.plate.1,joint,Bank union plate 1,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.crossover.stub,joint,Crossover stub,BR | Heat tinted tube,Pipe,0.8323,0.555,3456,Estimated
+h6.joint.hanger.bridge,joint,Hanger bridge,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.hanger.upstand,joint,Hanger upstand,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.outlet.cone,joint,Outlet cone,BR | Crimped seam,Uniform,0.82,0.39,0,Estimated
+h6.joint.outlet.flange,joint,Outlet flange,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.outlet.gasket,joint,Outlet gasket,H6 / gasket,Uniform,0.61,0.56,0,Estimated
+h6.joint.spring.joint.-1.cap,joint,Spring joint -1 cap,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.joint.spring.joint.-1.shaft,joint,Spring joint -1 shaft,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.joint.spring.joint.-1.spring,joint,Spring joint -1 spring,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.spring.joint.-1.tab,joint,Spring joint -1 tab,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.spring.joint.1.cap,joint,Spring joint 1 cap,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.joint.spring.joint.1.shaft,joint,Spring joint 1 shaft,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.joint.spring.joint.1.spring,joint,Spring joint 1 spring,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.spring.joint.1.tab,joint,Spring joint 1 tab,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.stay.-1.bolt,joint,Stay -1 bolt,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.joint.stay.-1.foot,joint,Stay -1 foot,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.stay.-1.head,joint,Stay -1 head,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.joint.stay.-1.pipe.band,joint,Stay -1 pipe band,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated
+h6.joint.stay.1.bolt,joint,Stay 1 bolt,H6 / zinc,Uniform,0.8,0.39,0,Estimated
+h6.joint.stay.1.foot,joint,Stay 1 foot,BR | Flange plate,Uniform,0.73,0.49,0,Estimated
+h6.joint.stay.1.head,joint,Stay 1 head,H6 / steel,Uniform,0.83,0.31,0,Estimated
+h6.joint.stay.1.pipe.band,joint,Stay 1 pipe band,BR | Heat affected weld,Uniform,0.68,0.52,0,Estimated

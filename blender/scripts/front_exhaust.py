@@ -12,9 +12,42 @@ for o in list(S.objects):
     if o.get('frontExhaust'):bpy.data.objects.remove(o,do_unlink=True)
 assert not len(S.objects)
 X,Y,Z=V((1,0,0)),V((0,1,0)),V((0,0,1))
-mats={'tube':bpy.data.materials['BR | Heat tinted tube'],'cover':bpy.data.materials['BR | Pressed shield sheet'],
-      'shell':bpy.data.materials['BR | Rolled silencer case'],'plate':bpy.data.materials['BR | Flange plate'],
+mats={'tube':bpy.data.materials['BR | Heat tinted tube'],
+      'plate':bpy.data.materials['BR | Flange plate'],
       'weld':bpy.data.materials['BR | Heat affected weld'],'lip':bpy.data.materials['BR | Crimped seam']}
+def mapped(prefix,label):
+    m=bpy.data.materials.get(label) or bpy.data.materials.new(label)
+    m.use_nodes=True
+    nodes=m.node_tree.nodes
+    nodes.clear()
+    def node(kind,x,y):
+        n=nodes.new(kind)
+        n.location=(x,y)
+        return n
+    def link(a,b):m.node_tree.links.new(a,b)
+    p=node('ShaderNodeBsdfPrincipled',0,250)
+    link(p.outputs[0],node('ShaderNodeOutputMaterial',340,250).inputs[0])
+    def tex(suffix,y):
+        n=node('ShaderNodeTexImage',-690,y)
+        im=bpy.data.images.load(R+'.work/thermal/'+prefix+suffix+'.png',check_existing=False)
+        if suffix!='Color': im.colorspace_settings.name='Non-Color'
+        im.pack()
+        n.image=im
+        n.label=suffix
+        return n.outputs[0]
+    link(tex('Color',440),p.inputs['Base Color'])
+    split=node('ShaderNodeSeparateColor',-315,100)
+    link(tex('ORM',105),split.inputs[0])
+    link(split.outputs[1],p.inputs['Roughness'])
+    link(split.outputs[2],p.inputs['Metallic'])
+    bump=node('ShaderNodeNormalMap',-310,-190)
+    link(tex('Normal',-235),bump.inputs['Color'])
+    link(bump.outputs[0],p.inputs['Normal'])
+    m['h6Surface']=prefix
+    m['basis']='Estimated from 2010 manual and 2011 / 2013 3.6R photos'
+    return m
+mats['shell']=mapped('Converter','H6 / Heat tinted converter')
+mats['cover']=mapped('HotSheet','H6 / Stamped heat shield')
 def finish(key,color,metal,rough):
     name='H6 / '+key
     m=bpy.data.materials.get(name) or bpy.data.materials.new(name)
@@ -293,14 +326,18 @@ for ob in parts:
                 u=(vert.index%n)/n
                 v=(vert.index//n)/36
             elif mat==mats['shell']:
-                u=math.atan2(z-ctr.z,x-ctr.x)/tau
-                v=y/.27
+                if abs(face.normal.y)>.99:
+                    u=.5+(x-ctr.x)/.14
+                    v=.5+(z-ctr.z)/.14
+                else:
+                    u=math.atan2(z-ctr.z,x-ctr.x)/tau
+                    v=.5+(y-ctr.y)/.21
             else:
                 u,v=[(y,z),(x,z),(x,y)][axis]
                 u/=.247
                 v/=.247
             if ref is None:ref=u
-            if mat in (mats['shell'],mats['tube']):u+=round(ref-u)
+            if mat==mats['tube'] or (mat==mats['shell'] and abs(face.normal.y)<=.99):u+=round(ref-u)
             uv.data[idx].uv=(u,v)
 bpy.context.view_layer.update()
 bpy.ops.object.select_all(action='DESELECT')

@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 04 finish inspection
+
+See [the material audit](documentation/front-exhaust.md#front-exhaust-material-audit). Regenerate the maps before building FrontExhaust and refresh the material CSV after exporting the GLB. Keep actual alloy and aging checks in Phase 16.
+
 ## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
 
 Jesse authorized intelligent estimates and moved physical validation to [Phase 16](documentation/phase16.md). Phase 03 is closed for this digital milestone. Stay in Phase 04. Start at `#front-exhaust` and read [the H6 front study](documentation/front-exhaust.md) before changing the linked exhaust. Rebuild it after changing installed materials or upstream geometry. The master is unchanged. Historical open items below are superseded by this register.

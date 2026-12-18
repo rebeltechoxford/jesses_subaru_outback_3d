@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 04 front exhaust materials
+
+[285 assignments](dist/upstream-materials.csv) reviewed across 12 finishes. Dedicated converter and shield textures and corrected UVs pass [the front exhaust audit](documentation/front-exhaust.md#front-exhaust-material-audit). The geometry and the 520 front checks are unchanged. Physical finish and clearance verification remain in [Phase 16](documentation/phase16.md).
+
 ## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
 
 Phase 03 is complete for the estimated digital model at `0dc20c4`. The [refined checks](documentation/phase03-watchlist.md) cover 4,190 poses and 558 alignment cases. Physical acceptance and corrections move to [Phase 16](documentation/phase16.md) at Jesse's direction. Phase 04 remains active.

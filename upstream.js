@@ -24,7 +24,7 @@ export function upstreamStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions"><select aria-label="Exhaust detail"><option value="all">Front assembly</option><option value="ports">Cylinder head flanges</option><option value="cats">Catalytic converters</option><option value="sensors">Oxygen sensors</option><option value="merge">Crossover and hanger</option><option value="spring">Spring joint</option><option value="system">Full exhaust layout</option><option value="gap">Tunnel shield clearance</option></select><button data-hide>Lift shields</button></div>
  <label class="ref-row ref-light" data-separate>Split covers<input type="range" min="0" max="100" value="0" aria-label="Separate converter covers"><span>0%</span></label>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-sheet target="_blank" rel="noopener">EX-2 ↗</a><a href="https://bringatrailer.com/listing/2013-subaru-outback-3/" target="_blank" rel="noopener">Photos ↗</a></div><span></span></div>
- <div class="ref-row" style="font-size:13px"><a href="#epb-exhaust">Rear exhaust</a><a href="#linked">Travel</a><a href="./assets/upstream.glb" download>GLB ↓</a><a href="./upstream-sweep.csv" download>Sweep ↓</a></div>`;
+ <div class="ref-row" style="font-size:13px"><a href="#epb-exhaust" aria-label="Rear exhaust">Rear</a><a href="#linked">Travel</a><a href="./assets/upstream.glb" download>GLB ↓</a><a href="./upstream-sweep.csv" download>Sweep ↓</a><a href="./upstream-materials.csv" download>Materials ↓</a></div>`;
   const $ = (s) => panel.querySelector(s),
     detail = $("select"),
     slide = $("input"),
@@ -73,6 +73,7 @@ export function upstreamStudy({ scene, side, frame, draw }) {
     rev = false,
     bare = false,
     pickName,
+    picked,
     span = 8;
   const config = {
     all: [
@@ -279,7 +280,19 @@ export function upstreamStudy({ scene, side, frame, draw }) {
       el.setAttribute("aria-pressed", String(el.dataset.bank === bank));
     }
     $(".frame-info strong").textContent = pickName || config[view][3];
-    $(".frame-info span").textContent = config[view][4];
+    const finish = pickName ? picked.userData.finish.split(/ [|/] /).pop() : "";
+    $(".frame-info span").textContent = pickName
+      ? finish +
+        " · " +
+        (picked.material.map
+          ? "PBR textures"
+          : "Metallic " +
+            Math.round(picked.material.metalness * 100) +
+            "% · Roughness " +
+            Math.round(picked.material.roughness * 100) +
+            "%") +
+        " · Estimated"
+      : config[view][4];
     const page = ["spring", "merge", "ports"].includes(view)
       ? 240
       : context
@@ -339,6 +352,7 @@ export function upstreamStudy({ scene, side, frame, draw }) {
           .map(({ o }) => o),
         false,
       )[0]?.object;
+      picked = hit;
       pickName = hit ? hit.userData.part : null;
       update(false);
     },

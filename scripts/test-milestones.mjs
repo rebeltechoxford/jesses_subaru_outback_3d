@@ -927,12 +927,12 @@ console.log(
   assert.equal(study.connected, front.size);
   for (const side of ["LH", "RH"]) {
     for (const [id, material] of [
-      ["front.converter", "Case"],
-      ["rear.converter", "Case"],
+      ["front.converter", "Converter"],
+      ["rear.converter", "Converter"],
       ["front.pipe", "Pipe"],
       ["return.pipe", "Pipe"],
-      ["converter.upper", "Press"],
-      ["converter.lower", "Press"],
+      ["converter.upper", "HotSheet"],
+      ["converter.lower", "HotSheet"],
     ]) {
       finishCheck(front.get("h6." + side + "." + id), material);
     }
@@ -951,6 +951,25 @@ console.log(
     assert.equal(m.userData.finish, m.material.name);
     assert.equal(m.userData.drawing, "EX-02586");
     assert.ok(!m.material.userData.surface_sample);
+    if (m.material.map) {
+      const { uv } = m.geometry.attributes,
+        ix = m.geometry.index;
+      assert.ok(
+        uv &&
+          m.material.normalMap &&
+          m.material.metalnessMap &&
+          m.material.roughnessMap,
+      );
+      for (let j = 0; j < ix.count; j += 3) {
+        const a = ix.getX(j),
+          b = ix.getX(j + 1),
+          c = ix.getX(j + 2);
+        const det =
+          (uv.getX(b) - uv.getX(a)) * (uv.getY(c) - uv.getY(a)) -
+          (uv.getX(c) - uv.getX(a)) * (uv.getY(b) - uv.getY(a));
+        assert.ok(Math.abs(det) > 1e-11, m.name + " collapsed UV at " + j / 3);
+      }
+    }
   }
   const entries = fs
     .readFileSync("dist/upstream-sweep.csv", "utf8")

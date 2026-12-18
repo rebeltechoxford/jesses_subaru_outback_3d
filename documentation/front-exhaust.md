@@ -1,5 +1,13 @@
 # Front exhaust · Phase 04
 
+## Front exhaust material audit
+
+Select a part to see its [finish](../screenshots/upstream-finish-1350.png). **Materials ↓** exports [285 assignments](../dist/upstream-materials.csv) keyed by occurrence ID. Four converter cases use their own heat-tinted rolled metal, 46 shield parts use warmer stamped sheet and 13 tube parts use weathered pipe. The other 222 pieces share nine uniform PBR finishes. Names like flange plate describe a shared appearance across metal fittings. All are estimates. The numbers in the CSV are unitless shader inputs averaged over the texture image where present. They do not specify alloy, zinc content, wear or temperature.
+
+Corrected collapsed UV coordinates on 1,024 end-face triangles by projecting across the face and unwrapping the barrel separately. The audit checks 105,432 mapped triangles, 9 embedded 512 × 512 images, tangent-space normals and metal/rough channel ranges. The new export preserves all 285 previous triangle position arrays. Repeated 520 front positions retained the same smallest clearances.
+
+Before the Blender step below, run `python -B scripts/h6_surfaces.py` to generate the images. After export, run [the audit](../scripts/upstream_materials.py) with `python -B scripts/upstream_materials.py` and commit the refreshed CSV. Run `npm test` to check the browser loader and UVs.
+
 Open `#front-exhaust` or choose **15 Front exhaust**. Inspect [both banks](../screenshots/upstream-both-1350.png), [uncovered cases](../screenshots/upstream-bare-1350.png), [split shields](../screenshots/upstream-split-1350.png) and [the full route](../screenshots/upstream-system-1350.png). Select a part to identify it. The shield separation control is an illustration. No service sequence or temperature behavior is simulated.
 
 ## What the evidence supports

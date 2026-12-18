@@ -38,12 +38,20 @@ def surface(key,base,rough,corrosion):
         height+=stop*(6.7*rib*cap+1.3*seam-.7*dots)
         rgb+=((rib*32-15)*cap-26*dots-44*seam)[:,:,None]*stop[:,:,None]
         r+=.1*seam-.105*rib*stop
+    if key=='Converter':
+        # Temper colours along rolled shoulders, interrupted by scale.
+        edge=np.exp(-((np.abs(y-.5)-.28+.008*mottling)/.09)**2)
+        seam=np.exp(-((x-.25)/.006)**2)
+        rgb+=(edge*(1-oxide))[:,:,None]*[7.,-9.,-22.]-seam[:,:,None]*22
+        r+=.06*edge
+        height+=.38*seam
     if key=='Case':
         seam=np.exp(-((x-.25)/.006)**2)
         height+=.52*seam
         rgb-=seam[:,:,None]*27
     # Texel pitch on typical developed sheets, in mm.
-    pitch={'Chamber':(.64,1.02),'Case':(.56,.56),'Pipe':(.33,.38),'Press':(.50,.50)}[key]
+    pitch={'Chamber':(.64,1.02),'Case':(.56,.56),'Pipe':(.33,.38),'Press':(.50,.50),
+           'Converter':(.67,.41),'HotSheet':(.50,.50)}[key]
     def slope(i):return (np.roll(height,1,i)-np.roll(height,-1,i))/(2*pitch[1-i])
     normal=np.stack((slope(1),-slope(0),np.ones_like(x)),axis=2)
     normal/=np.linalg.norm(normal,axis=2)[:,:,None]
@@ -53,3 +61,5 @@ surface('Press',[198,194,184],.415,-.32)
 surface('Chamber',[174,155,130],.48,.63)
 surface('Pipe',[136,122,110],.56,.68)
 surface('Case',[185,181,169],.41,.33)
+surface('Converter',[157,137,113],.46,.40)
+surface('HotSheet',[172,161,142],.44,.20)
