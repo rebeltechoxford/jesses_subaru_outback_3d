@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-18 UTC · Brakes and clearance
+
+- Added [four disc brakes, rear parking hardware and a corrected hub stack](documentation/brakes.md), with selectable brake parts, pivot centers and clearance samples.
+- Constrained the front steering axes and realigned rear links. Recorded 144 tire poses, including 112 unresolved model intersections with the body or structure. Published the preview to the existing private Site.
+
 ## 2026-12-18 UTC · Body dimensions and suspension
 
 - Added [15 factory pairs](documentation/body-datums.md), revised cradle and bracket geometry, rebuilt the rear shields and checked nine diagonals.

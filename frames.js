@@ -349,6 +349,9 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     get verticalSpan() {
       return span;
     },
+    get meshes() {
+      return frames.children;
+    },
     async upperSeats() {
       await this.load();
       return frames.children

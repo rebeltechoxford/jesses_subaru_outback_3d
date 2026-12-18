@@ -1,5 +1,7 @@
 # Phase 03 • Suspension preview
 
+This is the first suspension preview. The [brake and clearance revision](brakes.md) supersedes the earlier hub planes, component counts, pivot layout and limits on steering checks.
+
 [Axle overview](../screenshots/suspension-1350.png) · [Front mounting plate](../screenshots/front-mount-390.png) · [Rear mounting plate](../screenshots/rear-mount-1350.png) · [Expanded hub](../screenshots/hub-1350.png)
 
 Open `#suspension` or choose Suspension from the system list. Choose Front or Rear, then Left, Both or Right. Left means the driver's side on this US vehicle. Select a mesh or choose an assembly in the list. Upper mounts reuses the Phase 02 seats. Hub and bearing separates the knuckle, bearing and hub along the wheel axis. Spread is a display control. The hub unit is represented with illustrative internal geometry. The view does not describe how to service it.

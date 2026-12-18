@@ -1,5 +1,11 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 03 brakes and steering checks · 2026-12-18 UTC
+
+The private Site serves [brakes and pivots](documentation/brakes.md) at `#brakes` and the recorded samples at `#clearance`. BR | Brake survey supersedes BR | Running gear. The suspension library now has 1,294 meshes. The rack-local steering assembly remains unregistered.
+
+**Next task** Resolve the two rear liner overlaps at static height first. Use the [sample report](clearance-report.json) to locate the front inner panel, floor and frame intrusions at steering lock. Compare to the actual wheel wells before changing verified dimensions. Register the steering endpoints, lower pivots and rotor stack to independent measurements. Keep the sampled intersections visible until a new sweep supersedes them.
+
 ## Phase 03 suspension preview · 2026-12-18 UTC
 
 The existing private Site serves [suspension](documentation/suspension.md) at `#suspension` and [factory spans](documentation/body-datums.md) at `#datums`. Phase 02 implementation 845be00 supersedes the underbody dimensions below. The linked master adds the 696-mesh suspension collection, excluded by default. The upper seats in the browser are clones from the 900-mesh structure export. Front and rear wheel axes and ten upper mount positions are regression-tested. Use BR | Running gear for the visible suspension work. BR | Mount survey contains the updated structure.

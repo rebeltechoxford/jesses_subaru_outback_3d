@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## Wheel clearance findings
+
+Prioritize the rear liner and tire section at static height, the front floor and apron at steering lock, the front and rear lower arm centers and both tie-rod ends. Measure the hub face, disc mounting web and inner wheel profile independently. Use the [sample locations](clearance-report.json) and [test scope](documentation/brakes.md) to distinguish geometric overlaps from actual vehicle observations.
+
 ## Factory span registration and suspension
 
 Use the [body datum check](documentation/body-datums.md) for relative dimensions. Confirm the axle-to-72 distance, sill reference height at known load, remaining upper stud positions, bracket heights and actual rear frame revision. Measure each rear shield outline and all eight bolt centers relative to the rear frame. This supersedes the earlier replacement-envelope comparison below.

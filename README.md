@@ -1,5 +1,7 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
+Open `#brakes` for the [3.6R brake assemblies and pivot inspection](documentation/brakes.md). In `#clearance`, select a corner, steering sample and wheel height to inspect tire intersections with the surrounding model. The red points flag problems in the digital geometry. Actual vehicle clearance remains unverified.
+
 Inspect the hydraulic circuit, trace the six-pulley drive, open the steering rack and find replacement parts. This is a visual reference with selected dimensions calibrated to Subaru specifications. It is unsuitable for fabrication, installation clearances or diagnosing a particular car.
 
 ## Run locally

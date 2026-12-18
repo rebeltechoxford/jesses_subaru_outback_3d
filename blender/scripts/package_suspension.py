@@ -2,13 +2,13 @@
 import bpy
 from pathlib import Path
 root=Path.cwd()
-assert Path(bpy.data.filepath)==root/'.work/suspension-source.blend'
+assert Path(bpy.data.filepath)==root/'.work/brake-source.blend'
 s=bpy.context.scene
-c=s.collection.children['03 | Suspension']
-assert len(c.objects)==len({o['occurrence'] for o in c.objects})==696
+c=s.collection.children['03 | Running gear']
+assert len(c.objects)==len({o['occurrence'] for o in c.objects})==1294
 assert sum('faceMM' in o for o in c.objects)==20
 assert 'BR | Surface review' in bpy.data.scenes
-if 'BR | Surface review' in bpy.data.scenes:
+def verify_wheels(s):
     from mathutils import Vector
     body=bpy.data.scenes['BR | Surface review']
     s=bpy.context.scene
@@ -38,10 +38,13 @@ if 'BR | Surface review' in bpy.data.scenes:
         assert all(n.endswith(('.valve','.valveGrommet')) for n in hits),hits
 
     print('PASS stud axes and static wheel sections, except valve pass-through')
+verify_wheels(s)
 for other in list(bpy.data.scenes):
     if other!=s:bpy.data.scenes.remove(other)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-assert len(bpy.data.objects)==696
+assert len(bpy.data.objects)==1294
+c.name='03 | Suspension'
+assert c.name=='03 | Suspension'
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'blender/systems/Suspension.blend'),compress=True)
 master=root/'blender/master/Subaru_Outback_2010_Master.blend'
 bpy.ops.wm.open_mainfile(filepath=str(master))
@@ -52,10 +55,10 @@ if '03 | Suspension' not in s.collection.children:
         with bpy.data.libraries.load(str(system03),link=True) as (src,dst):
             dst.collections=['03 | Suspension']
         running=dst.collections[0]
-        assert len(running.all_objects)==696
+        assert len(running.all_objects)==1294
         s.collection.children.link(running)
         bpy.context.view_layer.layer_collection.children[running.name].exclude=True
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_as_mainfile(filepath=str(master),compress=True)
-assert len(s.collection.children['03 | Suspension'].all_objects)==696
+assert len(s.collection.children['03 | Suspension'].all_objects)==1294
 print('PASS suspension package')

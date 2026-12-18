@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 03 brakes and clearance preview
+
+Published [brakes and clearance](documentation/brakes.md) to the existing private Site at `#brakes` and `#clearance`. The native deployment succeeded with the same access policy. The ten distribution files matched the tested build. The linked suspension library has 1,294 meshes. The master reopened with all four libraries. Blender reported 18 residual allocations totaling 0.000069 MB at shutdown after validation.
+
+Node 24 build and tests passed. Chrome passed the new controls and earlier body, datum, steering and inlet checks at 1350 × 900, 1024 × 768 and 390 × 844. Brake and linkage screens passed within their stated scope. Tire intersections with the body or structure remain in 112 of 144 model samples, including both rear liners at rest. The exact pivot survey, coupled motion, real fit, physical devices and XR remain open.
+
 ## 2026-12-18 UTC · Factory spans and first suspension preview
 
 Published [15 factory spans](documentation/body-datums.md) at `#datums` followed by [suspension](documentation/suspension.md) at `#suspension` on the same private Site. The release is active with unchanged access and all ten distribution files verified. Phase 02 now has 900 meshes and 103 selectable points including 30 with factory pair references. The largest difference on nine diagonal checks was 0.581 mm. Rear shields have four fasteners each. Their outlines, exact holes, bracket sections, rear frame revision and body registration still need physical confirmation.

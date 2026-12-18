@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 03 brakes and pivots · 2026-12-18 UTC
+
+See the [brake and clearance evidence register](documentation/brakes.md) for the 3.6R model specification, BR-2 through BR-5, PB-2, steering limits, arm diagrams, OE photographs and replacement rotor section drawings. The linked sources informed original models and remain outside the distribution.
+
 ## Factory dimensions and running gear · 2026-12-18 UTC
 
 [Body reference check](documentation/body-datums.md) records the L2460BE pair definitions and spans, BS-67 and BS-85 conflict, projected station chains and EI-165 rear shield evidence. [Suspension references](documentation/suspension.md) link the 2010 US specification and chassis drawings to the modeled axle, wheel, hub and sensor features. Manual pages remain outside the repository and viewer.

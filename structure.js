@@ -285,12 +285,14 @@ export function structureViewer({
       }
       setLight(light);
       inspectingFrames = frames;
-      onRunning = gear;
+      onRunning = !!gear;
       if ((frames || gear) && light) scene.environmentIntensity = 1.08;
       document.querySelector("#shop").textContent =
         frames || gear ? "Body" : "Subframes";
       const next = gear
-        ? "#suspension"
+        ? typeof gear === "string"
+          ? "#" + gear
+          : "#suspension"
         : frames
           ? underside
             ? bs
@@ -320,7 +322,7 @@ export function structureViewer({
       art.classList.add("studying");
       if (gear) {
         preset = "Running";
-        running.start();
+        running.start(gear);
         return;
       }
       if (frames) {
@@ -409,6 +411,8 @@ export function structureViewer({
           "#underbody",
           "#datums",
           "#suspension",
+          "#brakes",
+          "#clearance",
         ].includes(window.location.hash)
       )
         window.history.replaceState(

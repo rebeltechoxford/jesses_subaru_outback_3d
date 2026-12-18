@@ -217,7 +217,7 @@ console.log(
   "15 factory spans and 9 diagonal cross-checks passed. Maximum discrepancy in mm",
   Math.max(...errors).toFixed(3),
 );
-const running = await load("suspension", 696);
+const running = await load("suspension", 1294);
 for (const end of ["front", "rear"])
   for (const side of ["LH", "RH"]) {
     const id = end + "." + side + ".";
@@ -269,3 +269,68 @@ for (const end of ["front", "rear"])
     });
   }
 console.log("Ten upper fastener axes registered to the body model.");
+const report = JSON.parse(fs.readFileSync("clearance-report.json"));
+for (const [key, result] of Object.entries(report)) {
+  const front = key.startsWith("front"),
+    k = key.endsWith("LH") ? 1 : -1;
+  const part = (name) => running.get("running." + key + "." + name);
+  const [diameter, thickness, height] = front ? [316, 30, 57] : [290, 18, 63.5];
+  const rotor = bounds(part("friction0")).union(bounds(part("friction1")));
+  close(rotor.getSize(v()).y, diameter / 1000);
+  close(rotor.getSize(v()).x, thickness / 1000);
+  close(k === 1 ? rotor.min.x : -rotor.max.x, (823 - height) / 1000);
+  const hat = bounds(part("hat"));
+  close(k === 1 ? hat.max.x : -hat.min.x, 0.823);
+  close(hat.getSize(v()).x, 0.007);
+  assert.equal(part("flange").userData.faceOffsetMM, 41);
+  assert.equal(part("hat").userData.sku, front ? "26300AG02A" : "26700AJ010");
+  for (let n = 0; n < 5; n++) {
+    const [, y, z] = part("stud" + n).userData.faceMM;
+    assert.equal(
+      new Raycaster(v(k, z / 1000, -y / 1000), v(-k, 0, 0)).intersectObject(
+        part("hat"),
+      ).length,
+      0,
+    );
+  }
+  const piston = bounds(part("piston0")).getSize(v());
+  close(piston.y, front ? 0.0428 : 0.0404);
+  assert.equal(!!part("piston1"), front);
+  assert.equal(!!part("shoe0"), !front);
+  assert.equal(result.samples.length, front ? 68 : 4);
+  assert.equal(Object.values(result.spokes).length, 12);
+  assert.equal(
+    [
+      ...Object.values(result.static),
+      ...Object.values(result.spokes),
+      result.rotorHits,
+      result.rotorOther,
+    ].flat().length,
+    0,
+  );
+  if (front) {
+    const [x, y, z] = part("ball").userData.pivotMM;
+    close(
+      (Math.atan2(Math.abs(x) - 594, 926 - z) * 180) / Math.PI,
+      12 + 20 / 60,
+    );
+    close((Math.atan2(76 - y, 926 - z) * 180) / Math.PI, 5 + 5 / 60);
+    assert.equal(Math.max(...result.samples.map((s) => k * s.angle)), 38.4);
+    assert.equal(Math.min(...result.samples.map((s) => k * s.angle)), -34.1);
+  } else assert.ok(result.seatErrorMM.every((d) => d < 0.01));
+  for (const sample of result.samples) {
+    assert.equal(
+      Boolean(sample.points.length),
+      Boolean(sample.body.length + sample.structure.length),
+    );
+    if (!sample.lift)
+      assert.equal(
+        [...sample.arms, ...(sample.tie || []), ...(sample.tieFixed || [])]
+          .length,
+        0,
+      );
+  }
+}
+console.log(
+  "Brake diameters, rotor and stud holes, piston bores, projected axes and sampled clearances checked.",
+);
