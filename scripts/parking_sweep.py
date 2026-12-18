@@ -7,7 +7,7 @@ folder='dist/assets'
 data=load(folder)
 extra=load(folder,['epb'])
 hyd=load(folder,['abs'])
-assert len(extra)==189
+assert len(extra)==282
 for k,(v,f,m) in extra.items():
     mesh=trimesh.Trimesh(v,f,process=False)
     mesh.merge_vertices(merge_norm=True,merge_tex=True,digits_vertex=4)
@@ -16,26 +16,92 @@ for k,(v,f,m) in extra.items():
         orig=data.pop(m['replaces'])
         assert abs(v.min(0)-orig[0].min(0)).max()<.01
         assert abs(v.max(0)-orig[0].max(0)).max()<.01
+def consider(body,obstacles):
+    result=fcl.DistanceResult()
+    d=fcl.distance(body[0],obstacles[0],fcl.DistanceRequest(enable_nearest_points=True),result)
+    assert d>0,(body[2][0],obstacles[2][0])
+    def part(obj,n):return obj[2][np.searchsorted(obj[1],n,side='right')]
+    return dict(mm=round(d,3),source=part(body,result.b1),target=part(obstacles,result.b2),points=np.round(result.nearest_points,5).tolist())
+
+def inspect():
+    # The shell study used a flat end closure at y=2315 and an apron
+    # continuing through the whole tank bay. Report those conflicts before
+    # substituting the installed covers behind the forward floor panels.
+    old=build({k:data[k][:2] for k in ['ref.apron1','ref.shield11']})
+    touched={}
+    hits(old,build({n:(v,f) for n,(v,f,m) in extra.items() if m['role']=='fixed'}),touched,0)
+    assert set(a for a,b in touched)=={'ref.apron1','ref.shield11'}
+    del data['ref.shield11']
+    v,f,m=data['ref.apron1']
+    apron=trimesh.intersections.slice_mesh_plane(trimesh.Trimesh(v,f,process=False),[0,-1,0],[0,1988,0])
+    data['ref.apron1']=(apron.vertices,apron.faces,m)
+    categories={}
+    for n,(v,f,m) in extra.items():
+        if m['role']!='fixed':continue
+        g=m['typeID'] if m['groupID']=='tank' else m['groupID']
+        categories.setdefault(g,{})[n]=(v,f)
+    solids={k:build(v) for k,v in categories.items()}
+    results={}
+    for a,b in combinations(solids,2):hits(solids[a],solids[b],results,0)
+    expected={('epb.LH.tunnel.clip.stud','epb.Fuel.shield.front.attachment'),
+              ('epb.LH.band.clip.stud','epb.LH.band.clip.seat')}
+    for s,name,hand in [('LH','left','1'),('RH','right','-1')]:
+        a='epb.'+s+'.'
+        expected.update(('epb.EPB.'+name+'.'+end,a+'bowden.casing') for end in ['boot.0','boot.1','boot.2','sheath.seat'])
+        expected.add(('epb.Fuel.saddle.tank.envelope',a+'tank.band'))
+        for j in ['0','1']:
+            expected.add((a+'tank.band',a+'protector.boss.'+j))
+            expected.update((a+'tank.protector','epb.Fuel.shield.'+part+'.'+hand+'.'+j) for part in ['spacer','ear'])
+    assert set(results)==expected,set(results)^expected
+    # Reject self-intersecting faces even when edge topology is watertight.
+    for n,(v,f,m) in extra.items():
+        if m['groupID']!='tank':continue
+        t=trimesh.Trimesh(v,f,process=False)
+        t.merge_vertices(merge_norm=True,merge_tex=True,digits_vertex=4)
+        obj=build({n:(t.vertices,t.faces)})[0]
+        r=fcl.CollisionResult()
+        fcl.collide(obj,obj,fcl.CollisionRequest(num_max_contacts=60000,enable_contact=True),r)
+        assert len(r.contacts)<60000,n
+        ij=np.array([(c.b1,c.b2) for c in r.contacts if c.b1<c.b2])
+        if len(ij):
+            adjacent=(t.faces[ij[:,0],:,None]==t.faces[ij[:,1],None,:]).any(axis=(1,2))
+            assert adjacent.all(),(n,len(ij)-adjacent.sum())
+        if n.endswith('saddle.tank.envelope'):volume=round(t.volume/1.e6,3)
+    print('Envelope volume, L',volume)
+    body=build({n:data[n][:2] for n in data if n.startswith('structure.ub.muffler.')})
+    targets={k:solids[k] for k in ['vessel','guard','shield']}
+    targets['muffler']=body
+    fixed={'drive':solids['drive']}
+    for side in ['LH','RH']:
+        fixed[side]=build({k:obj for k,obj in categories['route'].items() if k.startswith('epb.'+side+'.') and k.endswith(('bowden.casing','chafe.sleeve'))})
+    gaps={k:{g:consider(o,t) for g,t in targets.items()} for k,o in fixed.items()}
+    for k,a in gaps.items():print(k,[(g,d['mm']) for g,d in a.items()])
+    return dict(grossLitres=volume,fixed=gaps,priorShellContacts=sorted(touched),staticPairs=sorted(results)),targets
+
 def contacts(side,result,total):
     # Only the two casing terminations, the existing shoe hardware and the
     # specified mounting interfaces may touch. Static pairs are evaluated once.
     a='epb.'+side+'.'
     b='running.rear.'+side+'.'
     seats=['epb.EPB.'+k for k in ['floor.seat.1','floor.seat.2','rear.floor.foot','spacer.1','spacer.2','stud.1','stud.2']]
-    seats.extend([a+'clamp.pad',a+'clamp.stud'])
+    seats.append(a+'front.band.anchor')
     allowed={(k,p) for k in seats for p in ['ref.floor','structure.ub.heelPan']}
+    allowed.add((a+'rear.band.ear','structure.rear.leading'))
+    allowed.update((a+'outer.'+k,'structure.ub.'+side+'.rearRail') for k in ['stud','lug'])
     allowed.add((a+'rail.foot','structure.rear.'+side+'.support.rib'+('1' if side=='LH' else '0')))
     allowed.update((a+'secondary.web',b+n) for n in ['bar0','bar1','hold0','shoe0'])
     for end in ['bowden.casing','crimp.sleeve']:
         pair=('span',a+end)
         allowed.add(pair)
         assert len(result[pair])==total
+    assert (a+'outer.stud','structure.ub.'+side+'.rearRail') in result
+    assert (a+'rear.band.ear','structure.rear.leading') in result
     assert not set(result)-allowed,set(result)-allowed
     assert (a+'rail.foot','structure.rear.'+side+'.support.rib'+('1' if side=='LH' else '0')) in result
-    for k in ['epb.EPB.floor.seat.1','epb.EPB.floor.seat.2','epb.EPB.rear.floor.foot',a+'clamp.stud']:
+    for k in ['epb.EPB.floor.seat.1','epb.EPB.floor.seat.2','epb.EPB.rear.floor.foot',a+'front.band.anchor']:
         assert (k,'structure.ub.heelPan') in result
 
-def check(side,quick=False):
+def check(side,targets,quick=False):
     sign=1 if side=='LH' else -1
     sub=groups(data,'rear',side)
     for k,(v,f,m) in hyd.items():
@@ -85,7 +151,8 @@ def check(side,quick=False):
             gap=fcl.distance(flex[0],o[0],fcl.DistanceRequest(enable_nearest_points=True),result)
             return gap,o[2][np.searchsorted(o[1],result.b2,side='right')],np.round(result.nearest_points,5).tolist()
         nearby,obstacle,points=min(clearance(o) for o in [bundles,*rigid.values()])
-        samples.append(dict(z=z,line=np.round(line,5).tolist(),wheel=round(gap,3),nearest=round(nearby,3),obstacle=obstacle,points=points))
+        zone={name:consider(flex,target) for name,target in targets.items()}
+        samples.append(dict(z=z,zone=zone,line=np.round(line,5).tolist(),wheel=round(gap,3),nearest=round(nearby,3),obstacle=obstacle,points=points))
     contacts(side,result,len(samples))
     print(side,min(a['wheel'] for a in samples),min(a['nearest'] for a in samples))
     return dict(samples=samples,rotations=len(samples)*len(rotations),contacts=[[x,y,len(l)] for (x,y),l in sorted(result.items())])
@@ -102,11 +169,12 @@ if __name__=='__main__':
     left,right=[build({n:(v,f) for n,(v,f,m) in extra.items() if m['channel']==s and m['role']=='fixed'}) for s in ['LH','RH']]
     assert fcl.distance(left[0],right[0])>0
     quick='quick' in sys.argv
-    logs={side:check(side,quick) for side in ('LH','RH')}
+    installation,targets=inspect()
+    logs={side:check(side,targets,quick) for side in ('LH','RH')}
     if not quick:
-        Path('epb-report.json').write_text(json.dumps(dict(radius=radius,**logs),separators=(',',':'))+'\n',newline='\n')
+        Path('epb-report.json').write_text(json.dumps(dict(radius=radius,installation=installation,**logs),separators=(',',':'))+'\n',newline='\n')
         with open('dist/epb-sweep.csv','w',newline='') as file:
             w=csv.writer(file,lineterminator='\n')
-            w.writerow(['side','travel_mm','free_span_mm','span_to_tire_or_barrel_mm','span_to_surroundings_mm','nearest_part'])
+            w.writerow(['side','travel_mm','free_span_mm','span_to_tire_or_barrel_mm','span_to_surroundings_mm','nearest_part','span_to_tank_mm','span_to_protector_mm','span_to_tunnel_shield_mm','span_to_rear_shields_mm'])
             for side,row in logs.items():
-                for s in row['samples']:w.writerow([side,s['z'],291,s['wheel'],s['nearest'],s['obstacle']])
+                for s in row['samples']:w.writerow([side,s['z'],291,s['wheel'],s['nearest'],s['obstacle'],*[s['zone'][k]['mm'] for k in targets]])

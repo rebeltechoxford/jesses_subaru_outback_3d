@@ -660,7 +660,7 @@ console.log(
 }
 
 {
-  const meshes = await load("epb", 189);
+  const meshes = await load("epb", 282);
   const evidence = JSON.parse(fs.readFileSync("epb-report.json"));
   const linked = JSON.parse(fs.readFileSync("linked-report.json"));
   const csv = fs
@@ -669,6 +669,57 @@ console.log(
     .split("\n")
     .slice(1);
   assert.equal(csv.length, 32);
+  function verifyGap(d) {
+    assert.ok(
+      d.mm > 0 &&
+        Math.abs(v(...d.points[0]).distanceTo(v(...d.points[1])) - d.mm) <
+          0.001,
+    );
+  }
+  assert.equal(
+    [...meshes.values()].filter((o) =>
+      ["Tunnel clasp", "Band clasp", "Floor strap", "Rail strap"].includes(
+        o.userData.part,
+      ),
+    ).length,
+    6,
+  );
+  const installed = evidence.installation;
+  const mounts = fs
+    .readFileSync("dist/epb-mounts.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1);
+  assert.equal(mounts.length, 15);
+  for (const row of mounts) {
+    const [name, x, y, z, support, diagram, confidence] = row.split(",");
+    assert.equal(confidence, "estimated");
+    assert.ok(support && diagram);
+    const c = bounds(meshes.get(name)).getCenter(v()).multiplyScalar(1000);
+    assert.ok(c.distanceTo(v(+x, +z, -y)) < 0.002);
+  }
+  const gaps = fs
+    .readFileSync("dist/epb-fixed.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1);
+  assert.equal(gaps.length, 12);
+  for (const line of gaps) {
+    const [group, a, b, mm] = line.split(",");
+    assert.ok(
+      Object.values(installed.fixed[group]).some(
+        (d) => d.source === a && d.target === b && d.mm === Number(mm),
+      ),
+    );
+  }
+  assert.equal(installed.staticPairs.length, 24);
+  assert.ok(installed.grossLitres >= 70);
+  for (const row of Object.values(installed.fixed)) {
+    for (const d of Object.values(row)) verifyGap(d);
+  }
+  assert.ok(
+    installed.fixed.drive.vessel.mm > 9 && installed.fixed.LH.shield.mm > 9,
+  );
   assert.equal(
     [...meshes.values()].filter((m) => m.userData.replaces).length,
     4,
@@ -701,7 +752,7 @@ console.log(
     );
     for (const [
       i,
-      { line, z, nearest, wheel, obstacle, points },
+      { line, z, nearest, wheel, obstacle, points, zone },
     ] of samples.entries()) {
       const s = linked[side].rear.samples[i];
       assert.equal(z, s.z);
@@ -709,9 +760,21 @@ console.log(
       assert.ok(
         Math.abs(v(...points[0]).distanceTo(v(...points[1])) - nearest) < 0.001,
       );
+      assert.equal(Object.keys(zone).length, 4);
+      for (const d of Object.values(zone)) verifyGap(d);
       assert.ok(nearest > 7.5 && wheel > 23.6);
       assert.ok(
-        csv.includes([side, z, 291, wheel, nearest, obstacle].join(",")),
+        csv.includes(
+          [
+            side,
+            z,
+            291,
+            wheel,
+            nearest,
+            obstacle,
+            ...Object.values(zone).map((a) => a.mm),
+          ].join(","),
+        ),
       );
       assert.deepEqual(line[0], [592 * sign, 2450, 366]);
       const r = s.transforms.hub;
@@ -727,6 +790,6 @@ console.log(
     }
   }
   console.log(
-    "EPB · 189 solids, 32 rear poses, 4,224 rotation checks and constant casing length",
+    "EPB · 282 solids, 32 rear poses, 4,224 rotation checks and constant casing length",
   );
 }

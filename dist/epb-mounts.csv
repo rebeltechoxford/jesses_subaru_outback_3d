@@ -1,0 +1,16 @@
+part,center_x_left_mm,center_y_aft_mm,center_z_up_mm,modeled_support,diagram_for_layout,confidence
+epb.EPB.floor.seat.1,-328.0,2011.0,464.0,structure.ub.heelPan,PB-00173,estimated
+epb.EPB.floor.seat.2,-220.0,2011.0,464.0,structure.ub.heelPan,PB-00173,estimated
+epb.EPB.rear.floor.foot,-277.0,2110.0,514.0,structure.ub.heelPan,PB-00212,estimated
+epb.LH.tunnel.clip.stud,13.546,2048.172,375.011,epb.Fuel.shield.front.attachment,PB-00171,estimated
+epb.LH.band.clip.stud,205.825,2047.933,374.985,epb.LH.band.clip.seat,PB-00171,estimated
+epb.LH.outer.stud,510.559,2153.037,375.262,structure.ub.LH.rearRail,PB-00171,estimated
+epb.LH.rail.foot,531.344,2427.658,322.128,structure.rear.LH.support.rib1,PB-00171,estimated
+epb.LH.front.band.anchor,190.0,2046.0,492.0,structure.ub.heelPan,FU-05004,estimated
+epb.LH.rear.band.ear,301.0,2468.0,365.0,structure.rear.leading,FU-05004,estimated
+epb.LH.cable.gland,750.0,2667.0,379.0,epb.LH.cable.back.plate,PB-00127,estimated
+epb.RH.outer.stud,-511.146,2151.155,375.08,structure.ub.RH.rearRail,PB-00171,estimated
+epb.RH.rail.foot,-533.209,2429.169,322.663,structure.rear.RH.support.rib0,PB-00171,estimated
+epb.RH.front.band.anchor,-190.0,2116.0,505.0,structure.ub.heelPan,FU-05004,estimated
+epb.RH.rear.band.ear,-301.0,2468.0,365.0,structure.rear.leading,FU-05004,estimated
+epb.RH.cable.gland,-750.0,2667.0,379.0,epb.RH.cable.back.plate,PB-00127,estimated

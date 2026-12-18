@@ -1301,6 +1301,7 @@ function openMilestone() {
       "#brake-control",
       "#abs",
       "#epb",
+      "#epb-tank",
     ].includes(window.location.hash)
   )
     structure.open(false, false, false, window.location.hash.slice(1));

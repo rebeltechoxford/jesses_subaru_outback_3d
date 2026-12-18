@@ -195,25 +195,33 @@ for channel,s in [('LH',1),('RH',-1)]:
     role='fixed'
     f=[V(a) for a in routes[channel]['fixed']]
     tube('Bowden casing',f,5.25,'tread')
-    for j,idx in enumerate(([105,170] if s==1 else [81,167])):
+    for j,idx in enumerate(([118,167] if s==1 else [56,155])):
         a=f[idx]
         axis=(f[idx+1]-f[idx-1]).normalized()
         name=['Floor','Rail'][j]
         cyl(name+' cushion',a,axis,7.25,23,'rubber',bore=5.4)
         cyl(name+' strap',a,axis,9.1,15,'plate',bore=7.2)
         if j==0:
-            box('Floor flag',a+p(10,0,9),(25,15,3),'plate',1)
-            box('Floor bend',a+p(21,0,18),(3,15,20),'plate',1)
-            box('Floor lug',a+p(29,0,28),(19,16,3),'plate',1)
-            cyl('Clamp pad',a+p(30,0,33),Z,8,9,'enamel')
-            cyl('Clamp stud',a+p(30,0,36),Z,3.8,16,'plate')
-            cyl('Clamp bolt',a+p(30,0,24),Z,6,5,'zinc',n=6)
+            box('Outer flag',a+p(12,0,9),(24,15,3),'plate',1)
+            box('Outer bend',a+p(21,0,14),(3,15,11),'plate',1)
+            box('Outer lug',a+p(24,0,19),(14,17,3),'plate',1)
+            cyl('Outer stud',a+p(22,0,27),Z,4,21,'plate')
+            cyl('Outer bolt',a+p(21,0,15),Z,6,5,'zinc',n=6)
         else:
             box('Rail flag',a+p(0,10,-9.9),(14,23,3),'plate',1)
-            box('Rail fold',a+p(0,19,-12),(14,3,6),'plate',1)
-            box('Rail foot',a+p(-7,19,-15.8),(22,14,3),'plate',1)
+            box('Rail fold',a+p(0,19,-11.9),(14,3,4.8),'plate',1)
+            box('Rail foot',a+p(-7,19,-15.4),(22,14,3),'plate',1)
             cyl('Rail bolt',a+p(-12,19,-10.5),Z,5.6,6,'zinc',n=6)
-    tube('Chafe sleeve',f[111:134] if s==1 else f[89:119],7.25,'rubber',5.32)
+    tube('Chafe sleeve',f[124:162] if s==1 else f[65:147],7.25,'rubber',5.32)
+    if s==1:
+        for label,idx in [('Tunnel',21),('Band',55)]:
+            a=f[idx]
+            axis=(f[idx+1]-f[idx-1]).normalized()
+            cyl(label+' cushion',a,axis,7.2,20,'rubber',bore=5.36)
+            cyl(label+' clasp',a,axis,9,14,'plate',bore=7.15)
+            box(label+' tail',a+p(0,12,9),(15,28,3),'plate',.85)
+            cyl(label+' clip bolt',a+p(0,21,6),Z,6,6,'zinc',n=6)
+            cyl(label+' clip stud',a+p(0,21,13),Z,3.4,10,'plate')
     role='flex'
     tube('Free span',routes[channel]['flex'],5.25,'rubber')
     group='drum'
@@ -250,6 +258,103 @@ for channel,s in [('LH',1),('RH',-1)]:
     cyl('Cable nipple',p(771,2789,301),X,3.9,12,'zinc')
     box('Lever fork',p(772,2794,301),(9,4,10),'plate',1)
     box('Hook',p(768,2791,305),(3,8,3),'plate',.85)
+# Installed envelope from FU-05148 and FU-04997/8. Coordinate estimates only.
+role='fixed'
+group='tank'
+kind='vessel'
+channel='Fuel'
+material('tank',(.149,.17,.18),.71,.37)
+material('guard',(.047,.056,.067),.15,.53)
+material('foil',(.64,.65,.62),.79,.39)
+# Transverse stations. Follow the raised centre saddle, two deep sumps,
+# step above the differential and right front recess behind the EPB.
+sections=[]
+for x,front,rear,bottom,top in [
+    (-451,2172,2248,309,475),(-446,2165,2256,281,475),(-427,2146,2272,256,482),
+    (-402,2142,2270,245,490),(-371,2142,2312,245,490),
+    (-346,2142,2400,245,490),(-327,2142,2440,245,490),
+    (-300,2142,2452,245,490),(-253,2142,2454,245,490),(-204,2142,2454,245,490),
+    (-157,2142,2454,245,490),(-138,2142,2454,256,490),
+    (-115,2132,2454,321,490),(-98,2112,2454,392,490),(-78,2086,2454,412,482),
+    (-57,2075,2454,416,482),(0,2072,2454,416,491),
+    (67,2072,2454,416,491),(92,2072,2454,405,491),(108,2072,2454,365,491),
+    (125,2072,2454,293,491),(141,2072,2454,254,491),(163,2072,2454,245,491),
+    (220,2072,2454,245,491),(282,2072,2454,245,491),(319,2072,2445,245,491),
+    (345,2072,2402,245,491),(374,2072,2312,245,491),(408,2076,2270,245,491),
+    (428,2085,2264,255,480),(444,2097,2255,277,475),(451,2120,2234,309,475)]:
+    mid=(front+rear)/2
+    e=max(0,min(1,(300-abs(x))/50))
+    tail=rear+e*169
+    extra=max(0,min(1,(abs(x)-98)/30,(402-abs(x))/50))
+    top+=19*extra
+    crown=top+54*extra*max(0,min(1,(rear-2310)/110))
+    shoe=max(0,min(1,(abs(x)-(213 if x<0 else 126))/40,(407-abs(x))/38))
+    nose=front-shoe*(143 if x<0 else 66)
+    mid=(rear+nose)*.5
+    if abs(x)<100:bottom=min(bottom,399)
+    if abs(x)<100:top+=17 if x>=0 else 7
+    sections.append([V((x,y,z)) for y,z in [
+        (front,min(450,bottom+69)),(front-2-shoe*7,min(443,bottom+59)),(nose+13*shoe,min(439,bottom+51)),(nose+2*shoe,min(434,bottom+40)),
+        (nose,min(428,bottom+32)),(nose+5,min(424,bottom+14)),(nose+16,bottom+4),(nose+24,bottom),
+        (mid,bottom),(rear-29,bottom),(rear-12,bottom+6),(rear,min(431,bottom+24)),
+        (rear+2,436),(rear+6,446),(rear+11+e*64,453),(tail+15,463),
+        (tail+15,crown-9),(tail+8,crown-2),(rear,crown),(min(rear-25,2321),top),(front+28,top),
+        (front+9,top-8),(front,top-24)]])
+loft('Saddle tank envelope',sections,'tank')
+# Recessed pump and sub sender service rings on the crown.
+for label,x,y,r,h in [('Pump',-250,2236,61,509),('Sender',252,2190,45,510)]:
+    cyl(label+' ring',(x,y,h+2),Z,r+7,5,'plate',bore=r-5)
+    cyl(label+' gasket',(x,y,h+1),Z,r-5,3,'rubber')
+    cyl(label+' cover',(x,y,h+5),Z,r-6,7,'enamel')
+    for j in range(8):
+        angle=tau*j/8
+        cyl(label+' nut '+str(j),(x+r*cos(angle),y+r*sin(angle),h+6),Z,4.6,4,'zinc',n=6)
+for s in [-1,1]:
+    channel='LH' if s==1 else 'RH'
+    def P(x,y,z):return V((s*x,y,z))
+    kind='band'
+    front=2072 if s==1 else 2142
+    band=[]
+    turn=front-66 if s==1 else front-16
+    for x,y,z,dy,dz in [(190,front-15,403,1,0),(190,front-15,322,1,0),(190,front-22,309,.4,-.9),(190,turn-11,305,.5,-.86),(190,turn-15,289,1,0),(193,turn-10,254,.82,.56),(196,turn+3,241,.4,.91),(202,turn+23,243,0,1),(257,2260,243,0,1),(294,2416,243,0,1),(301,2446,242,0,1),(301,2460,248,-.67,.73),(301,2465,264,-1,0),(301,2465,365,-1,0)]:
+        band.append([P(x+u,y+t*dy,z+t*dz) for u,t in [(-14,-2),(14,-2),(14,2),(-14,2)]])
+    loft('Tank band',band,'plate')
+    box('Front band stay',P(190,front-15,437),(29,5,72),'plate',1)
+    box('Front band pad',P(190,front-25,474),(34,27,5),'enamel',1.4)
+    cyl('Front stay bolt',P(190,front-26,469),Z,8,7,'zinc',n=6)
+    box('Rear band ear',P(301,2468,365),(32,15,31),'enamel',2)
+    cyl('Rear stay bolt',P(301,2457,365),Y,8,7,'zinc',n=6)
+    cyl('Front band anchor',P(190,front-26,492 if s==1 else 505),Z,8,38 if s==1 else 66,'plate')
+    if s==1:box('Band clip seat',P(202,2053,375),(38,14,4),'enamel',1)
+    kind='guard'
+    rows=[]
+    for y,u,v in [(front-4,164,377),(front+14,144,416),(front+50,135,441),(2258,134,432),(2290,135,403),(2362,137,356),(2410,147,342),(2424,165,332)]:
+        rows.append([P(x,y,z) for x,z in [(u,235),(u+12,225),(u+32,222),(v-32,222),(v-12,226),(v,231),(v,235),(v-13,230),(v-33,226),(u+33,226),(u+13,229),(u,239)]])
+    loft('Tank protector',rows,'guard')
+    for j,x in enumerate([179,229,280]):
+        box('Guard bead '+str(j),P(x,2284,221),(8,232,5),'guard',2)
+    for j,(x,y) in enumerate([(212 if s==-1 else 232,front+54),(282,2369)]):
+        cyl('Protector boss '+str(j),P(x,y,233),Z,11,18,'enamel')
+        cyl('Protector washer '+str(j),P(x,y,221),Z,11,2,'plate')
+        cyl('Protector nut '+str(j),P(x,y,217),Z,6,6,'zinc',n=6)
+channel='Fuel'
+kind='shield'
+rows=[]
+for y,w,z in [(2080,49,375),(2101,65,378),(2124,78,382),(2205,79,382),(2290,77,381),(2357,76,380),(2417,86,377),(2440,88,376)]:
+    profile=[(-w-32,267),(-w-20,275),(-w, z-18),(-w+14,z-3),(-w+26,z),(w-26,z),(w-14,z-3),(w,z-18),(w+20,275),(w+32,267)]
+    rows.append([V((x,y,h)) for x,h in profile]+[V((x,y,h+3)) for x,h in reversed(profile)])
+loft('Tunnel heat shield',rows,'foil')
+box('Shield front attachment',(14,2066,376),(27,48,3),'foil',1)
+for j,y in enumerate([2115,2190,2265,2340,2410]):
+    tube('Shield pressing '+str(j),[(-68,y,374),(-49,y,380),(49,y,380),(68,y,374)],3.2,'foil')
+for s in [-1,1]:
+    for j,y in enumerate([2170,2380]):
+        x=s*126
+        box('Shield tab '+str(s)+' '+str(j),(s*110,y,265),(24,23,4),'foil',1)
+        box('Shield return '+str(s)+' '+str(j),(s*117,y,251),(14,18,25),'foil',1)
+        box('Shield ear '+str(s)+' '+str(j),(s*133,y,239),(40,18,3),'foil',1)
+        cyl('Shield spacer '+str(s)+' '+str(j),(s*146,y,239),Z,6,16,'plate')
+        cyl('Shield bolt '+str(s)+' '+str(j),(s*117,y,261),Z,7,6,'zinc',n=6)
 assert len({o['occurrence'] for o in parts})==len(parts)
 for o in parts:
     bm=bmesh.new()
