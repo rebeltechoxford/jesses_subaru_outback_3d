@@ -25,3 +25,7 @@ Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens, drag with 
 - [Downloadable model](dist/outback.glb) and [third-party notices](THIRD_PARTY_NOTICES.txt)
 
 [Works cited](SOURCES.md)
+
+## Blender preview
+
+Open Power steering pump → Inspect pulley in the local viewer. Hide, restore or isolate the new part. The regular assembly and download preserve the old representation. See [engineering status](PROJECT_STATUS.md) and [Blender workflow](blender/README.md).

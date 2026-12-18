@@ -1,4 +1,5 @@
 import guides from "./guides.json";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
@@ -793,7 +794,66 @@ function resize() {
   fit();
 }
 new ResizeObserver(resize).observe(art);
+let pulleyAsset, pulleyRequest;
+const originalPulley = objects.filter((m) => m.userData.id === 4).slice(0, 17);
+async function inspectPulley(button) {
+  button.disabled = true;
+  button.textContent = "Loading pulley…";
+  try {
+    pulleyRequest ??= new GLTFLoader().loadAsync("./assets/pulley.glb");
+    const asset = await pulleyRequest;
+    if (!button.isConnected) return;
+    if (!pulleyAsset) {
+      const part = asset.scene.getObjectByProperty("isMesh", true);
+      if (!part?.isMesh || part.userData.occurrence !== "ps.pump.pulley")
+        throw Error("Unexpected pump asset");
+      part.position.multiplyScalar(10);
+      part.scale.multiplyScalar(10);
+      scene.add(part);
+      pulleyAsset = part;
+    }
+    for (const m of objects)
+      m.visible = m.userData.id === 4 && !originalPulley.includes(m);
+    pulleyAsset.visible = true;
+    focus = V(-2.38, 2.31, 2.7);
+    width = 2.65;
+    ctrl.target.copy(focus);
+    cam.position.copy(focus).add(V(10, 7, 23));
+    fit();
+    ctrl.update();
+    const info = $("#info");
+    info.innerHTML =
+      '<strong>H6 pump · pulley inspection</strong><br>PS-01065 · Four openings. Dimensions and finish estimated (E).<div class="actions"><button>Hide pulley</button><button>Isolate pulley</button><button>Return to pump</button></div>';
+    const [toggle, isolate, back] = info.querySelectorAll("button");
+    toggle.onclick = () => {
+      pulleyAsset.visible = !pulleyAsset.visible;
+      toggle.textContent = pulleyAsset.visible
+        ? "Hide pulley"
+        : "Restore pulley";
+      draw();
+    };
+    isolate.onclick = () => {
+      const alone = isolate.textContent === "Isolate pulley";
+      for (const m of objects)
+        m.visible =
+          !alone && m.userData.id === 4 && !originalPulley.includes(m);
+      pulleyAsset.visible = true;
+      toggle.disabled = alone;
+      toggle.textContent = "Hide pulley";
+      isolate.textContent = alone ? "Show pump" : "Isolate pulley";
+      draw();
+    };
+    back.onclick = () => view(4);
+    draw();
+  } catch (error) {
+    console.error(error);
+    pulleyRequest = undefined;
+    button.disabled = false;
+    button.textContent = "Retry pulley preview";
+  }
+}
 function view(i, cut = i == 6 || i == 7) {
+  if (pulleyAsset) pulleyAsset.visible = false;
   selected = i;
   cutaway = cut;
   caseParts.forEach((m) => (m.visible = !cut));
@@ -879,6 +939,12 @@ function view(i, cut = i == 6 || i == 7) {
       " ↗</a>";
     actions.children[0].onclick = () => sheet(i);
     actions.children[1].onclick = () => shop(i);
+    if (i === 4) {
+      const preview = document.createElement("button");
+      preview.textContent = "Inspect pulley";
+      preview.onclick = () => inspectPulley(preview);
+      actions.append(preview);
+    }
     $("#info").append(actions);
   }
 }
