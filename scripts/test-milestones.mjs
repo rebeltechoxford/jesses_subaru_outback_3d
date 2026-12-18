@@ -883,3 +883,41 @@ console.log(
     "Thermal materials · three UV samples and six embedded 1024 px maps passed.",
   );
 }
+{
+  const csv = (name) =>
+    fs
+      .readFileSync("dist/" + name + ".csv", "utf8")
+      .trim()
+      .split("\n")
+      .slice(1)
+      .map((s) => s.split(","));
+  const fine = csv("phase03-refined"),
+    rear = csv("rear-alignment");
+  assert.equal(fine.length, 4190);
+  assert.equal(rear.length, 558);
+  const cases = JSON.parse(fs.readFileSync("rear-alignment.json"));
+  assert.equal(Object.keys(cases).length, 124);
+  for (const r of fine) {
+    assert.ok(+r[5] < 0.002 && +r[6] > 0 && +r[8] > 0 && +r[9] > 0);
+    if (r[1] === "rear") assert.ok(+r[10] > 0);
+  }
+  for (const [side, z, camber, toe, yaw, gap, obstacle] of rear) {
+    assert.ok(+gap > 0);
+    if (
+      (camber === "-60" && toe === "10") ||
+      (camber === "-105" && toe === "25")
+    ) {
+      const r = cases[[side, +z * 2, camber].join(".")];
+      assert.equal(r.gap, +gap);
+      assert.equal(r.obstacle, obstacle);
+      assert.ok(
+        Math.abs(
+          Math.hypot(...r.points[0].map((v, i) => v - r.points[1][i])) - r.gap,
+        ) < 0.001,
+      );
+    }
+  }
+  console.log(
+    "Refined travel · 4190 corner poses and 558 FS-2 tire cases passed.",
+  );
+}

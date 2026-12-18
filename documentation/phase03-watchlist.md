@@ -1,6 +1,14 @@
 # Phase 03 watchlist
 
-Jesse authorized Phase 04 on 18 December 2026. Phase 03 remains open for validation. No physical measurements or final sign-off accompanied the transition.
+## Digital model milestone · 18 December 2026
+
+Phase 03 is complete for the estimated digital model under Jesse's Phase 16 deferral. Physical acceptance remains open in the [Phase 16 register](phase16.md). Earlier validation notes below are retained as the historical baseline.
+
+[Refined travel](../dist/phase03-refined.csv) covers 4,190 corner poses. Front hub heights run −25 to +50 mm in 5 mm steps at 129 steering wheel settings in 9° steps. Rear heights run in 2.5 mm steps. There were no new contact pairs in the linked group tests. All 30 pivot records agree with their modeled mates within 0.00042 mm using the rounded coordinates and the recorded 26 mm bore-to-ball offset. This verifies internal consistency only. Minimum tire-to-structure gaps remain 2.5151 mm front and 8.1727 mm rear. Minimum wheel to hose and lead gaps at the front were 13.2408 and 8.0594 mm respectively. Front steering at reference height is calibrated to [PS-2](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/6.%20Chassis%20Section.pdf#page=451).
+
+[FS-2](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/6.%20Chassis%20Section.pdf#page=1) gives rear camber of −1° ±45′ and Outback total toe-in of 10′ ±15′. The [alignment study](../dist/rear-alignment.csv) applies each combination of low, nominal and high settings to the rear tire envelope, splitting toe evenly across the axle. In 558 cases the nominal minimum was 7.4275 mm and the tightest tested case was 6.6927 mm. Open `#linked`, choose Rear, select the FS-2 case and press Closest. The original linked model retains its zero reference pose. The tire sensitivity overlay keeps the hub path fixed and excludes rim hardware. Its heading includes the estimated linkage change.
+
+Run `scripts/refined_travel.py` separately with LH and RH, then merge. Run `scripts/rear_alignment.py` and rebuild the viewer. Repeat the baseline rotation and brake sweeps after changes.
 
 ## Checks to carry into braking work
 

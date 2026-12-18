@@ -1,3 +1,4 @@
+import alignment from "./rear-alignment.json";
 import { patch } from "./inspection.js";
 import {
   MeshBasicMaterial,
@@ -39,7 +40,8 @@ export const linkedControls = `
 <label data-linked hidden class="ref-row ref-light">Steering wheel<input aria-label="Steering wheel angle" type="range" data-turn min="-32" max="32" step="1" value="0"><span data-turn-value></span></label>
 <div data-linked hidden class="ref-row frame-actions">
 <select aria-label="Left wheel travel" data-left></select><select aria-label="Right wheel travel" data-right></select>
-<button data-tight title="Show the smallest modeled tire gap">Closest</button></div>`;
+<button data-tight title="Show the smallest modeled tire gap">Closest</button></div>
+<div data-linked hidden class="ref-row frame-actions"><select aria-label="Rear tire alignment" data-alignment><option value="">Linked model</option><option value="-60">FS-2 nominal tire</option><option value="-105">FS-2 tight case</option></select><a href="./phase03-refined.csv" download>Fine sweep ↓</a><a href="./rear-alignment.csv" data-camber download>Alignment ↓</a></div>`;
 export function createTravel(root, panel, refresh, sectionBar) {
   const get = (s) => panel.querySelector(s);
   const turn = get("[data-turn]"),
@@ -144,7 +146,14 @@ export function createTravel(root, panel, refresh, sectionBar) {
         }
       }
   }
+  const offset = get("[data-alignment]");
+  offset.onchange = () => {
+    if (offset.value && get("[data-wheel]").textContent.startsWith("Show"))
+      get("[data-wheel]").click();
+    refresh();
+  };
   function reset() {
+    offset.value = "";
     active = null;
     turn.value = "0";
   }
@@ -154,6 +163,8 @@ export function createTravel(root, panel, refresh, sectionBar) {
       row.hidden = !enabled;
     turn.closest("label").hidden = !enabled || !front;
     if (!enabled) return;
+    offset.hidden = get("[data-camber]").hidden = front;
+    const scenario = front ? "" : offset.value;
     which = corner;
     if (active !== axle) {
       active = axle;
@@ -182,7 +193,10 @@ export function createTravel(root, panel, refresh, sectionBar) {
       const transforms = { fixed: new Matrix4() };
       for (const [key, r] of Object.entries(sample.transforms))
         transforms[key] = pose(r);
-      pair[side] = { sample, transforms };
+      const ab =
+        scenario && alignment[side + "." + sample.z * 2 + "." + scenario];
+      if (ab) transforms.tire = pose(ab.tire);
+      pair[side] = { sample: ab ? { ...sample, ...ab } : sample, transforms };
     }
     for (const {
       copy,
@@ -198,7 +212,18 @@ export function createTravel(root, panel, refresh, sectionBar) {
         (corner === "pair" || side === corner || shared) &&
         (!rim || wheels);
       if (!copy.visible) continue;
-      copy.matrix.multiplyMatrices(pair[side].transforms[role], base);
+      if (
+        scenario &&
+        rim &&
+        !/tire|sidewall|sipes|ribs/.test(copy.userData.occurrence)
+      ) {
+        copy.visible = false;
+        continue;
+      }
+      copy.matrix.multiplyMatrices(
+        pair[side].transforms[scenario && rim ? "tire" : role],
+        base,
+      );
       copy.matrixWorldNeedsUpdate = true;
       if (
         rim &&
@@ -236,6 +261,14 @@ export function createTravel(root, panel, refresh, sectionBar) {
       dot.position.copy(b);
       dot.visible = mark.visible = true;
     }
+    if (scenario)
+      return [
+        "Rear tire gap · " + gap.toFixed(2) + " mm",
+        (scenario === "-60" ? "−1° camber · 10′" : "−1°45′ camber · 25′") +
+          " total toe-in at rest. Tire envelope only. Estimated.",
+        "FS-2",
+        1,
+      ];
     const info = front
       ? "Rack " + mm((-motion.stroke * t) / 32)
       : "Damper travel " + selected.map((s) => mm(-s.extension)).join(" / ");
@@ -255,8 +288,13 @@ export function createTravel(root, panel, refresh, sectionBar) {
     let best;
     for (const side of ["LH", "RH"]) {
       if (which !== "pair" && side !== which) continue;
-      for (const sample of motion[side][active].samples)
-        if (!best || best.gap > sample.gap) best = sample;
+      for (const sample of motion[side][active].samples) {
+        const a =
+          active === "rear" && offset.value
+            ? alignment[side + "." + sample.z * 2 + "." + offset.value]
+            : sample;
+        if (!best || best.gap > a.gap) best = { ...sample, gap: a.gap };
+      }
     }
     turn.value = best.tick;
     left.value = right.value = best.z;
