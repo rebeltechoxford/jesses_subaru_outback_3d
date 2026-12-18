@@ -14,7 +14,36 @@ for label,mesh in [('structure',u),('abs',a),('controls',{n:(v+master,f,m) for n
     contacts={}
     hits(base,build({n:(v,f) for n,(v,f,m) in mesh.items() if v[:,1].min()<600}),contacts,0)
     if label=='structure':
-        assert {y for x,y in contacts}=={'ref.shield01'} and len(contacts)==8,contacts
+        # Pin every legacy proxy contact. A change to this list requires review.
+        expected=[
+            "ez.centre.cooler.connector",
+            "ez.centre.cooler.mount",
+            "ez.centre.cooler.o.ring",
+            "ez.centre.cooler.return",
+            "ez.centre.filter.base",
+            "ez.centre.filter.gasket",
+            "ez.centre.filter.rolled.edge",
+            "ez.centre.heat.exchanger",
+            "ez.centre.lower.oil.pan",
+            "ez.centre.lower.pan.land",
+            "ez.centre.lower.water.neck",
+            "ez.centre.oil.cooler.plate.0",
+            "ez.centre.oil.cooler.plate.1",
+            "ez.centre.oil.cooler.plate.2",
+            "ez.centre.oil.cooler.plate.3",
+            "ez.centre.oil.cooler.plate.4",
+            "ez.centre.oil.cooler.plate.5",
+            "ez.centre.oil.cooler.plate.6",
+            "ez.centre.oil.cooler.plate.7",
+            "ez.centre.spin.on.filter",
+            "ez.centre.stamped.lip",
+            "ez.centre.sump.seal",
+            "ez.centre.thermostat.housing",
+            "ez.centre.thermostat.seat",
+            "ez.centre.threaded.insert",
+            "ez.centre.upper.oil.pan"
+        ]
+        assert set(contacts)=={(n,'ref.shield01') for n in expected},contacts
         summary['proxyContacts']=sorted(contacts)
     else:assert not contacts,contacts
     subset=build({n:(v,f) for n,(v,f,m) in mesh.items() if v[:,1].min()<600 and n!='ref.shield01'})

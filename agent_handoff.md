@@ -1,8 +1,12 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 05 reopened
+
+[Exterior review](documentation/phase05.md) supersedes the earlier completion claim. Stay in Phase 05. Keep the [26 legacy sheet contacts](engine-report.json), actual hardware and installed clearances open in [Phase 16](documentation/phase16.md). The filter axis, sump and cap were corrected against the H6 manual. Review the 2,189 contact candidates before treating any fit as physically proven. Phase 06 remains paused.
+
 ## 2026-12-18 UTC · Phase 05 EZ36D exterior
 
-Read the [current engine handoff](documentation/phase05.md) and [crankshaft repair goals](documentation/crankshaft-roadmap.md). Phase 05 exterior is complete as an estimated milestone. Phase 06 remains unbuilt. If Jesse calls stop, finish the active sub-phase, test, publish the checkpoint and document it. This supersedes the older usage-floor note. Keep the identifying record local and review intervening edits before continuing.
+Read the [current engine handoff](documentation/phase05.md) and [crankshaft repair goals](documentation/crankshaft-roadmap.md). The first exterior preview was reopened for a full inspection. Phase 06 remains unbuilt. If Jesse calls stop, finish the active sub-phase, test, publish the checkpoint and document it. This supersedes the older usage-floor note. Keep the identifying record local and review intervening edits before continuing.
 
 ## 2026-12-18 UTC · Phase 04 digital model complete
 

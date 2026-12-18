@@ -1,8 +1,12 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 05 reopened
+
+[Exterior review](documentation/phase05.md) supersedes the earlier completion claim. Stay in Phase 05. Keep the [26 legacy sheet contacts](engine-report.json), actual hardware and installed clearances open in [Phase 16](documentation/phase16.md). The filter axis, sump and cap were corrected against the H6 manual. Review the 2,189 contact candidates before treating any fit as physically proven. Phase 06 remains paused.
+
 ## 2026-12-18 UTC · Phase 05 EZ36D exterior
 
-[Phase 05](documentation/phase05.md) is complete as an exterior model. 625 connected components, 520 engine poses, five mapped finishes and revised ABS fit passed. Check [Phase 16](documentation/phase16.md) for the 4.48 mm cold gap and legacy sheet contacts. [Phase 06 repair scope](documentation/crankshaft-roadmap.md) is recorded.
+The original preview at d734a95 is superseded by the correction above.
 
 ## 2026-12-18 UTC · Phase 04 digital model complete
 

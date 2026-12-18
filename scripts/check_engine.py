@@ -27,7 +27,7 @@ contacts={}
 hits(build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()}),build({n:(v,f) for n,(v,f,m) in h.items()}),contacts,0)
 print(len(contacts),sorted(contacts)[:17])
 
-assert not bad and len(seen)==len(d)==625
+assert not bad and len(seen)==len(d)==1158
 assert set(contacts)=={('ez.'+side+'.exhaust.mounting.face','h6.'+side+'.port.'+str(j)+'.fire.ring') for side in ['LH','RH'] for j in [1,2,3]}
 for side in ['LH','RH']:
     for j in [1,2,3]:
@@ -36,3 +36,89 @@ for side in ['LH','RH']:
         r=np.linalg.norm(yz-(yz.max(0)+yz.min(0))/2,axis=1)
         assert abs(r.min()*2-92)<.01 and meta['boreMM']==92
 print('Six liner IDs and six exhaust contacts verified')
+def key(label):return 'ez.centre.'+label
+def center(label):
+    lo,hi=bounds[key(label)]
+    return (lo+hi)/2
+def radial(label):
+    v=d[key(label)][0]
+    return np.linalg.norm(v[:,:2]-center(label)[:2],axis=1)
+
+# All dimensions in the exported local frame. Geometric constraints only.
+assert d[key('oil.filler.cap')][2]['catalogue']=='15255AA100'
+for label in ['filler.neck','filler.seat','filler.gasket','cap.legend','cap.spigot']:
+    assert np.linalg.norm(center(label)[:2]-center('oil.filler.cap')[:2])<.01,label
+thread=np.linalg.norm(d[key('cap.thread')][0][:,:2]-center('filler.seat')[:2],axis=1)
+assert radial('filler.seat').min()-thread.max()>.25
+assert adj[key('filler.gasket')]=={key('filler.seat'),key('oil.filler.cap')}
+assert adj[key('cap.legend')]=={key('oil.filler.cap')}
+assert center('oil.filler.cap')[0]>center('dipstick.grip')[0]>0
+# Test the common inclined axis in 3D, independent of the vertical filler axis.
+a=center('guide.lip')-center('dipstick.guide')
+a/=np.linalg.norm(a)
+assert .24<a[0]<.4 and a[2]>.9
+def from_guide(points):return np.linalg.norm(np.cross(points-center('dipstick.guide'),a),axis=-1)
+assert from_guide(center('gauge.stem'))<.01
+assert from_guide(d[key('dipstick.guide')][0]).min()>from_guide(d[key('gauge.stem')][0]).max()
+assert adj[key('serpentine.belt')]=={key(x+'.rim') for x in ['idler','crank','steering.pump','alternator','ac.clutch','tensioner']}
+assert center('spin.on.filter')[0]<center('heat.exchanger')[0]<0
+assert sum(n.startswith(key('drive.plate.')) and n.endswith('.hex') for n in d)==8
+for name in d:
+    if name.endswith('.hex'):
+        assert adj[name]=={name[:-3]+'seat'},(name,adj[name])
+
+# LU-02562, ME-03440 and LU-02558. Prevent a return to a forward filter,
+# a centred lower pan, a reversed drain or a misplaced filter with a valid mesh.
+can=key('spin.on.filter')
+lip=key('stamped.lip')
+assert d[can][2]['catalogue']=='15208AA031' and d[can][2]['flats']==15
+v=d[can][0]
+axis=center('heat.exchanger')[1:]
+for name in ['cooler.connector','filter.gasket','filter.base','filter.rolled.edge']:
+    assert np.linalg.norm(center(name)[1:]-axis)<.02
+band=v[abs(v[:,0]-v[:,0].min()-9.4)<.1,1:]
+band=np.unique(band,axis=0)  # glTF splits vertices along UV seams
+r=np.linalg.norm(band-axis,axis=1)
+assert len(band)==180 and np.sum(r>r.max()-.002)==15
+assert 79<r.min()*2<80
+front,rear=(b[1] for b in bounds[lip])
+assert .10<(axis[0]-front)/(rear-front)<.18
+assert center('drain.plug.hex')[0]<0 and center('drain.plug.hex')[1]>0
+assert sum(n.startswith(key('sump.')) and n.endswith('.hex') for n in d)==13
+assert adj[key('filter.gasket')]=={key('filter.base'),key('heat.exchanger')}
+# Check the displayed translation against the installed shell, engine and headers.
+fixed={n:(v,f) for n,(v,f,m) in d.items() if m['groupID']!='filter'}
+fixed.update({n:(v-[0,-267,590],f) for n,(v,f,m) in h.items()})
+moving={n:(v,f) for n,(v,f,m) in d.items() if m['groupID']=='filter'}
+nearby=build({n:(v,f) for n,(v,f) in fixed.items() if v[:,0].min()<-150 and v[:,1].min()<-80 and v[:,2].min()<-90})
+for mm in range(1,85):
+    obj=build({n:(v-[mm,0,0],f) for n,(v,f) in moving.items()})
+    assert not fcl.collide(obj[0],nearby[0],fcl.CollisionRequest(),fcl.CollisionResult()),mm
+print("Filter translation clear at 84 samples in engine and header study")
+
+print('Filler, belt, rear plate and gauge passed')
+
+# Inventory includes tangencies and the 0.03 mm tolerance. These are candidate
+# relations, not a certificate that overlap depth or design intent is correct.
+import csv
+def relation(x,y):
+    groups=sorted([d[x][2]['groupID'],d[y][2]['groupID']])
+    names=x+' '+y
+    if 'serpentine.belt' in names:return 'pulley wrap'
+    if 'oring' in groups:return 'filler seal'
+    if 'gasket' in groups or any(s in names for s in ['seal','gasket','o.ring']):return 'sealing interface'
+    if '.hex' in names or '.seat' in names:return 'fastener or seat'
+    if 'drive' in groups:return 'pulley assembly' if groups[0]==groups[1] else 'shaft interface'
+    if 'rear' in groups or 'plate' in groups:return 'rear assembly'
+    if 'cooling' in groups or 'service' in groups:return 'plumbing or switch'
+    if 'accessories' in groups or 'hardware' in groups:return 'accessory or mount'
+    if 'loom' in groups:return 'wiring or clip'
+    if 'intake' in groups:return 'air or fuel system'
+    if 'filler' in groups or 'cap' in groups or 'gauge' in groups:return 'oil controls'
+    return 'casting or fitted detail'
+rows=[(x,y,d[x][2]['groupID'],d[y][2]['groupID'],relation(x,y)) for x in sorted(adj) for y in sorted(adj[x]) if x<y]
+with Path('dist/engine-contacts.csv').open('w',newline='',encoding='utf8') as fh:
+    writer=csv.writer(fh,lineterminator='\n')
+    writer.writerow(['part_a','part_b','assembly_a','assembly_b','review_family'])
+    writer.writerows(rows)
+print(len(rows),'contact candidates')

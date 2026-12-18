@@ -1,3 +1,4 @@
+import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import fitReport from "./engine-report.json";
 import { Group, Box3, Vector3 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -8,7 +9,7 @@ const views = {
     "Engine exterior",
     "",
     115,
-    "Crank-centred model. Select a part for its finish or separate the assemblies. Mount positions estimated.",
+    "Exterior preview. Select a part for its finish or separate the assemblies. Dimensions estimated.",
   ],
   case: [
     "Split crankcase",
@@ -28,17 +29,65 @@ const views = {
     118,
     "Two castings with intake seats, exhaust ports and head gaskets. Chamber detail omitted.",
   ],
+  loom: [
+    "Ignition wiring",
+    "valve head loom",
+    118,
+    "Six coil connectors and two branch looms. Schematic wiring ends at the rear connectors.",
+  ],
   valve: [
     "Valve covers and coils",
-    "head valve",
+    "head valve loom",
     118,
     "Three coils per side. Move the cover away from the head to see the seal.",
   ],
   timing: [
     "Timing case and mounts",
-    "timing hardware",
+    "timing hardware filler cap oring gauge",
     115,
-    "Chain cover, front support, crank damper and estimated accessory mounting bosses.",
+    "Front cover, cast filler neck and brackets. Mount positions estimated.",
+  ],
+  filler: [
+    "Oil cap and dipstick",
+    "filler cap oring gauge",
+    281,
+    "Vehicle left. Separate to lift the cap, seal and gauge handle. Dipstick blade omitted.",
+  ],
+  cap: [
+    "Oil filler cap",
+    "cap oring",
+    281,
+    "Based on 15255AA100. Separate to see the seal and skirt. Thread profile and dimensions estimated.",
+  ],
+  drive: [
+    "Accessory drive",
+    "drive accessories hardware",
+    114,
+    "Six pulleys, belt, steering pump, alternator and A/C compressor. Routing study with estimated offsets.",
+  ],
+  filter: [
+    "Oil filter and cooler",
+    "filter cooling",
+    286,
+    "Passenger side. Separate to slide the filter and seal off the cooler. See Oil filter and exhaust for placement.",
+  ],
+  underside: [
+    "Oil filter and exhaust",
+    "filter cooling oil sump service exhaust",
+    287,
+    "From below, front at the top. Filter points outboard toward the right exhaust header. Cold model only.",
+  ],
+  can: [
+    "Filter base and seal",
+    "filter",
+    286,
+    "15208AA031 study. View from the mounting side. 15 flats, rolled edge, base, insert and seal.",
+  ],
+  rear: [
+    "Drive plate and rear flange",
+    "rear plate case",
+    123,
+    "Separate the plate from the rear seal housing. Bolt locations, reliefs and signal disc estimated.",
   ],
   intake: [
     "Intake manifold",
@@ -48,13 +97,13 @@ const views = {
   ],
   oil: [
     "Oil pans and cooler",
-    "oil sump cooling service",
+    "oil sump cooling service filter filler cap oring gauge",
     274,
     "Upper casting, stamped sump, drain, filter, cooler and external lines.",
   ],
   service: [
     "Sensors and connections",
-    "head timing cooling service oil",
+    "head timing cooling service oil filler cap oring gauge",
     121,
     "Cam pickups, oil and coolant connections and external sensor housings. Locations estimated.",
   ],
@@ -64,7 +113,9 @@ const views = {
     121,
     "Revised ABS location. Closest pipe to intake gap " +
       fitReport.abs.mm.toFixed(2) +
-      " mm. Cold model estimate.",
+      " mm. " +
+      fitReport.proxyContacts.length +
+      " contacts with the legacy closing sheet remain open.",
   ],
   exhaust: [
     "Exhaust fit",
@@ -80,7 +131,7 @@ export function engineStudy({ scene, side, frame, draw }) {
   side.append(nav);
   const panel = document.createElement("div");
   panel.className = "frame-panel brake-panel epb-panel engine-panel";
-  panel.innerHTML = `<div class="ref-title"><strong>EZ36D · 3.6 L</strong><span>Phase 05 · Estimated</span></div>
+  panel.innerHTML = `<div class="ref-title"><strong>EZ36D · 3.6 L</strong><span>Phase 05 · Preview</span></div>
  <div class="ref-row frame-actions"><select aria-label="Engine detail">${Object.entries(
    views,
  )
@@ -89,7 +140,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions"><button data-angle="front">Front</button><button data-angle="rear">Rear</button><button data-angle="left">Left</button><button data-angle="top">Top</button><button data-angle="below">Below</button></div>
  <div class="ref-row"><label for="eng-split">Separate</label><input id="eng-split" style="min-width:40px;flex:2;accent-color:#ffa44c" type="range" min="0" max="100" value="0"><output>0%</output></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-ref target="_blank" rel="noopener">Manual</a><a href="https://www.ebay.com/itm/316021369811" target="_blank" rel="noopener">Photo</a></div><span></span></div>
- <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a href="./assets/ez36.glb" download>GLB</a><a href="./engine-sweep.csv" download>Travel</a><a href="./materials.csv" download>Finishes</a></div>`;
+ <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a data-engine-download download="ez36.glb">GLB</a><a href="./engine-sweep.csv" download>Travel</a><a href="./engine-contacts.csv" download>Contacts</a><a href="./materials.csv" download>Finishes</a></div>`;
   const $ = (s) => panel.querySelector(s),
     sel = $("select"),
     split = $("input"),
@@ -105,10 +156,19 @@ export function engineStudy({ scene, side, frame, draw }) {
   function load() {
     return (ready ??= (async () => {
       const l = new GLTFLoader();
-      const [engine, up, abs] = await Promise.all(
-        ["ez36", "upstream", "abs"].map((k) =>
-          l.loadAsync("./assets/" + k + ".glb"),
-        ),
+      // Sites caps file size. Decode once for both the parser and original GLB download.
+      const [bytes, up, abs] = await Promise.all([
+        fetch("./assets/ez36.bin").then(async (response) => {
+          if (!response.ok)
+            throw Error("Engine file unavailable (" + response.status + ")");
+          return gunzipSync(new Uint8Array(await response.arrayBuffer()));
+        }),
+        l.loadAsync("./assets/upstream.glb"),
+        l.loadAsync("./assets/abs.glb"),
+      ]);
+      const engine = await l.parseAsync(bytes.buffer, "");
+      $("[data-engine-download]").href = URL.createObjectURL(
+        new Blob([bytes], { type: "model/gltf-binary" }),
       );
       for (const o of [
         ...engine.scene.children,
@@ -145,6 +205,10 @@ export function engineStudy({ scene, side, frame, draw }) {
     }));
   }
   const directions = {
+    can: [1, -0.16, 0.5],
+    underside: [0, -1, 0.001],
+    filter: [-0.52, -0.54, 1],
+    filler: [0.29, 1, 0.74],
     iso: [0.74, 0.49, 1],
     front: [0, 0.015, 1],
     rear: [0.1, 0.1, -1],
@@ -183,12 +247,49 @@ export function engineStudy({ scene, side, frame, draw }) {
           : list
             ? list.split(" ").includes(key)
             : key !== "exhaust";
-      o.position.copy(base).addScaledVector(move, amount);
+      if (sel.value === "filter")
+        o.visible =
+          key === "filter" ||
+          (key === "cooling" &&
+            /^(Cooler (mount|O ring|connector)|Heat exchanger|Oil cooler plate)/.test(
+              o.userData.part,
+            ));
+      o.position.copy(base);
+      if (["filter", "can", "underside"].includes(sel.value)) {
+        if (key === "filter")
+          o.position.x -=
+            amount *
+            (sel.value === "can"
+              ? o.userData.part === "Filter gasket"
+                ? 0.032
+                : 0
+              : 0.084);
+      } else o.position.addScaledVector(move, amount);
     }
     split.disabled = sel.value === "fit";
     $("output").textContent = split.value + "%";
     const drawing = selected?.userData.drawing;
+    const isFiller = ["filler", "cap", "oring", "gauge"].includes(
+      selected?.userData.groupID || sel.value,
+    );
+    $(".frame-info a:not([data-ref])").href = isFiller
+      ? "https://www.subarupartsdeal.com/parts/subaru-cap-complete-oil-filler~15255aa100.html"
+      : ["filter", "can", "underside"].includes(sel.value)
+        ? "https://www.carcarekiosk.com/video/2011_Subaru_Outback_3.6R_Limited_3.6L_6_Cyl./oil/change_oil_and_oil_filter"
+        : sel.value === "rear"
+          ? "https://jdmengineschicago.com/subaru/engines/subaru-outback-legacy-2010-2011-2012-2013-2014-2015-2016-2017-2018-2019-ez36-3-6l-engines/788/jdm-2009-2014-subaru-tribeca-outback-legacy-h6-ez36-3-6l-engine/"
+          : sel.value === "drive"
+            ? "https://dmvjdmdepot.com/products/2010-2011-2012-2013-2014-subaru-outback-engine-ez36-3-6l-h6-ez36r-jdm-motor"
+            : "https://www.ebay.com/itm/316021369811";
     const sheets = {
+      "ME-04264": 160,
+      "ME-03958": 123,
+      "LU-02560": 285,
+      "LU-02561": 286,
+      "LU-02593": 288,
+      "CO-02659": 247,
+      "CO-02609": 248,
+      "LU-02555": 281,
       "ME-04494": 121,
       "ME-03338": 118,
       "ME-04256": 115,
@@ -225,8 +326,16 @@ export function engineStudy({ scene, side, frame, draw }) {
     selected = null;
     angle =
       {
+        cap: "top",
+        filler: "filler",
+        drive: "front",
         deck: "left",
         case: "left",
+        loom: "left",
+        rear: "rear",
+        filter: "filter",
+        can: "can",
+        underside: "underside",
         valve: "left",
         timing: "front",
         oil: "below",
@@ -261,7 +370,8 @@ export function engineStudy({ scene, side, frame, draw }) {
     },
     start() {
       root.visible = true;
-      sel.value = "all";
+      const detail = new URLSearchParams(location.search).get("detail");
+      sel.value = Object.hasOwn(views, detail) ? detail : "all";
       reset();
       side.scrollTop = side.scrollHeight;
     },

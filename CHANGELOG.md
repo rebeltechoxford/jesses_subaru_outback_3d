@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 05 oil and accessory correction
+
+Reopened the exterior preview. Rebuilt the cap, guide, filter, sump and drain. Added the accessory drive, rear plate and ignition wiring, full engine PBR coverage, 84 filter travel samples and a contact CSV. [Inspection notes](documentation/phase05.md) record measured test outputs and estimates.
+
 ## 2026-12-18 UTC · Phase 05 EZ36D exterior
 
 Added the selectable and separable EZ36D exterior, brake unit fit, six exhaust interfaces, engine sweep and reversible owner finish. Updated the ABS position and hard lines. See [Phase 05](documentation/phase05.md).
