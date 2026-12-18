@@ -8,6 +8,12 @@
 
 Node 24 build and tests, Chrome at 1350 × 900, 1024 × 768 and 390 × 844, body and subframe navigation, steering, inlet and inspection controls passed. The master reopened with four libraries. Blender logged 18 residual allocations totaling 0.000069 MB at shutdown. Physical fit, coupled kinematics, registration, valve openings and real devices including XR remain open.
 
+**Implementation 8210171** covers the wheelhouse and floor revision. No system received final sign-off. The linked master at `blender/master/Subaru_Outback_2010_Master.blend` references `BodyReference.blend` (644), `Subframes.blend` (906), `Suspension.blend` (1,294) and `Steering.blend` (729 meshes plus nine other objects) under `blender/systems/`. These 3,573 mesh occurrences include reference parts and repeated hardware. The master also contains eight vehicle datums.
+
+This review checks 22 factory values across 15 body spans, two nominal arch heights, two projected axis angles, two steering limits and the corrected #13 height. No individual vehicle measurements were verified. Of 103 structure markers, 30 are paired references and 73 lack paired factory constraints. The 28 displayed suspension and steering centers remain estimated. These counts cover selected checks and points. No complete inventory of individual estimated contour dimensions exists.
+
+**Next check** Compare the installed front tower and rear damper sections with the bare wells on both sides, then check the nominal poses against independent vehicle measurements. Audit the arm at bump, valve and sensor passages, body registration, rack alignment and wheel profile before approval.
+
 ## 2026-12-18 UTC · Phase 03 brakes and clearance preview
 
 Published [brakes and clearance](documentation/brakes.md) to the existing private Site at `#brakes` and `#clearance`. The native deployment succeeded with the same access policy. The ten distribution files matched the tested build. The linked suspension library has 1,294 meshes. The master reopened with all four libraries. Blender reported 18 residual allocations totaling 0.000069 MB at shutdown after validation.
