@@ -1,6 +1,6 @@
 # Blender workflow
 
-Open master/Subaru_Outback_2010_Master.blend for the reference layout. It links systems/BodyReference.blend and systems/Steering.blend. Edit the separate files visibly via Blender MCP. The materials/Automotive.blend library contains six reusable starter assets. The original browser download remains the regression fixture.
+Open master/Subaru_Outback_2010_Master.blend for the reference layout. It links systems/BodyReference.blend, systems/Subframes.blend and systems/Steering.blend. Edit the separate files visibly via Blender MCP. The materials/Automotive.blend library contains six reusable starter assets. The original browser download remains the regression fixture.
 
 ## Reproduce the initial import
 
@@ -10,8 +10,16 @@ Open master/Subaru_Outback_2010_Master.blend for the reference layout. It links 
 4. The inlet generator applies once to the pre-inlet Steering.blend at commit 77b1629. It replaces 16 primitives and writes the inlet GLB. Do not reapply it to a current file. Preserve edits before regenerating assets.
 5. Run scripts/datums.py from the saved Steering.blend session. For a fresh body build, confirm the project root R in both scripts. Run scripts/exterior.py in that visible session without a previous BR study loaded. Then run scripts/exterior_finish.py on the same active scene to apply materials and export. The earlier scripts/body.py is historical. Package the snapshot from exterior_finish.py with Blender using `--background --disable-autoexec .work/body-v3.blend --python-exit-code 1 --python blender/scripts/package_body.py` at the repository root. This replaces the body library. Skip this step to retain an edited body file.
 6. For isolated master validation and export use `--background --disable-autoexec .work/datum-source.blend --python-exit-code 1 --python blender/scripts/validate_package.py`. This regenerates the master and materials library.
-7. Reopen the master and verify both relative links. Return to the visible modeling session. Update the validation inventory as geometry changes.
+7. Reopen the master and verify all three relative links. Return to the visible modeling session. Update the validation inventory as geometry changes.
 
 The default master does not locate the rack in vehicle coordinates. The linked section is named Unregistered for this reason.
 
 The current body file contains 644 mesh occurrences, 21 packed surface maps and a daylight HDR environment. The web app loads the HDR separately. The packaging script isolates the generated scene on a disposable snapshot and checks unique occurrence IDs and texture packing. Preserve the system file before rebuilding. See [exterior evidence](../documentation/exterior-reference.md).
+
+## Phase 02 front and rear structure
+
+Open systems/Subframes.blend for the separate, visible structure study. The master excludes this collection by default. Enable 02 | Subframes in the Outliner and disable 02 | Body reference to inspect it. Keep the rack-local assembly excluded until a physical survey establishes its transform.
+
+To regenerate, verify R and start with a visible Blender 4.5 session without an existing BR | Structure scene. Run scripts/structure.py once through MCP. It creates a new scene and writes dist/assets/frames.glb and a disposable .work/frames-source.blend. Preserve any hand edits to the system library first. From the repository root use Blender with `--background --disable-autoexec .work/frames-source.blend --python-exit-code 1 --python blender/scripts/package_frames.py` to isolate the snapshot, replace the library and add its relative link to the master if missing. Reopen the master and check all links. Run npm test for occurrence and datum checks.
+
+The 22 anchorMM triples use Blender millimeters with X toward the driver, Y toward the rear and Z up. GLB coordinates are meters in the order X, Z, −Y. All anchors are E estimates inside their parent meshes, including conceptual support centers and bushing axes. See [component references](../frame-parts.json) and [survey needs](../MEASUREMENTS_NEEDED.md).

@@ -130,3 +130,31 @@ for (const end of ["front", "rear"]) {
 console.log(
   "Inlet catalog, seal alignment, bores, body envelope, wheel centers and tracks passed.",
 );
+
+// Check the modeled coordinate system and references, not physical fit.
+const structural = await load("frames", 332);
+const register = JSON.parse(fs.readFileSync("frame-parts.json"));
+const covered = new Set();
+let anchorCount = 0;
+for (const [key, mesh] of structural) {
+  const { part, confidence, layer, anchorMM } = mesh.userData;
+  assert.equal(confidence, "E", key);
+  assert.equal(register.parts[part].zone, layer, key);
+  assert.match(register.sources[register.parts[part].source], /^https:/);
+  covered.add(part);
+  if (!anchorMM) continue;
+  anchorCount++;
+  const [x, y, z] = anchorMM;
+  const point = v(x, z, -y).multiplyScalar(0.001);
+  assert.ok(bounds(mesh).expandByScalar(0.0001).containsPoint(point), key);
+  if (key.includes(".LH.")) {
+    const mate = structural.get(key.replace(".LH.", ".RH."));
+    assert.deepEqual(mate.userData.anchorMM, [-x, y, z]);
+  }
+}
+assert.equal(anchorCount, 22);
+assert.deepEqual(covered, new Set(Object.keys(register.parts)));
+assert.match(register.parts.rear.reference, /20152AJ00A or 20152AJ00B/);
+console.log(
+  "Phase 02 structure passed with 10 component groups and 22 estimated points.",
+);

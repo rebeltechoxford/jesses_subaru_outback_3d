@@ -1,0 +1,80 @@
+{
+  "sources": {
+    "front": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/chassis_frame.html",
+    "rear": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/suspension_axle_brake/rear_suspension.html",
+    "engine": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/engine_mounting.html",
+    "rack": "https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/steering_system_cable/power_steering_gear_box.html"
+  },
+  "parts": {
+    "cradle": {
+      "name": "Front cradle",
+      "zone": "front",
+      "source": "front",
+      "reference": "50527AJ01A",
+      "note": "The catalog lists 50527AJ01B as the replacement."
+    },
+    "brace": {
+      "name": "Cradle stiffeners",
+      "zone": "front",
+      "source": "front",
+      "reference": "50557AJ01A",
+      "note": "Two stays at the rear of the front cradle."
+    },
+    "center": {
+      "name": "H6 center mount",
+      "zone": "front",
+      "source": "engine",
+      "reference": "41022AJ01A · 41032AJ010",
+      "note": "Center cushion and forward bracket for the 3.6L engine."
+    },
+    "h6": {
+      "name": "H6 side mounts",
+      "zone": "front",
+      "source": "engine",
+      "reference": "41022AJ04A × 2",
+      "note": "Brackets use 41032AJ090 on the left and 41032AJ050 on the right."
+    },
+    "rack": {
+      "name": "Steering rack seats",
+      "zone": "front",
+      "source": "rack",
+      "reference": "34112AJ000 × 2",
+      "note": "Rack alignment awaits measurement. Clamp references include 34166AJ040 and 34166AJ050."
+    },
+    "cross": {
+      "name": "5EAT crossmember",
+      "zone": "transmission",
+      "source": "engine",
+      "reference": "41011AG03A",
+      "note": "The catalog lists 41011AG03C as the replacement."
+    },
+    "mount": {
+      "name": "Transmission mount",
+      "zone": "transmission",
+      "source": "engine",
+      "reference": "41022AJ07A",
+      "note": "Rubber support between the gearbox and crossmember."
+    },
+    "rear": {
+      "name": "Rear subframe",
+      "zone": "rear",
+      "source": "rear",
+      "reference": "20152AJ00A or 20152AJ00B",
+      "note": "Both listings cover February 2010. The installed revision is unknown."
+    },
+    "rearSeats": {
+      "name": "Rear mounting cups",
+      "zone": "rear",
+      "source": "rear",
+      "reference": "20176AJ020 × 4",
+      "note": "The catalog number identifies the four upper stoppers. The cups are schematic."
+    },
+    "supports": {
+      "name": "Rear subframe supports",
+      "zone": "rear",
+      "source": "rear",
+      "reference": "20157AJ03A · 20157AJ02A",
+      "note": "Left and right supports extend toward the front of the car."
+    }
+  }
+}

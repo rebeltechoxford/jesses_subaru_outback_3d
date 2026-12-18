@@ -1141,6 +1141,7 @@ canvas.onclick = (e) => {
     },
     cam,
   );
+  if (structure.active) return structure.pick(ray);
   if (inlet.active) return inlet.pick(ray);
   let hit = ray.intersectObjects(objects.filter((m) => m.visible))[0];
   if (hit) view(hit.object.userData.id);
@@ -1269,7 +1270,8 @@ function shop(i) {
   results();
   $("#catalog").showModal();
 }
-$("#shop").onclick = () => shop(0);
+$("#shop").onclick = () =>
+  structure.active ? structure.toggleStudy() : shop(0);
 $("#items").onclick = (e) => {
   if (e.target.dataset.part) {
     $("#catalog").close();
@@ -1283,6 +1285,7 @@ function openMilestone() {
     view(4);
     $("#inspect-inlet").click();
   } else if (window.location.hash === "#structure") structure.open();
+  else if (window.location.hash === "#frames") structure.open(true);
   else if (!window.location.hash) view(0);
 }
 window.addEventListener("hashchange", openMilestone);

@@ -1,3 +1,4 @@
+import { frameStudy } from "./frames.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import {
@@ -139,6 +140,9 @@ export function structureViewer({
   nav.innerHTML = "<span>09</span>Body reference";
   side.insertAdjacentHTML("beforeend", "<small>VEHICLE STRUCTURE</small>");
   side.append(nav);
+  const bodyControls = Array.from(panel.children);
+  const study = frameStudy({ scene, art, cam, draw, frame, side });
+  let inspectingFrames = false;
   const marks = [
     ["Front · 1,550 mm", 0, 0, 0],
     ["2,740 mm", 0, 0, -13.7],
@@ -153,6 +157,7 @@ export function structureViewer({
   });
   function labels() {
     if (!active) return;
+    if (inspectingFrames) return study.labels();
     const canvas = art.querySelector("canvas");
     for (const [e, p] of marks) {
       e.hidden = preset !== "Axles";
@@ -185,6 +190,7 @@ export function structureViewer({
     draw();
   }
   function fit() {
+    if (inspectingFrames) return study.fit();
     const direction = {
       Orbit: [39, 4.5, 36],
       Front: [0, 2, 44],
@@ -237,19 +243,24 @@ export function structureViewer({
     showWheels = !showWheels;
     apply();
   };
-  async function open() {
+  async function open(frames = false) {
     view(0);
     const token = ++run;
-    nav.disabled = true;
-    nav.textContent = "Loading body…";
+    const button = frames ? study.nav : nav;
+    const label = frames
+      ? "<span>10</span>Subframes"
+      : "<span>09</span>Body reference";
+    button.disabled = true;
+    button.textContent = frames ? "Loading structure…" : "Loading body…";
     try {
-      loading ??= new GLTFLoader().loadAsync("./assets/structure.glb");
+      if (!frames)
+        loading ??= new GLTFLoader().loadAsync("./assets/structure.glb");
       const [glb, light] = await Promise.all([
-        loading,
-        environment(mode.value),
+        frames ? study.load() : loading,
+        environment(frames ? "studio" : mode.value),
       ]);
       if (token !== run) return;
-      if (!root) {
+      if (!frames && !root) {
         root = glb.scene;
         root.scale.setScalar(10);
         floor = floorShadow(false);
@@ -257,16 +268,33 @@ export function structureViewer({
         scene.add(root, floor, contact);
       }
       setLight(light);
-      root.visible = true;
-      document.querySelector("h1").textContent = "Outback body study";
+      inspectingFrames = frames;
+      if (frames && light) scene.environmentIntensity = 1.08;
+      document.querySelector("#shop").textContent = frames
+        ? "Body"
+        : "Subframes";
+      const next = frames ? "#frames" : "#structure";
+      if (window.location.hash !== next)
+        window.history.replaceState(null, "", next);
+      if (root) root.visible = !frames;
+      document.querySelector("h1").textContent = frames
+        ? "Outback subframes"
+        : "Outback body study";
       active = true;
       objects.forEach((o) => (o.visible = false));
       side
         .querySelectorAll(".active")
         .forEach((b) => b.classList.remove("active"));
-      nav.classList.add("active");
+      button.classList.add("active");
+      panel.replaceChildren(...(frames ? [study.panel] : bodyControls));
+      panel.scrollTop = 0;
       panel.hidden = false;
       art.classList.add("studying");
+      if (frames) {
+        preset = "Frames";
+        study.start();
+        return;
+      }
       preset = "Orbit";
       showBody = true;
       showWheels = true;
@@ -274,15 +302,16 @@ export function structureViewer({
       fit();
       draw();
     } catch (error) {
-      loading = undefined;
+      if (!frames) loading = undefined;
       console.error(error);
-      nav.textContent = "Retry body reference";
+      button.textContent = frames ? "Retry subframes" : "Retry body reference";
     } finally {
-      nav.disabled = false;
-      if (loading) nav.innerHTML = "<span>09</span>Body reference";
+      button.disabled = false;
+      if (button.textContent.startsWith("Loading")) button.innerHTML = label;
     }
   }
-  nav.onclick = open;
+  nav.onclick = () => open();
+  study.nav.onclick = () => open(true);
   return {
     get camera() {
       if (!active || !["Orbit", "Lamp"].includes(preset)) return cam;
@@ -300,7 +329,14 @@ export function structureViewer({
       camera.updateProjectionMatrix();
       return camera;
     },
+    toggleStudy() {
+      open(!inspectingFrames);
+    },
+    pick(ray) {
+      if (inspectingFrames) study.pick(ray);
+    },
     get verticalSpan() {
+      if (inspectingFrames) return study.verticalSpan;
       return {
         Axles: 48,
         Orbit: 30,
@@ -322,7 +358,16 @@ export function structureViewer({
       if (!active) return;
       document.querySelector("h1").textContent = "Power steering system";
       active = false;
-      root.visible = floor.visible = contact.visible = false;
+      study.close();
+      document.querySelector("#shop").textContent = "Buy parts";
+      if (["#structure", "#frames"].includes(window.location.hash))
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search,
+        );
+      inspectingFrames = false;
+      if (root) root.visible = floor.visible = contact.visible = false;
       scene.environment = original;
       scene.environmentIntensity = strength;
       scene.environmentRotation.y = 0;
