@@ -1299,6 +1299,7 @@ function openMilestone() {
       "#contacts",
       "#linked",
       "#brake-control",
+      "#abs",
     ].includes(window.location.hash)
   )
     structure.open(false, false, false, window.location.hash.slice(1));

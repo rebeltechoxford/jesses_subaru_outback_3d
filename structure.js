@@ -1,3 +1,4 @@
+import { absStudy } from "./abs.js";
 import { brakeStudy } from "./brake-control.js";
 import { suspensionStudy } from "./suspension.js";
 import { frameStudy } from "./frames.js";
@@ -146,6 +147,7 @@ export function structureViewer({
   const study = frameStudy({ scene, art, cam, draw, frame, side });
   const suspension = suspensionStudy({ scene, side, frame, draw });
   const brakes = brakeStudy({ scene, side, frame, draw });
+  const abs = absStudy({ scene, side, frame, draw });
   let running = suspension;
   let onRunning = false;
   let inspectingFrames = false;
@@ -259,16 +261,19 @@ export function structureViewer({
   ) {
     view(0);
     const token = ++run;
-    const controls = gear === "brake-control";
-    const current = controls ? brakes : suspension;
+    const hydraulics = gear === "abs";
+    const controls = hydraulics || gear === "brake-control";
+    const current = hydraulics ? abs : controls ? brakes : suspension;
     const button = gear ? current.nav : frames ? study.nav : nav;
-    const label = controls
-      ? "<span>12</span>Brake controls"
-      : gear
-        ? "<span>11</span>Suspension"
-        : frames
-          ? "<span>10</span>Subframes"
-          : "<span>09</span>Body reference";
+    const label = hydraulics
+      ? "<span>13</span>ABS &amp; brake lines"
+      : controls
+        ? "<span>12</span>Brake controls"
+        : gear
+          ? "<span>11</span>Suspension"
+          : frames
+            ? "<span>10</span>Subframes"
+            : "<span>09</span>Body reference";
     button.disabled = true;
     button.textContent = controls
       ? "Loading controls…"
@@ -364,6 +369,7 @@ export function structureViewer({
     }
   }
   nav.onclick = () => open();
+  abs.nav.onclick = () => open(false, false, false, "abs");
   brakes.nav.onclick = () => open(false, false, false, "brake-control");
   suspension.nav.onclick = () => open(false, false, false, true);
   study.nav.onclick = () => open(true, true);
@@ -433,6 +439,7 @@ export function structureViewer({
           "#contacts",
           "#linked",
           "#brake-control",
+          "#abs",
         ].includes(window.location.hash)
       )
         window.history.replaceState(

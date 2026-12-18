@@ -557,6 +557,12 @@
     .studying:has(.brake-panel) section {display:none}
     .brake-panel .frame-info strong {min-width:0}
     .brake-panel [data-show="master"],.brake-panel [data-show="booster"] {flex:1.5}
+    .abs-panel .ref-row button[data-view] {flex:1}
+    .abs-panel .ref-light {display:flex;align-items:center;gap:4px;font-size:13px}
+    .abs-panel .ref-light output {min-width:38px;text-align:right}
+    .abs-panel [data-motion] select {min-width:78px}
+    .abs-panel .frame-actions [data-color] {min-width:83px}
+    @media(max-width:370px){.abs-panel .ref-light input {width:55px!important}.abs-panel .ref-row {gap:3px}}
     .brake-panel input {cursor:pointer}
     @media(max-width:360px){.brake-panel .ref-title + .ref-row {display:grid;grid-template-columns:repeat(3,1fr)}}
     .studying #zoom {top:30%;bottom:auto}

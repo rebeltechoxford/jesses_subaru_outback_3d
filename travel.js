@@ -29,7 +29,7 @@ const convert = new Matrix4().set(
   1,
 );
 const inverse = convert.clone().invert();
-function pose(row) {
+export function pose(row) {
   const m = new Matrix4().set(...row, 0, 0, 0, 1);
   return m.premultiply(convert).multiply(inverse);
 }

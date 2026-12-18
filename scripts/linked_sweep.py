@@ -136,9 +136,9 @@ def roles(ax,n,g):
         return 'fixed'
     raise ValueError((ax,n,g))
 import struct,trimesh,fcl
-def load(folder):
+def load(folder, files=('suspension','structure','frames','motion')):
     out={}
-    for filename in ['suspension','structure','frames','motion']:
+    for filename in files:
 
         data=(Path(folder)/(filename+'.glb')).read_bytes()
         size=struct.unpack_from('<I',data,12)[0]

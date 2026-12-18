@@ -588,3 +588,73 @@ console.log(
   close(r * 2000, 23.8);
   console.log("Brake controls, bore, clevis datum and spread vectors passed.");
 }
+{
+  const meshes = await load("abs", 214),
+    index = JSON.parse(fs.readFileSync("abs-index.json"));
+  const log = JSON.parse(fs.readFileSync("abs-report.json")),
+    motion = JSON.parse(fs.readFileSync("linked-report.json"));
+  const bytes = fs.readFileSync("dist/assets/abs-travel.bin");
+  const floats = new Float32Array(
+    bytes.buffer,
+    bytes.byteOffset,
+    bytes.length / 4,
+  );
+  const csv = fs
+    .readFileSync("dist/abs-sweep.csv", "utf8")
+    .trim()
+    .split(/\r?\n/);
+  const count = (kind) =>
+    [...meshes.values()].filter((m) => m.userData.part === kind).length;
+  assert.equal(count("Brake pipe"), 6);
+  assert.equal(count("Magnetic pickup"), 4);
+  let cursor = 0,
+    spins = 0,
+    total = 0;
+  for (const [id, segs] of Object.entries(index.corners)) {
+    const { encoderProxyMM, rotations, samples, lengths } = log[id];
+    close(encoderProxyMM, 1.1);
+    spins += rotations;
+    const poses = motion[id[1] + "H"][id[0] === "F" ? "front" : "rear"].samples;
+    assert.equal(poses.length, samples.length);
+    for (const [j, [z, t, h, w]] of samples.entries()) {
+      assert.equal(z, poses[j].z);
+      assert.equal(t, poses[j].tick);
+      assert.ok(h > 0 && w > 0);
+      assert.equal(
+        csv[++total],
+        [id, z, 18 * t, h.toFixed(3), w.toFixed(3)].join(","),
+      );
+    }
+    for (const [part, [offset, n, radius]] of Object.entries(segs)) {
+      const m = meshes.get("abs." + id + "." + part);
+      close(m.userData.radius, radius);
+      assert.equal(offset, cursor);
+      for (const [j, s] of poses.entries()) {
+        let length = 0;
+        for (let i = 1; i < n; i++) {
+          const a = cursor + i * 3;
+          length += Math.hypot(
+            floats[a] - floats[a - 3],
+            floats[a + 1] - floats[a - 2],
+            floats[a + 2] - floats[a - 1],
+          );
+        }
+        assert.ok(Math.abs(length - lengths[part]) < 0.003);
+        if (part === "hose.upper") {
+          const a = cursor;
+          const b =
+            segs["hose.lower"][0] + (segs["hose.lower"][1] * (j + 1) - 1) * 3;
+          for (let k = 0; k < 3; k++) close(floats[a + k], floats[b + k]);
+        }
+        cursor += n * 3;
+      }
+    }
+  }
+  assert.equal(cursor, floats.length);
+  assert.equal(total, 552);
+  assert.equal(spins, 72864);
+  assert.equal(csv.length, total + 1);
+  console.log(
+    "Six ABS ports, four pickup gaps, constant span lengths, all 552 linked samples and sweep CSV passed.",
+  );
+}
