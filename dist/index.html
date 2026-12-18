@@ -554,6 +554,11 @@
     .ref-light input {flex:1;min-width:0;accent-color:#ffa453;height:18px;padding:0;cursor:ew-resize}
     .studying .ref-row button {min-width:0; font-size:13px}
     .studying :is(#marks,footer,section .tool:last-child) {display:none}
+    .studying:has(.brake-panel) section {display:none}
+    .brake-panel .frame-info strong {min-width:0}
+    .brake-panel [data-show="master"],.brake-panel [data-show="booster"] {flex:1.5}
+    .brake-panel input {cursor:pointer}
+    @media(max-width:360px){.brake-panel .ref-title + .ref-row {display:grid;grid-template-columns:repeat(3,1fr)}}
     .studying #zoom {top:30%;bottom:auto}
     #structure {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 16px));background:#131d29f7;border:1px solid #404f60;border-radius:12px;padding:12px;max-height:45%;overflow:auto}
     .ref-title,.ref-row {display:flex;gap:6px;align-items:center;justify-content:space-between}

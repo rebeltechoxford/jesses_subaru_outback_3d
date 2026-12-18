@@ -1,6 +1,6 @@
 # Phase 03 • Surface pair review
 
-**Preview, 18 December 2026 UTC. Phase 04 remains on hold.** This report supersedes the contact counts in the [initial component inspection](phase03-review.md).
+**Preview, 18 December 2026 UTC. [Open Phase 03 checks](phase03-watchlist.md) carry into Phase 04.** This report supersedes the contact counts in the [initial component inspection](phase03-review.md).
 
 [Pair register](phase03-pairs.csv) · [Current contacts by part](phase03-contacts.csv) · [Clearance samples](../clearance-report.json) · [Desktop](../screenshots/pairs-1350.png) · [Phone](../screenshots/pairs-390.png)
 

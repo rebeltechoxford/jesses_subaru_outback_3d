@@ -1,6 +1,6 @@
 # Phase 03 • Coupled steering and suspension
 
-**Engineering preview • 18 December 2026 UTC.** Phase 04 remains on hold. This is a kinematic model. It cannot certify tire clearance or establish a safe service limit on the actual car.
+**Engineering preview • 18 December 2026 UTC.** [Open Phase 03 checks](phase03-watchlist.md) carry into Phase 04. This is a kinematic model. It cannot certify tire clearance or establish a safe service limit on the actual car.
 
 [Neutral axle](../screenshots/linked-1350.png) · [Steering lock](../screenshots/lock-1350.png) · [Split travel](../screenshots/roll-390.png) · [Rear axle](../screenshots/rear-linked-1350.png) · [Solved matrices, contacts and gaps](../linked-report.json) · [Blender assembly](../blender/systems/LinkedTravel.blend)
 

@@ -564,3 +564,27 @@ console.log(
     "Linked poses, sampled gaps, lock angles, link centers and upper bushings passed.",
   );
 }
+{
+  const controls = await load("brake-control", 157);
+  const groups = new Set();
+  for (const [id, m] of controls) {
+    const { part, groupID, spreadMM } = m.userData;
+    groups.add(groupID);
+    assert.ok(id.startsWith("brake." + groupID + ".") && part.length);
+    assert.ok(spreadMM.length === 3 && spreadMM.every(Number.isFinite));
+  }
+  assert.deepEqual(
+    groups,
+    new Set(["pedal", "linkage", "booster", "master", "reservoir"]),
+  );
+  const face = bounds(controls.get("brake.booster.tandem.vacuum.shell")).min.z;
+  const pin = bounds(controls.get("brake.linkage.clevis.pin")).getCenter(v());
+  close((face - pin.z) * 1000, 136.5);
+  const bore = controls.get("brake.master.tandem.cylinder").geometry.attributes
+    .position;
+  let r = Infinity;
+  for (let i = 0; i < bore.count; i++)
+    r = Math.min(r, Math.hypot(bore.getX(i), bore.getY(i)));
+  close(r * 2000, 23.8);
+  console.log("Brake controls, bore, clevis datum and spread vectors passed.");
+}

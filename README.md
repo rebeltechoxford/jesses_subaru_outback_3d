@@ -4,7 +4,7 @@ Open `#linked` for the [Phase 03 steering and suspension preview](documentation/
 
 Open `#contacts` for the [Phase 03 surface pair review](documentation/phase03-fits.md). Filter by contact type, switch sides and swap the translucent part. The [pair register](documentation/phase03-pairs.csv) records 2,181 initial pairs and 26 additional contacts. The 584 corrected pairs all measure zero shared volume in the current export.
 
-**Phase 03 is on hold for model review. Do not start Phase 04 without Jesse’s explicit go-ahead.**
+**Phase 04 is active.** Jesse authorized the braking system on 18 December 2026. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
 
 Open `#review` for the [component inspector](documentation/phase03-review.md). Switch between an isolated part and its assembly, select a viewing angle, or drag to orbit. The [contact register](documentation/phase03-contacts.csv) includes all 1,490 inspected occurrences.
 

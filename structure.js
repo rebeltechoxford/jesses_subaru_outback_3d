@@ -1,3 +1,4 @@
+import { brakeStudy } from "./brake-control.js";
 import { suspensionStudy } from "./suspension.js";
 import { frameStudy } from "./frames.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -143,7 +144,9 @@ export function structureViewer({
   side.append(nav);
   const bodyControls = Array.from(panel.children);
   const study = frameStudy({ scene, art, cam, draw, frame, side });
-  const running = suspensionStudy({ scene, side, frame, draw });
+  const suspension = suspensionStudy({ scene, side, frame, draw });
+  const brakes = brakeStudy({ scene, side, frame, draw });
+  let running = suspension;
   let onRunning = false;
   let inspectingFrames = false;
   const marks = [
@@ -256,23 +259,29 @@ export function structureViewer({
   ) {
     view(0);
     const token = ++run;
-    const button = gear ? running.nav : frames ? study.nav : nav;
-    const label = gear
-      ? "<span>11</span>Suspension"
-      : frames
-        ? "<span>10</span>Subframes"
-        : "<span>09</span>Body reference";
+    const controls = gear === "brake-control";
+    const current = controls ? brakes : suspension;
+    const button = gear ? current.nav : frames ? study.nav : nav;
+    const label = controls
+      ? "<span>12</span>Brake controls"
+      : gear
+        ? "<span>11</span>Suspension"
+        : frames
+          ? "<span>10</span>Subframes"
+          : "<span>09</span>Body reference";
     button.disabled = true;
-    button.textContent = gear
-      ? "Loading suspension…"
-      : frames
-        ? "Loading structure…"
-        : "Loading body…";
+    button.textContent = controls
+      ? "Loading controls…"
+      : gear
+        ? "Loading suspension…"
+        : frames
+          ? "Loading structure…"
+          : "Loading body…";
     try {
-      if (!frames)
+      if (!frames && !controls)
         loading ??= new GLTFLoader().loadAsync("./assets/structure.glb");
       const [glb, light] = await Promise.all([
-        gear ? running.load(loading, study) : frames ? study.load() : loading,
+        gear ? current.load(loading, study) : frames ? study.load() : loading,
         environment(frames || gear ? "studio" : mode.value),
       ]);
       if (token !== run) return;
@@ -285,6 +294,7 @@ export function structureViewer({
       }
       setLight(light);
       inspectingFrames = frames;
+      running = current;
       onRunning = !!gear;
       if ((frames || gear) && light) scene.environmentIntensity = 1.08;
       document.querySelector("#shop").textContent =
@@ -303,11 +313,13 @@ export function structureViewer({
       if (window.location.hash !== next)
         window.history.replaceState(null, "", next);
       if (root) root.visible = !frames && !gear;
-      document.querySelector("h1").textContent = gear
-        ? "Outback suspension"
-        : frames
-          ? "Outback underbody"
-          : "Outback body study";
+      document.querySelector("h1").textContent = controls
+        ? "Outback brakes"
+        : gear
+          ? "Outback suspension"
+          : frames
+            ? "Outback underbody"
+            : "Outback body study";
       active = true;
       objects.forEach((o) => (o.visible = false));
       side
@@ -339,18 +351,21 @@ export function structureViewer({
     } catch (error) {
       if (!frames) loading = undefined;
       console.error(error);
-      button.textContent = gear
-        ? "Retry suspension"
-        : frames
-          ? "Retry subframes"
-          : "Retry body reference";
+      button.textContent = controls
+        ? "Retry brake controls"
+        : gear
+          ? "Retry suspension"
+          : frames
+            ? "Retry subframes"
+            : "Retry body reference";
     } finally {
       button.disabled = false;
       if (button.textContent.startsWith("Loading")) button.innerHTML = label;
     }
   }
   nav.onclick = () => open();
-  running.nav.onclick = () => open(false, false, false, true);
+  brakes.nav.onclick = () => open(false, false, false, "brake-control");
+  suspension.nav.onclick = () => open(false, false, false, true);
   study.nav.onclick = () => open(true, true);
   return {
     get camera() {
@@ -417,6 +432,7 @@ export function structureViewer({
           "#review",
           "#contacts",
           "#linked",
+          "#brake-control",
         ].includes(window.location.hash)
       )
         window.history.replaceState(
