@@ -1,0 +1,21 @@
+{
+  "base": "c33c8c8",
+  "frame": "rack-local",
+  "preserveFallback": "dist/outback.glb",
+  "replacements": [
+    {"from":"ps.pump.001–017","to":["ps.pump.pulley"]},
+    {"from":"ps.pump.042–044","to":["ps.inlet.seat","ps.inlet.elbow","ps.inlet.seal","ps.inlet.bolt","ps.inlet.washer"]},
+    {"from":"ps.lines.071–083","to":["ps.inlet.hose","ps.inlet.clamp","ps.inlet.tank-clamp"]}
+  ],
+  "catalog": {
+    "ps.inlet.elbow":{"oem":"34431AE030","figure":"PS-01065","item":"4"},
+    "ps.inlet.seal":{"oem":"34439AE021","previous":"34439AE020","figure":"PS-01065","item":"3"},
+    "ps.inlet.bolt":{"oem":"800508310","callout":"A50831","soldWith":"ps.inlet.washer","thread":null},
+    "ps.inlet.washer":{"oem":"800508310","callout":"A50831","soldWith":"ps.inlet.bolt"},
+    "ps.inlet.hose":{"oem":"34611AJ04A"},
+    "ps.inlet.seat":{"oem":null},
+    "ps.inlet.clamp":{"oem":null},
+    "ps.inlet.tank-clamp":{"oem":null}
+  },
+  "vehicleFitment":"2010 US OBK.36R catalog. Exact vehicle installation and production split unverified."
+}

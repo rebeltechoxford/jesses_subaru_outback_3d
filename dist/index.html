@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+  <link rel="icon" href="data:," />
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
@@ -512,6 +513,55 @@
     #info .actions a {
       color: #93d9ff;
       font-size: 13px;
+    }
+    .inspecting :is(#info,footer,section .tool:last-child) {display:none}
+    .inspecting #zoom {top:30%; bottom:auto}
+    #inlet {
+      position:absolute; left:50%; transform:translateX(-50%); bottom:14px;
+      width:min(570px,calc(100% - 24px)); padding:14px 18px;
+      border:1px solid #404f60; border-radius:12px; background:#131d29f7;
+      box-shadow:0 12px 36px #030b1644; font-size:14px; color:#cedbe8;
+      max-height:48%; overflow:auto;
+    }
+    #inlet :is(.in-head,.in-row,label,.in-links) {display:flex; align-items:center; gap:9px}
+    #inlet .in-head {margin-bottom:9px}
+    #inlet .in-head span,#inlet label {color:#aabccc}
+    #inlet [data-back] {margin-left:auto;padding:5px;color:#ffbf80}
+    #inlet .in-row button,#inlet select {
+      padding:9px 11px; font:inherit; border:1px solid #465769;
+      border-radius:7px; background:#202d3d; color:white;
+    }
+    #inlet select {flex:1; min-width:0}
+    #inlet .in-row button:hover {border-color:#ffb267}
+    #inlet button:disabled {opacity:.42}
+    #inlet label {margin:12px 0}
+    #inlet input {flex:1; min-width:0; accent-color:#ffa654}
+    .in-links {margin-top:9px; flex-wrap:wrap}
+    .in-links span {margin-left:auto; color:#a4b8ca;font-size:13px}
+    #inlet a {padding:2px 0}
+    #inlet a[hidden] {display:none}
+    @media(max-width:570px){
+      #inlet {padding:10px;bottom:8px;width:calc(100% - 16px)}
+      #inlet .in-head span {font-size:12px}
+      #inlet .in-row {gap:4px}
+      #inlet .in-row button,#inlet select {padding:9px 5px}
+      .in-links span {margin-left:0}
+    }
+    .studying :is(#marks,footer,section .tool:last-child) {display:none}
+    .studying #zoom {top:30%;bottom:auto}
+    #structure {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 16px));background:#131d29f7;border:1px solid #404f60;border-radius:12px;padding:12px;max-height:45%;overflow:auto}
+    .ref-title,.ref-row {display:flex;gap:6px;align-items:center;justify-content:space-between}
+    .ref-title span,.ref-data {color:#b1bfd0;font-size:14px}
+    .ref-data {text-align:center;margin:10px 0}
+    .ref-row {margin-top:9px}
+    .ref-row button {flex:1;padding:8px 4px;border:1px solid #465769;background:#202d3d}
+    .ref-row button.on {color:#ffb466;border-color:#b97742}
+    .ref-row button:disabled {opacity:.5}
+    .ref-mark {position:absolute;transform:translate(-50%,-50%);border:1px solid #d59050;background:#172230;color:#ffbf7d;font-size:14px;padding:4px 9px;border-radius:5px;pointer-events:none;white-space:nowrap}
+    @media(max-width:440px){.ref-title span {font-size:12px}.ref-row a {padding:4px}#structure {padding:9px}}
+    @media(max-width:800px) and (orientation:portrait) {
+      article:is(.inspecting,.studying) #zoom {top:12px;right:9px;flex-direction:row}
+      article:is(.inspecting,.studying) #zoom button {padding:7px}
     }
   </style>
   <header>

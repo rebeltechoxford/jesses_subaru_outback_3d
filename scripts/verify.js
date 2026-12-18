@@ -24,7 +24,8 @@ import {
 export async function run() {
   const $ = (selector) => document.querySelector(selector);
   assert.ok(Math.abs(B.distanceTo(W) * 100 - 816.9) < 0.001);
-  assert.equal(catalog.length, 54);
+  assert.equal(catalog.length, 55);
+  assert.ok(catalog.some((r) => r[0] === 4 && r[2] === "800508310"));
   assert.equal(new Set(catalog.map((row) => row[2])).size, catalog.length);
   for (let [id, , sku, , url] of catalog) {
     assert.ok(data[id] && id > 0);

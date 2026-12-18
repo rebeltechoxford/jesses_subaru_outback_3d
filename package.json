@@ -7,7 +7,7 @@
   "scripts": {
     "start": "http-server dist -a 127.0.0.1 -p 8080 -c-1",
     "build": "esbuild model.js --bundle --minify --outfile=dist/app.js && node scripts/check.cjs --export",
-    "test": "node scripts/check.cjs && node scripts/test-pulley.mjs"
+    "test": "node scripts/check.cjs && node scripts/test-pulley.mjs && node scripts/test-milestones.mjs"
   },
   "dependencies": {
     "three": "0.170.0",

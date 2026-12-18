@@ -53,5 +53,101 @@
     "mm": 66,
     "grade": "E",
     "source": "reconstruction"
+  },
+  {
+    "id": "body.length",
+    "mm": 4780,
+    "grade": "A",
+    "source": "2010 US owner manual 12-2, Outback column"
+  },
+  {
+    "id": "body.width",
+    "mm": 1820,
+    "grade": "A",
+    "source": "2010 US owner manual 12-2, Outback column"
+  },
+  {
+    "id": "body.height.stowed",
+    "mm": 1670,
+    "grade": "A",
+    "source": "2010 US owner manual 12-2, Outback column"
+  },
+  {
+    "id": "body.height.crossbars",
+    "mm": 1680,
+    "grade": "A",
+    "source": "2010 US owner manual 12-2, Outback column"
+  },
+  {
+    "id": "body.frontOverhang",
+    "mm": 920,
+    "grade": "E",
+    "source": "Body envelope reconstruction, photo used for shape only"
+  },
+  {
+    "id": "body.rearOverhang",
+    "mm": 1120,
+    "grade": "E",
+    "source": "Body envelope reconstruction, photo used for shape only"
+  },
+  {
+    "id": "body.archRadius",
+    "mm": 414,
+    "grade": "E",
+    "source": "Body envelope reconstruction, photo used for shape only"
+  },
+  {
+    "id": "ps.inlet.boreDiameter",
+    "mm": 15.3,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
+  },
+  {
+    "id": "ps.inlet.openingDiameter",
+    "mm": 10.3,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
+  },
+  {
+    "id": "ps.inlet.elbowBendRadius",
+    "mm": 13,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
+  },
+  {
+    "id": "ps.inlet.sealSection",
+    "mm": 1.64,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
+  },
+  {
+    "id": "ps.inlet.sealCenterDiameter",
+    "mm": 13.56,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
+  },
+  {
+    "id": "ps.inlet.boltOffsetX",
+    "mm": 20,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
+  },
+  {
+    "id": "ps.inlet.boltOffsetY",
+    "mm": -11,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
+  },
+  {
+    "id": "ps.inlet.hoseOD",
+    "mm": 19,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
+  },
+  {
+    "id": "ps.inlet.hoseID",
+    "mm": 15.1,
+    "grade": "E",
+    "source": "PS-01065 reconstruction, illustrative model value"
   }
 ]

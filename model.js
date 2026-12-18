@@ -1,4 +1,6 @@
 import guides from "./guides.json";
+import { inletViewer } from "./inlet.js";
+import { structureViewer } from "./structure.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -765,7 +767,12 @@ let selected = 0,
   focus = V(),
   width = 14;
 function fit() {
-  let a = art.clientWidth / art.clientHeight;
+  const a = cam.right / -cam.bottom;
+  if (art.classList.contains("studying")) {
+    cam.zoom = 14 / Math.max(width, a * structure.verticalSpan);
+    cam.updateProjectionMatrix();
+    return;
+  }
   cam.zoom =
     (Math.min(
       1,
@@ -786,6 +793,11 @@ function fit() {
 function resize() {
   let w = art.clientWidth,
     h = art.clientHeight;
+  if (art.classList.contains("inspecting")) {
+    h = Math.max(100, h - $("#inlet").offsetHeight - 20);
+  }
+  if (art.classList.contains("studying"))
+    h = Math.max(100, h - $("#structure").offsetHeight - 20);
   renderer.setSize(w, h);
   cam.left = -7;
   cam.right = 7;
@@ -795,6 +807,22 @@ function resize() {
 }
 new ResizeObserver(resize).observe(art);
 let pulleyAsset, pulleyRequest;
+const inlet = inletViewer({
+  scene,
+  art,
+  objects,
+  tank: objects.slice(tankStart, tankEnd),
+  draw,
+  back: () => view(4),
+  frame(point, span) {
+    focus = point;
+    width = span;
+    ctrl.target.copy(focus);
+    cam.position.copy(focus).add(V(-13, 11, 22));
+    resize();
+    ctrl.update();
+  },
+});
 const originalPulley = objects.filter((m) => m.userData.id === 4).slice(0, 17);
 async function inspectPulley(button) {
   button.disabled = true;
@@ -853,6 +881,16 @@ async function inspectPulley(button) {
   }
 }
 function view(i, cut = i == 6 || i == 7) {
+  const studying = structure.active;
+  structure.close();
+  if (studying) {
+    ctrl.minZoom = 0.18;
+    resize();
+  }
+  if (inlet.active) {
+    inlet.close();
+    resize();
+  }
   if (pulleyAsset) pulleyAsset.visible = false;
   selected = i;
   cutaway = cut;
@@ -944,6 +982,11 @@ function view(i, cut = i == 6 || i == 7) {
       preview.textContent = "Inspect pulley";
       preview.onclick = () => inspectPulley(preview);
       actions.append(preview);
+      const joint = document.createElement("button");
+      joint.id = "inspect-inlet";
+      joint.textContent = "Inspect inlet";
+      joint.onclick = () => inlet.open(joint);
+      actions.append(joint);
     }
     $("#info").append(actions);
   }
@@ -1066,8 +1109,17 @@ $("#labels").onclick = () =>
 Array.from($("#zoom").children).forEach(
   (b, i) =>
     (b.onclick = () => {
-      if (i == 2) return view(selected, cutaway);
-      cam.zoom = T.MathUtils.clamp(cam.zoom * (i ? 0.8 : 1.25), 0.18, 16);
+      if (i == 2)
+        return structure.active
+          ? structure.fit()
+          : inlet.active
+            ? inlet.fit()
+            : view(selected, cutaway);
+      cam.zoom = T.MathUtils.clamp(
+        cam.zoom * (i ? 0.8 : 1.25),
+        ctrl.minZoom,
+        16,
+      );
       cam.updateProjectionMatrix();
     }),
 );
@@ -1089,6 +1141,7 @@ canvas.onclick = (e) => {
     },
     cam,
   );
+  if (inlet.active) return inlet.pick(ray);
   let hit = ray.intersectObjects(objects.filter((m) => m.visible))[0];
   if (hit) view(hit.object.userData.id);
 };
@@ -1145,6 +1198,7 @@ function draw() {
   });
 
   renderer.render(scene, cam);
+  structure.labels();
   pins.forEach((b, i) => {
     let p = (i == 3 ? V(-0.739, 0.669, 3.1) : data[i][1]).clone().project(cam);
     b.style.display = !i || selected || (cutaway && i < 6) ? "none" : "flex";
@@ -1152,6 +1206,24 @@ function draw() {
     b.style.top = (1 - p.y) * 50 + "%";
   });
 }
+const structure = structureViewer({
+  scene,
+  art,
+  side,
+  cam,
+  draw,
+  view,
+  objects,
+  frame(point, span, direction) {
+    focus = point;
+    width = span;
+    ctrl.minZoom = 0.02;
+    ctrl.target.copy(focus);
+    cam.position.copy(focus).add(direction);
+    resize();
+    ctrl.update();
+  },
+});
 resize();
 view(0);
 ctrl.addEventListener("change", draw);
@@ -1205,6 +1277,16 @@ $("#items").onclick = (e) => {
   }
 };
 filter.onchange = query.oninput = results;
+
+function openMilestone() {
+  if (window.location.hash === "#inlet") {
+    view(4);
+    $("#inspect-inlet").click();
+  } else if (window.location.hash === "#structure") structure.open();
+  else if (!window.location.hash) view(0);
+}
+window.addEventListener("hashchange", openMilestone);
+if (window.location.hash) openMilestone();
 
 export {
   B,
