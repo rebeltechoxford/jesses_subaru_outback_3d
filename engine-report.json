@@ -1,0 +1,81 @@
+{
+  "crankMM": [
+    0,
+    -267,
+    590
+  ],
+  "proxyContacts": [
+    [
+      "ez.centre.cooler.mount",
+      "ref.shield01"
+    ],
+    [
+      "ez.centre.flange.-1.0.hex",
+      "ref.shield01"
+    ],
+    [
+      "ez.centre.flange.-1.0.seat",
+      "ref.shield01"
+    ],
+    [
+      "ez.centre.flange.1.0.hex",
+      "ref.shield01"
+    ],
+    [
+      "ez.centre.flange.1.0.seat",
+      "ref.shield01"
+    ],
+    [
+      "ez.centre.sump.lug.-1.0",
+      "ref.shield01"
+    ],
+    [
+      "ez.centre.sump.lug.1.0",
+      "ref.shield01"
+    ],
+    [
+      "ez.centre.upper.oil.pan",
+      "ref.shield01"
+    ]
+  ],
+  "structure": {
+    "mm": 14.0,
+    "source": "ez.centre.filter.flute.0",
+    "target": "structure.pitch.sleeve"
+  },
+  "abs": {
+    "mm": 4.4787,
+    "source": "ez.RH.intake.runner.0",
+    "target": "abs.FL.brake.pipe"
+  },
+  "controls": {
+    "mm": 229.4175,
+    "source": "ez.LH.rear.vertical.rib.10",
+    "target": "brake.master.nose.blank"
+  },
+  "poses": 520,
+  "closest": {
+    "side": "LH",
+    "z": 50,
+    "angle": -576,
+    "spin": 68.085,
+    "flex": 149.7895,
+    "mm": 110.1168,
+    "source": "ez.LH.ignition.coil.1",
+    "target": "ref.front.LH.sipes",
+    "points": [
+      [
+        384.0,
+        -237.5,
+        570.0
+      ],
+      [
+        491.6927,
+        -224.8774,
+        550.799
+      ]
+    ]
+  },
+  "flex": 148.6551,
+  "spin": 68.085
+}

@@ -27,7 +27,8 @@ def arc(a,b,guide,length,n=24):
     return bow(brentq(d,0,length))
 # Local control study expressed in vehicle coordinates
 master=V(308,447,719)
-block=V(-298,-297,658)
+# Phase 05 packaging estimate. Keep clear of both EZ36 heads and land the shoes on the RH rail.
+block=V(-390,-595,658)
 # Top row from the motor side. Two inlets alternate in depth with the front outlets.
 ports=dict(secondary=(-45,-9,50),FL=(-15,5,50),FR=(15,5,50),primary=(45,-9,50),RR=(-27,-24,30),RL=(27,-24,30))
 ports={k:block+p for k,p in ports.items()}
@@ -39,16 +40,16 @@ def pipes():
     ps={}
     for i,name in enumerate(['primary','secondary']):
         x,y,z=a[name];u,v,w=feed[name]
-        px=-275-i*17
-        ps[name]=[a[name],[x,y,772+i*16],[x,-187,806+i*16],[px,-152,860+i*15],[px,311-i*19,860+i*15],[182,311-i*19,860+i*15],[350+i*15,311-i*19,860+i*15],[359+i*12,v,842],[359+i*12,v,w],feed[name]]
-    ps['FL']=[a['FL'],[-313,-292,753],[-313,-160,775],[-252,-134,782],[-252,272,818],[198,272,818],[381,272,817],[381,-176,749],[403,-60,612],apron]
-    ps['FR']=[a['FR'],[-283,-292,753],[-283,-144,758],[-403,-60,612],apron*[-1,1,1]]
+        px=-290-i*19
+        ps[name]=[a[name],[x,y,772+i*16],[x,-498,773+i*16],[px,-390,801+i*15],[px,-152,860+i*15],[px,311-i*19,860+i*15],[182,311-i*19,860+i*15],[350+i*15,311-i*19,860+i*15],[359+i*12,v,842],[359+i*12,v,w],feed[name]]
+    ps['FL']=[a['FL'],[-405,-590,734],[-360,-480,764],[-252,-440,781],[-252,-134,782],[-252,272,818],[198,272,818],[381,272,817],[381,-176,749],[403,-60,612],apron]
+    ps['FR']=[a['FR'],[-375,-590,717],[-376,-460,728],[-387,-144,758],[-403,-60,612],apron*[-1,1,1]]
     for i,key in enumerate(['RR','RL']):
         x,y,z=a[key]
         b=-66+15*i
-        px=-263+14*i
+        px=-315+16*i
         end=back*[1 if i else -1,1,1]
-        ps[key]=[a[key],[x,-437,z],[x,-437,541+i*12],[px,-437,541+i*12],[px,368,615+i*14],[b,460,550],[b,565,531],[b,2080,531],[b,2280,504],[b,2874,514+i*10],[end[0]*.65,2874,514+i*10],[end[0]*.78,2925,510+i*10],[end[0]*.96,2955,491+i*10],end]
+        ps[key]=[a[key],[x,-720+18*i,z],[x,-720+18*i,737+i*12],[px,-720+18*i,737+i*12],[px,-485,742+i*15],[px,-39,741+i*13],[px,368,615+i*14],[b,460,550],[b,565,531],[b,2080,531],[b,2280,504],[b,2874,514+i*10],[end[0]*.65,2874,514+i*10],[end[0]*.78,2925,510+i*10],[end[0]*.96,2955,491+i*10],end]
     return {k:pathline(v) for k,v in ps.items()}
 def matrix(sample):
     return {'fixed':I,**{k:np.vstack((np.array(a).reshape((3,4)),[0,0,0,1])) for k,a in sample['transforms'].items()}}

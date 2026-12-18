@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 05 EZ36D exterior
+
+Read the [current engine handoff](documentation/phase05.md) and [crankshaft repair goals](documentation/crankshaft-roadmap.md). Phase 05 exterior is complete as an estimated milestone. Phase 06 remains unbuilt. If Jesse calls stop, finish the active sub-phase, test, publish the checkpoint and document it. This supersedes the older usage-floor note. Keep the identifying record local and review intervening edits before continuing.
+
 ## 2026-12-18 UTC · Phase 04 digital model complete
 
 Stop before Phase 05. Read the [Phase 04 closeout](documentation/phase04.md) and the [Phase 16 list](documentation/phase16.md). Prior pause and preview entries are historical. Compare any intervening agent work with this milestone before continuing. Jesse requests wrap-up at 40% remaining account usage.

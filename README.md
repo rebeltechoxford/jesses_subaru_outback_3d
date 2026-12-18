@@ -1,6 +1,8 @@
 # 2010 Subaru Outback 3.6R • Steering viewer
 
-Start with the [Phase 04 closeout](documentation/phase04.md) for current release evidence, the PBR audit and how to review later edits.
+Open `#engine` for [625 engine exterior parts](documentation/phase05.md), including the ABS fit and exhaust views. `#structure` switches between estimated gray-blue and silver. [Crankshaft replacement](documentation/crankshaft-roadmap.md) is planned for the internals and repair work.
+
+See the [Phase 04 closeout](documentation/phase04.md) for the prior brake and parking studies. Phase 05 supersedes its ABS placement and material totals.
 
 Open `#front-exhaust` for the [H6 converter and front pipe study](documentation/front-exhaust.md) and `#linked` for the [Phase 03 alignment review](documentation/phase03-watchlist.md). Unresolved physical checks are consolidated in [Phase 16](documentation/phase16.md).
 
@@ -22,7 +24,7 @@ Open `#linked` for the [Phase 03 steering and suspension preview](documentation/
 
 Open `#contacts` for the [Phase 03 surface pair review](documentation/phase03-fits.md). Filter by contact type, switch sides and swap the translucent part. The [pair register](documentation/phase03-pairs.csv) records 2,181 initial pairs and 26 additional contacts. The 584 corrected pairs all measure zero shared volume in the current export.
 
-**Phase 04 is complete for the estimated digital model. Phase 05 is paused at Jesse’s request.** Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
+**Phase 05 exterior is complete for the estimated digital model.** Phase 06 internals and the crankshaft repair are planned. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
 
 Open `#review` for the [component inspector](documentation/phase03-review.md). Switch between an isolated part and its assembly, select a viewing angle, or drag to orbit. The [contact register](documentation/phase03-contacts.csv) includes all 1,490 inspected occurrences.
 

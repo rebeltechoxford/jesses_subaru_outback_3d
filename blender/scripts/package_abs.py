@@ -19,6 +19,8 @@ for ob in s.objects:
 if path==src:
     for scene in list(bpy.data.scenes):
         if scene!=s:bpy.data.scenes.remove(scene)
+    for mat in bpy.data.materials:
+        if mat.get('surface_sample') and mat.asset_data:mat.asset_clear()
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     for o in s.objects:
         o.data.name=o.name

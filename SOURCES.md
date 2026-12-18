@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 05 EZ36D exterior
+
+See the [drawing and photo register](documentation/phase05.md#engineering-scope-and-sources) for ME, FU, LU and EX references, the identification tables and appearance estimates. The [crankshaft roadmap](documentation/crankshaft-roadmap.md) lists service information to verify.
+
 ## 2026-12-18 UTC · Phase 03 review and Phase 04 H6 front exhaust
 
 See [FS-2 and PS-2](documentation/phase03-watchlist.md) for the alignment cases and [EX-02586, EX-02538, EX-02539 and photos](documentation/front-exhaust.md) for upstream equipment. No physical registration was supplied.

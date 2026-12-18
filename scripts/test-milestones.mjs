@@ -1068,15 +1068,107 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-assert.equal(checkedGeometries.size, 432);
-assert.equal(texturedTriangles, 500484);
+const engine = await load("ez36", 625);
+const finishes = new Set();
+for (const [id, mesh] of engine) {
+  const data = mesh.userData;
+  assert.ok(
+    data.engineStudy && id.startsWith("ez.") && data.confidence === "E",
+  );
+  assert.equal(data.finish, mesh.material.name);
+  assert.ok(data.moveMM.length === 3 && data.moveMM.every(Number.isFinite));
+  if (mesh.material.map) {
+    assert.ok(mesh.material.userData.ezSurface);
+    finishes.add(mesh.material.userData.ezSurface);
+    for (const t of ["map", "normalMap", "roughnessMap", "metalnessMap"])
+      assert.equal(mesh.material[t].image.width, 512);
+  }
+}
+assert.deepEqual([...finishes].sort(), [
+  "Alloy",
+  "Cam",
+  "Cut",
+  "Enamel",
+  "Plenum",
+]);
+for (const side of ["LH", "RH"]) {
+  const part = (key) => engine.get("ez." + side + "." + key);
+  for (const name of [
+    "crankcase",
+    "deck",
+    "head.gasket",
+    "cylinder.head",
+    "valve.cover",
+    "cover.seal",
+    "exhaust.mounting.face",
+  ])
+    assert.ok(part(name), side + " " + name);
+  for (let j = 1; j <= 3; j++) {
+    const m = part("cylinder.liner." + j);
+    assert.equal(m.userData.boreMM, 92);
+    const center = bounds(m).getCenter(new Vector3()),
+      pos = m.geometry.attributes.position;
+    let r = Infinity;
+    for (let i = 0; i < pos.count; i++)
+      r = Math.min(
+        r,
+        Math.hypot(pos.getY(i) - center.y, pos.getZ(i) - center.z),
+      );
+    close(2 * r, 0.092);
+    assert.ok(part("intake.runner." + (j - 1)));
+  }
+}
+for (const name of [
+  "timing.cover",
+  "upper.oil.pan",
+  "lower.oil.pan",
+  "level.switch",
+  "oil.pressure.sensor",
+  "throttle.body",
+  "water.outlet",
+  "spin.on.filter",
+])
+  assert.ok(engine.has("ez.centre." + name), name);
+console.log(
+  "Phase 05 · 625 exterior parts, six 92 mm bores, five mapped finishes.",
+);
+
+const engineFit = JSON.parse(fs.readFileSync("engine-report.json"));
+const engineRows = fs
+  .readFileSync("dist/engine-sweep.csv", "utf8")
+  .trim()
+  .split("\n")
+  .slice(1)
+  .map((x) => x.split(","));
+assert.equal(engineRows.length, 520);
+assert.equal(new Set(engineRows.map((x) => x.slice(0, 3).join(","))).size, 520);
+for (const row of engineRows)
+  assert.ok(engine.has(row[4]) && +row[3] > 0 && +row[6] > 0 && +row[7] > 0);
+assert.equal(engineFit.closest.mm, Math.min(...engineRows.map((x) => +x[3])));
+assert.ok(
+  engineFit.abs.mm > 0 &&
+    engineFit.structure.mm > 0 &&
+    engineFit.controls.mm > 0,
+);
+assert.equal(engineFit.proxyContacts.length, 8);
+assert.ok(
+  engineFit.proxyContacts.every(
+    ([x, y]) => engine.has(x) && y === "ref.shield01",
+  ),
+);
+assert.equal(
+  JSON.parse(fs.readFileSync("abs-report.json")).interfaces.length,
+  20,
+);
+assert.equal(checkedGeometries.size, 716);
+assert.equal(texturedTriangles, 658952);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
   .split("\n")
   .slice(1);
-assert.equal(finishRows.length, 129);
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 11);
+assert.equal(finishRows.length, 142);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 12);
 console.log(
   "Materials ·",
   checkedGeometries.size,

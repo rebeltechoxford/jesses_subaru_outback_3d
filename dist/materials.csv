@@ -48,6 +48,19 @@ epb,EPB shell,25,0,Factor,0.56,0.28,Estimated
 epb,EPB tank,1,0,Factor,0.71,0.37,Estimated
 epb,EPB tread,2,0,Factor,0.03,0.57,Estimated
 epb,EPB zinc,60,0,Factor,0.8,0.29,Estimated
+ez36,EZ36 / Cast aluminium,109,512,Map,0.6834,0.5583,Estimated
+ez36,EZ36 / Cover alloy,86,512,Map,0.6588,0.4318,Estimated
+ez36,EZ36 / Milled deck,21,512,Map,0.8706,0.3137,Estimated
+ez36,EZ36 / Moulded intake,46,512,Map,0.0235,0.3905,Estimated
+ez36,EZ36 / Sump enamel,22,512,Map,0.1608,0.3186,Estimated
+ez36,EZ36 / ferrule,9,0,Factor,0.89,0.25,Estimated
+ez36,EZ36 / gasket,4,0,Factor,0.61,0.56,Estimated
+ez36,EZ36 / label,3,0,Factor,0.02,0.38,Estimated
+ez36,EZ36 / liner,7,0,Factor,0.83,0.34,Estimated
+ez36,EZ36 / plate,140,0,Factor,0.86,0.31,Estimated
+ez36,EZ36 / rubber,26,0,Factor,0.018,0.72,Estimated
+ez36,EZ36 / socket,28,0,Factor,0.03,0.37,Estimated
+ez36,EZ36 / zinc,124,0,Factor,0.8,0.39,Estimated
 frames,BR / Bonded isolator.019,76,0,Factor,0,0.68,Estimated
 frames,BR / Boxed reinforcement.017,217,0,Factor,0.62,0.39,Estimated
 frames,BR / Cast steel.019,109,0,Factor,0.71,0.46,Estimated

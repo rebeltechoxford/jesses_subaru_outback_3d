@@ -166,7 +166,7 @@ for channel,path in routes['pipes'].items():
             pt=next(p for p in path if 601<p[1]<2040)
             x=pt[0]
             cyl('Floor retainer '+str(j),(x,y,531),Y,5,12,'cap',bore=2.4)
-        a,b=next((V(p),V(q)) for p,q in zip(path,path[1:]) if min(abs(p[0]),abs(q[0]))<=398<=max(abs(p[0]),abs(q[0])))
+        a,b=next((V(p),V(q)) for p,q in zip(path,path[1:]) if p[1]>2200 and min(abs(p[0]),abs(q[0]))<=398<=max(abs(p[0]),abs(q[0])))
         t=(b-a).normalized()
         cyl('Rear pass',a+t*((398 if channel=='RL' else -398)-a.x)/t.x,t,8,18,'rubber',bore=2.4)
         for j,y in enumerate([615,2142]):
@@ -265,6 +265,6 @@ for area in bpy.context.screen.areas:
         rv.view_location=(0,1.32,.52)
         rv.view_distance=4.6
         rv.view_rotation=V((-1,.48,-.32)).to_track_quat('-Z','Y')
-S['status']='Phase 04 ABS routing preview. See documentation/abs.md'
+S['status']='Phase 05 EZ36 packaging estimate. See documentation/abs.md'
 bpy.ops.wm.save_as_mainfile(filepath=R+'.work/abs-source.blend',copy=True,compress=True)
 print('ABS routing export',len(parts))

@@ -1,6 +1,6 @@
 # Outback project releases
 
-**Phase 04 is complete for the estimated digital model. Phase 05 is paused at Jesse’s request.** Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
+**Phase 05 exterior is complete for the estimated digital model.** Phase 06 internals and the crankshaft repair are planned. Keep the [Phase 03 watchlist](documentation/phase03-watchlist.md) open until the outstanding checks have evidence.
 
 Read agent_handoff.md and PROJECT_STATUS.md before continuing. Keep the February 2010 US 3.6R Limited configuration and the visible Blender MCP workflow.
 

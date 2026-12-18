@@ -21,9 +21,17 @@ Path('abs-index.json').write_text(json.dumps(index,default=encode,indent=2)+'\n'
 print(offset,'centerline coordinates')
 # Freeze the evidence and fail on new interference across subsystems.
 evidence={'interfaces':json.loads((out/'static.json').read_text())}
-assert len(evidence['interfaces'])==22
-for a,b,k in evidence['interfaces']:
-    assert (k=='pump' and b.endswith('hydraulic.valve.block')) or (k=='structure' and b.endswith(('inner','longeron','apronWall'))),(a,b)
+# Check actual pair identities, including both feet on the RH rail rib.
+expected={('abs.'+k+'.brake.pipe','abs.VDC.hydraulic.valve.block','pump') for k in ports}
+for i,side in [('L','LH'),('R','RH')]:
+    for j,name in enumerate(['ref.'+side+'.front.inner','structure.ub.'+side+'.apronWall']):
+        for part in ['brake.pipe','apron.pass.'+str(j)]:
+            expected.add(('abs.F'+i+'.'+part,name,'structure'))
+    for part in ['brake.pipe','rear.pass']:
+        expected.add(('abs.R'+i+'.'+part,'ref.'+side+'.rear.inner','structure'))
+for side in ['-1','1']:
+    expected.add(('abs.VDC.shoe.'+side,'structure.ub.RH.longeron.rib1','structure'))
+assert len(evidence['interfaces'])==20 and set(map(tuple,evidence['interfaces']))==expected
 rows=['corner,hub_travel_mm,steering_wheel_deg,hose_to_tire_or_barrel_mm,lead_to_tire_or_barrel_mm']
 for key in index['corners']:
     d=evidence[key]=json.loads((out/(key+'.json')).read_text())

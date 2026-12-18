@@ -1,3 +1,4 @@
+import { engineStudy } from "./engine.js";
 import { upstreamStudy } from "./upstream.js";
 import { parkingStudy } from "./parking.js";
 import { absStudy } from "./abs.js";
@@ -108,6 +109,7 @@ export function structureViewer({
   panel.innerHTML = `<div class="ref-title"><strong>Body reference</strong> <span>3.6R Limited · Estimated surfaces</span></div>
   <div class="ref-row"><button>Orbit</button><button>Front</button><button>Lamp</button><button>Side</button><button>Rear</button><button>Top</button><button>Axles</button></div>
   <div class="ref-light"><select aria-label="Environment"><option value="daylight">Daylight</option><option value="studio">Studio</option></select><label for="light-angle">Light angle</label><input id="light-angle" type="range" min="-314" max="314" step="1" value="-70"/></div>
+  <div class="ref-row"><select aria-label="Vehicle finish" style="flex:1;min-width:0"><option value="owner">Gray-blue · Estimated</option><option value="reference">Silver reference</option></select><span style="font-size:12px">Moonroof · Nav</span></div>
   <div class="ref-data">4,780 × 1,820 × 1,670 mm · Rails stowed</div>
   <div class="ref-row"><button data-body>Hide body</button><button data-wheels>Hide wheels</button><a target="_blank" rel="noopener" href="https://www.carmanualsonline.info/subaru-legacy-2010-5-g-owners-manual/40/">Manual 12-2</a></div>`;
   art.append(panel);
@@ -145,6 +147,30 @@ export function structureViewer({
   nav.innerHTML = "<span>09</span>Body reference";
   side.insertAdjacentHTML("beforeend", "<small>VEHICLE STRUCTURE</small>");
   side.append(nav);
+  const finishChoice = panel.querySelector('[aria-label="Vehicle finish"]');
+  const paintPairs = new Map();
+  function applyFinish() {
+    if (!root) return;
+    for (const o of root.children) {
+      if (!o.isMesh) continue;
+      if (!paintPairs.has(o)) {
+        const paint = o.material.name.includes("Ice silver metallic");
+        const seat = /^ref\.(LH|RH)\.(backrest|rest)\d+$/.test(
+          o.userData.occurrence,
+        );
+        if (!paint && !seat) continue;
+        const vehicle = o.material.clone();
+        vehicle.color.set(paint ? 0x637689 : 0x453f40);
+        if (seat) vehicle.roughness = 0.84;
+        paintPairs.set(o, [o.material, vehicle]);
+      }
+      o.material = paintPairs.get(o)[finishChoice.value === "owner" ? 1 : 0];
+    }
+  }
+  finishChoice.onchange = () => {
+    applyFinish();
+    draw();
+  };
   const bodyControls = Array.from(panel.children);
   const study = frameStudy({ scene, art, cam, draw, frame, side });
   const suspension = suspensionStudy({ scene, side, frame, draw });
@@ -152,6 +178,7 @@ export function structureViewer({
   const abs = absStudy({ scene, side, frame, draw });
   const parking = parkingStudy({ scene, side, frame, draw });
   const upstream = upstreamStudy({ scene, side, frame, draw });
+  const engine = engineStudy({ scene, side, frame, draw });
   let running = suspension;
   let onRunning = false;
   let inspectingFrames = false;
@@ -271,40 +298,47 @@ export function structureViewer({
       gear === "epb-tank" ||
       gear === "epb-exhaust" ||
       gear === "epb-wrap";
+    const engineOn = gear === "engine";
     const upstreamOn = gear === "front-exhaust";
     const controls =
-      upstreamOn || epb || hydraulics || gear === "brake-control";
-    const current = upstreamOn
-      ? upstream
-      : epb
-        ? parking
-        : hydraulics
-          ? abs
-          : controls
-            ? brakes
-            : suspension;
+      engineOn || upstreamOn || epb || hydraulics || gear === "brake-control";
+    const current = engineOn
+      ? engine
+      : upstreamOn
+        ? upstream
+        : epb
+          ? parking
+          : hydraulics
+            ? abs
+            : controls
+              ? brakes
+              : suspension;
     const button = gear ? current.nav : frames ? study.nav : nav;
-    const label = upstreamOn
-      ? "<span>15</span>Front exhaust"
-      : epb
-        ? "<span>14</span>Parking brake"
-        : hydraulics
-          ? "<span>13</span>ABS &amp; brake lines"
-          : controls
-            ? "<span>12</span>Brake controls"
-            : gear
-              ? "<span>11</span>Suspension"
-              : frames
-                ? "<span>10</span>Subframes"
-                : "<span>09</span>Body reference";
+    const label = engineOn
+      ? "<span>16</span>EZ36D engine"
+      : upstreamOn
+        ? "<span>15</span>Front exhaust"
+        : epb
+          ? "<span>14</span>Parking brake"
+          : hydraulics
+            ? "<span>13</span>ABS &amp; brake lines"
+            : controls
+              ? "<span>12</span>Brake controls"
+              : gear
+                ? "<span>11</span>Suspension"
+                : frames
+                  ? "<span>10</span>Subframes"
+                  : "<span>09</span>Body reference";
     button.disabled = true;
-    button.textContent = controls
-      ? "Loading controls…"
-      : gear
-        ? "Loading suspension…"
-        : frames
-          ? "Loading structure…"
-          : "Loading body…";
+    button.textContent = engineOn
+      ? "Loading engine…"
+      : controls
+        ? "Loading controls…"
+        : gear
+          ? "Loading suspension…"
+          : frames
+            ? "Loading structure…"
+            : "Loading body…";
     try {
       if (!frames && !controls)
         loading ??= new GLTFLoader().loadAsync("./assets/structure.glb");
@@ -315,6 +349,7 @@ export function structureViewer({
       if (token !== run) return;
       if (!frames && !gear && !root) {
         root = glb.scene;
+        applyFinish();
         root.scale.setScalar(10);
         floor = floorShadow(false);
         contact = floorShadow(true);
@@ -341,15 +376,17 @@ export function structureViewer({
       if (window.location.hash !== next)
         window.history.replaceState(null, "", next);
       if (root) root.visible = !frames && !gear;
-      document.querySelector("h1").textContent = upstreamOn
-        ? "Outback exhaust"
-        : controls
-          ? "Outback brakes"
-          : gear
-            ? "Outback suspension"
-            : frames
-              ? "Outback underbody"
-              : "Outback body study";
+      document.querySelector("h1").textContent = engineOn
+        ? "Outback engine"
+        : upstreamOn
+          ? "Outback exhaust"
+          : controls
+            ? "Outback brakes"
+            : gear
+              ? "Outback suspension"
+              : frames
+                ? "Outback underbody"
+                : "Outback body study";
       active = true;
       objects.forEach((o) => (o.visible = false));
       side
@@ -394,6 +431,7 @@ export function structureViewer({
     }
   }
   nav.onclick = () => open();
+  engine.nav.onclick = () => open(false, false, false, "engine");
   upstream.nav.onclick = () => open(false, false, false, "front-exhaust");
   parking.nav.onclick = () => open(false, false, false, "epb");
   abs.nav.onclick = () => open(false, false, false, "abs");
@@ -472,6 +510,7 @@ export function structureViewer({
           "#epb-exhaust",
           "#epb-wrap",
           "#front-exhaust",
+          "#engine",
         ].includes(window.location.hash)
       )
         window.history.replaceState(

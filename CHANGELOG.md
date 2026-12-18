@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 05 EZ36D exterior
+
+Added the selectable and separable EZ36D exterior, brake unit fit, six exhaust interfaces, engine sweep and reversible owner finish. Updated the ABS position and hard lines. See [Phase 05](documentation/phase05.md).
+
 ## 2026-12-18 UTC · Phase 04 digital model complete
 
 Added 128 textured wheel-brake components, a downloadable material inventory and [automated PBR checks](scripts/audit_materials.py). Repeated ABS, parking and front exhaust checks. See the [Phase 04 closeout](documentation/phase04.md).
