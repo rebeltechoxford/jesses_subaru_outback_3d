@@ -1,6 +1,6 @@
 # Blender workflow
 
-Open master/Subaru_Outback_2010_Master.blend for the reference layout. It links systems/BodyReference.blend, systems/Subframes.blend and systems/Steering.blend. Edit the separate files visibly via Blender MCP. The materials/Automotive.blend library contains six reusable starter assets. The original browser download remains the regression fixture.
+Open master/Subaru_Outback_2010_Master.blend for the reference layout. It links systems/BodyReference.blend, systems/Subframes.blend, systems/Suspension.blend and systems/Steering.blend. Edit the separate files visibly via Blender MCP. The materials/Automotive.blend library contains six reusable starter assets. The original browser download remains the regression fixture.
 
 ## Reproduce the initial import
 
@@ -20,8 +20,12 @@ The current body file contains 644 mesh occurrences, 21 packed surface maps and 
 
 Open systems/Subframes.blend for the separate, visible structure study. The master excludes this collection by default. Enable 02 | Subframes in the Outliner and disable 02 | Body reference to inspect it. Keep the rack-local assembly excluded until a physical survey establishes its transform.
 
-To regenerate, verify R and start with a visible Blender 4.5 session without an existing BR | Structure scene. Run scripts/structure.py once through MCP. It creates a new scene and writes dist/assets/frames.glb and a disposable .work/frames-source.blend. Preserve any hand edits to the system library first. From the repository root use Blender with `--background --disable-autoexec .work/frames-source.blend --python-exit-code 1 --python blender/scripts/package_frames.py` to isolate the snapshot, replace the library and add its relative link to the master if missing. Reopen the master and check all links. Run npm test for occurrence and datum checks.
+To regenerate, verify R and start with a visible Blender 4.5 session without an existing BR | Mount survey scene. Run scripts/structure.py once through MCP. It creates a new scene and writes dist/assets/frames.glb and a disposable .work/frames-source.blend. Preserve any hand edits to the system library first. From the repository root use Blender with `--background --disable-autoexec .work/frames-source.blend --python-exit-code 1 --python blender/scripts/package_frames.py` to isolate the snapshot, replace the library and add its relative link to the master if missing. Reopen the master and check all links. Run npm test for occurrence and datum checks.
 
-The 85 anchorMM triples use Blender millimeters with X toward the driver, Y toward the rear and Z up. GLB coordinates are meters in the order X, Z, −Y. All anchors are E estimates inside their parent meshes, including conceptual support centers and bushing axes. See [component references](../frame-parts.json) and [survey needs](../MEASUREMENTS_NEEDED.md).
+The 103 anchorMM triples use Blender millimeters with X toward the driver, Y toward the rear and Z up. GLB coordinates are meters in the order X, Z, −Y. The [body reference register](../documentation/body-datums.md) constrains 30 anchors to factory pairs. Coordinates in the vehicle system retain estimated registration offsets. See [component references](../frame-parts.json) and [survey needs](../MEASUREMENTS_NEEDED.md).
 
 The [underbody source notes](../documentation/underbody.md) explain the front shield photo comparisons, group filters and the limits of validation. The generator adds the floor and shields to the subframe collection. The current master already links that collection. Packaging replaces the system library, checks the nine principal sheet meshes and six protective covers, then checks the master. The body reference has a simplified underside, so keep it excluded for underbody studies.
+
+## Suspension
+
+Enable 03 | Suspension in the master for the new study. Keep the rack-local collection excluded. To regenerate on a working copy, verify R in scripts/suspension.py, retain the BR | Surface review scene and run the script once in visible Blender. It creates BR | Running gear and exports dist/assets/suspension.glb. The packaging command from the repository root is `--background --disable-autoexec .work/suspension-source.blend --python-exit-code 1 --python blender/scripts/package_suspension.py`. This checks the wheel sections, writes systems/Suspension.blend and links it into the master. Preserve any hand edits before replacing the system file. Run npm test to compare the actual GLB axes to both earlier systems. See [verification limits](../documentation/suspension.md).

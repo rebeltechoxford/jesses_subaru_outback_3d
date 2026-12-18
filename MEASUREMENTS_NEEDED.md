@@ -1,5 +1,11 @@
 # Measurements that would improve the model
 
+## Factory span registration and suspension
+
+Use the [body datum check](documentation/body-datums.md) for relative dimensions. Confirm the axle-to-72 distance, sill reference height at known load, remaining upper stud positions, bracket heights and actual rear frame revision. Measure each rear shield outline and all eight bolt centers relative to the rear frame. This supersedes the earlier replacement-envelope comparison below.
+
+Record the actual wheel markings and loaded radii. Measure the rotor hat and hub mounting planes, upper spring seats, inboard and outboard pivots, joint axes, damper lengths, valve hole and transmitter. Check [suspension limits](documentation/suspension.md) before using any inferred clearance.
+
 ## Underbody panel checks
 
 Verify the front shield notch width, wing asymmetry and actual use of the two open inboard recesses. Capture separate left and right center cover outlines and the sill-to-cover offset. Check the tunnel shield tabs, rear cup to muffler clearance and rear shield lengths. The current left shield is about 61 mm shorter than the listed replacement envelope. The [underbody evidence record](documentation/underbody.md) explains that discrepancy.

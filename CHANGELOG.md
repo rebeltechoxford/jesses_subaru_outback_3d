@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-18 UTC · Body dimensions and suspension
+
+- Added [15 factory pairs](documentation/body-datums.md), revised cradle and bracket geometry, rebuilt the rear shields and checked nine diagonals.
+- Added a linked [four-corner suspension](documentation/suspension.md), selectable upper mounts, wheel overlay, hub separation and manual references. Checked wheel sections, 20 stud axes and ten upper fastener positions.
+- Published both previews to the existing private Site.
+
 ## 2026-12-18 UTC · Underbody
 
 - Published 842ee6f to the existing private Site with [underbody and bracket inspection](documentation/underbody.md), filtered layers, projected mounting points, catalog and photo links. Added manifold, opening, shield interference and paired-axis tests.

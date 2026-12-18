@@ -28,4 +28,6 @@ Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens, drag with 
 
 ## Blender preview
 
+Choose Suspension to [inspect the four corners](documentation/suspension.md), compare upper mounting plates or separate the hub and bearing. In Subframes, choose Factory dimensions to compare [15 spans](documentation/body-datums.md) with the exported model. Use `#suspension` or `#datums` to open those views directly.
+
 Choose Subframes to inspect the front cradle, H6 mounts, rack seats, 5EAT crossmember and rear frame. The structure viewer has 29 groups including [underbody panels and supports](documentation/underbody.md). Select Mounts to see the estimated positions. Choose Body reference to inspect the Phase 02 shell, axle spacing and wheel envelopes. Choose Power steering pump → Inspect inlet for the exploded joint, local inspection state and parts links. Inspect pulley remains available. The private Sites viewer supports the fragments `#underbody`, `#frames`, `#structure` and `#inlet`. The regular assembly and download preserve the original geometry. See [engineering status](PROJECT_STATUS.md) and [Blender workflow](blender/README.md).

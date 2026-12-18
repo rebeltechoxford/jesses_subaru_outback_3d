@@ -1,5 +1,11 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 03 suspension preview · 2026-12-18 UTC
+
+The existing private Site serves [suspension](documentation/suspension.md) at `#suspension` and [factory spans](documentation/body-datums.md) at `#datums`. Phase 02 implementation 845be00 supersedes the underbody dimensions below. The linked master adds the 696-mesh suspension collection, excluded by default. The upper seats in the browser are clones from the 900-mesh structure export. Front and rear wheel axes and ten upper mount positions are regression-tested. Use BR | Running gear for the visible suspension work. BR | Mount survey contains the updated structure.
+
+**Next task** Check lower arm and link pivots against measured body references, then measure the hub and rotor stack and model the valve openings. Confirm the rear frame revision and rear shield axes before claiming physical fit. Preserve the global sill and longitudinal registration uncertainties and the separate steering coordinates.
+
 ## Phase 02 underbody · 2026-12-18 UTC
 
 Implementation 842ee6f is live on the private Site at `#underbody`. Read [underbody evidence and verification limits](documentation/underbody.md). The visible structure study and linked Subframes.blend contain 846 meshes, 29 groups and 85 E points. Mounts shows projected markers and estimated XYZ. Use Covers only, Brackets only or Subframes only to control occlusion. The Blender packaging script verifies the nine major shells and six shield surfaces. Keep the original steering assembly unregistered.

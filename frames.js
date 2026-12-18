@@ -349,6 +349,20 @@ export function frameStudy({ scene, art, cam, draw, frame, side }) {
     get verticalSpan() {
       return span;
     },
+    async upperSeats() {
+      await this.load();
+      return frames.children
+        .filter((m) =>
+          /\.(cupTop|turret|strutSeat[012]|rearDamper|rearCrown|rearSeat)$/.test(
+            m.userData.occurrence,
+          ),
+        )
+        .map((m) => {
+          const copy = m.clone();
+          copy.material = original.get(m);
+          return copy;
+        });
+    },
     async load() {
       if (frames) return;
       request ??= new GLTFLoader()

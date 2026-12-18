@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Factory dimensions and running gear · 2026-12-18 UTC
+
+[Body reference check](documentation/body-datums.md) records the L2460BE pair definitions and spans, BS-67 and BS-85 conflict, projected station chains and EI-165 rear shield evidence. [Suspension references](documentation/suspension.md) link the 2010 US specification and chassis drawings to the modeled axle, wheel, hub and sensor features. Manual pages remain outside the repository and viewer.
+
 ## Underbody surfaces and brackets · 2026-12-18 UTC
 
 See [underbody references](documentation/underbody.md) for the [2010 panel diagrams](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/body_panel.html), [shield diagrams](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_key_kit_bumper/under_cover_exhaust_cover.html), actual replacement part photos, later BR cradle photos, listed dimensions and visual comparisons. Diagrams and seller images remain outside the distribution.

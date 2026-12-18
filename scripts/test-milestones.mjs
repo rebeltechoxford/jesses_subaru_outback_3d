@@ -217,3 +217,55 @@ console.log(
   "15 factory spans and 9 diagonal cross-checks passed. Maximum discrepancy in mm",
   Math.max(...errors).toFixed(3),
 );
+const running = await load("suspension", 696);
+for (const end of ["front", "rear"])
+  for (const side of ["LH", "RH"]) {
+    const id = end + "." + side + ".";
+    const get = (part) => running.get("running." + id + part);
+    const sign = side === "LH" ? 1 : -1;
+    const { wheelCenterMM: center, offsetMM } = get("flange").userData;
+    assert.equal(offsetMM, 48);
+    close(center[0], 775 * sign);
+    close(center[1], end === "front" ? 0 : 2740);
+    for (let j = 0; j < 5; j++) {
+      const stud = get("stud" + j);
+      const [x, y, z] = stud.userData.faceMM;
+      close(x, 823 * sign);
+      close(Math.hypot(y - center[1], z - center[2]), 50);
+      const lug = bounds(ref.get("ref." + id + "lug" + j)).getCenter(v());
+      const axis = bounds(stud).getCenter(v());
+      close(axis.y, z * 0.001);
+      close(axis.z, -y * 0.001);
+      close(lug.y, axis.y);
+      close(lug.z, axis.z);
+    }
+    for (const name of ["knuckle", "innerRace", "carrier"])
+      assert.ok(get(name));
+  }
+console.log(
+  "Four hubs, 20 stud and wheel axes, 5 x 100 mm and +48 mm offset passed.",
+);
+for (const end of ["front", "rear"])
+  for (const side of ["LH", "RH"]) {
+    const names =
+      end === "front"
+        ? ["strutSeat0", "strutSeat1", "strutSeat2"]
+        : ["rearDamper", "rearSeat"];
+    names.forEach((name, i) => {
+      const stem = running.get(
+        "running." + end + "." + side + ".mount" + i + ".stem",
+      );
+      const seat = bounds(
+        structural.get("structure.ub." + side + "." + name),
+      ).getCenter(v());
+      const [x, y, z] = stem.userData.seatMM;
+      const rod = bounds(stem);
+      close(seat.x, x / 1000);
+      close(seat.y, z / 1000);
+      close(seat.z, -y / 1000);
+      close(rod.getCenter(v()).x, seat.x);
+      close(rod.getCenter(v()).z, seat.z);
+      assert.ok(rod.min.y < seat.y && seat.y < rod.max.y);
+    });
+  }
+console.log("Ten upper fastener axes registered to the body model.");

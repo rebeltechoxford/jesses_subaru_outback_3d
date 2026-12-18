@@ -1,3 +1,4 @@
+import { suspensionStudy } from "./suspension.js";
 import { frameStudy } from "./frames.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
@@ -142,6 +143,8 @@ export function structureViewer({
   side.append(nav);
   const bodyControls = Array.from(panel.children);
   const study = frameStudy({ scene, art, cam, draw, frame, side });
+  const running = suspensionStudy({ scene, side, frame, draw });
+  let onRunning = false;
   let inspectingFrames = false;
   const marks = [
     ["Front · 1,550 mm", 0, 0, 0],
@@ -157,6 +160,7 @@ export function structureViewer({
   });
   function labels() {
     if (!active) return;
+    if (onRunning) return;
     if (inspectingFrames) return study.labels();
     const canvas = art.querySelector("canvas");
     for (const [e, p] of marks) {
@@ -190,6 +194,7 @@ export function structureViewer({
     draw();
   }
   function fit() {
+    if (onRunning) return running.fit();
     if (inspectingFrames) return study.fit();
     const direction = {
       Orbit: [39, 4.5, 36],
@@ -243,24 +248,35 @@ export function structureViewer({
     showWheels = !showWheels;
     apply();
   };
-  async function open(frames = false, underside = false, bs = false) {
+  async function open(
+    frames = false,
+    underside = false,
+    bs = false,
+    gear = false,
+  ) {
     view(0);
     const token = ++run;
-    const button = frames ? study.nav : nav;
-    const label = frames
-      ? "<span>10</span>Subframes"
-      : "<span>09</span>Body reference";
+    const button = gear ? running.nav : frames ? study.nav : nav;
+    const label = gear
+      ? "<span>11</span>Suspension"
+      : frames
+        ? "<span>10</span>Subframes"
+        : "<span>09</span>Body reference";
     button.disabled = true;
-    button.textContent = frames ? "Loading structure…" : "Loading body…";
+    button.textContent = gear
+      ? "Loading suspension…"
+      : frames
+        ? "Loading structure…"
+        : "Loading body…";
     try {
       if (!frames)
         loading ??= new GLTFLoader().loadAsync("./assets/structure.glb");
       const [glb, light] = await Promise.all([
-        frames ? study.load() : loading,
-        environment(frames ? "studio" : mode.value),
+        gear ? running.load(loading, study) : frames ? study.load() : loading,
+        environment(frames || gear ? "studio" : mode.value),
       ]);
       if (token !== run) return;
-      if (!frames && !root) {
+      if (!frames && !gear && !root) {
         root = glb.scene;
         root.scale.setScalar(10);
         floor = floorShadow(false);
@@ -269,33 +285,44 @@ export function structureViewer({
       }
       setLight(light);
       inspectingFrames = frames;
-      if (frames && light) scene.environmentIntensity = 1.08;
-      document.querySelector("#shop").textContent = frames
-        ? "Body"
-        : "Subframes";
-      const next = frames
-        ? underside
-          ? bs
-            ? "#datums"
-            : "#underbody"
-          : "#frames"
-        : "#structure";
+      onRunning = gear;
+      if ((frames || gear) && light) scene.environmentIntensity = 1.08;
+      document.querySelector("#shop").textContent =
+        frames || gear ? "Body" : "Subframes";
+      const next = gear
+        ? "#suspension"
+        : frames
+          ? underside
+            ? bs
+              ? "#datums"
+              : "#underbody"
+            : "#frames"
+          : "#structure";
       if (window.location.hash !== next)
         window.history.replaceState(null, "", next);
-      if (root) root.visible = !frames;
-      document.querySelector("h1").textContent = frames
-        ? "Outback underbody"
-        : "Outback body study";
+      if (root) root.visible = !frames && !gear;
+      document.querySelector("h1").textContent = gear
+        ? "Outback suspension"
+        : frames
+          ? "Outback underbody"
+          : "Outback body study";
       active = true;
       objects.forEach((o) => (o.visible = false));
       side
         .querySelectorAll(".active")
         .forEach((b) => b.classList.remove("active"));
       button.classList.add("active");
-      panel.replaceChildren(...(frames ? [study.panel] : bodyControls));
+      panel.replaceChildren(
+        ...(gear ? [running.panel] : frames ? [study.panel] : bodyControls),
+      );
       panel.scrollTop = 0;
       panel.hidden = false;
       art.classList.add("studying");
+      if (gear) {
+        preset = "Running";
+        running.start();
+        return;
+      }
       if (frames) {
         preset = "Frames";
         study.start(underside, bs);
@@ -310,13 +337,18 @@ export function structureViewer({
     } catch (error) {
       if (!frames) loading = undefined;
       console.error(error);
-      button.textContent = frames ? "Retry subframes" : "Retry body reference";
+      button.textContent = gear
+        ? "Retry suspension"
+        : frames
+          ? "Retry subframes"
+          : "Retry body reference";
     } finally {
       button.disabled = false;
       if (button.textContent.startsWith("Loading")) button.innerHTML = label;
     }
   }
   nav.onclick = () => open();
+  running.nav.onclick = () => open(false, false, false, true);
   study.nav.onclick = () => open(true, true);
   return {
     get camera() {
@@ -336,12 +368,14 @@ export function structureViewer({
       return camera;
     },
     toggleStudy() {
-      open(!inspectingFrames);
+      open(!onRunning && !inspectingFrames);
     },
     pick(ray) {
+      if (onRunning) return running.pick(ray);
       if (inspectingFrames) study.pick(ray);
     },
     get verticalSpan() {
+      if (onRunning) return running.verticalSpan;
       if (inspectingFrames) return study.verticalSpan;
       return {
         Axles: 48,
@@ -365,11 +399,17 @@ export function structureViewer({
       document.querySelector("h1").textContent = "Power steering system";
       active = false;
       study.close();
+      running.close();
+      onRunning = false;
       document.querySelector("#shop").textContent = "Buy parts";
       if (
-        ["#structure", "#frames", "#underbody", "#datums"].includes(
-          window.location.hash,
-        )
+        [
+          "#structure",
+          "#frames",
+          "#underbody",
+          "#datums",
+          "#suspension",
+        ].includes(window.location.hash)
       )
         window.history.replaceState(
           null,

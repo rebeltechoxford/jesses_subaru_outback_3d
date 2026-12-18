@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Factory spans and first suspension preview
+
+Published [15 factory spans](documentation/body-datums.md) at `#datums` followed by [suspension](documentation/suspension.md) at `#suspension` on the same private Site. The release is active with unchanged access and all ten distribution files verified. Phase 02 now has 900 meshes and 103 selectable points including 30 with factory pair references. The largest difference on nine diagonal checks was 0.581 mm. Rear shields have four fasteners each. Their outlines, exact holes, bracket sections, rear frame revision and body registration still need physical confirmation.
+
+Phase 03 starts with 696 meshes and shared body and wheel references. The master reopened with four relative libraries. An earlier Phase 02 Blender shutdown emitted a small allocation warning after validation. The final master check exited cleanly. Node 24 build, tests and Chrome controls passed at 1350 × 900, 1024 × 768 and 390 × 844. Valve openings, suspension motion, actual vehicle fit, physical devices and XR remain unverified. Both studies are previews.
+
 ## 2026-12-18 UTC · Phase 02 underbody preview
 
 [Underbody inspection](documentation/underbody.md) is published at `#underbody` on the existing private Site from implementation 842ee6f. The structure study now has 846 meshes in 29 groups and 85 estimated points. It includes three floor pans, six covers, longitudinal rails, radiator support, wheel-apron towers, brackets and mounting interfaces. The 22 earlier points remain in place. The body and steering files and the dimension register are unchanged.
