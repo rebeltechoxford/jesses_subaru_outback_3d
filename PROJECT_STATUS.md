@@ -1,5 +1,15 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 03 component inspection
+
+**Hold Phase 04 until Jesse authorizes it.** Implementation 4083785 is deployed on the existing private Site at `#review`. The audience stayed the same and all ten distribution files matched. No subsystem received final approval. See the [inspection report](documentation/phase03-review.md) and [contact register](documentation/phase03-contacts.csv).
+
+The master at `blender/master/Subaru_Outback_2010_Master.blend` reopened with four files under `blender/systems/`. BodyReference has 644 meshes, Subframes 906, Suspension 1,350 and Steering 729. This totals 3,629 mesh occurrences, including repeated hardware and reference geometry. Blender logged 18 residual allocations totaling 0.000069 MB on shutdown after link validation. The scoped 22 factory values, 73 structure points without paired constraints and 28 estimated pivot centers in the earlier record still apply. No new physical measurements were verified. The final valve passages, mounting ears and local bore dimensions remain estimates.
+
+The 1,490 fitted occurrences passed topology, 26 directional checks each, and 2 mm connectivity screens in both Blender and GLB. Checks also passed for 528 rigid tire and barrel poses, 480 valve rotations, 48 spoke samples, 20 stud axes, six tower apertures, 13 structural sheets and six shields. Node 24 build and tests and Chrome at 1350 × 900, 1024 × 768 and 390 × 844 passed. Real devices and XR remain untested.
+
+The 2,181 touching or intersecting pairs include mating hardware, casting details and simplified overlaps. Next inspect the rear upper ball seat and lower fork against section measurements, then the brake supports and spring seats. Register the hydraulic rack and lower pivot axes before evaluating fully linked travel. This is a model preview.
+
 ## 2026-12-18 UTC · Phase 03 wheelhouse preview
 
 **Phase 03 is on hold for model review. Do not start Phase 04 without Jesse’s explicit go-ahead.**
