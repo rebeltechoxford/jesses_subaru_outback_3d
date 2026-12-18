@@ -415,6 +415,7 @@ export function structureViewer({
           "#clearance",
           "#wells",
           "#review",
+          "#contacts",
         ].includes(window.location.hash)
       )
         window.history.replaceState(

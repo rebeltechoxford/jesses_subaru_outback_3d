@@ -1,7 +1,10 @@
+import contacts from "./pair-review.json";
 import { inspection } from "./inspection.js";
 import grid from "./factory-grid.json";
 import {
   Box3,
+  MeshStandardMaterial,
+  DoubleSide,
   Group,
   Vector3,
   BufferGeometry,
@@ -47,6 +50,7 @@ function sectionBar(g, sign) {
 const groups = {
   wells: [],
   review: [],
+  contacts: [],
   rotor: ["rotor"],
   caliper: ["caliper", "pads"],
   parking: ["parking", "shield"],
@@ -147,11 +151,11 @@ export function suspensionStudy({ scene, side, frame, draw }) {
  <option value="all">Full suspension</option>
  <option value="brakes">Brake assembly</option><option value="rotor">Ventilated rotor</option>
  <option value="caliper">Caliper and pads</option><option value="parking">Parking brake</option>
- <option value="wells">Wheel well</option><option value="review">Part inspection</option><option value="pivots">Pivot centers</option><option value="clearance">Clearance check</option><option value="spring">Spring and damper</option>
+ <option value="wells">Wheel well</option><option value="review">Part inspection</option><option value="contacts">Surface pairs</option><option value="pivots">Pivot centers</option><option value="clearance">Clearance check</option><option value="spring">Spring and damper</option>
  <option value="mount">Upper mounts</option><option value="arms">Arms and knuckle</option><option value="bar">Stabilizer</option>
  <option value="hub">Hub and bearing</option><option value="sensor">Tire pressure sensor</option>
  </select>
- <button data-closest hidden>Closest</button><button data-wheel>Show wheels</button><button data-reset>Reset</button>
+ <select aria-label="Contact type" data-kind hidden><option value="">All types</option></select><button data-closest hidden>Closest</button><button data-wheel>Show wheels</button><button data-reset>Reset</button>
  </div>
  <label class="ref-row ref-light" hidden><span>Spread</span><input type="range" aria-label="Spread hub assembly" min="0" max="100" value="0"><output>0%</output></label>
  <div class="ref-row frame-actions" data-review hidden>
@@ -224,6 +228,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
                 }
               : null,
         });
+      pairSetup(study.meshes);
       inspectModel.setup(ref.scene, study.meshes);
     } catch (error) {
       request = undefined;
@@ -264,6 +269,124 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       .join(" ")
       .replace(/([a-z])([A-Z])/g, "$1 $2")
       .replace(/^./, (a) => a.toUpperCase());
+  const categories = {
+    fit: "Corrected fit",
+    seat: "Mating faces",
+    integral: "Joined sections",
+    elastic: "Flexible contact",
+    detail: "Surface detail",
+    joint: "Retained joint",
+  };
+  const byId = new Map(),
+    overlays = new Set();
+  let pair;
+  function pairSetup(frames) {
+    for (const o of root.children) byId.set(o.userData.occurrence, o);
+    const ids = new Set(contacts.rows.flatMap((r) => r.slice(1, 3)));
+    for (const o of frames) {
+      const id = o.userData.occurrence;
+      if (!ids.has(id) || byId.has(id)) continue;
+      const m = o.clone();
+      m.visible = false;
+      m.userData.patch = true;
+      root.add(m);
+      overlays.add(m);
+      byId.set(id, m);
+    }
+    for (const id of ids)
+      if (!byId.has(id)) throw new Error("Missing pair member " + id);
+  }
+  const orange = new MeshStandardMaterial({
+    color: 0xff913e,
+    emissive: 0x4d2003,
+    metalness: 0.27,
+    roughness: 0.41,
+  });
+  const blue = new MeshStandardMaterial({
+    color: 0x57c4ff,
+    emissive: 0x084270,
+    transparent: true,
+    opacity: 0.48,
+    depthWrite: false,
+    roughness: 0.48,
+    side: DoubleSide,
+  });
+  const filter = get("[data-kind]");
+  filter.onchange = () => refresh();
+  function choosePair() {
+    const key = "contacts" + axle + corner + filter.value;
+    if (inventory !== key) {
+      const groups = [];
+      for (const [kind, name] of Object.entries(categories)) {
+        const opt = document.createElement("optgroup");
+        const rows = contacts.rows.filter(
+          ([, a, b, k]) =>
+            kind === k &&
+            [a, b].some((id) => id.includes("." + axle + "." + corner + ".")),
+        );
+        let choice = [...filter.options].find((o) => o.value === kind);
+        if (!choice) {
+          choice = new window.Option(name, kind);
+          filter.append(choice);
+        }
+        choice.disabled = !rows.length;
+        if (!rows.length) continue;
+        rows.sort((a, b) => b[4] - a[4]);
+        opt.label = name + " · " + rows.length;
+        for (const [number, x, y] of rows) {
+          const part = (id) =>
+            id.startsWith("structure.")
+              ? "Frame " + id.split(".").pop()
+              : { adjust: "Adjuster", rod: "Tie rod" }[id.split(".").at(-1)] ||
+                label(id);
+          opt.append(
+            new window.Option(
+              "#" + number + "  " + part(x) + " + " + part(y),
+              number,
+            ),
+          );
+        }
+        groups.push(opt);
+      }
+      if (filter.selectedOptions[0]?.disabled) filter.value = "";
+      piece.replaceChildren(
+        ...groups.filter(
+          (g) => !filter.value || g.label.startsWith(categories[filter.value]),
+        ),
+      );
+      inventory = key;
+    }
+    pair = contacts.rows[Number(piece.value) - 1];
+    currentPart = byId.get(pair[1]);
+    installed.textContent = "Swap colors";
+  }
+  function showPair() {
+    const [id, x, y, kind, before, after, index, cap] = pair;
+    for (const [i, name] of [x, y].entries()) {
+      const m = byId.get(name);
+      m.visible = true;
+      m.material = i !== Number(contextOn) ? orange : blue;
+      const bar = rest.get(m)?.bar;
+      if (bar) m.geometry = bar.pair;
+    }
+    const format = (v) =>
+      v > 0 && v < 0.01
+        ? "<0.01"
+        : v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    get(".frame-info strong").textContent =
+      categories[kind] +
+      " · " +
+      (before === null ? "New " : format(before) + " → ") +
+      format(after) +
+      " mm³";
+    get(".frame-info span").textContent =
+      contacts.reasons[index] + (cap ? " Frame volume estimated." : "");
+    get("a").textContent = "CSV ↓";
+    get("a").title =
+      "Download all pairs and overlap volumes before and after the changes";
+    get("a").href = "./phase03-pairs.csv";
+    get("a").download = "phase03-pairs.csv";
+  }
   function choose() {
     const key = axle + corner;
     if (inventory !== key) {
@@ -316,6 +439,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       if (
         m.visible &&
         (!m.userData.patch ||
+          (select.value === "contacts" && overlays.has(m)) ||
           (select.value === "wells" && m.userData.frameWell))
       )
         box.expandByObject(m);
@@ -353,7 +477,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
                   ? [sign * 27, 17, 46]
                   : [sign * 41, 16, 34]),
     ).normalize();
-    if (select.value === "review") {
+    if (select.value === "review" || select.value === "contacts") {
       const axes = {
         outside: [sign, 0, 0],
         inside: [-sign, 0, 0],
@@ -371,7 +495,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
     const extent = (a) =>
       size.x * Math.abs(a.x) + size.y * Math.abs(a.y) + size.z * Math.abs(a.z);
     span = extent(up) * 1.12 + 0.25;
-    if (select.value === "review") {
+    if (select.value === "review" || select.value === "contacts") {
       span = extent(up) * 1.28 + 0.025;
       frame(
         box.getCenter(new Vector3()),
@@ -404,11 +528,20 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       front = axle === "front";
     const brakes = group === "brakes",
       sweep = group === "clearance",
-      review = group === "review",
+      compare = group === "contacts",
+      review = group === "review" || compare,
       detail = review || sweep || group === "pivots" || group === "wells";
     for (const row of panel.querySelectorAll("[data-review]"))
       row.hidden = !review;
-    if (review) choose();
+    filter.hidden = !compare;
+    get("a").removeAttribute("title");
+    get("a").removeAttribute("download");
+    piece.setAttribute(
+      "aria-label",
+      compare ? "Surface pair" : "Inspected part",
+    );
+    if (compare) choosePair();
+    else if (review) choose();
     const supportsWheel = ["hub", "all", "sensor", "brakes"].includes(group);
     slider.setAttribute(
       "aria-label",
@@ -443,6 +576,10 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       const { layer, side, part } = m.userData;
       if (init.bar)
         m.geometry = init.bar[review && currentPart === m ? "pair" : corner];
+      if (compare) {
+        m.visible = false;
+        continue;
+      }
       if (review) {
         m.visible =
           m === currentPart ||
@@ -495,6 +632,11 @@ export function suspensionStudy({ scene, side, frame, draw }) {
           if (part === "caliper") m.position.x += ratio * sign * 0.075;
         }
       }
+    }
+    if (compare) {
+      showPair();
+      fit();
+      return;
     }
     if (review) {
       const part = currentPart.userData.part;
@@ -632,6 +774,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       refresh();
     };
   function inspect(key, which = corner) {
+    filter.value = "";
     contextOn = false;
     fitted = true;
     inspectModel.reset();
@@ -661,6 +804,7 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       axle = "front";
       reset();
       if (
+        initial === "contacts" ||
         initial === "review" ||
         initial === "brakes" ||
         initial === "clearance" ||
@@ -673,7 +817,11 @@ export function suspensionStudy({ scene, side, frame, draw }) {
       nav.classList.remove("active");
     },
     pick(ray) {
-      if (["pivots", "clearance", "wells", "review"].includes(select.value))
+      if (
+        ["pivots", "clearance", "wells", "review", "contacts"].includes(
+          select.value,
+        )
+      )
         return;
       const hit = ray.intersectObjects(
         root.children.filter((m) => m.visible),

@@ -472,3 +472,33 @@ for (const side of ["LH", "RH"]) {
 console.log(
   "Wheel and hub bores, all four valve passages and front tower apertures passed.",
 );
+
+// Pair register must resolve against the assets delivered with the viewer.
+{
+  const { rows, reasons } = JSON.parse(
+    fs.readFileSync("pair-review.json", "utf8"),
+  );
+  const seen = new Set();
+  assert.equal(rows.length, 2207);
+  for (const [i, [id, x, y, kind, before, after, index]] of rows.entries()) {
+    assert.equal(id, i + 1);
+    const key = [x, y].sort().join("|");
+    assert.ok(!seen.has(key) && reasons[index], key);
+    seen.add(key);
+    for (const member of [x, y])
+      assert.ok(
+        running.has(member) || ref.has(member) || structural.has(member),
+        member,
+      );
+    assert.equal(before === null, id > 2181);
+    if (kind === "fit") assert.ok(before > 0 && after === 0, key);
+  }
+  assert.equal(rows.filter((r) => r[3] === "fit").length, 584);
+  assert.equal(
+    fs.readFileSync("dist/phase03-pairs.csv", "utf8").trim().split("\n").length,
+    rows.length + 1,
+  );
+  console.log(
+    "All original pairs, added contacts and corrected volumes passed.",
+  );
+}
