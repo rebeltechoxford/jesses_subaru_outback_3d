@@ -1,5 +1,9 @@
 # Measurements that would improve the model
 
+## 2026-12-18 UTC · Phase 03 coupled motion
+
+Prioritize rear toe versus wheel travel. The [current model](documentation/linked.md) predicts 3.53° inward per wheel at +50 mm and 2.09° outward at −25 mm. Confirm the rear upper arm inboard spacing, carrier and fork sections and suspension stop locations. Register the frame and sill profiles, steering arm, rack centerline, inner joint spacing and stroke in the body coordinate system. The sampled minimum tire gaps are sensitive to those inputs. The [joint register](dist/joint-register.csv) lists assumptions by side.
+
 ## 2026-12-18 UTC · Phase 03 fits
 
 Measure the rear upper joint and lower fork at the pin axis, including jaw separation, eye thickness, bushing shoulder and travel stops. Then check the caliper mounting face offsets, guide pin bores and brake support castings, damper rod shoulder, spring pan heights and bearing seal stack. See the [modeled fits](documentation/phase03-fits.md). Register the rack and joint coordinates in the same body datum before solving the linked suspension.

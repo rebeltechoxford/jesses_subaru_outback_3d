@@ -1,5 +1,14 @@
 # Outback digital twin • engineering status
 
+## 2026-12-18 UTC · Phase 03 linked travel
+
+**Phase 03 remains in review. Phase 04 is on hold pending Jesse’s explicit approval.** Implementation `59e2209` is live at `#linked` on the existing private Site. The audience is unchanged and all 13 packaged distribution files matched the checked build. See the [coupled motion study](documentation/linked.md) and [joint register](dist/joint-register.csv).
+
+- The linked study replaces 112 mesh occurrences and adds nine. The neutral assembly at `blender/systems/LinkedTravel.blend` has 1,499 occurrences, including the initially hidden wheels. The master at `blender/master/Subaru_Outback_2010_Master.blend` remains unchanged with 3,629 occurrences across BodyReference (644), Subframes (906), Suspension (1,350) and Steering (729) under `blender/systems/`.
+- The body study retains 22 scoped factory dimensions and 73 structure points without paired constraints. Two split inboard seats increase the pivot register from 28 to 30 estimated centers. Factory angles constrain the solve and catalog parts inform the link lengths and bushing sections. No new vehicle measurements were received.
+- All 552 wheel poses passed the per-corner contact and clearance checks. The shared rack and stabilizer axes passed 1,040 front and 256 rear axle combinations. The valve, sensor and spoke checks passed 72,864 rotation samples. Source and GLB passed pose replay and 38,974 directional probes apiece with 31 and 42 reverse first hits respectively and no winding flags. Node 24 build and tests and Chrome checks at 390, 1024 and 1350 px passed. Physical devices and XR remain untested.
+- Confirm the front side frame gap of 2.52 mm at outside lock and rear sill gap of 8.17 mm, both at +50 mm hub travel. Check the pronounced predicted rear toe change, pivot spacing, steering stroke and stops against actual measurements. The linked simulation solves geometry without loads, tire deflection or hydraulic response. No subsystem has final approval.
+
 ## 2026-12-18 UTC · Phase 03 surface pairs
 
 **Phase 03 review remains open. Phase 04 is on hold pending Jesse’s approval.** Implementation `3e2a1c9` is live at `#contacts` on the existing private Site. The audience is unchanged and all 11 distribution files matched the checked build. See the [report](documentation/phase03-fits.md), [pair register](documentation/phase03-pairs.csv) and [per-part contacts](documentation/phase03-contacts.csv).

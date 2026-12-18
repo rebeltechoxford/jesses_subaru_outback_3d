@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-18 UTC · Phase 03 linked travel
+
+**Hold Phase 04 until Jesse explicitly approves it.** Use `#linked` for the [latest sweep and geometry](documentation/linked.md). The static views and rigid sweep describe the prior release. `LinkedTravel.blend` is a separate neutral assembly. The hydraulic study still uses a different origin. Compare rear toe against a measured travel curve and verify the rack axis and stroke, upper arm pivots, lower fork and frame clearance before revising the model further. No new physical measurements were supplied. The 2.52 mm minimum front gap and 8.17 mm rear gap depend on the estimated coordinates.
+
 ## 2026-12-18 UTC · Phase 03 surface pairs
 
 **Hold Phase 04 until Jesse gives explicit approval.** The private Site now has `#contacts`. Use the [pair review](documentation/phase03-fits.md) and [pair register](documentation/phase03-pairs.csv) to reproduce the latest pass. Do not treat the 1,539 current triangle contacts as 1,539 defects. The fit classifications refer to 584 earlier interferences that now have no shared volume. Source and export passed the sampled clearance and enclosure checks. Next compare the rear upper ball socket and lower fork sections with measured parts before deriving coupled motion. The rack is unregistered. No new physical measurements were received.

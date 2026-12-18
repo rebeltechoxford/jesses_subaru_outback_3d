@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-18 UTC · Phase 03 joint evidence
+
+The [source list](documentation/linked.md#works-cited) and [joint register](dist/joint-register.csv) distinguish projected and fitted values from catalog proxies. FS-2 and PS-2 constrain the steering axis and nominal lock angles. FS-3, RS-3 and RS-13 through RS-16 plus part photographs inform the joint types and orientation. PS-00097 gives a local installation setting. The stabilizer link lengths and rear bushing dimensions use replacement catalogs. None of these sources supplied a full 3D pivot survey.
+
 ## 2026-12-18 UTC · Phase 03 interface classification
 
 [Contact classifications and evidence](documentation/phase03-fits.md#works-cited) link the US chassis sheets FS-3, RS-3, DS-5, DS-6, BR-4, BR-5 and PB-2 to the assembly review. Their exploded views inform the intended order and connections. The numeric intersection volumes come from the GLBs. [Classification rules](scripts/interface-rules.json) map the repeated part names to the disposition in the [pair register](documentation/phase03-pairs.csv).

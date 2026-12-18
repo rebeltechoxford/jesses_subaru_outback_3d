@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-18 UTC · Phase 03 linked travel
+
+Published the [linked motion study](documentation/linked.md) with an adjustable rack, independent wheel travel, front and rear stabilizer links, telescoping struts and rear upper pivots. Replaced 112 mesh occurrences and added nine in this study. Revised the front arm, tie end, boots, spring seats and rear joint fits. Tested 552 wheel poses, 1,296 axle combinations and 72,864 wheel rotation samples. Retained the earlier static model. Phase 04 remains on hold.
+
 ## 2026-12-18 UTC · Phase 03 surface pairs
 
 Published the [surface pair review](documentation/phase03-fits.md) to the existing private Site. Revised 364 running gear meshes, cleared 584 faulty interfaces, checked 26 added contacts and resolved eight fully enclosed details. Added the paired 3D inspection mode and CSV export. Repeated the full rigid sweep, rotation samples, topology checks and Chrome regressions. Phase 04 remains on hold.

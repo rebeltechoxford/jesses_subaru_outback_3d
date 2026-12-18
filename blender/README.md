@@ -1,5 +1,9 @@
 # Blender workflow
 
+## 2026-12-18 UTC · Phase 03 linked travel
+
+Open `systems/LinkedTravel.blend` to inspect the neutral study with its wheel collection hidden initially. This 1,499-part study is separate from the master. Generate its changed meshes with `scripts/linked_variant.py` via visible Blender MCP from the fitted brake survey. Use [the reproduction sequence](../documentation/linked.md#reproduce) to solve, sample, compare the Blender source to the GLB import and package the snapshot. The viewer replays solved poses. The Blender file does not contain a live physics simulation.
+
 ## 2026-12-18 UTC · Phase 03 fitted interfaces
 
 After `finish_running.py`, run `scripts/interface_fits.py` via the visible Blender MCP in BR | Brake survey. Preserve the source scenes and start from a clean pre-fit snapshot if reopening. The temporary stock meshes used to repeat the edits are local to the live session. The code exports the GLB and brake-source copy only after its manifold check. Use `package_suspension.py` on the copy. Repeat the source and export checks and the [intersection and containment tests](../documentation/phase03-fits.md#reproduction).
