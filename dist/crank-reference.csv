@@ -10,21 +10,21 @@ mainShellMM,2.0,mm,A,ME(H6DO)-5 standard main bearing thickness at centre 1.992�
 rodShellMM,1.5,mm,A,ME(H6DO)-4 standard rod bearing thickness at centre 1.489–1.505,ezi.cyl.*.rod.bearing.*
 mainCount,7,,A,"ME(H6DO)-5 journals #1, #3, #5, #7 and #2, #4, #6; ME-15 figure ME-03958 items 15, 16, 17","ezi.crank.journal.*, ezi.main.*"
 firingOrder,1-6-3-2-5-4,,A,ME(H6DO)-2 ignition order 1-6-3-2-5-4,ezi.crank.pin.* phase
-linerStartMM,86,mm,E,Study limit from crank sweep envelope and inspection of the proposed bays. Actual skirt length is unknown.,case06.*.liner.*
-pinPitchMM,49.2,mm,E,Assumes equally spaced alternating pins at half the 98.4 mm bore pitch (australiancar.reviews). Seven mains support the layout but do not establish the spacing.,all station Y positions
-rodLengthMM,125,mm,E,"NASIOC thread t=2794771: EZ30 rod 131.5 mm with the same 202 mm deck, giving ~125 mm for the 91 mm stroke if the pin height is unchanged. Not a Subaru value.",ezi.cyl.*.rod*
+linerStartMM,78,mm,E,ME-00586 section scaled by H3 suggests about 124 mm from deck. Bore scale gives about 128 mm. Side relief to 85 mm from crank is modeled for motion.,case06.*.liner.*
+pinPitchMM,49.2,mm,E,ME-03430 and Subaru 104-H6 photos 219-221 support uniform stations. Adopt half of secondary 98.4 mm bore pitch. Supersedes the 18 mm placeholder.,all station Y positions
+rodLengthMM,125,mm,E,Working center distance. Subaru 104-H6 photos 211-214 show the shortened split rod. No direct length dimension. The 5.5 mm journal change is not a rod length.,ezi.cyl.*.rod*
 deckClearanceMM,0.5,mm,E,Piston crown below the deck at TDC. Assumed.,
 compressionHeightMM,31,mm,D,202 − 45.5 − 125 − 0.5. Inherits the rod-length uncertainty.,ezi.cyl.*.piston*
 pistonPinOffsetMM,0,mm,E,No offset found in the manual. Front mark direction is documented (ME-105) but the offset is not.,
 rotation,clockwise viewed from the front (positive about +Y),,D,"ME(H6DO)-32 valve clearance steps turn the crankshaft clockwise from the front. A service direction, not a stated running direction. ME-67: sprocket Top mark at 12 o'clock is #1 TDC.",cycle angle sign
 caseSplit,"x = 0 plane, LH and RH block halves",,A,ME(H6DO)-100 and -101: cylinder block (RH) and (LH) separate; crankshaft stays in the LH half,ezi.main.*.LH/RH
-thrust,not modelled,,E,"ME-115 text measures thrust at the centre bearing (#4). ME-03958 draws only item 17 (#7) with flanges, ME-00600 beside that text shows the gauge at an end journal, and ME-5 lists #7 with its own thickness. Independent review favours #7. Conflict kept open.",none yet
+thrust,7,,D,Rear #7. ME-03958 item 17 shows flanged halves. ME-00600 and Subaru 104-H6 photos 219-221 support the rear layout. ME-115 text says center. Flange dimensions estimated.,ezi.main.7.LH / RH
 mainWidthMM,16,mm,E,Fits inside the 49.2 mm pitch with the pin and two webs,ezi.crank.journal.*
 pinWidthMM,18,mm,E,"Rod big end 17.8 mm leaves 0.2 mm, inside the 0.070–0.330 ME-4 rod thrust clearance band",ezi.crank.pin.*
 counterweightRadiusMM,56,mm,E,Chosen to clear an estimated skirt at BDC. Counterweight count and shape not documented.,ezi.crank.web.*
-cylinder 1,"RH bank, pin -123 mm aft, phase 180 deg","mm, deg",D,Phase 05 liner at -107.4 mm. Stagger from the 7-main layout.,"ezi.cyl.1.*, ezi.crank.pin.1"
-cylinder 2,"LH bank, pin -73.8 mm aft, phase 0 deg","mm, deg",D,Phase 05 liner at -89.4 mm. Stagger from the 7-main layout.,"ezi.cyl.2.*, ezi.crank.pin.2"
-cylinder 3,"RH bank, pin -24.6 mm aft, phase 60 deg","mm, deg",D,Phase 05 liner at -9 mm. Stagger from the 7-main layout.,"ezi.cyl.3.*, ezi.crank.pin.3"
-cylinder 4,"LH bank, pin 24.6 mm aft, phase 240 deg","mm, deg",D,Phase 05 liner at 9 mm. Stagger from the 7-main layout.,"ezi.cyl.4.*, ezi.crank.pin.4"
-cylinder 5,"RH bank, pin 73.8 mm aft, phase 300 deg","mm, deg",D,Phase 05 liner at 89.4 mm. Stagger from the 7-main layout.,"ezi.cyl.5.*, ezi.crank.pin.5"
-cylinder 6,"LH bank, pin 123 mm aft, phase 120 deg","mm, deg",D,Phase 05 liner at 107.4 mm. Stagger from the 7-main layout.,"ezi.cyl.6.*, ezi.crank.pin.6"
+cylinder 1,"RH bank, pin -123 mm aft, phase 180 deg","mm, deg",E,Phase 05 liner at -107.4 mm. Revised from ME-03430 and 104-H6 photographs.,"ezi.cyl.1.*, ezi.crank.pin.1"
+cylinder 2,"LH bank, pin -73.8 mm aft, phase 0 deg","mm, deg",E,Phase 05 liner at -89.4 mm. Revised from ME-03430 and 104-H6 photographs.,"ezi.cyl.2.*, ezi.crank.pin.2"
+cylinder 3,"RH bank, pin -24.6 mm aft, phase 60 deg","mm, deg",E,Phase 05 liner at -9 mm. Revised from ME-03430 and 104-H6 photographs.,"ezi.cyl.3.*, ezi.crank.pin.3"
+cylinder 4,"LH bank, pin 24.6 mm aft, phase 240 deg","mm, deg",E,Phase 05 liner at 9 mm. Revised from ME-03430 and 104-H6 photographs.,"ezi.cyl.4.*, ezi.crank.pin.4"
+cylinder 5,"RH bank, pin 73.8 mm aft, phase 300 deg","mm, deg",E,Phase 05 liner at 89.4 mm. Revised from ME-03430 and 104-H6 photographs.,"ezi.cyl.5.*, ezi.crank.pin.5"
+cylinder 6,"LH bank, pin 123 mm aft, phase 120 deg","mm, deg",E,Phase 05 liner at 107.4 mm. Revised from ME-03430 and 104-H6 photographs.,"ezi.cyl.6.*, ezi.crank.pin.6"

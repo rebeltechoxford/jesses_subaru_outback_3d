@@ -15,7 +15,7 @@ r=val['throwMM']
 length=val['rodLengthMM']
 parts=load(root/'assets',['ez36-internals'])
 case=load(root/'assets',['ez36-case'])
-old=load(root/'assets',['ez36'])
+installed=load(root/'assets',['ez36'])
 assert len(case)==10 and len(parts)==167
 report={'stepDeg':1,'states':360,'caseMeshes':len(case),'liners':[]}
 for key,(v,f,m) in case.items():
@@ -33,10 +33,12 @@ for key,(v,f,m) in case.items():
     assert err<.001 and abs(bore-val['boreMM'])<.001
     assert abs(min(v[:,0]*b)-val['linerStartMM'])<.001
     assert abs(max(v[:,0]*b)-val['deckMM'])<.001
-    original=old['ez.'+m['channel']+'.cylinder.liner.'+str((n+1)//2)][0]
-    previous=(original[:,1].min()+original[:,1].max())/2
-    assert abs(abs(previous-y)-15.6)<.001
-    report['liners'].append(dict(cylinder=n,oldY=round(previous,3),newY=round(y,3),boreMM=round(bore,3),
+    original=installed['ez.'+m['channel']+'.cylinder.liner.'+str((n+1)//2)][0]
+    actual=(original[:,1].min()+original[:,1].max())/2
+    previous=ref['cylinders'][n-1]['phase05Y']
+    assert abs(actual-y)<.001 and abs(abs(previous-y)-15.6)<.001
+    assert abs(min(original[:,0]*b)-val['linerStartMM'])<.001
+    report['liners'].append(dict(cylinder=n,oldY=round(previous,3),newY=round(y,3),installedY=round(actual,3),boreMM=round(bore,3),
                                  errorMM=round(err,5),startMM=val['linerStartMM']))
 
 def pose(key,theta):
@@ -58,23 +60,37 @@ for key,(v,f,m) in parts.items():
     R,P=pose(label,0)
     by[label][key]=((v-P)@R,f)
 bodies={k:build(mesh) for k,mesh in by.items()}
-# Reproduce surface hits against the previous case, at the original pose.
-previous=build({n:(v,f) for n,(v,f,m) in old.items() if n.endswith('.crankcase') or '.cylinder.liner.' in n})
+# Check the installed assembly too, including caps, covers and the oil pan.
 target=build({n:(v,f) for n,(v,f,m) in case.items()})
-before={};now={}
+engine=build({n:(v,f) for n,(v,f,m) in installed.items()})
+# Two coplanar joins split one rotating shaft across GLBs. Check the
+# entire mechanism's axial bounds against both exterior ends instead of
+# counting thousands of coplanar triangles as independent penetrations.
+mates={'ez.centre.crank.snout':(-1,'ezi.crank.nose'),'ez.centre.crank.outlet':(1,'ezi.crank.tail')}
+allY=np.concatenate([v[:,1] for v,f,m in parts.values()])
+report['shaftJoints']=[]
+for match,(direction,end) in mates.items():
+    tip=(installed[match][0][:,1]*direction).min()
+    y=(parts[end][0][:,1]*direction).max()
+    assert abs(tip-y)<.001 and abs((direction*allY).max()-y)<.001
+    report['shaftJoints'].append(dict(internal=end,exterior=match,planeMM=round(direction*tip,3)))
+# The other groups still see every exterior mesh.
+fixed=build({n:(v,f) for n,(v,f,m) in installed.items() if n not in mates})
+now={};extra={}
+report['installedMeshes']=len(installed)
 for theta in range(360):
     for label,body in bodies.items():
         if theta and label=='mains': continue
         R,P=pose(label,theta)
         body[0].setTransform(fcl.Transform(R,P))
-        if theta==0:hits(body,previous,before,theta)
+        hits(body,fixed if label=='crank' else engine,extra,theta)
         hits(body,target,now,theta)
-    if theta%90==0:print(theta,'before',len(before),'now',len(now),list(now)[:5],flush=True)
-report['oldCasePairsAtZero']=sorted(before)
+    if theta%90==0:print(theta,'engine',len(extra),'now',len(now),list(now)[:5],flush=True)
+report['installedContacts']=[dict(moving=k[0],part=k[1],angles=a) for k,a in sorted(extra.items())]
 report['collisions']=[dict(moving=k[0],case=k[1],angles=a) for k,a in sorted(now.items())]
 report['notes']=['Case fit experiment in engine-local mm. Crank motion repeats after 360 degrees.',
                  'Tests triangle contacts against case, deck and liners. Rings retain nominal bore size.',
-                 'Estimated webs and inboard liner length. No fluid galleries, load or thermal deformation.']
+                 'Shaft joins checked by axial extents. Estimated webs and inboard liner length. No fluid galleries, load or thermal deformation.']
 (root/'case-fit.json').write_text(json.dumps(report,indent=2)+'\n',newline='\n')
-print(len(before),len(now),[(n,len(v)) for n,v in list(now.items())[:12]])
-assert before and not now
+print(len(extra),len(now),[(n,len(v)) for n,v in list(extra.items())[:14]])
+assert not now and not extra

@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## 2026-12-19 · Phase 06 registered engine preview
+
+[Review the geometry, source measurements and checks](documentation/phase06-registration.md) · [Compare the old and installed axes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=compare#engine-crank). Both exports now share the inferred 49.2 mm bank stagger. The 18 mm datum is retired. Rod length, relief dimensions and thrust confirmation remain on the measurement list. Zero sampled mechanism contacts and zero moving-corner contacts. The mount and alternate roll flags remain open. Earlier entries are historical.
+
 ## 2026-12-19 · Phase 06 split case preview
 
 [Phase 06 case review](documentation/phase06-case.md) · Original sweep reproduced. The new ten-piece case has zero sampled mechanism intersections at 360 poses. The installed engine stays separate pending measured bore spacing. The 49.2 mm stagger and 125 mm rod are estimates. The 15-asset material audit and Chrome engine and anatomy regressions pass.

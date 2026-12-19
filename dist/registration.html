@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EZ36D · Cylinder registration</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 780px;
+      background: #101c29;
+      color: #dbe6f0;
+      padding: clamp(18px, 5vw, 52px);
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+    }
+    a {
+      color: #ffb675;
+      text-underline-offset: 4px;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    h1,
+    h2 {
+      color: #f6f9fb;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0;
+    }
+    small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94adbf;
+      margin-top: 2.6rem;
+    }
+    section,
+    footer {
+      border-top: 1px solid #35495d;
+      padding: 22px 0;
+    }
+    p {
+      margin: 10px 0;
+    }
+    figure {
+      margin: 24px 0;
+      background: #192b3d;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    figcaption,
+    footer {
+      font-size: 0.93rem;
+      color: #b6cada;
+    }
+    strong {
+      color: #7fdfef;
+    }
+    a:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 5px;
+    }
+  </style>
+  <nav>
+    <a href="./#engine-crank">← Crank and pistons</a
+    ><a href="./?case=compare#engine-crank">Compare axes in 3D</a>
+  </nav>
+  <small>Phase 06 · Inspection preview</small>
+  <h1>Where the six cylinders sit</h1>
+  <p>
+    The installed engine and cutaway now use
+    <strong>49.2 mm of bank stagger</strong>. Each bank moved 15.6 mm along the
+    crankshaft. The old 18 mm spacing is retained in pink for comparison.
+  </p>
+  <figure>
+    <svg
+      viewBox="0 0 440 238"
+      role="img"
+      aria-label="Top view, engine front at left. In the new model the right bank sits ahead of the left by half a bore pitch. Pink ticks mark the previous centers."
+    >
+      <g fill="#bdd2e1" font-size="13">
+        <text x="8" y="18">← FRONT</text>
+        <text x="365" y="18">REAR →</text>
+        <text x="7" y="79">RH</text>
+        <text x="7" y="192">LH</text>
+      </g>
+      <path stroke="#718aa3" stroke-width="3" d="M28 131H408" />
+      <rect x="51" y="120" width="14" height="22" rx="3" fill="#8ba6ba" />
+      <rect x="105" y="120" width="14" height="22" rx="3" fill="#8ba6ba" />
+      <rect x="159" y="120" width="14" height="22" rx="3" fill="#8ba6ba" />
+      <rect x="213" y="120" width="14" height="22" rx="3" fill="#8ba6ba" />
+      <rect x="267" y="120" width="14" height="22" rx="3" fill="#8ba6ba" />
+      <rect x="321" y="120" width="14" height="22" rx="3" fill="#8ba6ba" />
+      <rect x="375" y="120" width="14" height="22" rx="3" fill="#ffa65f" />
+      <g transform="translate(85 75)">
+        <circle r="49" stroke="#65d6e9" fill="#102333" stroke-width="1.7" />
+        <path
+          d="M17.12 -39v78"
+          stroke="#ef79b5"
+          stroke-dasharray="4 3"
+          stroke-width="2"
+        />
+        <text y="6" fill="white" font-size="18" text-anchor="middle">1</text>
+      </g>
+      <g transform="translate(139 187)">
+        <circle r="49" stroke="#65d6e9" fill="#102333" stroke-width="1.7" />
+        <path
+          d="M-17.12 -39v78"
+          stroke="#ef79b5"
+          stroke-dasharray="4 3"
+          stroke-width="2"
+        />
+        <text y="6" fill="white" font-size="18" text-anchor="middle">2</text>
+      </g>
+      <g transform="translate(193 75)">
+        <circle r="49" stroke="#65d6e9" fill="#102333" stroke-width="1.7" />
+        <path
+          d="M17.12 -39v78"
+          stroke="#ef79b5"
+          stroke-dasharray="4 3"
+          stroke-width="2"
+        />
+        <text y="6" fill="white" font-size="18" text-anchor="middle">3</text>
+      </g>
+      <g transform="translate(247 187)">
+        <circle r="49" stroke="#65d6e9" fill="#102333" stroke-width="1.7" />
+        <path
+          d="M-17.12 -39v78"
+          stroke="#ef79b5"
+          stroke-dasharray="4 3"
+          stroke-width="2"
+        />
+        <text y="6" fill="white" font-size="18" text-anchor="middle">4</text>
+      </g>
+      <g transform="translate(301 75)">
+        <circle r="49" stroke="#65d6e9" fill="#102333" stroke-width="1.7" />
+        <path
+          d="M17.12 -39v78"
+          stroke="#ef79b5"
+          stroke-dasharray="4 3"
+          stroke-width="2"
+        />
+        <text y="6" fill="white" font-size="18" text-anchor="middle">5</text>
+      </g>
+      <g transform="translate(355 187)">
+        <circle r="49" stroke="#65d6e9" fill="#102333" stroke-width="1.7" />
+        <path
+          d="M-17.12 -39v78"
+          stroke="#ef79b5"
+          stroke-dasharray="4 3"
+          stroke-width="2"
+        />
+        <text y="6" fill="white" font-size="18" text-anchor="middle">6</text>
+      </g>
+    </svg>
+    <figcaption>
+      Crank axis and bore centers, viewed from above. The orange support marks
+      rear main #7. The circle diameters and axial spacing are proportional. The
+      two rows are separated for readability.
+    </figcaption>
+  </figure>
+  <section>
+    <h2>Bank stagger · inferred</h2>
+    <p>
+      The
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=209"
+        >factory deck drawing</a
+      >
+      scales to about 96 mm between bores on the same side. The
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73"
+        >exposed crank in photo 219</a
+      >
+      shows nearly equal spacing. Adopting the
+      <a href="https://australiancar.reviews/subaru-ez36d-engine/"
+        >published 98.4 mm bore pitch</a
+      >
+      gives about 47–51 mm between paired pins in that photo. Half pitch is the
+      working value.
+    </p>
+  </section>
+  <section>
+    <h2>Rod length · 125 mm estimated</h2>
+    <p>
+      The
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=71"
+        >training photographs</a
+      >
+      show the short, angled split rod. Scaling the eyes in two
+      <a
+        href="https://subarak.pl/en/engine-block/1842-connectiong-rod-assy-for-subaru-with-h6-36-engine-12100aa480.html"
+        >12100AA480 part photos</a
+      >
+      gives about 123 and 124 mm between centers. Edge choices alone shift one
+      estimate across 118–130 mm. A rod measured between bore centers would
+      settle this.
+    </p>
+  </section>
+  <section>
+    <h2>Liner depth · 117–124 mm modeled</h2>
+    <p>
+      Scaling
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=218"
+        >ME-00586</a
+      >
+      by the 80 mm gauge station gives about 123 mm from the deck. Scaling by
+      the bore gives about 128 mm. The model uses 124 mm with local relief to
+      117 mm where the opposing rod caps pass. The factory drawing leaves the
+      relief shape unspecified.
+    </p>
+  </section>
+  <section>
+    <h2>Thrust bearing · rear #7 inferred</h2>
+    <p>
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=123"
+        >ME-03958, item 17</a
+      >
+      identifies the flanged pair as #7. The
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=223"
+        >inspection figure</a
+      >
+      shows the rear end, though its text says center. See the
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=74"
+        >bare case in photo 221</a
+      >. Confirm on the engine before service.
+    </p>
+  </section>
+  <footer>
+    Geometry study only. Surface checks sample rigid motion and cannot predict
+    running clearance or prescribe repairs.
+    <a href="./case-fit.json">Installed fit results</a> ·
+    <a href="./crank-reference.csv">Dimensions and sources</a>
+  </footer>
+</html>

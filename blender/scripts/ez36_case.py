@@ -94,6 +94,9 @@ for side,k in [('LH',1),('RH',-1)]:
     remove(block,bore('Y',-183,183,0,0,34.04,128))
     remove(block,bore('Y',155.5,183,0,0,40,128))
     bays=[(-165,mains[0]-7.5)]+[(a+7.5,b-7.5) for a,b in zip(mains,mains[1:])]+[(mains[-1]+7.5,165)]
+    # Narrow the #7 saddle between the opposed thrust faces.
+    bays[-2]=(bays[-2][0],mains[-1]-6.5)
+    bays[-1]=(mains[-1]+6.5,bays[-1][1])
     for a,b in bays:
         outline=[(-3,-92),(60,-92),(74,-84),(86,-72),(86,70),(73,83),(50,91),(-3,91)]
         remove(block,loft([[(k*x,y,z) for x,z in outline] for y in (a,b)]))
@@ -111,17 +114,22 @@ for side,k in [('LH',1),('RH',-1)]:
         # 192 facets, matching the socket, independent of piston tessellation.
         rings=[]
         for x,r in [(floor,48.93),(deck,48.93),(deck,rb/cos(pi/192)),(floor,rb/cos(pi/192))]:
-            rings.append([(k*x,y+r*cos(i*pi/96),r*sin(i*pi/96)) for i in range(192)])
+            # Keep the thrust sides long and scallop the two pin-facing edges.
+            def edge(t):
+                if x != floor: return x
+                a=max(0,min(1,(abs(cos(t))-.46)/.23))
+                return floor+7*a*a*(3-2*a)
+            rings.append([(k*edge(i*pi/96),y+r*cos(i*pi/96),r*sin(i*pi/96)) for i in range(192)])
         liner=loft(rings,True)
         liner['cylinder']=n
         finish(liner,'liner.'+str(n),'Liner #'+str(n),steel,'ME-03430',
-               '92 mm nominal bore. Inboard end and wall thickness estimated.')
+               '92 mm nominal bore. Estimated 124 mm depth, relieved locally to 117 mm. ME-00586 and 104-H6 photo 221.')
     for y in [bank[0][1]-42,bank[0][1]+pitch,bank[1][1]+pitch,bank[2][1]+42]:
         for z in (-46.45,46.45):
             remove(face,bore('X',189*k,206*k,y,z,5.55,32))
             remove(block,bore('X',131*k,206*k,y,z,5.55,32))
     finish(block,'casting','Hollow crankcase',alloy,'ME-03431',
-           'Seven saddle stations. Bay profiles and fastener bores estimated. Oil and water passages omitted.')
+           'Seven saddle stations with rear thrust seat. 104-H6 photo 221. Bay profiles and fastener bores estimated. Oil and water passages omitted.')
     finish(face,'deck','Deck face',cut,'ME-03430','202 mm from the crank axis. Estimated outline and holes.')
 bpy.ops.object.select_all(action='DESELECT')
 for o in parts:o.select_set(True)

@@ -237,25 +237,39 @@ def build_mount():
 if mountStudy:
     build_mount()
 else:
+    import json
+    ref=json.loads(open(R+'crank-reference.json',encoding='utf-8').read())
+    halfStagger=ref['values']['pinPitchMM']['value']/2
+    # Use the same ten actual solids as the section viewer. Preserve every
+    # installed ID, move vector, material and selection target.
+    with bpy.data.libraries.load(R+'blender/systems/EngineCase.blend') as (available, case):
+        case.objects=[n for n in available.objects if n.startswith('case06.')]
+    studies={o['occurrence']:o for o in case.objects}
+    assert len(studies)==10
+    def installed(key,label,material):
+        source=studies['case06.'+channel+'.'+key]
+        mesh=source.data
+        result=add(label,[],[],material)
+        result.data=mesh.copy()
+        result.data.materials.clear()
+        result.data.materials.append(mats[material])
+        for layer in list(result.data.uv_layers):result.data.uv_layers.remove(layer)
+        result['basis']=source['basis']
+        result['drawing']=source['drawing']
+        return result
     for k,channel in [(1,'LH'),(-1,'RH')]:
         u=X*k
         # ME-110 block and ME-92 head. Pitch is a secondary EZ36 reference.
-        offset=k*9
+        offset=k*halfStagger
         stations=[-98.4+offset,offset,98.4+offset]
         group,drawing,shift,kind=setgroup('case','ME-04494',u*64)
-        # Boxer's common crankcase seam, webs and side decks
-        profile=[(0,-106),(125,-106),(146,-94),(192,-74),(192,69),(149,81),(134,94),(65,94),(52,106),(0,106)]
-        block=outline('Crankcase',V((0,0,0)),u,Z,profile,362,'Alloy',4)
-        deck=[(-180,-57),(-165,-75),(-70,-75),(-49,-67),(-27,-75),(32,-75),(56,-67),(73,-75),(167,-75),(180,-51),(180,44),(158,73),(-154,73),(-180,46)]
-        face=outline('Deck',point(197,0,0),Y,Z,deck,10,'Cut',1)
+        block=installed('casting','Crankcase','Alloy')
+        deck=[(-180,-56),(-159,-74),(159,-74),(180,-50),(180,48),(159,72),(-159,72),(-180,48)]
+        face=installed('deck','Deck','Cut')
         for j,y in enumerate(stations):
-            drill(block,point(124,y,0),u,49,176)
-            drill(face,point(197,y,0),u,49,25)
-            cyl('Cylinder liner '+str(j+1),point(119,y,0),u,49,166,'liner',bore=46,n=96)['boreMM']=92.
-        for j,y in enumerate([offset+t for t in [-150,-49.2,49.2,150]]):
-            for z in [-46.45,46.45]:
-                drill(face,point(197,y,z),u,5.55,37)
-                drill(block,point(184,y,z),u,5.55,35)
+            n=2*j+(2 if k>0 else 1)
+            installed('liner.'+str(n),'Cylinder liner '+str(j+1),'liner')['boreMM']=92.
+        for j,y in enumerate([stations[0]-42,offset-49.2,offset+49.2,stations[2]+42]):
             box('Valley web '+str(j),point(92,y,98),(76,7,12),'Alloy',2)
             bridge('Shoulder rib '+str(j),point(131,y,96),point(175,y,65),4)
         box('Crankcase joint',point(6,0,108),(12,347,6),'Alloy',1.8)
@@ -267,7 +281,7 @@ else:
         for j,y in enumerate(stations):
             drill(gasket,point(202,y,0),u,46.8,15)
             cyl('Fire ring '+str(j+1),point(202.6,y,0),u,46.8,1.23,'ferrule',bore=46.15,n=96)
-        for y in [offset+t for t in [-150,-49.2,49.2,150]]:
+        for y in [stations[0]-42,offset-49.2,offset+49.2,stations[2]+42]:
             for z in [-46.45,46.45]:drill(gasket,point(202,y,z),u,5.55,15)
         group,drawing,shift,kind=setgroup('head','ME-03338',u*187)
         headshape=[(-181,-74),(-161,-87),(-140,-87),(-128,-98),(131,-98),(146,-85),(179,-85),(185,-65),(185,86),(150,86),(138,99),(-145,99),(-165,89),(-181,89)]
@@ -284,7 +298,7 @@ else:
             drill(flange,point(234,y,101),Z,24,40)
             drill(head,point(234,y,95),Z,24,68)
             for l in [-1,1]:
-                box('Cam web '+str(j)+' '+str(l),point(283,y+30*l,101),(24,5,10),'Alloy',2)
+                box('Cam web '+str(j)+' '+str(l),point(283,y+30*l,93 if k==1 and j==2 and l==1 else 101),(24,5,26 if k==1 and j==2 and l==1 else 10),'Alloy',2)
         for j,y in enumerate([-120,-60,59,120]):
             for sign in [-1,1]:
                 bolt('Cam carrier '+str(j)+' '+str(sign),point(306,y,98.94 if sign==1 else -97.8),Z*sign,5.5)
@@ -394,7 +408,7 @@ else:
         bolt('Level switch '+str(j),V((131,38+20*x,-164)),X,5)
     tube('Switch tail',[(133,38,-164),(150,38,-164),(150,-20,-164),(150,-77,-152)],3.3,'rubber')
     group,drawing,shift,kind=setgroup('rear','ME-04494',V((0,105,0)))
-    cyl('Rear crank seal',(0,182,0),Y,52,10,'rubber',bore=38)
+    cyl('Rear crank seal',(0,182,0),Y,52,10,'rubber',bore=38,n=192)
     cyl('Crank outlet',(0,183,0),Y,38,12,'Cut')
 
     # Rear pattern inferred from the take-out photo. Plate hole count per ME-03958.
@@ -436,7 +450,7 @@ else:
     G=V((.32,0,1)).normalized()
     D=V((194,-206,7))
     drill(timing,D+G*67,G,4.8,61)
-    cyl('Oil seal',(0,-215,0),Y,38,10,'rubber',bore=29)
+    cyl('Oil seal',(0,-215,0),Y,38,10,'rubber',bore=29,n=192)
     for k,channel in [(1,'LH'),(-1,'RH')]:
         for j,z in enumerate([-53,50]):
             camDome=spin('Cam boss '+str(j),point(291,-214,z),-Y,[(-4,50.5),(3,50),(10,48),(17,42),(22,35),(25,24),(26,11)],'Cam')
@@ -629,18 +643,20 @@ else:
     box('Resonator',(0,37,245),(137,184,21),'Plenum',9)
     for j,y in enumerate([-54,115]):box('Plenum seam '+str(j),(0,y,198),(166,4,91),'Plenum',1.4)
     for k,channel in [(1,'LH'),(-1,'RH')]:
-        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+        for j,y in enumerate([-98.4+halfStagger*k,halfStagger*k,98.4+halfStagger*k]):
             cyl('Intake gasket '+str(j),point(234,y,111),Z,32,2,'rubber',bore=24)
             cyl('Runner base '+str(j),point(234,y,119),Z,33,14,'Plenum',bore=24)
-            tube('Intake runner '+str(j),[point(234,y,125),point(220,y,174),point(183,y,206),point(138,y+7,215),point(56,y+10,211)],29,'Plenum',4)
-            for i,x in enumerate([96,154]):cyl('Runner bead '+str(j)+' '+str(i),point(x,y+7,213),X,30.5,5,'Plenum',bore=26)
+            # Keep the existing plenum and accessory interfaces fixed as the head moves.
+            top=(j-1)*98.4+9*k
+            tube('Intake runner '+str(j),[point(234,y,125),point(220,top,174),point(183,top,206),point(138,top+7,215),point(56,top+10,211)],29,'Plenum',4)
+            for i,x in enumerate([96,154]):cyl('Runner bead '+str(j)+' '+str(i),point(x,top+7,213),X,30.5,5,'Plenum',bore=26)
             for side in [-1,1]:
-                box('Intake ear '+str(j)+' '+str(side),point(234,y+side*34,118),(23,21,14),'Plenum',3)
-                bolt('Intake '+str(j)+' '+str(side),point(234,y+side*34,125),Z,5)
+                box('Intake ear '+str(j)+' '+str(side),point(234,y+side*36,118),(23,21,14),'Plenum',3)
+                bolt('Intake '+str(j)+' '+str(side),point(234,y+side*39,125),Z,5)
         box('Fuel rail',point(277,0,126),(15,290,17),'plate',4)
-        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+        for j,y in enumerate([-98.4+halfStagger*k,halfStagger*k,98.4+halfStagger*k]):
             bridge('Injector '+str(j),point(277,y,126),point(262,y,98),5,'socket')
-        for j,y in enumerate([-83.4+9*k,83.4+9*k]):
+        for j,y in enumerate([-83.4+halfStagger*k,83.4+halfStagger*k]):
             box('Rail bracket '+str(j),point(282,y,108),(31,12,21),'plate',2)
             bolt('Rail '+str(j),point(292,y,118),Z,5)
     channel='centre'
@@ -664,9 +680,9 @@ else:
         cyl('Harness trunk',point(277,6,149),Y,7,296,'rubber')
         for j in range(49):
             cyl('Conduit rib '+str(j),point(277,-138+j*6,149),Y,7.8,2.5,'socket',bore=6.9,n=20)
-        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+        for j,y in enumerate([-98.4+halfStagger*k,halfStagger*k,98.4+halfStagger*k]):
             tube('Injector lead '+str(j),[point(277,y-16,149),point(262,y-12,141),point(261,y,116),point(270,y,112)],2.9,'rubber')
-        for j,y in enumerate([9*k,98.4+9*k]):
+        for j,y in enumerate([halfStagger*k,98.4+halfStagger*k]):
             box('Loom support '+str(j),point(277,y,137),(10,10,7),'plate',1)
             cyl('Loom clamp '+str(j),point(277,y,149),Y,10,10,'socket',bore=7.6)
             box('Clip tang '+str(j),point(279,y,159),(7,8,4),'socket',1)
@@ -674,8 +690,8 @@ else:
         box('Engine coupler',point(178,207,164),(29,27,26),'socket',3)
         box('Coupler lock',point(175,207,178),(14,18,4),'zinc',1)
         drawing='ME-04149'
-        tube('Coil feed',[point(277,143,149),point(294,163,114),point(339,126,105),point(366,101,99),point(389,99,85),point(388,106,56),point(388,60,56),point(388,-133,56)],5.1,'rubber')
-        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
+        tube('Coil feed',[point(277,143,149),point(294,163,114),point(339,126,105),point(366,101,99),point(389,99,85),point(388,106,56),point(388,60,56),point(388,-146,56)],5.1,'rubber')
+        for j,y in enumerate([-98.4+halfStagger*k,halfStagger*k,98.4+halfStagger*k]):
             tube('Coil tail '+str(j),[point(388,min(y,86),56),point(387.2,y,45)],4.4,'rubber')
             box('Harness plug '+str(j),point(387.2,y,41),(14,21,15),'socket',2)
             box('Lock tab '+str(j),point(395.2,y,40),(4,10,9),'zinc',1)
@@ -685,8 +701,9 @@ else:
     group,drawing,shift,kind=setgroup('intake','FU-04653',Z*155)
     box('Resonator lip',(0,36,249),(140,188,5),'Plenum',2)
     for k,channel in [(1,'LH'),(-1,'RH')]:
-        for j,y in enumerate([-98.4+9*k,9*k,98.4+9*k]):
-            tube('Runner mould seam '+str(j),[point(260,y,131),point(244,y,188),point(191,y,232),point(138,y+7,243),point(81,y+9,240)],1.55,'Plenum')
+        for j,y in enumerate([-98.4+halfStagger*k,halfStagger*k,98.4+halfStagger*k]):
+            top=(j-1)*98.4+9*k
+            tube('Runner mould seam '+str(j),[point(260,y,131),point(244,top,188),point(191,top,232),point(138,top+7,243),point(81,top+9,240)],1.55,'Plenum')
             cyl('Runner collar '+str(j),point(234,y,138),Z,30.5,4,'Plenum',bore=28)
     channel='centre'
     box('Throttle stay',(0,174,249),(272,17,8),'Cam',3)

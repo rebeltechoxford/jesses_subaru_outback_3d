@@ -48,7 +48,7 @@
     "z": 50,
     "angle": -576,
     "spin": 54.885,
-    "flex": 141.0418,
+    "flex": 135.1674,
     "mm": 97.0212,
     "source": "ez.LH.cover.bolt.2.-1.hex",
     "target": "ref.front.LH.sipes",
@@ -65,6 +65,6 @@
       ]
     ]
   },
-  "flex": 139.8263,
+  "flex": 134.3583,
   "spin": 54.885
 }

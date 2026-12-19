@@ -1,0 +1,119 @@
+{
+  "note": "Rejected registration trial. 78–82 mm liner start, former shaft ends and coarse seal bores. See phase06-registration.md.",
+  "stepDeg": 1,
+  "states": 360,
+  "pairs": [
+    {
+      "moving": "ezi.crank.nose",
+      "part": "ez.centre.crank.snout",
+      "count": 316,
+      "first": 0,
+      "last": 359
+    },
+    {
+      "moving": "ezi.crank.nose",
+      "part": "ez.centre.oil.seal",
+      "count": 360,
+      "first": 0,
+      "last": 359
+    },
+    {
+      "moving": "ezi.crank.tail",
+      "part": "ez.centre.crank.outlet",
+      "count": 360,
+      "first": 0,
+      "last": 359
+    },
+    {
+      "moving": "ezi.crank.tail",
+      "part": "ez.centre.drive.plate",
+      "count": 316,
+      "first": 0,
+      "last": 359
+    },
+    {
+      "moving": "ezi.crank.tail",
+      "part": "ez.centre.rear.crank.seal",
+      "count": 360,
+      "first": 0,
+      "last": 359
+    },
+    {
+      "moving": "ezi.crank.tail",
+      "part": "ez.centre.signal.disc",
+      "count": 360,
+      "first": 0,
+      "last": 359
+    },
+    {
+      "moving": "ezi.cyl.1.rod.cap",
+      "part": "ez.LH.cylinder.liner.1",
+      "count": 29,
+      "first": 166,
+      "last": 194
+    },
+    {
+      "moving": "ezi.cyl.2.rod.cap",
+      "part": "ez.RH.cylinder.liner.1",
+      "count": 29,
+      "first": 166,
+      "last": 194
+    },
+    {
+      "moving": "ezi.cyl.2.rod.cap",
+      "part": "ez.RH.cylinder.liner.2",
+      "count": 29,
+      "first": 166,
+      "last": 194
+    },
+    {
+      "moving": "ezi.cyl.3.rod.cap",
+      "part": "ez.LH.cylinder.liner.1",
+      "count": 29,
+      "first": 46,
+      "last": 74
+    },
+    {
+      "moving": "ezi.cyl.3.rod.cap",
+      "part": "ez.LH.cylinder.liner.2",
+      "count": 29,
+      "first": 46,
+      "last": 74
+    },
+    {
+      "moving": "ezi.cyl.4.rod.cap",
+      "part": "ez.RH.cylinder.liner.2",
+      "count": 29,
+      "first": 46,
+      "last": 74
+    },
+    {
+      "moving": "ezi.cyl.4.rod.cap",
+      "part": "ez.RH.cylinder.liner.3",
+      "count": 29,
+      "first": 46,
+      "last": 74
+    },
+    {
+      "moving": "ezi.cyl.5.rod.cap",
+      "part": "ez.LH.cylinder.liner.2",
+      "count": 29,
+      "first": 286,
+      "last": 314
+    },
+    {
+      "moving": "ezi.cyl.5.rod.cap",
+      "part": "ez.LH.cylinder.liner.3",
+      "count": 29,
+      "first": 286,
+      "last": 314
+    },
+    {
+      "moving": "ezi.cyl.6.rod.cap",
+      "part": "ez.RH.cylinder.liner.3",
+      "count": 29,
+      "first": 286,
+      "last": 314
+    }
+  ]
+}

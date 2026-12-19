@@ -2,16 +2,28 @@ feature,measured_mm,target_mm,basis
 LH block to deck,202.0,202,ME-110 standard
 LH head thickness,124.0,124,ME-92 standard
 LH gasket stack,1.2,1.2,estimated
+LH station 1,-73.8,-73.80000000000001,"ME-03430 and photos 219-221, inferred"
+LH liner 1 max depth,124.0,124,ME-00586 scaled estimate
 LH bore 1,92.0,92,ME-2 nominal
+LH station 2,24.6,24.6,"ME-03430 and photos 219-221, inferred"
+LH liner 2 max depth,124.0,124,ME-00586 scaled estimate
 LH bore 2,92.0,92,ME-2 nominal
+LH station 3,123.0,123.0,"ME-03430 and photos 219-221, inferred"
+LH liner 3 max depth,124.0,124,ME-00586 scaled estimate
 LH bore 3,92.0,92,ME-2 nominal
 LH pitch 1,98.4,98.4,secondary EZ36D reference
 LH pitch 2,98.4,98.4,secondary EZ36D reference
 RH block to deck,202.0,202,ME-110 standard
 RH head thickness,124.0,124,ME-92 standard
 RH gasket stack,1.2,1.2,estimated
+RH station 1,-123.0,-123.0,"ME-03430 and photos 219-221, inferred"
+RH liner 1 max depth,124.0,124,ME-00586 scaled estimate
 RH bore 1,92.0,92,ME-2 nominal
+RH station 2,-24.6,-24.6,"ME-03430 and photos 219-221, inferred"
+RH liner 2 max depth,124.0,124,ME-00586 scaled estimate
 RH bore 2,92.0,92,ME-2 nominal
+RH station 3,73.8,73.80000000000001,"ME-03430 and photos 219-221, inferred"
+RH liner 3 max depth,124.0,124,ME-00586 scaled estimate
 RH bore 3,92.0,92,ME-2 nominal
 RH pitch 1,98.4,98.4,secondary EZ36D reference
 RH pitch 2,98.4,98.4,secondary EZ36D reference

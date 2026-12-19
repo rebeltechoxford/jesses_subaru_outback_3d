@@ -1,5 +1,7 @@
 # Phase 06 · A moving crank inside a split case
 
+[Current Phase 06 registration and evidence](phase06-registration.md) · The installed engine and cutaway now use the same bore stations.
+
 **19 December 2026 · Inspection preview.** [Trace cylinder 1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?cylinder=1&cycle=65#engine-crank) · [Compare the two sets of axes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=compare#engine-crank) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/)
 
 ## What survived review

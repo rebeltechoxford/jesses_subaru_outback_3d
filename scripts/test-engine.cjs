@@ -302,6 +302,27 @@ server.listen(8325, "127.0.0.1");
         await panel.locator("[data-ref]").getAttribute("href"),
         /#page=123$/,
       );
+      const evidence = panel.getByRole("link", {
+        name: "Evidence",
+        exact: true,
+      });
+      assert.match(await evidence.getAttribute("href"), /registration\.html$/);
+      await p.goto("http://127.0.0.1:8325/registration.html");
+      assert.equal(await p.locator("section").count(), 4);
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      await p.screenshot({
+        path: "screenshots/engine-crank-evidence-" + width + ".png",
+        fullPage: true,
+      });
+      await p.getByText("Compare axes in 3D").click();
+      await p.waitForFunction(
+        () => document.querySelector("[data-shell]")?.value === "compare",
+      );
+      assert.match(await panel.innerText(), /retired 18 mm/);
       await p.goto("http://127.0.0.1:8325/?detail=crank&cycle=180#engine");
       await panel.waitFor();
       await p.waitForFunction(

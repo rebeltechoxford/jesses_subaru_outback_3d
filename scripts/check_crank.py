@@ -111,9 +111,9 @@ for bank, ns in [('RH', [1, 3, 5]), ('LH', [2, 4, 6])]:
         vs = mm(exterior['ez.%s.cylinder.liner.%d' % (bank, j)])[0]
         lo, hi = vs.min(0), vs.max(0)
         c = (lo + hi) / 2
-        liners[n] = dict(y=float(c[1]), z=float(c[2]), boreMM=float(hi[1] - lo[1]) - 6,
+        liners[n] = dict(y=float(c[1]), z=float(c[2]), boreMM=float(np.linalg.norm(vs[:,1:]-c[1:],axis=1).min()*2*math.cos(math.pi/192)),
                          innerX=float(min(abs(lo[0]), abs(hi[0]))), outerX=float(max(abs(lo[0]), abs(hi[0]))))
-        assert abs(liners[n]['y'] - cyls[n]['phase05Y']) < 0.01, (n, liners[n])
+        assert abs(liners[n]['y'] - pinY[n]) < 0.01, (n, liners[n])
 hub, seal = centre('ez.centre.crank.hub'), centre('ez.centre.rear.crank.seal')
 axis = dict(pulleyHub=[round(float(v), 4) for v in hub], rearSeal=[round(float(v), 4) for v in seal],
             offAxisMM=round(float(max(np.hypot(hub[0], hub[2]), np.hypot(seal[0], seal[2]))), 4))
@@ -266,11 +266,11 @@ report = dict(
                       minClearanceMM={k: dict(mm=v[0], atDeg=v[1]) for k, v in sorted(clear.items(), key=lambda kv: kv[1][0])}),
     linerWall=dict(note='Moving parts (not the own piston) found 46-52 mm from each bore axis. A plain liner must end farther from the crank than this, or be notched.',
                    needsBottomAtLeastMM={n: round(v, 2) for n, v in liner_need.items()},
-                   phase05LinerBottomMM={n: round(liners[n]['innerX'], 2) for n in cyls}),
-    phase05=dict(linerAxes={n: dict(y=round(liners[n]['y'], 4), z=round(liners[n]['z'], 4), revisedY=round(pinY[n], 4),
+                   linerBottomMM={n: round(liners[n]['innerX'], 2) for n in cyls}),
+    installed=dict(linerAxes={n: dict(y=round(liners[n]['y'], 4), z=round(liners[n]['z'], 4), revisedY=round(pinY[n], 4),
                                      deltaMM=round(pinY[n] - liners[n]['y'], 4), boreMM=round(liners[n]['boreMM'], 3)) for n in cyls},
-                 placeholderOverlapsAtZero=case_hits,
-                 note='The Phase 05 crankcase is a solid placeholder with no crank cavity. These overlaps are expected and are not suppressed.'),
+                 overlapsAtZero=case_hits,
+                 note='Installed hollow case. Full revolution against the installed exterior is checked in case-fit.json.'),
 )
 (ROOT / 'dist/crank-report.json').write_text(json.dumps(report, indent=1), encoding='utf-8')
 with open(ROOT / 'dist/crank-sweep.csv', 'w', newline='', encoding='utf-8') as f:
@@ -286,7 +286,7 @@ affects = dict(linerStartMM='case06.*.liner.*',strokeMM='ezi.crank.pin.*, all pi
                pistonPinDiaMM='ezi.cyl.*.pin, ezi.cyl.*.rod.bush', mainShellMM='ezi.main.*', rodShellMM='ezi.cyl.*.rod.bearing.*',
                mainCount='ezi.crank.journal.*, ezi.main.*', firingOrder='ezi.crank.pin.* phase', pinPitchMM='all station Y positions',
                rodLengthMM='ezi.cyl.*.rod*', compressionHeightMM='ezi.cyl.*.piston*', rotation='cycle angle sign', caseSplit='ezi.main.*.LH/RH',
-               thrust='none yet', mainWidthMM='ezi.crank.journal.*', pinWidthMM='ezi.crank.pin.*', counterweightRadiusMM='ezi.crank.web.*')
+               thrust='ezi.main.7.LH / RH', mainWidthMM='ezi.crank.journal.*', pinWidthMM='ezi.crank.pin.*', counterweightRadiusMM='ezi.crank.web.*')
 with open(ROOT / 'dist/crank-reference.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f,lineterminator='\n')
     w.writerow(['item', 'value', 'units', 'confidence', 'source', 'meshes'])
@@ -294,8 +294,8 @@ with open(ROOT / 'dist/crank-reference.csv', 'w', newline='', encoding='utf-8') 
         value = '-'.join(map(str, v['value'])) if isinstance(v['value'], list) else v['value']
         w.writerow([k, value, units.get(k, ''), v['confidence'], v['source'], affects.get(k, '')])
     for c in REF['cylinders']:
-        w.writerow(['cylinder %d' % c['n'], '%s bank, pin %g mm aft, phase %d deg' % (c['bank'], pinY[c['n']], c['phaseDeg']), 'mm, deg', 'D',
-                    'Phase 05 liner at %g mm. Stagger from the 7-main layout.' % c['phase05Y'], 'ezi.cyl.%d.*, ezi.crank.pin.%d' % (c['n'], c['n'])])
+        w.writerow(['cylinder %d' % c['n'], '%s bank, pin %g mm aft, phase %d deg' % (c['bank'], pinY[c['n']], c['phaseDeg']), 'mm, deg', 'E',
+                    'Phase 05 liner at %g mm. Revised from ME-03430 and 104-H6 photographs.' % c['phase05Y'], 'ezi.cyl.%d.*, ezi.crank.pin.%d' % (c['n'], c['n'])])
 print('PASS crank kinematics', len(rows), 'samples; contacts', len(contacts), '; firing', fires)
 print(json.dumps(report['interference']['minClearanceMM'], indent=0)[:1500])
 print('liner', report['linerWall'])

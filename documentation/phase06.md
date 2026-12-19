@@ -1,5 +1,7 @@
 # Phase 06 · Crank and piston inspection preview
 
+[Current Phase 06 registration and evidence](phase06-registration.md) · The installed engine and cutaway now use the same bore stations.
+
 **19 December update** · [Current split case, cylinder controls and evidence](phase06-case.md). The notes below describe the first preview. Use [the private viewer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-crank) for this release.
 
 **18 December 2026 · first pass by Claude, preview only.** Starting point [880e0b3](https://github.com/rebeltechoxford/jesses_subaru_outback_3d/commit/880e0b37c9aed41174ed8199f2cfb606c8919696). This is an educational mechanism study. It is not a repair procedure. Nothing here gives torque, bearing grades, clearance limits, replacement rules or a removal order you can rely on.

@@ -20,15 +20,15 @@
     "rodShellMM": { "value": 1.5, "confidence": "A", "source": "ME(H6DO)-4 standard rod bearing thickness at centre 1.489–1.505" },
     "mainCount": { "value": 7, "confidence": "A", "source": "ME(H6DO)-5 journals #1, #3, #5, #7 and #2, #4, #6; ME-15 figure ME-03958 items 15, 16, 17" },
     "firingOrder": { "value": [1, 6, 3, 2, 5, 4], "confidence": "A", "source": "ME(H6DO)-2 ignition order 1-6-3-2-5-4" },
-    "linerStartMM": { "value": 86, "confidence": "E", "source": "Study limit from crank sweep envelope and inspection of the proposed bays. Actual skirt length is unknown." },
-    "pinPitchMM": { "value": 49.2, "confidence": "E", "source": "Assumes equally spaced alternating pins at half the 98.4 mm bore pitch (australiancar.reviews). Seven mains support the layout but do not establish the spacing." },
-    "rodLengthMM": { "value": 125, "confidence": "E", "source": "NASIOC thread t=2794771: EZ30 rod 131.5 mm with the same 202 mm deck, giving ~125 mm for the 91 mm stroke if the pin height is unchanged. Not a Subaru value." },
+    "linerStartMM": { "value": 78, "confidence": "E", "source": "ME-00586 section scaled by H3 suggests about 124 mm from deck. Bore scale gives about 128 mm. Side relief to 85 mm from crank is modeled for motion." },
+    "pinPitchMM": { "value": 49.2, "confidence": "E", "source": "ME-03430 and Subaru 104-H6 photos 219-221 support uniform stations. Adopt half of secondary 98.4 mm bore pitch. Supersedes the 18 mm placeholder." },
+    "rodLengthMM": { "value": 125, "confidence": "E", "source": "Working center distance. Subaru 104-H6 photos 211-214 show the shortened split rod. No direct length dimension. The 5.5 mm journal change is not a rod length." },
     "deckClearanceMM": { "value": 0.5, "confidence": "E", "source": "Piston crown below the deck at TDC. Assumed." },
     "compressionHeightMM": { "value": 31, "confidence": "D", "source": "202 − 45.5 − 125 − 0.5. Inherits the rod-length uncertainty." },
     "pistonPinOffsetMM": { "value": 0, "confidence": "E", "source": "No offset found in the manual. Front mark direction is documented (ME-105) but the offset is not." },
     "rotation": { "value": "clockwise viewed from the front (positive about +Y)", "confidence": "D", "source": "ME(H6DO)-32 valve clearance steps turn the crankshaft clockwise from the front. A service direction, not a stated running direction. ME-67: sprocket Top mark at 12 o'clock is #1 TDC." },
     "caseSplit": { "value": "x = 0 plane, LH and RH block halves", "confidence": "A", "source": "ME(H6DO)-100 and -101: cylinder block (RH) and (LH) separate; crankshaft stays in the LH half" },
-    "thrust": { "value": "not modelled", "confidence": "E", "source": "ME-115 text measures thrust at the centre bearing (#4). ME-03958 draws only item 17 (#7) with flanges, ME-00600 beside that text shows the gauge at an end journal, and ME-5 lists #7 with its own thickness. Independent review favours #7. Conflict kept open." },
+    "thrust": { "value": 7, "confidence": "D", "source": "Rear #7. ME-03958 item 17 shows flanged halves. ME-00600 and Subaru 104-H6 photos 219-221 support the rear layout. ME-115 text says center. Flange dimensions estimated." },
     "mainWidthMM": { "value": 16, "confidence": "E", "source": "Fits inside the 49.2 mm pitch with the pin and two webs" },
     "pinWidthMM": { "value": 18, "confidence": "E", "source": "Rod big end 17.8 mm leaves 0.2 mm, inside the 0.070–0.330 ME-4 rod thrust clearance band" },
     "counterweightRadiusMM": { "value": 56, "confidence": "E", "source": "Chosen to clear an estimated skirt at BDC. Counterweight count and shape not documented." }
@@ -43,9 +43,8 @@
   ],
   "phaseNote": "phaseDeg is the crankpin direction at cycle 0°, atan2(z, x) in the engine frame. Pin angle at cycle θ is phaseDeg − θ. RH TDC when the pin points −X, LH when +X. #1 firing TDC at 0°, then 6, 3, 2, 5, 4 every 120°. Opposed pairs 1/2, 3/4 and 5/6 are 180° apart. Removal pairs 1/4, 2/5 and 3/6 (ME-98 to ME-100) are each 60° apart, which this phasing reproduces but cannot prove.",
   "conflicts": [
-    "Phase 05 liners sit 18 mm apart across the banks. Seven main journals need a main between opposed pins, which cannot fit in 18 mm. The internal assembly uses 49.2 mm stagger, 15.6 mm further apart per bank than the exterior liners. The exterior is unchanged in this pass.",
-    "Thrust bearing: centre (#4) in ME-115 text, #7 in figures ME-03958 and ME-00600.",
-    "Bank stagger: 49.2 mm assumes equal pin spacing. Scaling deck drawing ME-03430 by the 92 mm bore independently gives about 48 mm stagger and 96.6 mm pitch. The drawing may not be to scale.",
-    "Rod length is not printed in the manual. 125 mm is a forum derivation."
+    "Phase 05 used 18 mm stagger. Historical axes retained only for comparison. Both registered GLBs now use 49.2 mm.",
+    "ME-115 says center. Rear #7 follows the parts drawing. Verify on the actual engine before service.",
+    "Rod center distance, liner end, relief and pitch await physical measurements."
   ]
 }

@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-19 · Phase 06 registered engine preview
+
+[Review the geometry, source measurements and checks](documentation/phase06-registration.md) · [Compare the old and installed axes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=compare#engine-crank). Both exports now share the inferred 49.2 mm bank stagger. The 18 mm datum is retired. Rod length, relief dimensions and thrust confirmation remain on the measurement list. Zero sampled mechanism contacts and zero moving-corner contacts. The mount and alternate roll flags remain open. Earlier entries are historical.
+
 ## 2026-12-19 · Phase 06 split case preview
 
 [Case study and references](documentation/phase06-case.md) · ME-03958, ME-03430 and ME-03431 support the component layout. Equal pitch, the 49.2 mm offset, 86 mm liner start and 125 mm rod length remain estimates. The exported [source table](dist/crank-reference.csv) carries confidence by dimension.

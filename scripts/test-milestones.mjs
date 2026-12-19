@@ -1140,7 +1140,7 @@ for (const side of ["LH", "RH"]) {
         r,
         Math.hypot(pos.getY(i) - center.y, pos.getZ(i) - center.z),
       );
-    close(2 * r, 0.092);
+    close(2 * r * Math.cos(Math.PI / 192), 0.092);
     assert.ok(part("intake.runner." + (j - 1)));
   }
 }
@@ -1175,7 +1175,17 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2223);
+assert.equal(contacts.length, 2202);
+for (const pair of contacts) {
+  const ids = pair.slice(0, 2);
+  if (ids.includes("ez.RH.intake.runner.0"))
+    assert.ok(
+      !ids.some((id) =>
+        /generator\.back|hydraulic\.pump|pump\.lug|\.hex$/.test(id),
+      ),
+      ids.join(),
+    );
+}
 assert.ok(contacts.every(([a, b]) => engine.has(a) && engine.has(b)));
 assert.equal(engine.get("ez.centre.spin.on.filter").userData.flats, 15);
 const engineFit = JSON.parse(fs.readFileSync("engine-report.json"));
@@ -1236,7 +1246,7 @@ assert.equal(
 const mountFit = await load("front-mount", 28);
 const section = await load("ez36-case", 10);
 assert.equal(checkedGeometries.size, 1654);
-assert.equal(texturedTriangles, 1047304);
+assert.equal(texturedTriangles, 1067524);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
@@ -1395,16 +1405,15 @@ assert.deepEqual(crank.kinematics.firingTDCDeg, {
 });
 for (const n of ["1", "2", "3", "4", "5", "6"]) {
   assert.equal(crank.deadCentres[n].strokeMM, 91);
-  // The Phase 05 exterior conflict stays visible until the exterior is revised.
-  assert.equal(Math.abs(crank.phase05.linerAxes[n].deltaMM), 15.6);
+  assert.ok(Math.abs(crank.installed.linerAxes[n].deltaMM) < 0.001);
+  assert.equal(crank.linerWall.linerBottomMM[n], 78);
+  assert.ok(crank.linerWall.needsBottomAtLeastMM[n] < 85);
+  const c = kin.cylinders[n - 1],
+    ext = engine.get("ez." + c.bank + ".cylinder.liner." + Math.ceil(n / 2));
+  const ctr = bounds(ext).getCenter(new Vector3());
   assert.ok(
-    crank.phase05.placeholderOverlapsAtZero["ez.LH.crankcase"].includes(
-      "crank",
-    ),
-  );
-  assert.ok(
-    crank.linerWall.needsBottomAtLeastMM[n] >
-      crank.linerWall.phase05LinerBottomMM[n],
+    Math.abs(-1000 * ctr.z - c.y) < 0.001 &&
+      Math.abs(Math.abs(c.y - c.phase05Y) - 15.6) < 0.001,
   );
 }
 for (const f of crank.interference.history)
@@ -1413,7 +1422,21 @@ console.log(
   "Phase 06 · 167 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
-assert.equal(caseFit.oldCasePairsAtZero.length, 265);
+assert.equal(caseFit.installedMeshes, 1184);
+assert.deepEqual(caseFit.installedContacts, []);
+assert.deepEqual(
+  caseFit.shaftJoints.map((j) => j.planeMM),
+  [-214, 177],
+);
+assert.ok(
+  Object.values(crank.installed.overlapsAtZero).every((v) => v.length === 0),
+);
+assert.equal(kin.values.thrust, 7);
+for (let i = 1; i <= 7; i++)
+  for (const bank of ["LH", "RH"]) {
+    const shell = inner.get("ezi.main." + i + "." + bank);
+    close(1000 * bounds(shell).getSize(new Vector3()).y, i === 7 ? 75.4 : 68);
+  }
 assert.equal(caseFit.states, 360);
 assert.deepEqual(caseFit.collisions, []);
 for (const c of kin.cylinders) {

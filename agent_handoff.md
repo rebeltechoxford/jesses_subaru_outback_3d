@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-19 · Phase 06 registered engine preview
+
+[Review the geometry, source measurements and checks](documentation/phase06-registration.md) · [Compare the old and installed axes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=compare#engine-crank). Both exports now share the inferred 49.2 mm bank stagger. The 18 mm datum is retired. Rod length, relief dimensions and thrust confirmation remain on the measurement list. Zero sampled mechanism contacts and zero moving-corner contacts. The mount and alternate roll flags remain open. Earlier entries are historical.
+
 ## 2026-12-19 · Phase 06 split case preview
 
 Start with the [Phase 06 case review](documentation/phase06-case.md). Claude's mechanism reproduced. Keep the new hollow case in the inspection viewer while 06-A through 06-C are open. Confirm axial spacing before changing the installed engine. The two sets of axes differ by 15.6 mm per bank. [Private viewer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-crank). Older preview hosting notes below are historical.

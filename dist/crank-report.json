@@ -292,6 +292,10 @@
     "mm": 6.4,
     "atDeg": 306
    },
+   "mains | rod.6": {
+    "mm": 7.74,
+    "atDeg": 0
+   },
    "mains | rod.1": {
     "mm": 8.2,
     "atDeg": 358
@@ -309,10 +313,6 @@
     "atDeg": 0
    },
    "mains | rod.5": {
-    "mm": 8.2,
-    "atDeg": 358
-   },
-   "mains | rod.6": {
     "mm": 8.2,
     "atDeg": 358
    },
@@ -352,118 +352,70 @@
    "5": 80.15,
    "6": 80.15
   },
-  "phase05LinerBottomMM": {
-   "1": 36.0,
-   "2": 36.0,
-   "3": 36.0,
-   "4": 36.0,
-   "5": 36.0,
-   "6": 36.0
+  "linerBottomMM": {
+   "1": 78.0,
+   "2": 78.0,
+   "3": 78.0,
+   "4": 78.0,
+   "5": 78.0,
+   "6": 78.0
   }
  },
- "phase05": {
+ "installed": {
   "linerAxes": {
    "1": {
-    "y": -107.4,
+    "y": -123.0,
     "z": 0.0,
     "revisedY": -123.0,
-    "deltaMM": -15.6,
+    "deltaMM": 0.0,
     "boreMM": 92.0
    },
    "2": {
-    "y": -89.4,
+    "y": -73.8,
     "z": 0.0,
     "revisedY": -73.8,
-    "deltaMM": 15.6,
+    "deltaMM": 0.0,
     "boreMM": 92.0
    },
    "3": {
-    "y": -9.0,
+    "y": -24.6,
     "z": 0.0,
     "revisedY": -24.6,
-    "deltaMM": -15.6,
+    "deltaMM": 0.0,
     "boreMM": 92.0
    },
    "4": {
-    "y": 9.0,
+    "y": 24.6,
     "z": 0.0,
     "revisedY": 24.6,
-    "deltaMM": 15.6,
+    "deltaMM": -0.0,
     "boreMM": 92.0
    },
    "5": {
-    "y": 89.4,
+    "y": 73.8,
     "z": 0.0,
     "revisedY": 73.8,
-    "deltaMM": -15.6,
+    "deltaMM": -0.0,
     "boreMM": 92.0
    },
    "6": {
-    "y": 107.4,
+    "y": 123.0,
     "z": 0.0,
     "revisedY": 123.0,
-    "deltaMM": 15.6,
+    "deltaMM": -0.0,
     "boreMM": 92.0
    }
   },
-  "placeholderOverlapsAtZero": {
-   "ez.LH.crankcase": [
-    "crank",
-    "mains",
-    "piston.2",
-    "piston.4",
-    "piston.6",
-    "rod.2",
-    "rod.3",
-    "rod.4",
-    "rod.5",
-    "rod.6"
-   ],
-   "ez.RH.crankcase": [
-    "crank",
-    "mains",
-    "piston.1",
-    "piston.3",
-    "piston.5",
-    "rod.1",
-    "rod.3",
-    "rod.4",
-    "rod.5",
-    "rod.6"
-   ],
-   "ez.LH.cylinder.liner.1": [
-    "crank",
-    "piston.2"
-   ],
-   "ez.LH.cylinder.liner.2": [
-    "crank",
-    "piston.2",
-    "piston.4",
-    "rod.3"
-   ],
-   "ez.LH.cylinder.liner.3": [
-    "crank",
-    "piston.4",
-    "piston.6",
-    "rod.5"
-   ],
-   "ez.RH.cylinder.liner.1": [
-    "crank",
-    "piston.1",
-    "piston.3"
-   ],
-   "ez.RH.cylinder.liner.2": [
-    "crank",
-    "piston.3",
-    "piston.5",
-    "rod.4"
-   ],
-   "ez.RH.cylinder.liner.3": [
-    "crank",
-    "piston.5",
-    "rod.6"
-   ]
+  "overlapsAtZero": {
+   "ez.LH.crankcase": [],
+   "ez.RH.crankcase": [],
+   "ez.LH.cylinder.liner.1": [],
+   "ez.LH.cylinder.liner.2": [],
+   "ez.LH.cylinder.liner.3": [],
+   "ez.RH.cylinder.liner.1": [],
+   "ez.RH.cylinder.liner.2": [],
+   "ez.RH.cylinder.liner.3": []
   },
-  "note": "The Phase 05 crankcase is a solid placeholder with no crank cavity. These overlaps are expected and are not suppressed."
+  "note": "Installed hollow case. Full revolution against the installed exterior is checked in case-fit.json."
  }
 }

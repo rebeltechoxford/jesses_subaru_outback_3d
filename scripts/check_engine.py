@@ -34,7 +34,9 @@ for side in ['LH','RH']:
         v,_,meta=d['ez.'+side+'.cylinder.liner.'+str(j)]
         yz=v[:,1:]
         r=np.linalg.norm(yz-(yz.max(0)+yz.min(0))/2,axis=1)
-        assert abs(r.min()*2-92)<.01 and meta['boreMM']==92
+        # Bore is tangent to the 192 flats, not circumscribed around the vertices.
+        assert abs(r.min()*2*np.cos(np.pi/192)-92)<.001 and meta['boreMM']==92
+        assert abs((yz.max(0)[0]+yz.min(0)[0])/2-((j-2)*98.4+(24.6 if side=='LH' else -24.6)))<.001
 print('Six liner IDs and six exhaust contacts verified')
 def key(label):return 'ez.centre.'+label
 def center(label):
@@ -141,7 +143,9 @@ for side,k in [('LH',1),('RH',-1)]:
         v=part('cylinder.liner.'+str(j))
         yz=(v[:,1:].max(0)+v[:,1:].min(0))/2
         centers.append(yz[0])
-        record(side+' bore '+str(j),2*norm(v[:,1:]-yz,axis=1).min(),92,'ME-2 nominal')
+        record(side+' station '+str(j),yz[0],(j-2)*98.4+k*24.6,'ME-03430 and photos 219-221, inferred')
+        record(side+' liner '+str(j)+' max depth',202-min(k*v[:,0]),124,'ME-00586 scaled estimate')
+        record(side+' bore '+str(j),2*norm(v[:,1:]-yz,axis=1).min()*np.cos(np.pi/192),92,'ME-2 nominal')
         assert abs((k*v[:,0]).max()-deck.max())<.01 and abs(yz[1])<.01
         for label in ['fire.ring.'+str(j),'coil.boot.'+str(j-1)]:
             w=part(label)[:,1:]

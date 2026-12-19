@@ -1,5 +1,7 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+[Current Phase 06 registration and evidence](documentation/phase06-registration.md) · The installed engine and cutaway now use the same bore stations.
+
 [Trace any of the six cylinders](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?cylinder=1&cycle=65#engine-crank) or [compare the proposed and installed axes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=compare#engine-crank). The [Phase 06 case review](documentation/phase06-case.md) explains how the proposed block fits and what remains estimated.
 
 [Open Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/) to explore 5,035 parts in 13 systems. Tap a part to highlight, isolate, hide or slice it. Show hidden restores visibility. Reset removes all sections. [Phase 05 handoff and reproduction](documentation/phase05-handoff.md) · [Phase 16 measurements](documentation/phase16.md).

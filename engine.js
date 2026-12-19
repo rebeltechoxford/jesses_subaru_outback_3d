@@ -37,7 +37,7 @@ const views = {
     "Crank and pistons · Phase 06",
     "internal",
     123,
-    "Seven mains, 91 mm stroke, firing 1-6-3-2-5-4. Compare the estimated bore axes in cyan with the installed model in pink.",
+    "Seven mains, 91 mm stroke, firing 1-6-3-2-5-4. Cyan shows both registered models. Pink shows the retired layout.",
   ],
   mounts: [
     "Mount layout",
@@ -278,21 +278,14 @@ export function engineStudy({ scene, side, frame, draw }) {
       ring.position.copy(toThree([c.b * deck, c.y, 0]));
       refs.add(ring);
     }
-    // Phase 05 axes come from the exported liner meshes, not from the reference file.
-    for (const { o } of parts) {
-      if (!/^ez\.(LH|RH)\.cylinder\.liner\.\d$/.test(o.userData.occurrence))
-        continue;
-      o.updateMatrix();
-      o.geometry.computeBoundingBox();
-      const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrix),
-        c = b.getCenter(new Vector3()).multiplyScalar(1000);
+    // Both exports now share the cyan axes. Preserve the old datum for comparison.
+    for (const c of kin.cylinders)
       strut(
-        [b.min.x * 1000, -c.z, c.y],
-        [b.max.x * 1000, -c.z, c.y],
+        [c.b * 36, c.phase05Y, 0],
+        [c.b * deck, c.phase05Y, 0],
         0.0007,
         pink,
       );
-    }
   }
   function pose(cycle) {
     const st = kin.state(cycle);
@@ -758,7 +751,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     engineLink.download = crankView ? "ez36-internals.glb" : "ez36.glb";
     finishes.href = crankView ? "./crank-reference.csv" : "./materials.csv";
     finishes.textContent = crankView ? "Sources" : "Finishes";
-    photo.textContent = crankView ? "Removal" : "Photo";
+    photo.textContent = crankView ? "Evidence" : "Photo";
     if (crankView) {
       const cycle = split.valueAsNumber % 720,
         st = pose(cycle),
@@ -777,8 +770,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       review.textContent = "Checks";
       travel.href = "./crank-sweep.csv";
       travel.textContent = "Sweep";
-      // ME-99: #1 rod and cap removal through the block, crank turned with ST 18252AA000.
-      photo.href = manual + "#page=207";
+      photo.href = "./registration.html";
       panel.dataset.cycle = cycle;
       panel.dataset.travel1 = one.travelMM.toFixed(3);
       const c = REF_CONFIDENCE;
@@ -803,8 +795,8 @@ export function engineStudy({ scene, side, frame, draw }) {
           Math.abs(active.rodAngleDeg).toFixed(1) +
           "° rod angle. " +
           (refs.visible
-            ? "Cyan shows this study. Pink shows the previous liners, 15.6 mm off each axis."
-            : "91 mm stroke. Case reliefs, 49.2 mm stagger and 125 mm rods estimated.");
+            ? "Cyan · installed 49.2 mm stagger (inferred). Pink · retired 18 mm layout. Each bank moved 15.6 mm."
+            : "91 mm stroke. Rear thrust #7 inferred. Rod 125 mm and liner depth 117–124 mm estimated.");
     }
     if (reframe) fit();
     else draw();

@@ -185,13 +185,27 @@ front = mainY[0] - wM / 2
 shaft('Crank nose', (0, 0, 0), Y, [(front, 0.001), (front, 30), (-182, 30), (-182, 28.99), (-214, 28.99), (-214, 0.001)], 'crank',
       occurrence='ezi.crank.nose', feature='Nose to oil seal (sprocket seat)', basis='Joins the Phase 05 crank snout at y = -214. Diameters estimated.')
 rear = mainY[-1] + wM / 2
-shaft('Crank tail', (0, 0, 0), Y, [(rear, 0.001), (rear, 37.99), (187, 37.99), (187, 44), (193, 44), (193, 0.001)], 'crank',
-      occurrence='ezi.crank.tail', feature='Rear seal land and drive plate flange', basis='Seal land matches Phase 05 rear seal bore 38 at y = 182. Flange estimated.')
+shaft('Crank tail', (0, 0, 0), Y, [(rear, 0.001), (rear, 37.99), (177, 37.99), (177, 0.001)], 'crank',
+      occurrence='ezi.crank.tail', feature='Rear shaft to outlet', basis='Joins the installed crank outlet at y = 177. The exterior owns the seal land and signal disc.')
 
 # ---- Main bearing shells. LH and RH halves because the case splits at x = 0.
 for j, y in enumerate(mainY, 1):
     setbody('mains', 'Main bearings', 'centre', origin=(0, y, 0))
     for side, (a0, a1) in [('LH', (-90, 90)), ('RH', (90, 270))]:
+        if j == val['thrust']:
+            # ME-03958 item 17. One continuous flanged volume per half.
+            # Leave 0.04 mm at each thrust face, 0.02 mm at the saddle.
+            ri = (RJ + .01) / cos(math.pi / 96)
+            ro = RJ + val['mainShellMM']
+            end = wM / 2 - .04
+            profile = [(-end,ri),(end,ri),(end,37.7),(6.52,37.7),(6.52,ro),
+                       (-6.52,ro),(-6.52,37.7),(-end,37.7)]
+            angles = [radians(a0 + i * (a1-a0)/48) for i in range(49)]
+            loft('Thrust shell %d %s' % (j, side),
+                 [[V((r*cos(t),ax,r*sin(t))) for ax,r in profile] for t in angles], 'shell',
+                 occurrence='ezi.main.%d.%s' % (j,side), feature='Rear thrust bearing #%d %s half' % (j,side),
+                 station=j, confidence='D', basis=src('thrust'))
+            continue
         arc_band('Main shell %d %s' % (j, side), RJ + .01, RJ + val['mainShellMM'], -(wM - 1) / 2, (wM - 1) / 2, a0, a1, 'shell',
                  occurrence='ezi.main.%d.%s' % (j, side), feature='Main bearing #%d %s half' % (j, side), station=j,
                  confidence='A', basis='Thickness per ' + src('mainShellMM') + '. Type %s in ME-03958. Width estimated. Halves follow the x = 0 case split.' % ('17' if j == 7 else '15' if j % 2 else '16'))

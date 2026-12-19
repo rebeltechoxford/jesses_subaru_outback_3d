@@ -388,37 +388,37 @@
         "contacts": []
       },
       "abs": {
-        "mm": 7.2019,
+        "mm": 7.2005,
         "engine": "ez.RH.intake.runner.0",
         "fixed": "abs.FL.brake.pipe",
         "localMM": [
           [
-            -244.1748,
-            -107.4,
-            185.7583
+            -244.1767,
+            -108.113,
+            185.7558
           ],
           [
             -249.8684,
-            -107.4144,
-            190.1686
+            -108.1273,
+            190.1663
           ]
         ],
         "contacts": []
       },
       "clamp": {
-        "mm": 22.6246,
+        "mm": 22.6421,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
             -293.3285,
-            93.92,
+            78.32,
             138.8387
           ],
           [
             -312.9184,
-            93.9454,
-            150.1572
+            78.3455,
+            150.1921
           ]
         ],
         "contacts": []
@@ -551,37 +551,37 @@
         "contacts": []
       },
       "abs": {
-        "mm": 7.3478,
+        "mm": 7.3466,
         "engine": "ez.RH.intake.runner.0",
         "fixed": "abs.FL.brake.pipe",
         "localMM": [
           [
-            -243.8744,
-            -107.4,
-            185.9186
+            -243.8763,
+            -108.6677,
+            185.9139
           ],
           [
             -249.8684,
-            -107.4139,
-            190.1686
+            -108.6816,
+            190.1644
           ]
         ],
         "contacts": []
       },
       "clamp": {
-        "mm": 22.7614,
+        "mm": 22.7728,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
             -291.398,
-            93.92,
+            78.32,
             142.7441
           ],
           [
             -312.9184,
-            93.9366,
-            150.1572
+            78.3367,
+            150.1921
           ]
         ],
         "contacts": []
@@ -744,19 +744,19 @@
         "contacts": []
       },
       "clamp": {
-        "mm": 23.8501,
+        "mm": 23.8571,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
             -289.2612,
-            93.92,
+            78.32,
             146.5622
           ],
           [
             -312.6256,
-            93.9307,
-            151.3511
+            78.3308,
+            151.3861
           ]
         ],
         "contacts": []
@@ -919,19 +919,19 @@
         "contacts": []
       },
       "clamp": {
-        "mm": 25.7245,
+        "mm": 25.7267,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -286.9562,
-            93.92,
-            149.669
+            -286.9539,
+            78.32,
+            149.7039
           ],
           [
             -312.6256,
-            93.9238,
-            151.3511
+            78.3238,
+            151.3861
           ]
         ],
         "contacts": []
@@ -1058,19 +1058,19 @@
         "contacts": []
       },
       "structure": {
-        "mm": 6.0086,
-        "engine": "ez.RH.cover.bolt.3.-1.hex",
-        "fixed": "structure.ub.RH.longeron",
+        "mm": 5.3052,
+        "engine": "ez.LH.ignition.coil.2",
+        "fixed": "structure.ub.LH.motorBridge",
         "localMM": [
           [
-            -385.6784,
-            151.4287,
-            -75.6124
+            394.7908,
+            143.5,
+            -26.8941
           ],
           [
-            -391.5416,
-            152.2499,
-            -76.6374
+            399.6388,
+            144.0037,
+            -28.989
           ]
         ],
         "contacts": []
@@ -1094,19 +1094,19 @@
         "contacts": []
       },
       "clamp": {
-        "mm": 28.3626,
+        "mm": 28.3609,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -284.2956,
-            84.88,
-            152.7318
+            -284.2973,
+            69.28,
+            152.7667
           ],
           [
             -312.6256,
-            84.877,
-            151.3714
+            69.277,
+            151.4064
           ]
         ],
         "contacts": []
@@ -1221,55 +1221,55 @@
         "contacts": []
       },
       "structure": {
-        "mm": 4.6549,
+        "mm": 3.6598,
         "engine": "ez.LH.ignition.coil.2",
         "fixed": "structure.ub.LH.motorBridge",
         "localMM": [
           [
             394.2613,
-            127.9,
+            143.5,
             -33.7801
           ],
           [
-            398.6998,
-            128.1051,
-            -35.1679
+            397.7283,
+            143.8005,
+            -34.913
           ]
         ],
         "contacts": []
       },
       "abs": {
-        "mm": 9.6314,
+        "mm": 9.653,
         "engine": "ez.RH.intake.runner.0",
         "fixed": "abs.FL.brake.pipe",
         "localMM": [
           [
-            -241.4437,
-            -107.4,
-            185.5008
+            -241.2767,
+            -112.1674,
+            185.7528
           ],
           [
             -249.8684,
-            -107.4152,
-            190.1686
+            -112.1818,
+            190.153
           ]
         ],
         "contacts": []
       },
       "clamp": {
-        "mm": 31.6408,
+        "mm": 31.6352,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -281.3962,
-            84.88,
-            156.4576
+            -281.4018,
+            69.28,
+            156.4917
           ],
           [
             -312.6256,
-            84.8686,
-            151.3714
+            69.2686,
+            151.4064
           ]
         ],
         "contacts": []
@@ -1384,55 +1384,55 @@
         "contacts": []
       },
       "structure": {
-        "mm": 3.2244,
+        "mm": 1.061,
         "engine": "ez.LH.ignition.coil.2",
         "fixed": "structure.ub.LH.motorBridge",
         "localMM": [
           [
             393.6117,
-            127.9,
+            143.5,
             -40.6558
           ],
           [
-            396.6862,
-            128.0421,
-            -41.6171
+            393.7486,
+            143.7535,
+            -41.6769
           ]
         ],
         "contacts": []
       },
       "abs": {
-        "mm": 10.658,
+        "mm": 10.6904,
         "engine": "ez.RH.intake.runner.0",
         "fixed": "abs.FL.brake.pipe",
         "localMM": [
           [
-            -240.3568,
-            -107.4,
-            185.3599
+            -240.3292,
+            -113.4186,
+            185.3233
           ],
           [
             -249.8684,
-            -107.4157,
-            190.1686
+            -113.4343,
+            190.1489
           ]
         ],
         "contacts": []
       },
       "clamp": {
-        "mm": 35.416,
+        "mm": 35.4065,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -278.5392,
-            84.88,
-            160.9846
+            -278.5483,
+            69.28,
+            161.017
           ],
           [
             -312.6256,
-            84.8585,
-            151.3714
+            69.2585,
+            151.4064
           ]
         ],
         "contacts": []
@@ -1561,19 +1561,19 @@
         "contacts": []
       },
       "structure": {
-        "mm": 3.1768,
+        "mm": 6.4467,
         "engine": "ez.RH.ignition.coil.2",
         "fixed": "structure.ub.RH.longeron",
         "localMM": [
           [
-            -403.7328,
-            114.5247,
-            -35.9174
+            -403.7181,
+            98.9247,
+            -35.917
           ],
           [
-            -406.7269,
-            115.1834,
-            -36.7501
+            -409.8048,
+            100.2648,
+            -37.565
           ]
         ],
         "contacts": []
@@ -1595,19 +1595,19 @@
         ]
       },
       "clamp": {
-        "mm": 14.6598,
+        "mm": 14.6933,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -301.6881,
-            93.6448,
-            140.7349
+            -301.6735,
+            78.0448,
+            140.7353
           ],
           [
             -312.9184,
-            93.6659,
-            150.1578
+            78.066,
+            150.1928
           ]
         ],
         "contacts": []
@@ -1757,32 +1757,32 @@
         "fixed": "abs.FL.brake.pipe",
         "localMM": [
           [
-            -248.1077,
-            -107.5513,
-            188.9117
+            -248.1041,
+            -108.3697,
+            188.9141
           ],
           [
             -249.8684,
-            -107.5554,
-            190.1681
+            -108.3737,
+            190.1655
           ]
         ],
         "contacts": []
       },
       "clamp": {
-        "mm": 16.7311,
+        "mm": 16.7543,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -297.6637,
-            93.7372,
-            143.2857
+            -297.6426,
+            78.1373,
+            143.3112
           ],
           [
             -312.9184,
-            93.7526,
-            150.1576
+            78.1527,
+            150.1926
           ]
         ],
         "contacts": []
@@ -1927,37 +1927,37 @@
         "contacts": []
       },
       "abs": {
-        "mm": 4.9798,
+        "mm": 4.9817,
         "engine": "ez.RH.intake.runner.0",
         "fixed": "abs.FL.brake.pipe",
         "localMM": [
           [
-            -245.6876,
-            -107.4759,
-            187.4629
+            -245.6866,
+            -109.1625,
+            187.4555
           ],
           [
             -249.8684,
-            -107.4847,
-            190.1684
+            -109.1713,
+            190.1628
           ]
         ],
         "contacts": []
       },
       "clamp": {
-        "mm": 20.6532,
+        "mm": 20.6661,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -292.5419,
-            93.8293,
+            -292.5371,
+            78.2293,
             146.5344
           ],
           [
             -312.6256,
-            93.8401,
-            151.3513
+            78.2402,
+            151.3863
           ]
         ],
         "contacts": []
@@ -2120,19 +2120,19 @@
         "contacts": []
       },
       "clamp": {
-        "mm": 25.7245,
+        "mm": 25.7267,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -286.9562,
-            93.92,
-            149.669
+            -286.9539,
+            78.32,
+            149.7039
           ],
           [
             -312.6256,
-            93.9238,
-            151.3511
+            78.3238,
+            151.3861
           ]
         ],
         "contacts": []
@@ -2259,19 +2259,19 @@
         "contacts": []
       },
       "structure": {
-        "mm": 4.8162,
+        "mm": 2.5727,
         "engine": "ez.LH.ignition.coil.2",
         "fixed": "structure.ub.LH.motorBridge",
         "localMM": [
           [
-            398.0827,
-            127.7758,
+            398.0876,
+            143.3758,
             -26.9218
           ],
           [
-            401.4669,
-            128.5067,
-            -30.2697
+            400.0646,
+            143.7727,
+            -28.5194
           ]
         ],
         "contacts": []
@@ -2295,19 +2295,19 @@
         "contacts": []
       },
       "clamp": {
-        "mm": 31.6353,
+        "mm": 31.6288,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -281.0267,
-            84.9689,
-            152.8886
+            -281.0332,
+            69.3689,
+            152.9233
           ],
           [
             -312.6256,
-            84.9655,
-            151.3712
+            69.3655,
+            151.4062
           ]
         ],
         "contacts": []
@@ -2468,19 +2468,19 @@
         "contacts": []
       },
       "clamp": {
-        "mm": 38.0918,
+        "mm": 38.0766,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -275.0291,
-            85.056,
-            157.4944
+            -275.0401,
+            69.456,
+            157.5021
           ],
           [
             -312.6256,
-            85.0423,
-            151.371
+            69.4423,
+            151.406
           ]
         ],
         "contacts": []
@@ -2608,10 +2608,18 @@
       },
       "structure": {
         "mm": 0,
-        "engine": "ez.LH.ignition.coil.2",
+        "engine": "ez.LH.coil.fastener.2.hex",
         "fixed": "structure.ub.LH.longeron",
         "localMM": null,
         "contacts": [
+          [
+            "ez.LH.coil.fastener.2.hex",
+            "structure.ub.LH.longeron"
+          ],
+          [
+            "ez.LH.coil.fastener.2.hex",
+            "structure.ub.LH.motorBridge"
+          ],
           [
             "ez.LH.ignition.coil.2",
             "structure.ub.LH.longeron"
@@ -2645,19 +2653,19 @@
         "contacts": []
       },
       "clamp": {
-        "mm": 44.8865,
+        "mm": 44.8648,
         "engine": "ez.RH.loom.clamp.1",
         "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            -268.774,
-            85.141,
-            160.954
+            -268.7886,
+            69.541,
+            160.9544
           ],
           [
             -312.6256,
-            85.1195,
-            151.3709
+            69.5195,
+            151.4058
           ]
         ],
         "contacts": []

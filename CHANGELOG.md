@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-19 · Phase 06 registered engine preview
+
+[Review the geometry, source measurements and checks](documentation/phase06-registration.md) · [Compare the old and installed axes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=compare#engine-crank). Both exports now share the inferred 49.2 mm bank stagger. The 18 mm datum is retired. Rod length, relief dimensions and thrust confirmation remain on the measurement list. Zero sampled mechanism contacts and zero moving-corner contacts. The mount and alternate roll flags remain open. Earlier entries are historical.
+
 ## 2026-12-19 · Phase 06 split case preview
 
 Reproduced the crank study. Added a [split case](documentation/phase06-case.md), independent GLB intersection checks, an axes comparison, a direct link from Engine and a cylinder trace with bank switching and individual TDC/BDC controls. Restored case and sweep downloads alongside the installed engine. Kept Full model unchanged.
