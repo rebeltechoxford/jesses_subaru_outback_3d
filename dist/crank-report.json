@@ -193,7 +193,7 @@
     "atDeg": 321.25
    }
   },
-  "method": "BVH triangle overlap between rigid bodies; clearance is vertex-to-surface (upper bound). Pairs under 3 mm resampled at 0.25 deg with every vertex.",
+  "method": "BVH triangle overlap between rigid bodies; clearance is vertex-to-surface (upper bound). Near each coarse minimum below 3 mm, every vertex was sampled at 0.25 degree steps over a four-degree window, excluding crank to mains.",
   "history": [
    "documentation/phase06-evidence/sweep-1-full-skirt.json: 54 contact pairs (bolt heads in own pin, full skirts hit opposed pins)",
    "documentation/phase06-evidence/sweep-2-long-pin.json: 18 pairs (74 mm pin and bosses hit the next web)"

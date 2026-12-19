@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-19 · Phase 06 split case preview
+
+Start with the [Phase 06 case review](documentation/phase06-case.md). Claude's mechanism reproduced. Keep the new hollow case in the inspection viewer while 06-A through 06-C are open. Confirm axial spacing before changing the installed engine. The two sets of axes differ by 15.6 mm per bank. [Private viewer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-crank). Older preview hosting notes below are historical.
+
 ## 2026-12-18 · Phase 06 crank and piston preview (Claude, branch `claude/phase-06-crank-reference`)
 
 Started from 880e0b3. Read [Phase 06](documentation/phase06.md) first. Open `#engine-crank` locally. The private preview for this trial is a claude.ai Artifact; the OpenAI Sites v34 release was left untouched for comparison. The default screen is still Full model. The Phase 05 exterior, the master and the 5,035-mesh assembly are unchanged.

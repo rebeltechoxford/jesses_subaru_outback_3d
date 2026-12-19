@@ -61,6 +61,10 @@ server.listen(8341, "127.0.0.1");
         .click();
       assert.match(await panel.innerText(), /1,184/);
       await snap("engine");
+      assert.equal(
+        await panel.locator("[data-crank-link]").getAttribute("href"),
+        "#engine-crank",
+      );
       await click("all");
       if (width < 800) await p.locator("#parts").click();
       await p.getByRole("button", { name: "Hide Body", exact: true }).click();
@@ -74,6 +78,17 @@ server.listen(8341, "127.0.0.1");
       await snap("part");
       await click("reset");
       assert.match(await panel.innerText(), /5,035/);
+      if (width < 800) await p.locator("#parts").click();
+      await p
+        .locator(".at-layers")
+        .getByRole("button", { name: "Engine", exact: true })
+        .click();
+      await panel.locator("[data-crank-link]").click();
+      await p.locator('.engine-panel [data-cycle="0"]').waitFor();
+      assert.equal(
+        await p.locator(".engine-panel").getAttribute("data-case-count"),
+        "5",
+      );
       assert.deepEqual(errors, []);
       console.log(width, "anatomy passed");
       await p.close();

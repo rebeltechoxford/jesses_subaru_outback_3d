@@ -1,5 +1,7 @@
 # Phase 06 · Crank and piston inspection preview
 
+**19 December update** · [Current split case, cylinder controls and evidence](phase06-case.md). The notes below describe the first preview. Use [the private viewer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-crank) for this release.
+
 **18 December 2026 · first pass by Claude, preview only.** Starting point [880e0b3](https://github.com/rebeltechoxford/jesses_subaru_outback_3d/commit/880e0b37c9aed41174ed8199f2cfb606c8919696). This is an educational mechanism study. It is not a repair procedure. Nothing here gives torque, bearing grades, clearance limits, replacement rules or a removal order you can rely on.
 
 ## What to open
@@ -17,11 +19,11 @@ Screenshots: [open](../screenshots/engine-crank-open-1350.png), [top](../screens
 
 ## The most important finding
 
-**Phase 05 placed the two banks 18 mm apart. The factory crank needs about 49 mm.**
+**Phase 05 placed the two banks 18 mm apart. This crank study assumes 49.2 mm.**
 
 The 2010 H6 manual lists **seven main journals for six crankpins** (ME(H6DO)-5, ME-115, and items 15/16/17 in figure ME-03958 on ME-15). With seven mains there is a main bearing between every pair of adjacent pins, including between opposed cylinders #1/#2, #3/#4 and #5/#6. The stagger between opposed bores therefore has to hold one crankpin, one main journal and two webs. Eighteen millimetres cannot.
 
-- The internal assembly uses **49.2 mm**. That is half the 98.4 mm bore pitch, which assumes equal pin spacing (D).
+- The internal assembly uses **49.2 mm**. That is half the 98.4 mm bore pitch, which assumes equal pin spacing (E).
 - [An independent reviewer](phase06-evidence/independent-read.md) scaled deck drawing ME-03430 by the 92 mm bore without seeing the model. They got about **48 mm** stagger and 96.6 mm pitch. They also concluded 18 mm is physically impossible.
 - Each bank's bores move **15.6 mm** outward along the crank from the Phase 05 liners: RH forward, LH aft.
 
@@ -48,8 +50,8 @@ Confidence: **A** printed factory value · **D** derived from factory values · 
 | Firing order | 1-6-3-2-5-4 | A | ME-2 |
 | Crankpin phase (cycle 0°, atan2(z, x)) | #1 180°, #2 0°, #3 60°, #4 240°, #5 300°, #6 120° | D | Firing order plus boxer opposition. Matches the independent read exactly |
 | Rotation | Clockwise from the front | D | ME-32 turns the crank clockwise for valve checks. A service direction, not a stated running spec |
-| Pin and main pitch | 49.2 mm, mains at (j − 4) × 49.2, pins at (n − 3.5) × 49.2 | D | Seven mains plus the secondary 98.4 mm bore pitch |
-| Rod length | 125 mm | S | [NASIOC t=2794771](https://forums.nasioc.com/forums/showthread.php?t=2794771): EZ30 rod 131.5 mm on the same 202 mm deck. Not in the manual |
+| Pin and main pitch | 49.2 mm, mains at (j − 4) × 49.2, pins at (n − 3.5) × 49.2 | E | Seven mains plus the secondary 98.4 mm bore pitch |
+| Rod length | 125 mm | E | [NASIOC t=2794771](https://forums.nasioc.com/forums/showthread.php?t=2794771): EZ30 rod 131.5 mm on the same 202 mm deck. Not in the manual |
 | Compression height | 31 mm | D | 202 − 45.5 − 125 − 0.5. Inherits the rod uncertainty |
 | Deck clearance at TDC | 0.5 mm | E | Assumed |
 | Pin offset | 0 | E | None found in the manual |
@@ -115,7 +117,7 @@ The generator resolves paths from its own location, not `D:\`. It writes `dist/a
 
 ## Hosting
 
-The private preview is a claude.ai Artifact. `node scripts/stage-claude-preview.cjs` builds a fresh `.work/claude-preview-<id>/`:
+The private preview is a claude.ai Artifact. The earlier Artifact script was replaced by `node scripts/stage-cloudflare.cjs` in e23c50b. The original Artifact packaging worked as follows:
 
 - It omits the raw `ez36.glb`.
 - It splits files over 14 MB into byte-exact parts (`ez36.bin`, `structure.glb`, `suspension.glb`), rebuilt in the browser with a length and SHA-256 check.

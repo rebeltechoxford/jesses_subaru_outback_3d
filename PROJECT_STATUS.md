@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## 2026-12-19 · Phase 06 split case preview
+
+[Phase 06 case review](documentation/phase06-case.md) · Original sweep reproduced. The new ten-piece case has zero sampled mechanism intersections at 360 poses. The installed engine stays separate pending measured bore spacing. The 49.2 mm stagger and 125 mm rod are estimates. The 15-asset material audit and Chrome engine and anatomy regressions pass.
+
 ## 2026-12-18 · Phase 06 crank and piston preview (preview, not accepted)
 
 [Phase 06](documentation/phase06.md) adds a separate 167-mesh crank, rod, piston and main bearing study at `#engine-crank`, driven over the 720° cycle from factory stroke, bore, journal, pin and firing order. Checks: 0 contacts across all rigid-body pairs in 180 frames (refined at 0.25° under 3 mm); rod length error ≤ 6e‑5 mm; stroke 91.000 on all six; Python and browser kinematics agree on 4,326 rows. Open conflict: seven mains need about 49 mm bank stagger, and the unchanged Phase 05 exterior has 18 mm. Phase 16 items 06-A to 06-C. `npm test`, `test-engine.cjs` (1350/390/1024) and `test-anatomy.cjs` (1350/390) pass. The material audit now covers 14 GLBs and 158 slots, with 1,644 mapped geometries unchanged.

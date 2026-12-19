@@ -37,7 +37,7 @@ const views = {
     "Crank and pistons · Phase 06",
     "internal",
     123,
-    "Separate internal study. Seven mains, 91 mm stroke, firing 1-6-3-2-5-4. Cyan: bore axes used here. Pink: Phase 05 liner axes, 15.6 mm closer per bank. White: case split.",
+    "Seven mains, 91 mm stroke, firing 1-6-3-2-5-4. Compare the estimated bore axes in cyan with the installed model in pink.",
   ],
   mounts: [
     "Mount layout",
@@ -195,8 +195,9 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions"><button data-angle="front">Front</button><button data-angle="rear">Rear</button><button data-angle="left">Left</button><button data-angle="top">Top</button><button data-angle="below">Below</button></div>
  <div class="ref-row"><label for="eng-split">Separate</label><input id="eng-split" style="min-width:40px;flex:2;accent-color:#ffa44c" type="range" min="0" max="100" value="0"><output>0%</output></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-ref target="_blank" rel="noopener">Manual</a><a href="https://www.ebay.com/itm/316021369811" target="_blank" rel="noopener">Photo</a></div><span></span></div>
- <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">Open RH bank</option><option value="ghost">Ghost case</option><option value="solid">Solid case</option><option value="none">Mechanism only</option></select></div>
- <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a data-engine-download download="ez36.glb">GLB</a><a href="./engine-sweep.csv" download>Travel</a><a data-review href="./engine-contacts.csv" download>Contacts</a><a data-finishes href="./materials.csv" download>Finishes</a></div>`;
+ <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="compare">Compare axes</option></select></div>
+ <div class="ref-row" data-station hidden><select aria-label="Trace cylinder" data-cylinder>${kin.cylinders.map((c) => '<option value="' + c.n + '">#' + c.n + " · " + c.bank + "</option>").join("")}</select><button data-trace>Trace</button><a href="./case-fit.json" download>Case checks</a><a href="./assets/ez36-case.glb" download>Case GLB</a></div>
+ <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a data-engine-download download="ez36.glb">GLB</a><a data-travel-file href="./engine-sweep.csv" download>Travel</a><a data-review href="./engine-contacts.csv" download>Contacts</a><a data-finishes href="./materials.csv" download>Finishes</a></div>`;
   const $ = (s) => panel.querySelector(s),
     sel = $("select"),
     split = $("input"),
@@ -218,6 +219,18 @@ export function engineStudy({ scene, side, frame, draw }) {
     crankRow = $("[data-crank]");
   refs.visible = false;
   root.add(refs);
+  const cylinder = $("[data-cylinder]"),
+    trace = $("[data-trace]"),
+    tints = new Map();
+  function tint(src) {
+    if (!tints.has(src)) {
+      const mat = src.clone();
+      mat.emissive.setHex(0xe96810);
+      mat.emissiveIntensity = 0.72;
+      tints.set(src, mat);
+    }
+    return tints.get(src);
+  }
   const crankAxis = new Vector3(0, 0, -1),
     toThree = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
   function ghost(material) {
@@ -308,7 +321,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     return (ready ??= (async () => {
       const l = new GLTFLoader();
       // Sites caps file size. Decode once for both the parser and original GLB download.
-      const [bytes, up, abs, apron, mount, inner] = await Promise.all([
+      const [bytes, up, abs, apron, mount, inner, casting] = await Promise.all([
         fetch("./assets/ez36.bin").then(async (response) => {
           if (!response.ok)
             throw Error("Engine file unavailable (" + response.status + ")");
@@ -319,6 +332,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         study.engineSupports(new Set(roll.structure.map((row) => row.fixed))),
         l.loadAsync("./assets/front-mount.glb"),
         l.loadAsync("./assets/ez36-internals.glb"),
+        l.loadAsync("./assets/ez36-case.glb"),
       ]);
       const engine = await l.parseAsync(bytes.buffer, "");
       engineBlob = $("[data-engine-download]").href = URL.createObjectURL(
@@ -335,6 +349,17 @@ export function engineStudy({ scene, side, frame, draw }) {
         };
         internals.push(entry);
         parts.push(entry);
+        root.add(o);
+      }
+      if (casting.scene.children.length !== 10) throw Error("Incomplete case");
+      for (const o of [...casting.scene.children]) {
+        parts.push({
+          o,
+          base: o.position.clone(),
+          orientation: o.quaternion.clone(),
+          move: new Vector3(),
+          key: "section",
+        });
         root.add(o);
       }
       if (internals.length !== 167)
@@ -474,9 +499,12 @@ export function engineStudy({ scene, side, frame, draw }) {
     }
     const box = new Box3();
     root.updateMatrixWorld(true);
-    for (const { o, key } of parts)
-      if (o.visible && (sel.value !== "crank" || key === "internal"))
-        box.expandByObject(o);
+    for (const { o, key } of parts) if (o.visible) box.expandByObject(o);
+    if (sel.value === "crank") {
+      // Fixed bounds keep the view centered across the stroke.
+      box.expandByPoint(root.localToWorld(toThree([-202, -214, -106])));
+      box.expandByPoint(root.localToWorld(toThree([202, 193, 106])));
+    }
     if (box.isEmpty()) return;
     const size = box.getSize(new Vector3()),
       dir = new Vector3(...directions[angle]).normalize();
@@ -529,6 +557,14 @@ export function engineStudy({ scene, side, frame, draw }) {
         crankView && shell.value === "ghost" && key !== "internal"
           ? ghost(p.material)
           : p.material;
+      if (
+        crankView &&
+        (selected === o ||
+          (trace.classList.contains("on") &&
+            o.userData.cylinder === +cylinder.value &&
+            key === "internal"))
+      )
+        o.material = tint(p.material);
       o.quaternion.copy(orientation);
       if (gap) {
         o.visible = [gap.engine, gap.fixed].includes(o.userData.occurrence);
@@ -572,16 +608,17 @@ export function engineStudy({ scene, side, frame, draw }) {
             /^(Cooler (mount|O ring|connector)|Heat exchanger|Oil cooler plate)/.test(
               o.userData.part,
             ));
-      if (key === "internal") o.visible = crankView;
-      else if (crankView) {
-        // Open RH bank keeps only the LH castings behind the mechanism.
+      if (key === "section") {
         const mode = shell.value,
-          d = o.userData;
+          bank = o.userData.channel;
         o.visible =
-          !!d.occurrence?.startsWith("ez.") &&
-          mode !== "none" &&
-          (mode !== "open" || d.channel === "LH");
-      }
+          crankView &&
+          (mode === "ghost" ||
+            mode === "solid" ||
+            (mode === "open" && bank === "LH") ||
+            (mode === "other" && bank === "RH"));
+      } else if (key === "internal") o.visible = crankView;
+      else if (crankView) o.visible = false;
       o.position.copy(base);
       if (sel.value === "mount" || sel.value === "mounts") {
         if (["bracket", "isolator"].includes(key))
@@ -645,11 +682,13 @@ export function engineStudy({ scene, side, frame, draw }) {
       $(".frame-info a:not([data-ref])").href = mountView
         ? "https://www.subarupartsdeal.com/parts/subaru-bracket-complete-engine-mount-front~41032aj010.html"
         : "https://gmotors.net/p/1881";
-    const travel = $("a[download]:nth-child(4)");
+    const travel = $("[data-travel-file]");
     travel.href =
       gap || mountView ? "./engine-motion.csv" : "./engine-sweep.csv";
     travel.textContent = gap || mountView ? "3,640 poses" : "Travel";
     const sheets = {
+      "ME-03431": 210,
+      "ME-03430": 209,
       "ME-04534": 7,
       "ME-04149": 9,
       "ME-04443": 153,
@@ -707,7 +746,8 @@ export function engineStudy({ scene, side, frame, draw }) {
             ". Hypothetical crank-axis roll."
         : desc;
     crankRow.hidden = !crankView;
-    refs.visible = crankView;
+    $("[data-station]").hidden = !crankView;
+    refs.visible = crankView && shell.value === "compare";
     $(".ref-title span").textContent = crankView
       ? "Phase 06 · Preview"
       : "Phase 05 · Estimated";
@@ -722,7 +762,16 @@ export function engineStudy({ scene, side, frame, draw }) {
     if (crankView) {
       const cycle = split.valueAsNumber % 720,
         st = pose(cycle),
-        one = st[0];
+        one = st[0],
+        n = +cylinder.value,
+        active = st[n - 1];
+      panel.dataset.traced = String(n);
+      panel.dataset.travel = active.travelMM.toFixed(3);
+      panel.dataset.caseCount = parts.filter(
+        (p) => p.key === "section" && p.o.visible,
+      ).length;
+      for (const b of panel.querySelectorAll("[data-cycle]"))
+        b.textContent = "#" + n + (b.dataset.cycle === "0" ? " TDC" : " BDC");
       $("output").textContent = split.value + "°";
       review.href = "./crank-report.json";
       review.textContent = "Checks";
@@ -738,8 +787,10 @@ export function engineStudy({ scene, side, frame, draw }) {
         : title.split(" · ")[0] +
           " · " +
           cycle +
-          "° · #1 " +
-          kin.stroke(1, cycle).toLowerCase();
+          "° · #" +
+          n +
+          " " +
+          kin.stroke(n, cycle).toLowerCase();
       $(".frame-info span").textContent = data
         ? data.basis +
           " · Confidence " +
@@ -747,13 +798,13 @@ export function engineStudy({ scene, side, frame, draw }) {
           " (" +
           c[data.confidence] +
           ")"
-        : "#1 piston " +
-          one.travelMM.toFixed(1) +
-          " mm below TDC, rod " +
-          Math.abs(one.rodAngleDeg).toFixed(1) +
-          "° off the bore axis. " +
-          desc +
-          " Stroke, bore and journals are factory values; stagger is derived and rod length is secondary.";
+        : active.travelMM.toFixed(1) +
+          " mm from top · " +
+          Math.abs(active.rodAngleDeg).toFixed(1) +
+          "° rod angle. " +
+          (refs.visible
+            ? "Cyan shows this study. Pink shows the previous liners, 15.6 mm off each axis."
+            : "91 mm stroke. Case reliefs, 49.2 mm stagger and 125 mm rods estimated.");
     }
     if (reframe) fit();
     else draw();
@@ -795,23 +846,74 @@ export function engineStudy({ scene, side, frame, draw }) {
       : crankView
         ? "Crank"
         : "Separate";
-    const start = +new URLSearchParams(location.search).get("cycle");
+    const params = new URLSearchParams(location.search);
+    if (crankView) {
+      cylinder.value = /^[1-6]$/.test(params.get("cylinder"))
+        ? params.get("cylinder")
+        : "1";
+      trace.classList.toggle("on", params.has("cylinder"));
+      shell.value = Array.from(shell.options).some(
+        (o) => o.value === params.get("case"),
+      )
+        ? params.get("case")
+        : tracedBank();
+      if (shell.value === "compare") angle = "top";
+      else if (shell.value === "other") angle = "iso";
+    }
+    const start = +params.get("cycle");
     split.value = crankView && start >= 0 && start <= 720 ? start : 0;
     update();
   }
   sel.onchange = reset;
-  shell.onchange = () => update();
+  function tracedBank() {
+    return kin.cylinders.find((c) => c.n === +cylinder.value).bank === "LH"
+      ? "other"
+      : "open";
+  }
+  cylinder.onchange = () => {
+    selected = null;
+    trace.classList.add("on");
+    if (
+      ["open", "other"].includes(shell.value) &&
+      shell.value !== tracedBank()
+    ) {
+      shell.value = tracedBank();
+      angle = shell.value === "other" ? "iso" : "crank";
+      update();
+    } else update(false);
+  };
+  trace.onclick = () => {
+    selected = null;
+    trace.classList.toggle("on");
+    update(false);
+  };
+  shell.onchange = () => {
+    selected = null;
+    angle =
+      shell.value === "other"
+        ? "iso"
+        : shell.value === "compare"
+          ? "top"
+          : "crank";
+    update();
+  };
   for (const b of panel.querySelectorAll("[data-cycle]"))
     b.onclick = () => {
       stopTurn();
-      split.value = b.dataset.cycle;
+      selected = null;
+      split.value =
+        (kin.firing[+cylinder.value] + Number(b.dataset.cycle)) % 720;
       update(false);
     };
   $("[data-turn]").onclick = () => {
     if (turning) return stopTurn();
     $("[data-turn]").classList.add("on");
-    const step = () => {
-      split.value = (split.valueAsNumber + 2) % 720;
+    let last = performance.now(),
+      position = split.valueAsNumber;
+    const step = (now) => {
+      position = (position + Math.min(100, now - last) * 0.09) % 720;
+      last = now;
+      split.value = Math.floor(position);
       update(false);
       turning = requestAnimationFrame(step);
     };
@@ -819,7 +921,10 @@ export function engineStudy({ scene, side, frame, draw }) {
   };
   split.oninput = () => {
     // Scrubbing the crank keeps the selected part and the camera.
-    if (sel.value === "crank") return update(false);
+    if (sel.value === "crank") {
+      stopTurn();
+      return update(false);
+    }
     selected = null;
     update();
   };

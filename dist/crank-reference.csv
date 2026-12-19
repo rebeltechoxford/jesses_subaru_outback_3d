@@ -10,8 +10,9 @@ mainShellMM,2.0,mm,A,ME(H6DO)-5 standard main bearing thickness at centre 1.992�
 rodShellMM,1.5,mm,A,ME(H6DO)-4 standard rod bearing thickness at centre 1.489–1.505,ezi.cyl.*.rod.bearing.*
 mainCount,7,,A,"ME(H6DO)-5 journals #1, #3, #5, #7 and #2, #4, #6; ME-15 figure ME-03958 items 15, 16, 17","ezi.crank.journal.*, ezi.main.*"
 firingOrder,1-6-3-2-5-4,,A,ME(H6DO)-2 ignition order 1-6-3-2-5-4,ezi.crank.pin.* phase
-pinPitchMM,49.2,mm,D,"Seven mains for six pins put a main between every pin, so pins alternate banks at equal spacing. Half of the 98.4 mm bore pitch. Bore pitch is secondary (australiancar.reviews).",all station Y positions
-rodLengthMM,125,mm,S,"NASIOC thread t=2794771: EZ30 rod 131.5 mm with the same 202 mm deck, giving ~125 mm for the 91 mm stroke if the pin height is unchanged. Not a Subaru value.",ezi.cyl.*.rod*
+linerStartMM,86,mm,E,Study limit from crank sweep envelope and inspection of the proposed bays. Actual skirt length is unknown.,case06.*.liner.*
+pinPitchMM,49.2,mm,E,Assumes equally spaced alternating pins at half the 98.4 mm bore pitch (australiancar.reviews). Seven mains support the layout but do not establish the spacing.,all station Y positions
+rodLengthMM,125,mm,E,"NASIOC thread t=2794771: EZ30 rod 131.5 mm with the same 202 mm deck, giving ~125 mm for the 91 mm stroke if the pin height is unchanged. Not a Subaru value.",ezi.cyl.*.rod*
 deckClearanceMM,0.5,mm,E,Piston crown below the deck at TDC. Assumed.,
 compressionHeightMM,31,mm,D,202 − 45.5 − 125 − 0.5. Inherits the rod-length uncertainty.,ezi.cyl.*.piston*
 pistonPinOffsetMM,0,mm,E,No offset found in the manual. Front mark direction is documented (ME-105) but the offset is not.,

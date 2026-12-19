@@ -64,6 +64,9 @@ ez36,EZ36 / Safety yellow nylon,8,512,Map,0.0196,0.4422,Estimated
 ez36,EZ36 / Sump enamel,21,512,Map,0.1608,0.3186,Estimated
 ez36,EZ36 / Terminal boot,1,512,Map,0.0196,0.4207,Estimated
 ez36,EZ36 / Winding copper,1,512,Map,0.7216,0.4284,Estimated
+ez36-case,EZ36 / Cast aluminium,2,512,Map,0.6834,0.5583,Estimated
+ez36-case,EZ36 / Ground steel,6,512,Map,0.8196,0.3669,Estimated
+ez36-case,EZ36 / Milled deck,2,512,Map,0.8706,0.3137,Estimated
 ez36-internals,EZ36 internals / Bearing alloy,32,0,Factor,1,0.3,Estimated
 ez36-internals,EZ36 internals / Black oxide bolt,12,0,Factor,0.9,0.45,Estimated
 ez36-internals,EZ36 internals / Cast piston alloy,36,0,Factor,0.85,0.4,Estimated

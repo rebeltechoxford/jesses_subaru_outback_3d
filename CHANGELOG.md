@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-19 · Phase 06 split case preview
+
+Reproduced the crank study. Added a [split case](documentation/phase06-case.md), independent GLB intersection checks, an axes comparison, a direct link from Engine and a cylinder trace with bank switching and individual TDC/BDC controls. Restored case and sweep downloads alongside the installed engine. Kept Full model unchanged.
+
 ## 2026-12-18 · Phase 06 crank and piston preview
 
 Added `crank-reference.json`, the internals generator and isolated Blender study, `ez36-internals.glb`, the Blender interference and kinematic sweep (`crank-report.json`, `crank-sweep.csv`, `crank-reference.csv`), `crank.mjs` and the **Crank and pistons · Phase 06** engine view. The view has a 720° scrubber, TDC/BDC stops, Turn, four case display modes, Phase 05 liner axes, revised bore axes and the case split plane. Added the `#engine-crank` route and the `stage-claude-preview.cjs` preview packaging. The engine test selects the detail menu by label because the panel now has two selects. The material audit and milestone counts include the 14th GLB. Two failing sweeps of the first geometry are kept in `documentation/phase06-evidence/`.

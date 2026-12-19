@@ -1288,8 +1288,12 @@ filter.onchange = query.oninput = results;
 
 function openMilestone() {
   // Hash-only link to the Phase 06 crank view, for hosts that drop query strings.
-  if (window.location.hash === "#engine-crank")
-    window.history.replaceState(null, "", "?detail=crank#engine");
+  if (window.location.hash === "#engine-crank") {
+    const url = new URL(window.location.href);
+    url.searchParams.set("detail", "crank");
+    url.hash = "engine";
+    window.history.replaceState(null, "", url.href);
+  }
   if (window.location.hash === "#inlet") {
     view(4);
     $("#inspect-inlet").click();

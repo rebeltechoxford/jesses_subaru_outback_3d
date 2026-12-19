@@ -1234,20 +1234,21 @@ assert.equal(
   20,
 );
 const mountFit = await load("front-mount", 28);
-assert.equal(checkedGeometries.size, 1644);
-assert.equal(texturedTriangles, 1011590);
+const section = await load("ez36-case", 10);
+assert.equal(checkedGeometries.size, 1654);
+assert.equal(texturedTriangles, 1047304);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
   .split("\n")
   .slice(1);
 // 151 Phase 05 slots plus 7 uniform finishes on the Phase 06 internals.
-assert.equal(finishRows.length, 158);
+assert.equal(finishRows.length, 161);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
   7,
 );
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 14);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 15);
 console.log(
   "Materials ·",
   checkedGeometries.size,
@@ -1410,4 +1411,47 @@ for (const f of crank.interference.history)
   assert.ok(fs.existsSync(f.split(":")[0]), f);
 console.log(
   "Phase 06 · 167 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
+);
+const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
+assert.equal(caseFit.oldCasePairsAtZero.length, 265);
+assert.equal(caseFit.states, 360);
+assert.deepEqual(caseFit.collisions, []);
+for (const c of kin.cylinders) {
+  const liner = section.get("case06." + c.bank + ".liner." + c.n);
+  const b = bounds(liner),
+    row = caseFit.liners.find((x) => x.cylinder === c.n);
+  assert.ok(Math.abs(-1000 * b.getCenter(new Vector3()).z - c.y) < 0.001);
+  assert.ok(
+    Math.abs(1000 * (c.b > 0 ? b.min.x : -b.max.x) - kin.values.linerStartMM) <
+      0.001,
+  );
+  assert.ok(
+    row.errorMM < 0.001 &&
+      row.boreMM === 92 &&
+      Math.abs(row.newY - c.y) < 0.001,
+  );
+  assert.ok(b.getSize(new Vector3()).y * 1000 < 98.4);
+  const pin = inner.get("ezi.crank.pin." + c.n);
+  for (let cycle = 0; cycle <= 720; cycle += 3) {
+    const state = kin.state(cycle)[c.n - 1],
+      angle = ((cycle - kin.firing[c.n]) * Math.PI) / 180;
+    const point = bounds(pin)
+      .getCenter(new Vector3())
+      .multiplyScalar(1000)
+      .applyAxisAngle(new Vector3(0, 0, -1), (cycle * Math.PI) / 180);
+    assert.ok(
+      Math.hypot(
+        point.x - state.pin[0],
+        point.y - state.pin[2],
+        -point.z - state.pin[1],
+      ) < 0.001,
+    );
+    assert.ok(
+      Math.abs(state.pin[0] - c.b * kin.values.throwMM * Math.cos(angle)) <
+        0.001,
+    );
+  }
+}
+console.log(
+  "Phase 06 case · six aligned axes, ten mapped meshes, 360 crank poses.",
 );

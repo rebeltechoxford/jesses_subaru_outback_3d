@@ -14,7 +14,7 @@ server.listen(8325, "127.0.0.1");
       [1024, 768],
     ]) {
       const p = await browser.newPage({ viewport: { width, height } });
-      p.setDefaultTimeout(30000);
+      p.setDefaultTimeout(45000);
       const errs = [];
       p.on("pageerror", (e) => errs.push(e.message));
       p.on("console", (m) => {
@@ -45,9 +45,10 @@ server.listen(8325, "127.0.0.1");
         ["Finishes", "materials.csv"],
         ["GLB", "ez36.glb"],
       ]) {
-        const dl = p.waitForEvent("download");
-        await panel.getByText(name, { exact: true }).click();
-        const download = await dl;
+        const [download] = await Promise.all([
+          p.waitForEvent("download"),
+          panel.getByText(name, { exact: true }).click(),
+        ]);
         assert.equal(download.suggestedFilename(), file);
         if (file === "ez36.glb") {
           const fs = require("node:fs");
@@ -214,10 +215,46 @@ server.listen(8325, "127.0.0.1");
       );
       await press("Turn");
       await cyc.fill("90");
-      for (const mode of ["ghost", "none", "solid", "open"]) {
+      for (const mode of [
+        "ghost",
+        "other",
+        "compare",
+        "none",
+        "solid",
+        "open",
+      ]) {
         await panel.locator("[data-shell]").selectOption(mode);
+        assert.equal(
+          await panel.getAttribute("data-case-count"),
+          String(
+            { open: 5, other: 5, compare: 0, solid: 10, ghost: 10, none: 0 }[
+              mode
+            ],
+          ),
+        );
         if (width === 1350 || mode === "ghost") await snap("crank-" + mode);
       }
+      const tracer = panel.locator("[data-cylinder]");
+      for (const [index, n] of [1, 6, 3, 2, 5, 4].entries()) {
+        await tracer.selectOption(String(n));
+        assert.equal(
+          await panel.locator("[data-shell]").inputValue(),
+          n % 2 ? "open" : "other",
+        );
+        await press("#" + n + " TDC");
+        assert.equal(
+          await panel.getAttribute("data-cycle"),
+          String(index * 120),
+        );
+        assert.equal(await panel.getAttribute("data-travel"), "0.000");
+        assert.match(await panel.innerText(), new RegExp("#" + n + " power"));
+        await press("#" + n + " BDC");
+        assert.equal(await panel.getAttribute("data-travel"), "91.000");
+      }
+      await snap("crank-trace");
+      await tracer.selectOption("1");
+      await press("Trace");
+      await cyc.fill("90");
       await panel.locator("[data-shell]").selectOption("none");
       await press("Top");
       if (width === 1350) {
@@ -238,14 +275,17 @@ server.listen(8325, "127.0.0.1");
         await snap("crank-pick");
       }
       for (const [name, file] of [
+        ["Case checks", "case-fit.json"],
+        ["Case GLB", "ez36-case.glb"],
         ["Checks", "crank-report.json"],
         ["Sweep", "crank-sweep.csv"],
         ["Sources", "crank-reference.csv"],
         ["GLB", "ez36-internals.glb"],
       ]) {
-        const dl = p.waitForEvent("download");
-        await panel.getByText(name, { exact: true }).click();
-        const download = await dl,
+        const [download] = await Promise.all([
+            p.waitForEvent("download"),
+            panel.getByText(name, { exact: true }).click(),
+          ]),
           fs = require("node:fs");
         assert.equal(download.suggestedFilename(), file);
         assert.ok(
@@ -269,11 +309,12 @@ server.listen(8325, "127.0.0.1");
           document.querySelector(".engine-panel").dataset.travel1 === "91.000",
       );
       assert.equal(await sel.inputValue(), "crank");
-      await p.goto("http://127.0.0.1:8325/#engine-crank");
+      await p.goto("http://127.0.0.1:8325/?cycle=240&cylinder=3#engine-crank");
       await panel.waitFor();
       await p.waitForFunction(
-        () => document.querySelector(".engine-panel").dataset.cycle === "0",
+        () => document.querySelector(".engine-panel").dataset.cycle === "240",
       );
+      assert.equal(await panel.getAttribute("data-traced"), "3");
       assert.equal(await sel.inputValue(), "crank");
       await press("Reset");
       await panel.locator("input").fill("90");

@@ -259,7 +259,7 @@ report = dict(
                     wraparound='360 and 720 equal 0', firingTDCDeg=fires, sharedTDCPairs=pairs),
     deadCentres=dead,
     interference=dict(stepDeg=2, frames=180, pairsWithContact=len(contacts), refinedQuarterDegree=refined,
-                      method='BVH triangle overlap between rigid bodies; clearance is vertex-to-surface (upper bound). Pairs under 3 mm resampled at 0.25 deg with every vertex.',
+                      method='BVH triangle overlap between rigid bodies; clearance is vertex-to-surface (upper bound). Near each coarse minimum below 3 mm, every vertex was sampled at 0.25 degree steps over a four-degree window, excluding crank to mains.',
                       history=['documentation/phase06-evidence/sweep-1-full-skirt.json: 54 contact pairs (bolt heads in own pin, full skirts hit opposed pins)',
                                'documentation/phase06-evidence/sweep-2-long-pin.json: 18 pairs (74 mm pin and bosses hit the next web)'],
                       contacts={k: v[:5] + (['…%d frames' % len(v)] if len(v) > 5 else []) for k, v in sorted(contacts.items())},
@@ -278,17 +278,17 @@ with open(ROOT / 'dist/crank-sweep.csv', 'w', newline='', encoding='utf-8') as f
     w.writerow(['cycle_deg', 'cylinder', 'bank', 'piston_travel_from_tdc_mm', 'wrist_x', 'wrist_y', 'wrist_z', 'pin_x', 'pin_y', 'pin_z',
                 'rod_angle_from_bore_deg', 'rod_length_error_mm', 'bore_axis_drift_mm', 'deck_clearance_mm'])
     w.writerows(rows)
-units = dict(strokeMM='mm', throwMM='mm', boreMM='mm', deckMM='mm', mainJournalDiaMM='mm', crankpinDiaMM='mm', pistonPinDiaMM='mm',
+units = dict(linerStartMM='mm',strokeMM='mm', throwMM='mm', boreMM='mm', deckMM='mm', mainJournalDiaMM='mm', crankpinDiaMM='mm', pistonPinDiaMM='mm',
              mainShellMM='mm', rodShellMM='mm', pinPitchMM='mm', rodLengthMM='mm', deckClearanceMM='mm', compressionHeightMM='mm',
              pistonPinOffsetMM='mm', mainWidthMM='mm', pinWidthMM='mm', counterweightRadiusMM='mm')
-affects = dict(strokeMM='ezi.crank.pin.*, all pistons', throwMM='ezi.crank.pin.*', boreMM='ezi.cyl.*.ring.*',
+affects = dict(linerStartMM='case06.*.liner.*',strokeMM='ezi.crank.pin.*, all pistons', throwMM='ezi.crank.pin.*', boreMM='ezi.cyl.*.ring.*',
                deckMM='ezi.cyl.*.piston.crown', mainJournalDiaMM='ezi.crank.journal.*', crankpinDiaMM='ezi.crank.pin.*',
                pistonPinDiaMM='ezi.cyl.*.pin, ezi.cyl.*.rod.bush', mainShellMM='ezi.main.*', rodShellMM='ezi.cyl.*.rod.bearing.*',
                mainCount='ezi.crank.journal.*, ezi.main.*', firingOrder='ezi.crank.pin.* phase', pinPitchMM='all station Y positions',
                rodLengthMM='ezi.cyl.*.rod*', compressionHeightMM='ezi.cyl.*.piston*', rotation='cycle angle sign', caseSplit='ezi.main.*.LH/RH',
                thrust='none yet', mainWidthMM='ezi.crank.journal.*', pinWidthMM='ezi.crank.pin.*', counterweightRadiusMM='ezi.crank.web.*')
 with open(ROOT / 'dist/crank-reference.csv', 'w', newline='', encoding='utf-8') as f:
-    w = csv.writer(f)
+    w = csv.writer(f,lineterminator='\n')
     w.writerow(['item', 'value', 'units', 'confidence', 'source', 'meshes'])
     for k, v in REF['values'].items():
         value = '-'.join(map(str, v['value'])) if isinstance(v['value'], list) else v['value']

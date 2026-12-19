@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-19 · Phase 06 split case preview
+
+[Case study and references](documentation/phase06-case.md) · ME-03958, ME-03430 and ME-03431 support the component layout. Equal pitch, the 49.2 mm offset, 86 mm liner start and 125 mm rod length remain estimates. The exported [source table](dist/crank-reference.csv) carries confidence by dimension.
+
 ## 2026-12-18 · Phase 06 crank and piston
 
 From the [2010 H6 engine section](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=110) (PDF page = printed ME page + 108):

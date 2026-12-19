@@ -19,7 +19,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
  <div class="at-hits"></div><div class="at-layers"></div>`;
   panel.className = "brake-panel anatomy-panel";
   panel.innerHTML = `<div class="ref-title"><strong aria-live="polite"></strong><button data-all>Show hidden</button></div>
- <div class="at-note"></div>
+ <div class="at-note"></div><a data-crank-link href="#engine-crank" hidden>Inspect crank &amp; pistons ↗</a>
  <div class="ref-row"><button data-focus>Focus</button><button data-only>Isolate</button><button data-hide>Hide</button><button data-slice>Slice</button><button data-reset>Reset</button></div>
  <div data-cut hidden><div class="ref-row"><select aria-label="Slice axis"><option value="x">Across</option><option value="z">Length</option><option value="y">Height</option></select>
  <input type="range" aria-label="Slice depth" min="1" max="99" value="50"><button data-flip>Flip</button><button data-clear>Clear</button></div></div>`;
@@ -124,6 +124,8 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     const shown = parts.length - hidden.size,
       caption = selected?.userData.label || activeGroup || "Full model";
     $("strong").textContent = caption;
+    $("[data-crank-link]").hidden =
+      (selected?.userData.system || activeGroup) !== "Engine";
     $(".at-note").textContent = selected
       ? selected.userData.system +
         " · " +
