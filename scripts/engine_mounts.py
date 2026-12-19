@@ -4,7 +4,7 @@ import trimesh
 
 body=load(ASSETS)
 front=load(ASSETS,['front-mount'])
-engine=load(ASSETS,['ez36'])
+engine=load(ASSETS,['ez36','ez36-internals','ez36-timing'])
 pipes=load(ASSETS,['abs'])
 origin=np.array(json.loads(Path('engine-report.json').read_text())['crankMM'])
 def center(data,key):

@@ -9,7 +9,7 @@ d=load('dist/assets',['ez36'])
 u=load('dist/assets')
 a=load('dist/assets',['abs'])
 masterParts=load('dist/assets',['brake-control'])
-base=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})
+exterior=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})
 expected=[
     "ez.centre.cooler.connector",
     "ez.centre.cooler.mount",
@@ -47,8 +47,15 @@ wall=np.array([(x,-420.268834,h) for x,z in edge for h in (z,456.)])
 faces=np.array([(i,i+j,i+k) for i in range(0,14,2) for j,k in [(1,3),(3,2)]],dtype=np.uint64)
 old=build({'ref.shield01':(wall,faces)})
 previous={}
-hits(base,old,previous,0)
-assert {x for x,y in previous}==set(expected),previous
+hits(exterior,old,previous,0)
+d.update(load('dist/assets',['ez36-internals','ez36-timing']))
+assert len(d)==2291
+summary['installedMeshes']=len(d)
+base=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})
+# Keep the 26 original IDs as a regression fixture. Repositioned thermostat
+# hardware also meets the obsolete plane. Neither touches the installed apron.
+added=['ez.centre.thermostat.ear.0','ez.centre.thermostat.0.seat']
+assert {x for x,y in previous}==set(expected+added),previous
 apron={n:item for n,item in u.items() if n.startswith('structure.ub.apron')}
 assert len(apron)==60 and 'structure.ub.apron' in apron
 def nearest(source,target):
@@ -56,7 +63,7 @@ def nearest(source,target):
     gap=fcl.distance(source[0],target[0],fcl.DistanceRequest(enable_nearest_points=True),res)
     assert gap>0
     return dict(mm=round(gap,4),source=source[2][np.searchsorted(source[1],res.b1,side='right')],target=target[2][np.searchsorted(target[1],res.b2,side='right')])
-summary['retiredSheet']={'baseline':'bd06289','reproduced':len(previous)}
+summary['retiredSheet']={'baseline':'bd06289','reproduced':len(expected),'additional':added}
 summary['proxyContacts']=[]
 for label,mesh in [('structure',u),('abs',a),('controls',{n:(v+master,f,m) for n,(v,f,m) in masterParts.items()}),('underCover',apron)]:
     contacts={}
@@ -69,11 +76,11 @@ for label,mesh in [('structure',u),('abs',a),('controls',{n:(v+master,f,m) for n
         with Path('dist/engine-apron.csv').open('w',newline='') as stream:
             writer=csv.writer(stream,lineterminator='\n')
             writer.writerow(['engine_piece','retired_surface','nearest_cover_piece','gap_mm','installed_contacts'])
-            for name in expected:
+            for name in expected+added:
                 v,f,_=d[name]
                 row=nearest(build({name:(v+summary['crankMM'],f)}),subset)
                 writer.writerow([name,'ref.shield01',row['target'],row['mm'],0])
-        moving={n:(v+summary['crankMM'],f) for n,(v,f,m) in d.items() if m['groupID']=='filter'}
+        moving={n:(v+summary['crankMM'],f) for n,(v,f,m) in d.items() if m.get('groupID')=='filter'}
         gaps=[nearest(build({n:(v-[mm,0,0],f) for n,(v,f) in moving.items()}),subset)['mm'] for mm in range(85)]
         summary['filterToCover']={'samples':len(gaps),'minimumMM':min(gaps),'atMM':gaps.index(min(gaps))}
 sweep.solid=base

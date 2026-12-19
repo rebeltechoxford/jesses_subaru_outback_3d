@@ -1175,7 +1175,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2202);
+assert.equal(contacts.length, 2225);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1220,8 +1220,9 @@ const coverRows = fs
   .split("\n")
   .slice(1)
   .map((line) => line.split(","));
-assert.equal(new Set(coverRows.map((row) => row[0])).size, 26);
-assert.equal(coverRows.length, 26);
+assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
+assert.equal(coverRows.length, 28);
+assert.equal(engineFit.installedMeshes, 2291);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1251,7 +1252,30 @@ const timingParts = await load("ez36-timing", 940);
   const fit = JSON.parse(fs.readFileSync("dist/timing-fit.json"));
   assert.equal(fit.movingFit.states, 721);
   assert.equal(fit.movingFit.crankMechanismToRigidDrivePairs, 0);
-  assert.equal(fit["ez36-internals"].count, 0);
+  for (const k of ["ez36-internals", "ez36", "ez36-case"])
+    assert.equal(fit[k].count, 0);
+  assert.equal(fit.installed.rigidAngles, 721);
+  assert.equal(fit.installed.resolved, 527);
+  assert.deepEqual(fit.installed.chainSteps, { main: 40, LH: 36, RH: 36 });
+  assert.deepEqual(fit.installed.initialContainment, []);
+  const corrected = fs
+    .readFileSync("dist/timing-resolution.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1);
+  assert.equal(
+    new Set(corrected.map((line) => line.split(",").slice(0, 2).join(",")))
+      .size,
+    527,
+  );
+  for (const row of corrected) {
+    // The change description may contain quoted commas. IDs and final flags are fixed.
+    const fields = row.split(","),
+      [drivePart, shell] = fields,
+      status = fields.at(-2);
+    assert.ok(engine.has(shell) && timingParts.has(drivePart));
+    assert.equal(status, "clear");
+  }
   const drive = JSON.parse(fs.readFileSync("dist/timing-layout.json"));
   const motion = timingPose(drive);
   const rows = fs
@@ -1295,7 +1319,7 @@ const timingParts = await load("ez36-timing", 940);
   );
 }
 assert.equal(checkedGeometries.size, 1683);
-assert.equal(texturedTriangles, 1080472);
+assert.equal(texturedTriangles, 1083670);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
@@ -1364,6 +1388,8 @@ for (const [i, r] of moving.rolls.entries()) {
   assert.equal(r.poses, 520);
   assert.equal(r.degrees, i - 3);
   assert.equal(r.shifts.length, 6);
+  for (const s of r.shifts)
+    assert.ok(s.abs.mm > 0 && s.abs.contacts.length === 0);
   assert.equal(r.clamp.engine, "ez.RH.loom.clamp.1");
   assert.equal(r.clamp.fixed, "abs.RR.brake.pipe");
   assert.equal(r.clamp.mm, supports.motion[i].clamp.mm);

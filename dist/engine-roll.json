@@ -130,127 +130,127 @@
   "abs": [
     {
       "degrees": -3,
-      "mm": 7.2005,
-      "engine": "ez.RH.intake.runner.0",
-      "fixed": "abs.FL.brake.pipe",
+      "mm": 3.0,
+      "engine": "ez.RH.cam.centre.1",
+      "fixed": "abs.VDC.controller.cover",
       "localMM": [
         [
-          -244.1767,
-          -108.113,
-          185.7558
+          -328.5,
+          -249.5,
+          49.1441
         ],
         [
-          -249.8684,
-          -108.1273,
-          190.1663
+          -328.5,
+          -252.5,
+          49.1441
         ]
       ]
     },
     {
       "degrees": -2,
-      "mm": 7.3466,
-      "engine": "ez.RH.intake.runner.0",
-      "fixed": "abs.FL.brake.pipe",
+      "mm": 3.0047,
+      "engine": "ez.RH.cam.centre.1",
+      "fixed": "abs.VDC.controller.cover",
       "localMM": [
         [
-          -243.8763,
-          -108.6677,
-          185.9139
+          -328.3317,
+          -249.5,
+          53.574
         ],
         [
-          -249.8684,
-          -108.6816,
-          190.1644
+          -328.5,
+          -252.5,
+          53.574
         ]
       ]
     },
     {
       "degrees": -1,
-      "mm": 7.0153,
-      "engine": "ez.LH.cover.bolt.3.1.hex",
-      "fixed": "abs.FL.brake.pipe",
+      "mm": 3.2141,
+      "engine": "ez.RH.cam.centre.1",
+      "fixed": "abs.VDC.controller.cover",
       "localMM": [
         [
-          382.8046,
-          148.5713,
-          89.0263
+          -327.3467,
+          -249.5,
+          59.296
         ],
         [
-          389.7382,
-          148.515,
-          90.0922
+          -328.5,
+          -252.5,
+          59.296
         ]
       ]
     },
     {
       "degrees": 0,
-      "mm": 6.8892,
-      "engine": "ez.LH.cover.bolt.3.1.hex",
-      "fixed": "abs.FL.brake.pipe",
+      "mm": 3.6092,
+      "engine": "ez.RH.cam.boss.1",
+      "fixed": "abs.VDC.controller.cover",
       "localMM": [
         [
-          384.3,
-          153.9032,
-          80.9032
+          -328.2599,
+          -248.8988,
+          65.0
         ],
         [
-          390.9423,
-          154.6261,
-          82.582
+          -328.5,
+          -252.5,
+          65.0
         ]
       ]
     },
     {
       "degrees": 1,
-      "mm": 8.3308,
-      "engine": "ez.LH.cover.bolt.3.1.hex",
-      "fixed": "abs.FL.brake.pipe",
+      "mm": 3.688,
+      "engine": "ez.RH.cam.boss.1",
+      "fixed": "abs.VDC.controller.cover",
       "localMM": [
         [
-          385.6534,
-          153.9032,
-          74.184
+          -328.2546,
+          -248.8202,
+          70.7396
         ],
         [
-          392.286,
-          157.1746,
-          78.019
+          -328.5,
+          -252.5,
+          70.7396
         ]
       ]
     },
     {
       "degrees": 2,
-      "mm": 9.653,
-      "engine": "ez.RH.intake.runner.0",
-      "fixed": "abs.FL.brake.pipe",
+      "mm": 3.7735,
+      "engine": "ez.RH.cam.boss.1",
+      "fixed": "abs.VDC.controller.cover",
       "localMM": [
         [
-          -241.2767,
-          -112.1674,
-          185.7528
+          -328.2488,
+          -248.7349,
+          76.5023
         ],
         [
-          -249.8684,
-          -112.1818,
-          190.153
+          -328.5,
+          -252.5,
+          76.5023
         ]
       ]
     },
     {
       "degrees": 3,
-      "mm": 10.6904,
-      "engine": "ez.RH.intake.runner.0",
-      "fixed": "abs.FL.brake.pipe",
+      "mm": 3.8655,
+      "engine": "ez.RH.cam.boss.1",
+      "fixed": "abs.VDC.controller.cover",
       "localMM": [
         [
-          -240.3292,
-          -113.4186,
-          185.3233
+          -328.2426,
+          -248.6431,
+          80.981
         ],
         [
-          -249.8684,
-          -113.4343,
-          190.1489
+          -328.5,
+          -252.5,
+          80.981
         ]
       ]
     }

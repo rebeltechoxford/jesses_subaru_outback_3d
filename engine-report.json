@@ -4,9 +4,14 @@
     -267,
     590
   ],
+  "installedMeshes": 2291,
   "retiredSheet": {
     "baseline": "bd06289",
-    "reproduced": 26
+    "reproduced": 26,
+    "additional": [
+      "ez.centre.thermostat.ear.0",
+      "ez.centre.thermostat.0.seat"
+    ]
   },
   "proxyContacts": [],
   "structure": {
@@ -17,9 +22,9 @@
     "contacts": 0
   },
   "abs": {
-    "mm": 6.8892,
-    "source": "ez.LH.cover.bolt.3.1.hex",
-    "target": "abs.FL.brake.pipe",
+    "mm": 3.6092,
+    "source": "ez.RH.cam.boss.1",
+    "target": "abs.VDC.controller.cover",
     "checked": 214,
     "contacts": 0
   },

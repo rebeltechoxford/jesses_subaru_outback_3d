@@ -334,17 +334,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 70.6024,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.591,
+        "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -76.9386,
-            -248.3588,
-            -198.7224
+            -19.362,
+            -250.65,
+            -217.1599
           ],
           [
-            -57.9,
+            -19.362,
             -293.0,
             -250.0
           ]
@@ -388,19 +388,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 7.2005,
-        "engine": "ez.RH.intake.runner.0",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 3.0,
+        "engine": "ez.RH.cam.centre.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -244.1767,
-            -108.113,
-            185.7558
+            -328.5,
+            -249.5,
+            49.1441
           ],
           [
-            -249.8684,
-            -108.1273,
-            190.1663
+            -328.5,
+            -252.5,
+            49.1441
           ]
         ],
         "contacts": []
@@ -497,17 +497,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 72.5788,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.8191,
+        "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -79.537,
-            -247.5656,
-            -197.7005
+            -23.149,
+            -250.65,
+            -216.7889
           ],
           [
-            -57.9,
+            -23.149,
             -293.0,
             -250.0
           ]
@@ -551,19 +551,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 7.3466,
-        "engine": "ez.RH.intake.runner.0",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 3.0047,
+        "engine": "ez.RH.cam.centre.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -243.8763,
-            -108.6677,
-            185.9139
+            -328.3317,
+            -249.5,
+            53.574
           ],
           [
-            -249.8684,
-            -108.6816,
-            190.1644
+            -328.5,
+            -252.5,
+            53.574
           ]
         ],
         "contacts": []
@@ -672,19 +672,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 74.6433,
-        "engine": "ez.centre.cooler.return",
+        "mm": 54.0867,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -82.9752,
-            -247.5656,
-            -196.2822
+            30.0798,
+            -250.65,
+            -216.357
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            30.0798,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -726,19 +726,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 7.0153,
-        "engine": "ez.LH.cover.bolt.3.1.hex",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 3.2141,
+        "engine": "ez.RH.cam.centre.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            382.8046,
-            148.5713,
-            89.0263
+            -327.3467,
+            -249.5,
+            59.296
           ],
           [
-            389.7382,
-            148.515,
-            90.0922
+            -328.5,
+            -252.5,
+            59.296
           ]
         ],
         "contacts": []
@@ -847,19 +847,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 76.8288,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.7821,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -86.3882,
-            -247.5656,
-            -194.8042
+            26.2993,
+            -250.65,
+            -216.849
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            26.2993,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -901,19 +901,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 6.8892,
-        "engine": "ez.LH.cover.bolt.3.1.hex",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 3.6092,
+        "engine": "ez.RH.cam.boss.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            384.3,
-            153.9032,
-            80.9032
+            -328.2599,
+            -248.8988,
+            65.0
           ],
           [
-            390.9423,
-            154.6261,
-            82.582
+            -328.5,
+            -252.5,
+            65.0
           ]
         ],
         "contacts": []
@@ -1022,19 +1022,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 79.1609,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.5206,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -89.7748,
-            -247.5656,
-            -193.2669
+            22.5107,
+            -250.65,
+            -217.2749
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            22.5107,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -1076,19 +1076,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 8.3308,
-        "engine": "ez.LH.cover.bolt.3.1.hex",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 3.688,
+        "engine": "ez.RH.cam.boss.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            385.6534,
-            153.9032,
-            74.184
+            -328.2546,
+            -248.8202,
+            70.7396
           ],
           [
-            392.286,
-            157.1746,
-            78.019
+            -328.5,
+            -252.5,
+            70.7396
           ]
         ],
         "contacts": []
@@ -1185,17 +1185,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 80.8252,
-        "engine": "ez.centre.cover.screw.18.hex",
+        "mm": 53.3013,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            59.5984,
-            -235.65,
-            -193.0465
+            18.7153,
+            -250.65,
+            -217.6347
           ],
           [
-            59.5984,
+            18.7153,
             -293.0,
             -250.0
           ]
@@ -1239,19 +1239,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 9.653,
-        "engine": "ez.RH.intake.runner.0",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 3.7735,
+        "engine": "ez.RH.cam.boss.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -241.2767,
-            -112.1674,
-            185.7528
+            -328.2488,
+            -248.7349,
+            76.5023
           ],
           [
-            -249.8684,
-            -112.1818,
-            190.153
+            -328.5,
+            -252.5,
+            76.5023
           ]
         ],
         "contacts": []
@@ -1348,17 +1348,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 80.1162,
-        "engine": "ez.centre.cover.screw.18.hex",
+        "mm": 53.1237,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            56.2202,
-            -235.65,
-            -194.0572
+            14.9142,
+            -250.65,
+            -217.9282
           ],
           [
-            56.2202,
+            14.9142,
             -293.0,
             -250.0
           ]
@@ -1402,19 +1402,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 10.6904,
-        "engine": "ez.RH.intake.runner.0",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 3.8655,
+        "engine": "ez.RH.cam.boss.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -240.3292,
-            -113.4186,
-            185.3233
+            -328.2426,
+            -248.6431,
+            80.981
           ],
           [
-            -249.8684,
-            -113.4343,
-            190.1489
+            -328.5,
+            -252.5,
+            80.981
           ]
         ],
         "contacts": []
@@ -1525,19 +1525,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 73.3609,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.4166,
+        "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -85.595,
-            -247.6464,
-            -199.307
+            -28.8798,
+            -250.678,
+            -217.4089
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            -28.8798,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -1698,19 +1698,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 74.5096,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.7361,
+        "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -85.8856,
-            -247.6195,
-            -197.8108
+            -29.4958,
+            -250.6689,
+            -216.8995
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            -29.4958,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -1873,19 +1873,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 75.6658,
-        "engine": "ez.centre.cooler.return",
+        "mm": 54.0653,
+        "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -86.15,
-            -247.5926,
-            -196.3097
+            -30.1029,
+            -250.6595,
+            -216.3795
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            -30.1029,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -1927,19 +1927,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 4.9817,
-        "engine": "ez.RH.intake.runner.0",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 2.8972,
+        "engine": "ez.RH.cam.centre.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -245.6866,
-            -109.1625,
-            187.4555
+            -330.5202,
+            -249.6028,
+            59.2693
           ],
           [
-            -249.8684,
-            -109.1713,
-            190.1628
+            -330.5202,
+            -252.5,
+            59.2693
           ]
         ],
         "contacts": []
@@ -2048,19 +2048,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 76.8288,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.7821,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -86.3882,
-            -247.5656,
-            -194.8042
+            26.2993,
+            -250.65,
+            -216.849
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            26.2993,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -2102,19 +2102,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 6.8892,
-        "engine": "ez.LH.cover.bolt.3.1.hex",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 3.6092,
+        "engine": "ez.RH.cam.boss.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            384.3,
-            153.9032,
-            80.9032
+            -328.2599,
+            -248.8988,
+            65.0
           ],
           [
-            390.9423,
-            154.6261,
-            82.582
+            -328.5,
+            -252.5,
+            65.0
           ]
         ],
         "contacts": []
@@ -2223,19 +2223,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 77.998,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.4972,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -86.6,
-            -247.5385,
-            -193.2948
+            25.6846,
+            -250.6582,
+            -217.3026
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            25.6846,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -2277,19 +2277,19 @@
         "contacts": []
       },
       "abs": {
-        "mm": 6.0091,
-        "engine": "ez.LH.cover.bolt.3.1.hex",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 4.0024,
+        "engine": "ez.RH.cam.boss.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            388.4793,
-            154.1217,
-            74.504
+            -328.2325,
+            -248.5066,
+            70.766
           ],
           [
-            392.3154,
-            157.3295,
-            77.8361
+            -328.5,
+            -252.5,
+            70.766
           ]
         ],
         "contacts": []
@@ -2398,19 +2398,19 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 79.1728,
-        "engine": "ez.centre.cooler.return",
+        "mm": 53.2214,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -86.7855,
-            -247.5113,
-            -191.782
+            25.0622,
+            -250.6661,
+            -217.7453
           ],
           [
-            -59.5,
-            -294.4769,
-            -249.3846
+            25.0622,
+            -293.0,
+            -250.0
           ]
         ],
         "contacts": []
@@ -2450,19 +2450,19 @@
         ]
       },
       "abs": {
-        "mm": 8.1209,
-        "engine": "ez.LH.cover.lug.3.1",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 4.4038,
+        "engine": "ez.RH.cam.boss.1",
+        "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            386.0491,
-            156.1653,
-            72.0344
+            -328.2041,
+            -248.1062,
+            76.6097
           ],
           [
-            392.6301,
-            159.2228,
-            75.6801
+            -328.5,
+            -252.5,
+            76.6097
           ]
         ],
         "contacts": []
@@ -2571,17 +2571,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 80.1121,
-        "engine": "ez.centre.cover.screw.18.hex",
+        "mm": 52.9546,
+        "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            65.7518,
-            -235.7121,
-            -194.3063
+            24.4321,
+            -250.6739,
+            -218.1772
           ],
           [
-            59.9,
+            24.4321,
             -293.0,
             -250.0
           ]
@@ -2635,19 +2635,19 @@
         ]
       },
       "abs": {
-        "mm": 9.0962,
-        "engine": "ez.LH.cover.lug.3.1",
-        "fixed": "abs.FL.brake.pipe",
+        "mm": 4.1584,
+        "engine": "ez.centre.chain.lug.2",
+        "fixed": "abs.RR.brake.pipe",
         "localMM": [
           [
-            390.0402,
-            157.4182,
-            64.7162
+            -318.6313,
+            -238.2128,
+            146.1087
           ],
           [
-            393.8166,
-            163.4247,
-            70.4083
+            -316.1435,
+            -238.2689,
+            149.4403
           ]
         ],
         "contacts": []

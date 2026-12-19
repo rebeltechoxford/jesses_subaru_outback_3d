@@ -170,14 +170,18 @@ const views = {
     "Cam pickups, oil and coolant connections and external sensor housings. Locations estimated.",
   ],
   rail: ["Frame rail clearance", "", 152, ""],
-  pipe: ["Brake pipe clearance", "", 121, ""],
+  pipe: ["ABS clearance", "", 121, ""],
   fit: [
     "ABS and engine fit",
     "",
     121,
-    "Nearest brake pipe " +
+    "Fixed engine · " +
       fitReport.abs.mm.toFixed(2) +
-      " mm from LH cover bolt. Cold model, fixed engine.",
+      " mm from " +
+      fitReport.abs.source.slice(3).replaceAll(".", " ") +
+      " to " +
+      fitReport.abs.target.slice(4).replaceAll(".", " ") +
+      ".",
   ],
   exhaust: [
     "Exhaust fit",
@@ -202,7 +206,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions"><button data-angle="front">Front</button><button data-angle="rear">Rear</button><button data-angle="left">Left</button><button data-angle="top">Top</button><button data-angle="below">Below</button></div>
  <div class="ref-row"><label for="eng-split">Separate</label><input id="eng-split" style="min-width:40px;flex:2;accent-color:#ffa44c" type="range" min="0" max="100" value="0"><output>0%</output></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-ref target="_blank" rel="noopener">Manual</a><a href="https://www.ebay.com/itm/316021369811" target="_blank" rel="noopener">Photo</a></div><span></span></div>
- <div class="ref-row frame-actions" data-timing hidden><select aria-label="Timing view" data-plane><option value="all">Complete drive</option><option value="crank">Drive + crankshaft</option><option value="stack">Exploded layers</option><option value="main">Crank to idler</option><option value="LH">LH + water pump</option><option value="RH">RH chain</option><option value="pump">Oil pump · cutaway</option><option value="closed">Oil pump · closed</option></select><button data-spin>Turn</button><button data-home>Marks</button></div>
+ <div class="ref-row frame-actions" data-timing hidden><select aria-label="Timing view" data-plane><option value="all">Complete drive</option><option value="open">Engine · cover off</option><option value="installed">Engine · assembled</option><option value="well">Engine · sump off</option><option value="cover">Cover · inside face</option><option value="pan">Pan · inside face</option><option value="crank">Drive + crankshaft</option><option value="stack">Exploded layers</option><option value="main">Crank to idler</option><option value="LH">LH + water pump</option><option value="RH">RH chain</option><option value="pump">Oil pump · cutaway</option><option value="closed">Oil pump · closed</option></select><button data-spin>Turn</button><button data-home>Marks</button></div>
  <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="compare">Compare axes</option></select></div>
  <div class="ref-row" data-station hidden><select aria-label="Trace cylinder" data-cylinder>${kin.cylinders.map((c) => '<option value="' + c.n + '">#' + c.n + " · " + c.bank + "</option>").join("")}</select><button data-trace>Trace</button><a href="./case-fit.json" download>Case checks</a><a href="./assets/ez36-case.glb" download>Case GLB</a></div>
  <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a data-engine-download download="ez36.glb">GLB</a><a data-travel-file href="./engine-sweep.csv" download>Travel</a><a data-review href="./engine-contacts.csv" download>Contacts</a><a data-finishes href="./materials.csv" download>Finishes</a></div>`;
@@ -543,6 +547,20 @@ export function engineStudy({ scene, side, frame, draw }) {
     );
     draw();
   }
+  const mounted = ["installed", "open", "well"];
+  function timingAngle(mode) {
+    return (
+      {
+        stack: "iso",
+        crank: "iso",
+        installed: "iso",
+        open: "sprocket",
+        well: "underside",
+        cover: "rear",
+        pan: "top",
+      }[mode] || "sprocket"
+    );
+  }
   function update(reframe = true) {
     const [title, list, page, desc] = views[sel.value],
       crankView = sel.value === "crank",
@@ -577,12 +595,45 @@ export function engineStudy({ scene, side, frame, draw }) {
       p.material ??= o.material;
       if (key === "timingStudy") {
         o.material = selected === o ? tint(p.material) : p.material;
-        if (timingView) placeTiming(p, timerAngle, plane.value);
+        if (timingView)
+          placeTiming(
+            p,
+            timerAngle,
+            mounted.includes(plane.value) ? "all" : plane.value,
+          );
+        else if (sel.value === "all") placeTiming(p, 0, "all");
         else o.visible = false;
         continue;
       }
       if (timingView) {
-        o.visible = plane.value === "crank" && key === "internal";
+        const mode = plane.value;
+        const housing =
+          o.userData.engineStudy && o.userData.occurrence.startsWith("ez.");
+        const inside = key === "internal";
+        o.visible = inside && (mode === "crank" || mounted.includes(mode));
+        if (housing) {
+          o.position.copy(base);
+          o.quaternion.copy(orientation);
+          if (mode === "installed") o.visible = true;
+          if (mode === "open")
+            o.visible = ![
+              "timing",
+              "drive",
+              "hardware",
+              "accessories",
+              "filler",
+              "cap",
+              "oring",
+              "gauge",
+              "service",
+              "loom",
+              "cooling",
+            ].includes(key);
+          if (mode === "well")
+            o.visible = !["sump", "drive", "hardware"].includes(key);
+          if (mode === "cover") o.visible = key === "timing";
+          if (mode === "pan") o.visible = key === "sump";
+        }
         o.material = selected === o ? tint(p.material) : p.material;
         continue;
       }
@@ -650,8 +701,9 @@ export function engineStudy({ scene, side, frame, draw }) {
             mode === "solid" ||
             (mode === "open" && bank === "LH") ||
             (mode === "other" && bank === "RH"));
-      } else if (key === "internal") o.visible = crankView;
-      else if (crankView) o.visible = false;
+      } else if (key === "internal") {
+        o.visible = crankView || sel.value === "all";
+      } else if (crankView) o.visible = false;
       o.position.copy(base);
       if (sel.value === "mount" || sel.value === "mounts") {
         if (["bracket", "isolator"].includes(key))
@@ -669,6 +721,7 @@ export function engineStudy({ scene, side, frame, draw }) {
               : 0.084);
       } else o.position.addScaledVector(move, amount);
     }
+    if (sel.value === "all") pose(0);
     if (gap && parts.filter((p) => p.o.visible).length !== 2)
       throw Error("Measured pair is incomplete");
     split.disabled = sel.value === "fit";
@@ -843,7 +896,10 @@ export function engineStudy({ scene, side, frame, draw }) {
       const mode = plane.value,
         pump = mode === "pump" || mode === "closed",
         d = selected?.userData;
-      if (mode === "crank") pose(timerAngle);
+      if (mode === "crank" || mounted.includes(mode)) pose(timerAngle);
+      panel.dataset.visibleCount = String(
+        parts.filter((p) => p.o.visible).length,
+      );
       const s = timerAngle,
         angle = (t) => +(t % 360).toFixed(1);
       panel.dataset.cycle = String(s);
@@ -855,29 +911,37 @@ export function engineStudy({ scene, side, frame, draw }) {
       $("[data-ref]").href =
         manual +
         "#page=" +
-        (d?.channel === "pump"
-          ? 276
-          : pump
-            ? 273
-            : mode === "LH"
-              ? 179
-              : mode === "RH"
-                ? 181
-                : mode === "main"
-                  ? 176
-                  : 116);
+        (["well", "pan"].includes(mode)
+          ? 274
+          : ["cover", "open", "installed"].includes(mode)
+            ? 161
+            : d?.channel === "pump"
+              ? 276
+              : pump
+                ? 273
+                : mode === "LH"
+                  ? 179
+                  : mode === "RH"
+                    ? 181
+                    : mode === "main"
+                      ? 176
+                      : 116);
       photo.textContent = "Photos";
       photo.href =
         "https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=" +
-        (pump
-          ? 57
-          : mode === "main"
-            ? 56
-            : mode === "LH"
-              ? 59
-              : mode === "RH"
-                ? 60
-                : 52);
+        (["well", "pan"].includes(mode)
+          ? 68
+          : ["cover", "installed"].includes(mode)
+            ? 49
+            : pump
+              ? 57
+              : mode === "main"
+                ? 56
+                : mode === "LH"
+                  ? 59
+                  : mode === "RH"
+                    ? 60
+                    : 52);
       engineLink.href = "./assets/ez36-timing.glb";
       engineLink.download = "ez36-timing.glb";
       review.href = "./timing-report.json";
@@ -919,7 +983,13 @@ export function engineStudy({ scene, side, frame, draw }) {
                 "Front to rear · RH, LH, main and pump. Inspection spacing only.",
               crank:
                 "Shared crank angle · estimated sprocket seat and cam phase.",
-              all: "Three chains · estimated paths. Cover and pan fit pending.",
+              all: "Three estimated chain paths. Choose Engine to inspect the fit.",
+              installed:
+                "Assembled engine · choose cover off to see the drive.",
+              open: "Front accessories and cover hidden for inspection.",
+              well: "Lower pan removed · pump and pickup in the upper pan.",
+              cover: "Inner face · AVCS dome pockets and crank seal.",
+              pan: "Stamped lower pan · estimated depth and return lip.",
             }[mode];
     } else finishes.setAttribute("download", "");
     if (reframe) fit();
@@ -988,7 +1058,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       )
         ? params.get("layer")
         : "all";
-      if (["stack", "crank"].includes(plane.value)) angle = "iso";
+      angle = timingAngle(plane.value);
     }
     update();
   }
@@ -1035,7 +1105,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     };
   plane.onchange = () => {
     selected = null;
-    angle = ["stack", "crank"].includes(plane.value) ? "iso" : "sprocket";
+    angle = timingAngle(plane.value);
     update();
   };
   $("[data-home]").onclick = () => {

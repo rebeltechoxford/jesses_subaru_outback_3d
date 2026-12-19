@@ -132,13 +132,15 @@ def guide(i,mode,sign,start,end):
         j=14 if bank!='LH' else 41
         ax=face[-1-j]
         v=Vector(ax)-Vector(face[j]);v.normalize()
-        def endpt(s):return (*tuple(Vector(ax)+v*s),Y)
+        # Main adjuster mounts forward of the block face at Y=-181.
+        pad=Y+(3 if bank=='main' else 0)
+        def endpt(s):return (*tuple(Vector(ax)+v*s),pad)
         for k,aa,bb,r,mat in [('plunger',0,12,4,'edge'),('body',12,40,8,'cast'),('foot',40,44,9,'hub')]:
             post('adjuster.'+k,'Hydraulic tensioner '+k,mat,endpt(aa),endpt(bb),r)
         for j in (-1,1):
             x,z,_=endpt(31);p=(x+j*v.y*9,z-j*v.x*9)
-            cyl('adjuster.lug.'+str(j),'Tensioner ear','cast',p,Y,5.8,8)
-            cyl('adjuster.bolt.'+str(j),'Tensioner bolt','dark',p,Y+5.5,4,3,n=6)
+            cyl('adjuster.lug.'+str(j),'Tensioner ear','cast',p,pad,5.8,8)
+            cyl('adjuster.bolt.'+str(j),'Tensioner bolt','dark',p,pad+5.5,4,3,n=6)
 for route in data['routes']:
     bank=route['key'];Y=route['depth'];P=route['pitch'];line=route['samples']
     marks={}
@@ -215,18 +217,19 @@ cyl('back','Cavity back plate','dark',ecc,122,47,7.4,11.6,n=96)
 cyl('lid','Front pump cover','cast',ecc,160,47,7.45,12,n=96,cover=True)
 cyl('seal','Shaft seal','seal',c,165,17,2.5,9,cover=True)
 for j in range(6):
-    v=pt(ecc,47,(j+.15)*pi/3)
-    cyl('ear.'+str(j),'Oil pump mounting boss','cast',v,141,8,40,3.4)
+    # Keep upper bosses and oil seats under the crankcase split.
+    v=pt(ecc,46,j*pi/3)
+    cyl('ear.'+str(j),'Oil pump mounting boss','cast',v,141,7,40,3.4)
     cyl('bolt.'+str(j),'Cover bolt','gear',v,163,5,6,n=6,cover=True)
 for j in [-1,1]:
-    v=(j*22,z+49)
+    v=(ecc[0]+j*47,z+25)
     cyl('port.'+str(j),'Oil passage seat','cast',v,132,12,22,7)
     cyl('oring.'+str(j),'Upper pan O-ring','seal',v,144,9.5,2,7)
-post('pickup','Strainer neck','cast',(0,z-41,131),(0,z-77,120),12)
-post('bend','Oil pickup elbow','cast',(0,z-77,120),(0,z-77,74),12)
-cyl('screen','Pickup strainer bell','gear',(0,z-77),68,24,10,10)
+post('pickup','Strainer neck','cast',(0,z-41,131),(0,z-68,120),12)
+post('bend','Oil pickup elbow','cast',(0,z-68,120),(0,z-68,74),12)
+cyl('screen','Pickup strainer bell','gear',(0,z-68),68,24,10,10)
 for j in range(-3,4):
-    post('grate.'+str(j),'Strainer rib','edge',(-12,z-77+3*j,62),(12,z-77+3*j,62),.74,10)
+    post('grate.'+str(j),'Strainer rib','edge',(-12,z-68+3*j,62),(12,z-68+3*j,62),.74,10)
 assert len({o['occurrence'] for o in parts})==len(parts)
 bpy.context.view_layer.update()
 bpy.ops.object.select_all(action='SELECT')

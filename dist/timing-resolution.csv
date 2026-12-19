@@ -1,0 +1,528 @@
+timing_part,installed_part,geometry_change,initial_pose,motion
+tm.LH.exhaust.band,ez.LH.cam.boss.0,Hollow AVCS dome,clear,checked
+tm.LH.exhaust.band,ez.centre.chain.lug.25,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.band,ez.centre.chain.lug.26,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.band,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.bolt.0,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.bolt.4,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.cap,ez.LH.cam.boss.0,Hollow AVCS dome,clear,checked
+tm.LH.exhaust.cap,ez.centre.chain.lug.25,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.cap,ez.centre.chain.lug.26,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.cap,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.drum,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.hex,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.exhaust.wheel,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.guide.lip,ez.centre.cooler.crossover,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.LH.guide.rib,ez.centre.cooler.crossover,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.LH.guide.rib,ez.centre.lower.water.neck,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.LH.guide.web,ez.centre.cooler.crossover,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.LH.guide.web,ez.centre.lower.water.neck,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.LH.idler.drum,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.idler.drum,ez.centre.chain.lug.17,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.idler.drum,ez.centre.pipe.foot.0,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.idler.drum,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.idler.port.3,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.idler.seat,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.idler.wheel,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.band,ez.LH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.LH.intake.band,ez.centre.chain.lug.27,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.band,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.intake.band,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.bolt.1,ez.centre.chain.lug.28,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.bolt.1,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.intake.bolt.2,ez.LH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.LH.intake.bolt.2,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.intake.bolt.2,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.bolt.3,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.cap,ez.LH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.LH.intake.cap,ez.centre.chain.lug.27,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.cap,ez.centre.chain.lug.28,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.cap,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.intake.cap,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.collar,ez.LH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.LH.intake.collar,ez.centre.chain.lug.28,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.collar,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.drum,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.intake.drum,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.hex,ez.LH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.LH.intake.hex,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.intake.wheel,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.intake.wheel,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.intake.wheel,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.lever.brace.16,ez.centre.chain.lug.32,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.lever.lip,ez.centre.chain.lug.30,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.lever.lip,ez.centre.chain.lug.31,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.lever.pivot.54,ez.centre.chain.lug.30,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.lever.rib,ez.centre.chain.lug.30,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.lever.rib,ez.centre.chain.lug.32,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.lever.track,ez.centre.chain.lug.22,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.lever.track,ez.centre.chain.lug.30,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.lever.track,ez.centre.chain.lug.31,"Open cover, extended rim and face hardware",clear,fixed
+tm.LH.link.0,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.1,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.1,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.124,ez.centre.chain.lug.21,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.126,ez.centre.chain.lug.22,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.128,ez.centre.chain.lug.22,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.132,ez.centre.chain.lug.31,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.142,ez.centre.chain.lug.30,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.2,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.2,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.3,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.3,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.4,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.4,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.68,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.69,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.8,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.82,ez.centre.chain.lug.17,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.82,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.83,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.9,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.link.91,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.92,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.link.92,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.1,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.pin.124,ez.centre.chain.lug.21,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.128,ez.centre.chain.lug.22,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.129,ez.centre.chain.lug.22,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.132,ez.centre.chain.lug.31,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.133,ez.centre.chain.lug.31,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.143,ez.centre.chain.lug.30,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.2,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.pin.2,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.3,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.pin.4,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.pin.4,ez.centre.neck.buttress,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.pin.69,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.83,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.9,ez.centre.filler.neck,"Filler, pressure and coolant hardware registration",clear,checked
+tm.LH.pin.92,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.92,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.pin.93,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.water.boss,ez.centre.chain.lug.19,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.water.boss,ez.centre.chain.lug.20,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.water.cap,ez.centre.chain.lug.19,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.water.cap,ez.centre.chain.lug.20,"Open cover, extended rim and face hardware",clear,checked
+tm.LH.water.wheel,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.adjuster.body,ez.centre.chain.lug.14,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.adjuster.body,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.adjuster.bolt.-1,ez.centre.chain.lug.14,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.adjuster.foot,ez.centre.chain.lug.14,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.adjuster.lug.-1,ez.centre.chain.lug.14,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.adjuster.lug.-1,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.adjuster.plunger,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.exhaust.band,ez.RH.cam.boss.0,Hollow AVCS dome,clear,checked
+tm.RH.exhaust.band,ez.centre.chain.lug.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.band,ez.centre.chain.lug.9,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.bolt.2,ez.centre.chain.lug.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.bolt.4,ez.RH.cam.boss.0,Hollow AVCS dome,clear,checked
+tm.RH.exhaust.cap,ez.RH.cam.boss.0,Hollow AVCS dome,clear,checked
+tm.RH.exhaust.cap,ez.centre.chain.lug.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.cap,ez.centre.chain.lug.9,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.collar,ez.RH.cam.boss.0,Hollow AVCS dome,clear,checked
+tm.RH.exhaust.drum,ez.RH.cam.boss.0,Hollow AVCS dome,clear,checked
+tm.RH.exhaust.drum,ez.centre.chain.lug.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.drum,ez.centre.chain.lug.9,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.drum,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.wheel,ez.RH.cam.boss.0,Hollow AVCS dome,clear,checked
+tm.RH.exhaust.wheel,ez.centre.chain.lug.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.exhaust.wheel,ez.centre.chain.lug.9,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.guide.lip,ez.RH.cam.boss.1,Hollow AVCS dome,clear,fixed
+tm.RH.guide.lip,ez.RH.chain.tower,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.lip,ez.centre.chain.lug.3,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.rib,ez.RH.chain.tower,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.rib,ez.centre.chain.lug.3,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.track,ez.RH.cam.boss.1,Hollow AVCS dome,clear,fixed
+tm.RH.guide.track,ez.RH.chain.tower,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.track,ez.RH.diagonal.web.0,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.track,ez.RH.diagonal.web.1,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.track,ez.centre.chain.lug.3,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.track,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.web,ez.RH.cam.boss.1,Hollow AVCS dome,clear,fixed
+tm.RH.guide.web,ez.RH.chain.tower,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.web,ez.RH.diagonal.web.0,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.web,ez.RH.diagonal.web.1,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.web,ez.centre.chain.lug.3,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.guide.web,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.idler.drum,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.idler.drum,ez.centre.chain.lug.17,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.idler.drum,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.idler.drum,ez.centre.pipe.foot.0,"Filler, pressure and coolant hardware registration",clear,checked
+tm.RH.idler.hex,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.idler.seat,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.idler.wheel,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.idler.wheel,ez.centre.chain.lug.17,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.idler.wheel,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.idler.wheel,ez.centre.pipe.foot.0,"Filler, pressure and coolant hardware registration",clear,checked
+tm.RH.intake.band,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.intake.band,ez.centre.chain.lug.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.intake.bolt.1,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.intake.bolt.3,ez.centre.chain.lug.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.intake.cap,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.intake.cap,ez.centre.chain.lug.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.intake.cap,ez.centre.chain.lug.2,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.intake.collar,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.intake.drum,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.intake.drum,ez.centre.chain.lug.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.intake.drum,ez.centre.chain.lug.2,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.intake.drum,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.intake.wheel,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.intake.wheel,ez.centre.chain.lug.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.intake.wheel,ez.centre.chain.lug.2,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.lever.brace.31,ez.centre.oil.pressure.switch,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.lip,ez.centre.pressure.boss,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.rib,ez.centre.oil.pressure.switch,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.rib,ez.centre.pressure.boss,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.track,ez.centre.pressure.boss,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.track,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.lever.web,ez.centre.oil.pressure.switch,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.web,ez.centre.pressure.boss,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.web,ez.centre.pressure.connector,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.web,ez.centre.pressure.port,"Filler, pressure and coolant hardware registration",clear,fixed
+tm.RH.lever.web,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.RH.link.104,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.105,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.106,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.107,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.108,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.109,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.111,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.113,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.114,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.115,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.116,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.117,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.118,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.119,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.14,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.link.15,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.link.15,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.16,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.link.16,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.17,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.19,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.21,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.link.21,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.22,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.link.22,ez.RH.diagonal.web.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.23,ez.RH.diagonal.web.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.23,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.24,ez.RH.diagonal.web.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.25,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.27,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.29,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.31,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.33,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.35,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.37,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.39,ez.RH.diagonal.web.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.39,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.40,ez.RH.diagonal.web.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.41,ez.RH.diagonal.web.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.41,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.43,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.45,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.47,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.49,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.51,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.53,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.55,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.57,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.59,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.61,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.61,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.62,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.63,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.63,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.65,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.67,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.67,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.68,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.69,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.71,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.73,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.74,ez.centre.chain.lug.17,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.74,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.75,ez.centre.chain.lug.17,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.75,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.83,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.83,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.84,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.84,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.85,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.85,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.87,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.89,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.91,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.93,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.95,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.97,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.98,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.link.99,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.106,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.107,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.108,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.109,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.110,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.111,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.112,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.113,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.114,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.115,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.116,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.117,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.118,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.15,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.pin.16,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.17,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.18,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.19,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.20,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.21,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.22,ez.RH.cam.boss.1,Hollow AVCS dome,clear,checked
+tm.RH.pin.22,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.23,ez.RH.diagonal.web.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.23,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.24,ez.RH.diagonal.web.1,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.24,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.25,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.26,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.27,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.28,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.29,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.30,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.31,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.32,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.33,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.34,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.35,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.36,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.37,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.38,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.39,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.40,ez.RH.diagonal.web.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.40,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.41,ez.RH.diagonal.web.0,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.41,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.42,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.43,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.44,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.45,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.46,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.47,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.48,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.49,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.50,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.51,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.52,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.53,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.54,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.55,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.56,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.57,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.58,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.59,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.60,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.61,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.62,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.62,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.63,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.63,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.64,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.65,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.66,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.67,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.68,ez.centre.front.mount,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.68,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.69,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.70,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.71,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.72,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.73,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.74,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.75,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.84,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.84,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.85,ez.centre.chain.lug.16,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.85,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.86,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.87,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.88,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.89,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.90,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.91,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.92,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.93,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.94,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.95,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.96,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.97,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.98,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.RH.pin.99,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.adjuster.body,ez.LH.crankcase,Adjuster setback and pump boss registration,clear,fixed
+tm.main.adjuster.body,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.main.adjuster.foot,ez.LH.crankcase,Adjuster setback and pump boss registration,clear,fixed
+tm.main.adjuster.foot,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.main.adjuster.lug.-1,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.main.adjuster.lug.1,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.main.adjuster.plunger,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.main.guide.track,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.main.idler.drum,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.idler.port.3,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.idler.wheel,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.idler.wheel,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.idler.wheel,ez.centre.sump.seal,"Through well, shaft port and raised pickup",clear,checked
+tm.main.idler.wheel,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.lever.track,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,fixed
+tm.main.link.10,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.11,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.12,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.14,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.16,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.18,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.20,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.22,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.24,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.26,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.28,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.28,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.29,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.29,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.29,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.30,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.30,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.30,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.30,ez.centre.sump.seal,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.30,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.31,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.31,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.31,ez.centre.sump.seal,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.32,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.36,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.37,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.37,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.37,ez.centre.sump.seal,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.38,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.38,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.38,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.38,ez.centre.sump.seal,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.38,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.39,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.39,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.link.39,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.40,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.40,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.42,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.44,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.46,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.48,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.50,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.52,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.54,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.56,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.57,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.link.58,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.12,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.13,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.14,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.15,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.16,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.17,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.18,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.19,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.20,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.21,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.22,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.23,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.24,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.25,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.26,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.27,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.28,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.29,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.29,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.30,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.30,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.pin.30,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.31,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.pin.31,ez.centre.sump.seal,"Through well, shaft port and raised pickup",clear,checked
+tm.main.pin.38,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,checked
+tm.main.pin.38,ez.centre.sump.seal,"Through well, shaft port and raised pickup",clear,checked
+tm.main.pin.39,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.39,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.main.pin.39,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.40,ez.centre.chain.case.seal,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.40,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.41,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.42,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.43,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.44,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.45,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.46,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.47,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.48,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.49,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.50,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.51,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.52,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.53,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.54,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.55,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.56,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.main.pin.57,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.pump.annulus,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,checked
+tm.pump.annulus,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,checked
+tm.pump.annulus,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,checked
+tm.pump.back,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.back,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.back,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.back,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.1,ez.LH.crankcase,Adjuster setback and pump boss registration,clear,fixed
+tm.pump.bolt.1,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.2,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.2,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.4,ez.centre.lower.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.4,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.4,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.4,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.5,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.bolt.5,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.coupling,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,checked
+tm.pump.ear.1,ez.LH.crankcase,Adjuster setback and pump boss registration,clear,fixed
+tm.pump.ear.1,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.1,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.2,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.2,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.4,ez.centre.lower.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.4,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.4,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.4,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.5,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.5,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.ear.5,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.housing,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.housing,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.housing,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.housing,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.lid,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.lid,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.lid,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.lid,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.oring.-1,ez.RH.crankcase,Adjuster setback and pump boss registration,clear,fixed
+tm.pump.oring.-1,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.oring.1,ez.LH.crankcase,Adjuster setback and pump boss registration,clear,fixed
+tm.pump.oring.1,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.pickup,ez.centre.lower.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.pickup,ez.centre.lower.pan.land,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.pickup,ez.centre.stamped.lip,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.pickup,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.pin,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.pump.port.-1,ez.RH.crankcase,Adjuster setback and pump boss registration,clear,fixed
+tm.pump.port.-1,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.port.1,ez.LH.crankcase,Adjuster setback and pump boss registration,clear,fixed
+tm.pump.port.1,ez.centre.upper.pan.flange,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.screen,ez.centre.sump.pressing.1,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.seal,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,fixed
+tm.pump.shaft,ez.centre.timing.cover,"Open cover, extended rim and face hardware",clear,checked
+tm.pump.shaft,ez.centre.upper.oil.pan,"Through well, shaft port and raised pickup",clear,checked

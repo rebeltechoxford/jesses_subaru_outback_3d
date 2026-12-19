@@ -30,7 +30,7 @@ report=dict(meshes=len(model),sampleStepDegrees=1,poses=721,routes={},methods=[
     'Projected roller circles against the exported sprocket teeth, including opposite wrap on the water pump.',
     'Triangle contact of plates and rollers against guides over one full alternating link period. Rigid groups compared at zero.',
     'Exported inner and outer pump meshes at each degree. Estimated lobes and eccentricity. No hydraulic performance inferred.',
-    'Separate cutaway. No installed case, cover, fastener access, chain dynamics, load, wear or AVCS phasing test.'])
+    'See timing-fit.json for installed checks. No fastener access, chain dynamics, load, wear or AVCS phasing test.'])
 rows=[]
 degrees=np.arange(721)
 for k,r in routes.items():

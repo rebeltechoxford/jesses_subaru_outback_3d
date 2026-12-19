@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-19 · Phase 06 installed timing preview
+
+[Cover off](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=open#engine-timing) · [Sump off](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=well#engine-timing) · [Factory photos, diagrams and test results](documentation/phase06-installed.md) · [527 pair resolutions](dist/timing-resolution.csv)
+
+The full model includes 2,291 engine objects. Rebuilt the housing and pan cavities and cleared the 527 timing pairs and eight alternate-case pairs. The 721-position drive sweep and 3,640 moving-corner cases passed. Minimum ABS gap with a 2 mm offset was 1 mm. Preserve the separate mount, alternate roll and shifted coil flags. Earlier instructions to keep the timing drive separate are historical.
+
 ## 2026-12-19 · Phase 06 timing drive and oil pump preview
 
 [Inspect all three chains](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-timing) · [Drive and crank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=crank#engine-timing) · [Open pump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pump#engine-timing) · [Factory sources, estimates and tests](documentation/phase06-timing.md)

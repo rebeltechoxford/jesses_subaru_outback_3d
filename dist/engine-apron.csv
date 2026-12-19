@@ -7,9 +7,9 @@ ez.centre.filter.base,ref.shield01,structure.ub.apron.hem,148.0899,0
 ez.centre.filter.gasket,ref.shield01,structure.ub.apron.hem,152.1502,0
 ez.centre.filter.rolled.edge,ref.shield01,structure.ub.apron.hem,144.3718,0
 ez.centre.heat.exchanger,ref.shield01,structure.ub.apron.hem,150.167,0
-ez.centre.lower.oil.pan,ref.shield01,structure.ub.apron.hem,125.9058,0
-ez.centre.lower.pan.land,ref.shield01,structure.ub.apron.hem,159.6388,0
-ez.centre.lower.water.neck,ref.shield01,structure.ub.apron.hem,165.3107,0
+ez.centre.lower.oil.pan,ref.shield01,structure.ub.apron.hem,130.8024,0
+ez.centre.lower.pan.land,ref.shield01,structure.ub.apron.hem,155.3033,0
+ez.centre.lower.water.neck,ref.shield01,structure.ub.apron.hem,129.2631,0
 ez.centre.oil.cooler.plate.0,ref.shield01,structure.ub.apron.hem,148.9163,0
 ez.centre.oil.cooler.plate.1,ref.shield01,structure.ub.apron.hem,148.809,0
 ez.centre.oil.cooler.plate.2,ref.shield01,structure.ub.apron.hem,148.7041,0
@@ -19,9 +19,11 @@ ez.centre.oil.cooler.plate.5,ref.shield01,structure.ub.apron.hem,148.4018,0
 ez.centre.oil.cooler.plate.6,ref.shield01,structure.ub.apron.hem,148.3055,0
 ez.centre.oil.cooler.plate.7,ref.shield01,structure.ub.apron.hem,148.2117,0
 ez.centre.spin.on.filter,ref.shield01,structure.ub.apron.hem,135.0623,0
-ez.centre.stamped.lip,ref.shield01,structure.ub.apron.hem,155.0317,0
-ez.centre.sump.seal,ref.shield01,structure.ub.apron.hem,158.7151,0
+ez.centre.stamped.lip,ref.shield01,structure.ub.apron.hem,157.9052,0
+ez.centre.sump.seal,ref.shield01,structure.ub.apron.hem,161.5251,0
 ez.centre.thermostat.housing,ref.shield01,structure.ub.apron.hem,165.8872,0
 ez.centre.thermostat.seat,ref.shield01,structure.ub.apron.hem,165.0506,0
 ez.centre.threaded.insert,ref.shield01,structure.ub.apron.hem,171.95,0
-ez.centre.upper.oil.pan,ref.shield01,structure.ub.apron.hem,161.518,0
+ez.centre.upper.oil.pan,ref.shield01,structure.ub.apron.hem,156.2481,0
+ez.centre.thermostat.ear.0,ref.shield01,structure.ub.apron.hem,169.6355,0
+ez.centre.thermostat.0.seat,ref.shield01,structure.ub.apron.hem,172.0063,0

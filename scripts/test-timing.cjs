@@ -52,6 +52,11 @@ server.listen(8352, "127.0.0.1");
       }
       for (const mode of [
         "crank",
+        "installed",
+        "open",
+        "cover",
+        "well",
+        "pan",
         "main",
         "RH",
         "LH",
@@ -60,8 +65,15 @@ server.listen(8352, "127.0.0.1");
         "pump",
       ]) {
         await panel.locator("[data-plane]").selectOption(mode);
-        assert.ok(+(await panel.getAttribute("data-timing-count")) > 10);
-        if (width === 1350 || mode === "pump") await shot(mode);
+        const total = +(await panel.getAttribute("data-visible-count"));
+        if (mode === "installed") assert.equal(total, 2291);
+        if (mode === "open" || mode === "well")
+          assert.ok(total > 1107 && total < 2291);
+        if (mode === "pan" || mode === "cover")
+          assert.equal(total, mode === "pan" ? 34 : 135);
+        else assert.ok(+(await panel.getAttribute("data-timing-count")) > 10);
+        if (width === 1350 || mode === "pump" || mode === "open")
+          await shot(mode);
       }
       await panel.locator("input").fill("720");
       assert.match(await panel.innerText(), /outer 315°/);

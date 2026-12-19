@@ -1,5 +1,7 @@
 # EZ36D timing drive and oil pump
 
+> This is the initial study. See the [installed engine](phase06-installed.md) for the current fit and [archived pair list](phase06-evidence/timing-before.json) for the original comparison.
+
 19 December 2026 · Phase 06 inspection preview for the US 2010 Outback 3.6R Limited
 
 [Drive](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-timing) · [Drive with crankshaft](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=crank#engine-timing) · [Open pump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pump#engine-timing) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/timing.html)
