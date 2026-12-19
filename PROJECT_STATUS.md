@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-19 · Phase 06 lubrication and cooling preview
+
+[Inspect the passages](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-passages) · [Jackets and liners](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?circuit=coolant&walls=liners#engine-passages) · [Source comparisons and rebuild](documentation/phase06-passages.md)
+
+Eight engine solids now contain aligned coolant and oil cavities. The viewer can isolate each circuit, reveal the castings and slice through both banks. The inspection identified 34 openings. Display fills cleared the other 2,705 engine parts at crank zero. Verify the rear bearing feed and the bellhousing lip before trusting clearances. Keep the [Phase 16 watchlist](documentation/phase16.md) open.
+
 ## 2026-12-19 · Phase 06 synchronized valvetrain preview
 
 [Open valves and AVCS](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-valves) · [Piston at overlap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=piston&cycle=360&advance=50&retard=40#engine-timing) · [Factory sources, checks and rebuild](documentation/phase06-valves.md)

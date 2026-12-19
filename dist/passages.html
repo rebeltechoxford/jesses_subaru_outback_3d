@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EZ36D · Oil and coolant passages</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 780px;
+      background: #101c29;
+      color: #dbe6f0;
+      padding: clamp(18px, 5vw, 52px);
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+    }
+    a {
+      color: #ffb675;
+      text-underline-offset: 4px;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    h1,
+    h2 {
+      color: #f6f9fb;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0;
+    }
+    small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94adbf;
+      margin-top: 2.6rem;
+    }
+    section,
+    footer {
+      border-top: 1px solid #35495d;
+      padding: 22px 0;
+    }
+    p {
+      margin: 10px 0;
+    }
+    figure {
+      margin: 24px 0;
+      background: #192b3d;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    figcaption,
+    footer {
+      font-size: 0.93rem;
+      color: #b6cada;
+    }
+    strong {
+      color: #7fdfef;
+    }
+    a:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 5px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      gap: 10px 14px;
+      margin: 16px 0;
+    }
+    .steps strong {
+      font-size: 1.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps a {
+      font-weight: 600;
+    }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+  </style>
+  <nav>
+    <a href="./#engine-passages">← All passages</a
+    ><a href="./?layer=pump#engine-timing">Oil pump</a
+    ><a href="./#engine-valves">Camshafts</a>
+  </nav>
+  <small>Phase 06 · Inspection preview</small>
+  <h1>Inside the castings</h1>
+  <p>
+    The colored shapes fill the spaces cut into the two crankcase halves, decks,
+    head gaskets and cylinder heads. Isolate a circuit, choose
+    <strong>Ghost castings</strong> and drag Slice to follow a bore. Uncut
+    restores the full passage view.
+  </p>
+  <figure>
+    <svg
+      viewBox="0 0 600 278"
+      width="100%"
+      role="img"
+      aria-label="Coolant splits into separate head and cylinder paths. Pressurized oil feeds the main bearings, cam bearings and oil controls. Oil drains back from each head."
+    >
+      <g font-family="system-ui" font-size="19" fill="#edf5fa">
+        <g stroke="#63dafa" stroke-width="5" fill="none">
+          <path d="M28 61H146V27H418V61H555M146 61V95H418V61" />
+          <path d="m546 51 12 10-12 10" />
+        </g>
+        <rect x="194" y="6" width="182" height="43" fill="#184864" rx="6" />
+        <rect x="194" y="74" width="182" height="43" fill="#184864" rx="6" />
+        <g text-anchor="middle">
+          <text x="285" y="34">Cylinder jackets</text>
+          <text x="285" y="102">Head passages</text>
+        </g>
+        <text x="25" y="47">Coolant in</text>
+        <text x="453" y="47">Outlet</text>
+        <path
+          d="M28 174H558m-11-10 12 10-12 10M180 174v18m159-18v18m150-18v18"
+          fill="none"
+          stroke="#ffad53"
+          stroke-width="5"
+        />
+        <text x="25" y="158">Pressure oil</text>
+        <g text-anchor="middle">
+          <text x="180" y="216">7 saddles</text>
+          <text x="339" y="216">16 cam feeds</text>
+          <text x="489" y="216">4 controls</text>
+        </g>
+        <path
+          d="M554 251H41m11-10-12 10 12 10"
+          fill="none"
+          stroke="#ff786b"
+          stroke-width="5"
+        />
+        <rect x="119" y="230" width="351" height="42" rx="6" fill="#192b3d" />
+        <text x="294" y="257" text-anchor="middle">
+          Pan rail ← two drains ← heads
+        </text>
+      </g>
+    </svg>
+    <figcaption>
+      Connections by function. Arrow lengths do not indicate flow rates.
+    </figcaption>
+  </figure>
+  <section>
+    <h2>Follow the three circuits</h2>
+    <div class="steps">
+      <strong>01</strong>
+      <div>
+        <a
+          style="color: #63dafa"
+          href="./?circuit=coolant&amp;walls=liners#engine-passages"
+          >Parallel cooling</a
+        >
+        <p>
+          One feed splits across both banks. The six cylinders share jacket
+          spaces. Separate transfers pass through the decks and gaskets to cool
+          the heads. Compare Subaru’s
+          <a
+            href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=80"
+            >parallel flow diagram</a
+          >,
+          <a
+            href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=74"
+            >split case and pump photos</a
+          >
+          and
+          <a
+            href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=247"
+            >water pipe drawing</a
+          >.
+        </p>
+      </div>
+      <strong style="color: #ffad53">02</strong>
+      <div>
+        <a href="./?circuit=pressure&amp;walls=ghost#engine-passages"
+          >Pressurized oil</a
+        >
+        <p>
+          The modeled block inlet branches to the seven main bearing saddles,
+          four camshafts and four oil controls. See the
+          <a
+            href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=62"
+            >cam oil feed photographs</a
+          >,
+          <a
+            href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=81"
+            >pump construction</a
+          >
+          and
+          <a
+            href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=274"
+            >upper pan, cooler and filter drawing</a
+          >.
+        </p>
+      </div>
+      <strong style="color: #ff786b">03</strong>
+      <div>
+        <a
+          style="color: #ff786b"
+          href="./?circuit=return&amp;walls=ghost#engine-passages"
+          >Head drains</a
+        >
+        <p>
+          Two reconstructed gravity returns descend from the lower cam recesses.
+          Subaru’s
+          <a
+            href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=71"
+            >block underside photograph</a
+          >
+          shows the sealing interface with the upper pan.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>What the geometry checks establish</h2>
+    <p>
+      The digital inspection counted 34 openings where the cutting shapes exit
+      the original castings. No modeled circuit shares volume with another. Four
+      connected volumes remain because each head has its own drain. The port
+      table records estimated cutter exit centers in crank coordinates.
+    </p>
+    <p>
+      These results describe the reconstruction. Factory illustrations establish
+      the parallel cooling layout and the component interfaces. They leave the
+      internal drilling coordinates, wall thicknesses and flow areas uncertain.
+      The narrow rear bearing feed and the passages close to case bolts need
+      physical measurements.
+    </p>
+    <p>
+      The study ends at the block, bearing and head interfaces. Upper pan
+      transfer galleries, cooler and filter internals, crankpin drillings, cap
+      and control valve internals and actual seal seats still need verification.
+      No oil pressure, coolant temperature or service limits are predicted.
+    </p>
+  </section>
+  <footer>
+    <a href="./passage-report.json" download>Geometry checks</a
+    ><a href="./passage-ports.csv" download>34 openings · CSV</a
+    ><a href="./assets/ez36-passages.glb" download>Passages · GLB</a>
+  </footer>
+</html>

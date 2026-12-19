@@ -7,6 +7,7 @@ import roll from "./dist/engine-roll.json";
 import {
   Mesh,
   MeshBasicMaterial,
+  Plane,
   SphereGeometry,
   CylinderGeometry,
   Quaternion,
@@ -35,6 +36,12 @@ const views = {
     "",
     115,
     "Exterior preview. Select a part for its finish or separate the assemblies. Dimensions estimated.",
+  ],
+  passages: [
+    "Oil & coolant passages · Phase 06",
+    "passages",
+    247,
+    "Blue coolant · amber pressure oil · red drains",
   ],
   chains: [
     "Timing, valves & oil pump · Phase 06",
@@ -209,6 +216,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row"><label for="eng-split">Separate</label><input id="eng-split" style="min-width:40px;flex:2;accent-color:#ffa44c" type="range" min="0" max="100" value="0"><output>0%</output></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-ref target="_blank" rel="noopener">Manual</a><a href="https://www.ebay.com/itm/316021369811" target="_blank" rel="noopener">Photo</a></div><span></span></div>
  <div class="ref-row frame-actions" data-timing hidden><select aria-label="Timing view" data-plane><option value="all">Complete drive</option><option value="valves">Cams &amp; valves</option><option value="single">One cylinder</option><option value="springs">Springs · cutaway</option><option value="piston">Piston + valves</option><option value="head">Head · cover off</option><option value="ports">Chamber side</option><option value="avcs">AVCS · open</option><option value="open">Engine · cover off</option><option value="installed">Engine · assembled</option><option value="well">Engine · sump off</option><option value="cover">Cover · inside face</option><option value="pan">Pan · inside face</option><option value="crank">Drive + crankshaft</option><option value="stack">Exploded layers</option><option value="main">Crank to idler</option><option value="LH">LH + water pump</option><option value="RH">RH chain</option><option value="pump">Oil pump · cutaway</option><option value="closed">Oil pump · closed</option></select><button data-spin>Turn</button><button data-home>Marks</button></div>
+ <div class="ref-row frame-actions" data-fluid hidden><select style="flex:1;min-width:0" data-circuit aria-label="Circuit"><option value="all">All passages</option><option value="coolant">Coolant</option><option value="pressure">Pressure oil</option><option value="return">Oil drains</option></select><select style="flex:1;min-width:0" aria-label="Surrounding parts" data-walls><option value="bare">Passages only</option><option value="ghost">Ghost castings</option><option value="liners">Liners</option><option value="solid">Cut castings</option></select><button data-whole>Uncut</button></div>
  <div data-avcs hidden class="ref-row frame-actions"><select data-bank-cylinder aria-label="Cylinder" title="Cylinder" style="min-width:0;flex:1;padding:5px"><option value="1">#1 RH</option><option value="2">#2 LH</option><option value="3">#3 RH</option><option value="4">#4 LH</option><option value="5">#5 RH</option><option value="6">#6 LH</option></select><select data-advance aria-label="Intake advance in crank degrees" title="Intake advance in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">IN +0°</option><option value="5">IN +5°</option><option value="10">IN +10°</option><option value="15">IN +15°</option><option value="20">IN +20°</option><option value="25">IN +25°</option><option value="30">IN +30°</option><option value="35">IN +35°</option><option value="40">IN +40°</option><option value="45">IN +45°</option><option value="50">IN +50°</option></select><select data-retard aria-label="Exhaust retard in crank degrees" title="Exhaust retard in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">EX −0°</option><option value="5">EX −5°</option><option value="10">EX −10°</option><option value="15">EX −15°</option><option value="20">EX −20°</option><option value="25">EX −25°</option><option value="30">EX −30°</option><option value="35">EX −35°</option><option value="40">EX −40°</option></select></div>
  <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="compare">Compare axes</option></select></div>
  <div class="ref-row" data-station hidden><select aria-label="Trace cylinder" data-cylinder>${kin.cylinders.map((c) => '<option value="' + c.n + '">#' + c.n + " · " + c.bank + "</option>").join("")}</select><button data-trace>Trace</button><a href="./case-fit.json" download>Case checks</a><a href="./assets/ez36-case.glb" download>Case GLB</a></div>
@@ -234,6 +242,27 @@ export function engineStudy({ scene, side, frame, draw }) {
     station = $("[data-bank-cylinder]"),
     advance = $("[data-advance]"),
     retard = $("[data-retard]");
+  const circuit = $("[data-circuit]"),
+    walls = $("[data-walls]"),
+    cutPlane = new Plane(),
+    cutMaterials = new Map();
+  function cutMaterial(source, transparent) {
+    let set = cutMaterials.get(source);
+    if (!set) {
+      set = [source.clone(), source.clone()];
+      for (const mat of set) {
+        mat.clippingPlanes = [cutPlane];
+        mat.side = DoubleSide;
+      }
+      Object.assign(set[1], {
+        transparent: true,
+        opacity: 0.075,
+        depthWrite: false,
+      });
+      cutMaterials.set(source, set);
+    }
+    return set[transparent ? 1 : 0];
+  }
   const valveModes = [
     "valves",
     "single",
@@ -357,6 +386,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         timing,
         layout,
         valveAsset,
+        cavities,
       ] = await Promise.all([
         fetch("./assets/ez36.bin").then(async (response) => {
           if (!response.ok)
@@ -372,6 +402,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         l.loadAsync("./assets/ez36-timing.glb"),
         fetch("./timing-layout.json").then((r) => r.json()),
         l.loadAsync("./assets/ez36-valves.glb"),
+        l.loadAsync("./assets/ez36-passages.glb"),
       ]);
       const engine = await l.parseAsync(bytes.buffer, "");
       engineBlob = $("[data-engine-download]").href = URL.createObjectURL(
@@ -508,6 +539,17 @@ export function engineStudy({ scene, side, frame, draw }) {
         });
         root.add(o);
       }
+      if (cavities.scene.children.length !== 3)
+        throw Error("Missing passage geometry");
+      for (const o of [...cavities.scene.children]) {
+        parts.push({
+          o,
+          base: o.position.clone(),
+          orientation: o.quaternion.clone(),
+          key: "passage",
+        });
+        root.add(o);
+      }
       buildRefs();
     })().catch((err) => {
       ready = null;
@@ -515,6 +557,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     }));
   }
   const directions = {
+    flow: [0.36, 0.93, 1],
     bankR: [-1, 0.33, -0.58],
     bankL: [1, 0.33, -0.58],
     portR: [1, 0.08, 0.15],
@@ -624,6 +667,14 @@ export function engineStudy({ scene, side, frame, draw }) {
       crankView = sel.value === "crank",
       timingView = sel.value === "chains",
       amount = crankView || timingView ? 0 : split.valueAsNumber / 100;
+    const flow = sel.value === "passages";
+    $("[data-fluid]").hidden = !flow;
+    if (flow) {
+      root.updateWorldMatrix(true, false);
+      cutPlane
+        .set(new Vector3(0, 0, -1), 0.19 - 0.38 * amount)
+        .applyMatrix4(root.matrixWorld);
+    }
     const layer = plane.value,
       n = +station.value,
       bank = n % 2 ? "RH" : "LH",
@@ -661,6 +712,33 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const p of parts) {
       const { o, base, move, key, orientation } = p;
       p.material ??= o.material;
+      if (flow || key === "passage") {
+        const m = o.userData,
+          id = m.occurrence || "",
+          fill = key === "passage";
+        const liner = /^ez\.(LH|RH)\.cylinder\.liner\./.test(id);
+        const body =
+          liner ||
+          /^ez\.(LH|RH)\.(crankcase|deck|head\.gasket|cylinder\.head)$/.test(
+            id,
+          );
+        o.visible =
+          flow &&
+          (fill
+            ? circuit.value === "all" || circuit.value === m.channel
+            : walls.value === "liners"
+              ? liner
+              : body && walls.value !== "bare");
+        if (o.visible) {
+          o.position.copy(base);
+          o.quaternion.copy(orientation);
+          o.material = cutMaterial(
+            o === selected ? tint(p.material) : p.material,
+            !fill && walls.value === "ghost",
+          );
+        }
+        continue;
+      }
       if (key === "valvetrain") {
         const m = o.userData;
         o.visible =
@@ -1141,6 +1219,47 @@ export function engineStudy({ scene, side, frame, draw }) {
         finishes.href = "./valves.html";
       }
     } else finishes.setAttribute("download", "");
+    if (flow) {
+      panel.dataset.passageCount = String(
+        parts.filter((p) => p.o.visible).length,
+      );
+      $(".ref-title span").textContent = "Phase 06 · Preview";
+      $(".frame-info strong").textContent =
+        data?.part ||
+        {
+          all: "Oil and coolant",
+          coolant: "Parallel cooling",
+          pressure: "Pressure oil",
+          return: "Gravity return",
+        }[circuit.value];
+      $(".frame-info span").textContent = data
+        ? data.drawing + " · Estimated geometry"
+        : {
+            all: "Blue coolant · amber pressure oil · red drains",
+            coolant: "Parallel jacket and head feeds · estimated paths",
+            pressure: "7 main saddles · 16 cam feeds · 4 control feeds",
+            return: "Two lower cam recesses drain to the pan rail",
+          }[circuit.value];
+      const water = (data?.channel || circuit.value) === "coolant";
+      $("[data-ref]").href = manual + "#page=" + (water ? 247 : 274);
+      photo.textContent = "Reference";
+      photo.href =
+        "https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=" +
+        (water || circuit.value === "all"
+          ? 80
+          : circuit.value === "return"
+            ? 71
+            : 62);
+      engineLink.href = "./assets/ez36-passages.glb";
+      engineLink.download = "ez36-passages.glb";
+      travel.href = "./passage-ports.csv";
+      travel.textContent = "Ports";
+      review.href = "./passage-report.json";
+      review.textContent = "Checks";
+      finishes.href = "./passages.html";
+      finishes.textContent = "Evidence";
+      finishes.removeAttribute("download");
+    }
     if (reframe) fit();
     else draw();
   }
@@ -1165,6 +1284,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         underside: "underside",
         valve: "left",
         timing: "front",
+        passages: "flow",
         chains: "sprocket",
         oil: "below",
         exhaust: "below",
@@ -1182,7 +1302,9 @@ export function engineStudy({ scene, side, frame, draw }) {
       ? "Roll"
       : crankView || timingView
         ? "Crank"
-        : "Separate";
+        : sel.value === "passages"
+          ? "Slice"
+          : "Separate";
     const params = new URLSearchParams(location.search);
     if (crankView) {
       cylinder.value = /^[1-6]$/.test(params.get("cylinder"))
@@ -1201,6 +1323,19 @@ export function engineStudy({ scene, side, frame, draw }) {
     split.value =
       (crankView || timingView) && start >= 0 && start <= 720 ? start : 0;
     timerAngle = split.valueAsNumber;
+    if (sel.value === "passages") {
+      for (const [element, key] of [
+        [circuit, "circuit"],
+        [walls, "walls"],
+      ]) {
+        element.value = params.get(key) || "";
+        if (element.selectedIndex < 0) element.selectedIndex = 0;
+      }
+      split.value = Math.max(
+        0,
+        Math.min(100, Number(params.get("slice")) || 0),
+      );
+    }
     if (timingView) {
       for (const [control, key] of [
         [station, "cylinder"],
@@ -1219,6 +1354,18 @@ export function engineStudy({ scene, side, frame, draw }) {
     }
     update();
   }
+  circuit.onchange = walls.onchange = () => {
+    selected = null;
+    if (walls.value === "solid" && split.value === "0") split.value = 48;
+    update();
+  };
+  $("[data-whole]").onclick = () => {
+    selected = null;
+    split.value = 0;
+    walls.value = "bare";
+    angle = "flow";
+    update();
+  };
   sel.onchange = reset;
   function tracedBank() {
     return kin.cylinders.find((c) => c.n === +cylinder.value).bank === "LH"
@@ -1293,6 +1440,10 @@ export function engineStudy({ scene, side, frame, draw }) {
     turning = requestAnimationFrame(step);
   };
   split.oninput = () => {
+    if (sel.value === "passages") {
+      selected = null;
+      return update(false);
+    }
     // Scrubbing the crank keeps the selected part and the camera.
     if (sel.value === "crank" || sel.value === "chains") {
       stopTurn();
@@ -1328,6 +1479,22 @@ export function engineStudy({ scene, side, frame, draw }) {
     },
     pick(ray) {
       // Ghosted castings stay visible but never catch the pick.
+      if (sel.value === "passages") {
+        selected = ray
+          .intersectObjects(
+            parts
+              .filter(
+                (p) =>
+                  p.o.visible &&
+                  (p.key === "passage" || walls.value !== "ghost"),
+              )
+              .map((p) => p.o),
+            false,
+          )
+          .find((h) => cutPlane.distanceToPoint(h.point) >= 0)?.object;
+        update(false);
+        return;
+      }
       const ghosted = sel.value === "crank" && shell.value === "ghost";
       selected = ray.intersectObjects(
         parts

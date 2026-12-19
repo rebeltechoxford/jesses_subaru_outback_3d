@@ -442,7 +442,9 @@ else:
     # Rear pattern inferred from the take-out photo. Plate hole count per ME-03958.
     c=V((0,182,0))
     spin('Rear main housing',c,Y,[(-4,69),(1,67),(4,58)],'Cam',bore=51)
-    spin('Bellhousing flange',c,Y,[(-10,142),(4,144),(9,141)],'Alloy',bore=131,n=96)
+    # Retain the rear joint plane. The earlier 10 mm forward lip ran
+    # through the LH rear coolant jacket. Keep 4 mm in the trial casting.
+    spin('Bellhousing flange',c,Y,[(-4,142),(4,144),(9,141)],'Alloy',bore=131,n=96)
     spin('Machined bell face',c,Y,[(9,141),(10,140)],'Cut',bore=131,n=96)
     for j in range(12):
         a=tau*(j+.5)/12
@@ -633,7 +635,10 @@ else:
     group,drawing,shift,kind=setgroup('cooling','CO-02609',V((0,80,65)))
     tube('Water outlet',[(99,104,102)]+[(99,128-24*cos(a),111+24*sin(a)) for a in [tau*j/72 for j in range(19)]]+[(99,219,135)],14,'Cam',2.8,formed=True)
     cyl('Hose bead',(99,212,135),Y,15.6,5,'Cut',bore=11.2)
-    box('Water gallery',(99,104,105),(51,42,26),'Alloy',5)
+    waterGallery=box('Water gallery',(99,104,105),(51,42,26),'Alloy',5)
+    if '--uncut' not in sys.argv:
+        # Receiver for the common outlet at the top of the block.
+        drill(waterGallery,V((99,104,99)),Z,5.2,21)
     cyl('Coolant sender',(127,104,106),X,9,18,'zinc',n=6)
     cyl('Sender plug',(141,104,106),X,8,15,'socket')
     tube('Heater return',[(99,182,136),(135,180,133),(147,198,128),(147,240,128)],8,'Cam',1.4)
@@ -763,6 +768,17 @@ else:
     for j,x in enumerate([-125,125]):
         bolt('Stay fastener '+str(j),V((x,174,253)),Z,6)
         bridge('Plenum tab '+str(j),V((x,174,247)),V((x,118 if x>0 else 100,230)),7,'Cam')
+    if '--uncut' not in sys.argv:
+        with open(R+'.work/station06/passages.json') as stream:
+            solids=json.load(stream)['solids']
+        for ob in parts:
+            name=ob['occurrence']
+            if name in solids and name.endswith(('.head.gasket','.cylinder.head')):
+                v,f=solids[name]
+                ob.data.clear_geometry()
+                ob.data.from_pydata([V(p)*.001 for p in v],[],f)
+                ob.data.update()
+                ob['basis']='ME-03338, 104-H6 fig 232. Reconstructed coolant and lubrication cavities.'
     export_parts('ez36')
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':
