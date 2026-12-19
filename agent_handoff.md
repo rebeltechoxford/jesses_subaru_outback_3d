@@ -1,5 +1,11 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-19 · Phase 06 synchronized valvetrain preview
+
+[Open valves and AVCS](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-valves) · [Piston at overlap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=piston&cycle=360&advance=50&retard=40#engine-timing) · [Factory sources, checks and rebuild](documentation/phase06-valves.md)
+
+Both heads now have cut chambers and ports. Four cams, four phasers and 24 valve and spring assemblies share the crank clock. The engine contains 2,713 meshes in a 6,564-part vehicle. All 2,163 lift samples and 3,640 vehicle motion cases passed their checks. The smallest modeled piston-plane gap is 0.591 mm. Measure the seat, piston, cam and chamber geometry before relying on clearance. Keep the [Phase 16 watchlist](documentation/phase16.md) open.
+
 ## 2026-12-19 · Phase 06 installed timing preview
 
 [Cover off](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=open#engine-timing) · [Sump off](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=well#engine-timing) · [Factory photos, diagrams and test results](documentation/phase06-installed.md) · [527 pair resolutions](dist/timing-resolution.csv)

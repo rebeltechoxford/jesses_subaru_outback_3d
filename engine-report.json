@@ -4,7 +4,7 @@
     -267,
     590
   ],
-  "installedMeshes": 2291,
+  "installedMeshes": 2713,
   "retiredSheet": {
     "baseline": "bd06289",
     "reproduced": 26,
@@ -22,8 +22,8 @@
     "contacts": 0
   },
   "abs": {
-    "mm": 3.6092,
-    "source": "ez.RH.cam.boss.1",
+    "mm": 3.0,
+    "source": "ez.RH.cam.centre.1",
     "target": "abs.VDC.controller.cover",
     "checked": 214,
     "contacts": 0
@@ -52,7 +52,7 @@
     "side": "LH",
     "z": 50,
     "angle": -576,
-    "spin": 54.885,
+    "spin": 53.085,
     "flex": 135.1674,
     "mm": 97.0212,
     "source": "ez.LH.cover.bolt.2.-1.hex",
@@ -71,5 +71,5 @@
     ]
   },
   "flex": 134.3583,
-  "spin": 54.885
+  "spin": 53.085
 }

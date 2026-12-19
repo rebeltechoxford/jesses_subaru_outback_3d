@@ -1175,7 +1175,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2225);
+assert.equal(contacts.length, 2211);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1222,7 +1222,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
 assert.equal(coverRows.length, 28);
-assert.equal(engineFit.installedMeshes, 2291);
+assert.equal(engineFit.installedMeshes, 2713);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1318,20 +1318,123 @@ const timingParts = await load("ez36-timing", 940);
     "Timing · 721 crank angles match three chain paths, five shaft rotations and fit report.",
   );
 }
-assert.equal(checkedGeometries.size, 1683);
-assert.equal(texturedTriangles, 1083670);
+import { valvePose } from "../valvetrain.mjs";
+{
+  const assembly = await load("ez36-valves", 422);
+  const config = JSON.parse(fs.readFileSync("dist/valvetrain.json"));
+  const motion = valvePose(config);
+  const checks = JSON.parse(fs.readFileSync("dist/valve-report.json"));
+  assert.equal(checks.crossGroupPairs, 0);
+  assert.equal(checks.results.length, 24);
+  assert.ok(
+    checks.results.every(
+      (v) =>
+        v.pistonPlaneMinMM > 0 &&
+        v.followerMinMM > 0 &&
+        v.springPitchMinMM > 3.2,
+    ),
+  );
+  const springs = Array.from(assembly.values()).filter(
+    (o) => o.userData.motion === "spring",
+  );
+  assert.equal(springs.length, 24);
+  // Measure the exported morph deltas, including direction and fixed seat.
+  for (const o of springs) {
+    const m = o.userData,
+      [x, y, z] = config.valves[m.valveId].axis;
+    const a = new Vector3(x, z, -y),
+      delta = new Vector3();
+    const target = o.geometry.morphAttributes.position[0];
+    assert.ok(o.geometry.morphTargetsRelative);
+    let lo = Infinity,
+      hi = -Infinity;
+    for (let i = 0; i < target.count; i++) {
+      delta
+        .fromBufferAttribute(target, i)
+        .applyQuaternion(o.quaternion)
+        .multiplyScalar(1000);
+      const h = -delta.dot(a);
+      assert.ok(delta.addScaledVector(a, h).length() < 0.0001);
+      lo = Math.min(lo, h);
+      hi = Math.max(hi, h);
+    }
+    close(lo, 0);
+    close(hi, config.events[m.kind].lift);
+  }
+  const moving = Array.from(assembly.values())
+    .filter(
+      (o) => o.userData.motion !== "fixed" && o.userData.motion !== "spring",
+    )
+    .map((o) => ({
+      o,
+      base: o.position.clone(),
+      orientation: o.quaternion.clone(),
+    }));
+  const rows = fs
+    .readFileSync("dist/valve-sweep.csv", "utf8")
+    .trim()
+    .split("\n");
+  const cols = rows.shift().split(",");
+  assert.equal(rows.length, 2163);
+  for (const line of rows) {
+    const values = line.split(","),
+      factor = { base: 0, mid: 0.5, extreme: 1 }[values[0]];
+    motion.update(+values[1], 50 * factor, 40 * factor);
+    for (const p of moving) {
+      motion.place(p);
+      const m = p.o.userData;
+      if (m.motion === "lift") {
+        const [x, y, z] = config.valves[m.valveId].axis;
+        const d = p.o.position.clone().sub(p.base).multiplyScalar(1000);
+        close(
+          d.dot(new Vector3(x, z, -y)),
+          m.initial - motion.lifts[m.valveId],
+        );
+      } else {
+        const ph =
+          m.motion === "stator" ? 0 : (m.kind === "intake" ? 50 : -40) * factor;
+        const rot = p.o.quaternion
+          .clone()
+          .multiply(p.orientation.clone().invert());
+        close(rot.z, -Math.sin(((+values[1] + ph) * Math.PI) / 720));
+        close(rot.w, Math.cos(((+values[1] + ph) * Math.PI) / 720));
+        close(
+          (p.o.position.z - p.base.z) * 1000,
+          m.motion === "pin" && ph !== 0 ? 1.32 : 0,
+        );
+      }
+    }
+    for (const o of springs) {
+      const m = o.userData;
+      motion.place({ o, base: o.position, orientation: o.quaternion });
+      const expected = +values[cols.indexOf(m.cylinder + "_" + m.kind + "_mm")];
+      assert.ok(Math.abs(motion.lifts[m.valveId] - expected) < 1e-6);
+      assert.equal(o.geometry.morphAttributes.position.length, 1);
+      assert.ok(
+        Math.abs(
+          m.initial +
+            o.morphTargetInfluences[0] * config.events[m.kind].lift -
+            expected,
+        ) < 1e-6,
+      );
+    }
+  }
+  console.log("Valves · 24 springs across 2,163 crank and phase samples.");
+}
+assert.equal(checkedGeometries.size, 1731);
+assert.equal(texturedTriangles, 1145124);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
   .split("\n")
   .slice(1);
-// 151 Phase 05 slots plus 7 uniform finishes on the Phase 06 internals.
-assert.equal(finishRows.length, 173);
+// Include the case, drive, crank and valvetrain finishes.
+assert.equal(finishRows.length, 183);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
   7,
 );
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 16);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 17);
 console.log(
   "Materials ·",
   checkedGeometries.size,

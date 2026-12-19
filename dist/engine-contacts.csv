@@ -1,10 +1,11 @@
 part_a,part_b,assembly_a,assembly_b,review_family
 ez.LH.cam.boss.0,ez.LH.cam.centre.0,timing,timing,casting or fitted detail
 ez.LH.cam.boss.0,ez.LH.diagonal.web.0,timing,timing,casting or fitted detail
+ez.LH.cam.boss.0,ez.centre.chain.lug.26,timing,timing,casting or fitted detail
 ez.LH.cam.boss.0,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.LH.cam.boss.1,ez.LH.cam.centre.1,timing,timing,casting or fitted detail
 ez.LH.cam.boss.1,ez.LH.diagonal.web.1,timing,timing,casting or fitted detail
-ez.LH.cam.boss.1,ez.centre.chain.lug.28,timing,timing,casting or fitted detail
+ez.LH.cam.boss.1,ez.centre.chain.lug.27,timing,timing,casting or fitted detail
 ez.LH.cam.boss.1,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.LH.cam.carrier.0.-1.hex,ez.LH.cam.carrier.0.-1.seat,head,head,fastener or seat
 ez.LH.cam.carrier.0.-1.seat,ez.LH.cylinder.head,head,head,fastener or seat
@@ -80,6 +81,7 @@ ez.LH.coil.feed,ez.LH.sleeve.rib.2.1,loom,loom,wiring or clip
 ez.LH.coil.feed,ez.LH.sleeve.rib.2.2,loom,loom,wiring or clip
 ez.LH.coil.feed,ez.LH.sleeve.rib.2.3,loom,loom,wiring or clip
 ez.LH.coil.feed,ez.LH.sleeve.rib.2.4,loom,loom,wiring or clip
+ez.LH.coil.feed,ez.LH.valve.cover,loom,valve,wiring or clip
 ez.LH.coil.lug.0,ez.LH.ignition.coil.0,valve,valve,casting or fitted detail
 ez.LH.coil.lug.0,ez.LH.valve.cover,valve,valve,casting or fitted detail
 ez.LH.coil.lug.1,ez.LH.ignition.coil.1,valve,valve,casting or fitted detail
@@ -164,14 +166,6 @@ ez.LH.cover.bolt.3.-1.hex,ez.LH.cover.bolt.3.-1.seat,valve,valve,fastener or sea
 ez.LH.cover.bolt.3.-1.seat,ez.LH.cover.lug.3.-1,valve,valve,fastener or seat
 ez.LH.cover.bolt.3.1.hex,ez.LH.cover.bolt.3.1.seat,valve,valve,fastener or seat
 ez.LH.cover.bolt.3.1.seat,ez.LH.cover.lug.3.1,valve,valve,fastener or seat
-ez.LH.cover.flange,ez.LH.cover.lug.0.-1,valve,valve,casting or fitted detail
-ez.LH.cover.flange,ez.LH.cover.lug.0.1,valve,valve,casting or fitted detail
-ez.LH.cover.flange,ez.LH.cover.lug.1.-1,valve,valve,casting or fitted detail
-ez.LH.cover.flange,ez.LH.cover.lug.1.1,valve,valve,casting or fitted detail
-ez.LH.cover.flange,ez.LH.cover.lug.2.-1,valve,valve,casting or fitted detail
-ez.LH.cover.flange,ez.LH.cover.lug.2.1,valve,valve,casting or fitted detail
-ez.LH.cover.flange,ez.LH.cover.lug.3.-1,valve,valve,casting or fitted detail
-ez.LH.cover.flange,ez.LH.cover.lug.3.1,valve,valve,casting or fitted detail
 ez.LH.cover.flange,ez.LH.cover.seal,valve,valve,sealing interface
 ez.LH.cover.flange,ez.LH.valve.cover,valve,valve,casting or fitted detail
 ez.LH.cover.lug.0.-1,ez.LH.valve.cover,valve,valve,casting or fitted detail
@@ -252,10 +246,7 @@ ez.LH.diagonal.web.1,ez.centre.accessory.mount.2,timing,hardware,accessory or mo
 ez.LH.diagonal.web.1,ez.centre.accessory.mount.3,timing,hardware,accessory or mount
 ez.LH.diagonal.web.1,ez.centre.bracket.2,timing,hardware,accessory or mount
 ez.LH.diagonal.web.1,ez.centre.chain.lug.34,timing,timing,casting or fitted detail
-ez.LH.diagonal.web.1,ez.centre.chain.lug.35,timing,timing,casting or fitted detail
-ez.LH.diagonal.web.1,ez.centre.lever.pivot.0,timing,accessories,accessory or mount
 ez.LH.diagonal.web.1,ez.centre.mount.stud.2.seat,timing,hardware,fastener or seat
-ez.LH.diagonal.web.1,ez.centre.mount.stud.3.seat,timing,hardware,fastener or seat
 ez.LH.diagonal.web.1,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.LH.engine.coupler,ez.LH.wiring.bend,loom,loom,wiring or clip
 ez.LH.fire.ring.1,ez.LH.head.gasket,gasket,gasket,sealing interface
@@ -585,7 +576,6 @@ ez.LH.shoulder.rib.3,ez.LH.valley.web.3,case,case,casting or fitted detail
 ez.RH.cam.boss.0,ez.RH.cam.centre.0,timing,timing,casting or fitted detail
 ez.RH.cam.boss.0,ez.RH.diagonal.web.0,timing,timing,casting or fitted detail
 ez.RH.cam.boss.0,ez.centre.chain.lug.0,timing,timing,casting or fitted detail
-ez.RH.cam.boss.0,ez.centre.chain.lug.9,timing,timing,casting or fitted detail
 ez.RH.cam.boss.0,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.RH.cam.boss.1,ez.RH.cam.centre.1,timing,timing,casting or fitted detail
 ez.RH.cam.boss.1,ez.RH.diagonal.web.1,timing,timing,casting or fitted detail
@@ -669,6 +659,7 @@ ez.RH.coil.feed,ez.RH.sleeve.rib.2.1,loom,loom,wiring or clip
 ez.RH.coil.feed,ez.RH.sleeve.rib.2.2,loom,loom,wiring or clip
 ez.RH.coil.feed,ez.RH.sleeve.rib.2.3,loom,loom,wiring or clip
 ez.RH.coil.feed,ez.RH.sleeve.rib.2.4,loom,loom,wiring or clip
+ez.RH.coil.feed,ez.RH.valve.cover,loom,valve,wiring or clip
 ez.RH.coil.lug.0,ez.RH.ignition.coil.0,valve,valve,casting or fitted detail
 ez.RH.coil.lug.0,ez.RH.valve.cover,valve,valve,casting or fitted detail
 ez.RH.coil.lug.1,ez.RH.ignition.coil.1,valve,valve,casting or fitted detail
@@ -752,14 +743,6 @@ ez.RH.cover.bolt.3.-1.hex,ez.RH.cover.bolt.3.-1.seat,valve,valve,fastener or sea
 ez.RH.cover.bolt.3.-1.seat,ez.RH.cover.lug.3.-1,valve,valve,fastener or seat
 ez.RH.cover.bolt.3.1.hex,ez.RH.cover.bolt.3.1.seat,valve,valve,fastener or seat
 ez.RH.cover.bolt.3.1.seat,ez.RH.cover.lug.3.1,valve,valve,fastener or seat
-ez.RH.cover.flange,ez.RH.cover.lug.0.-1,valve,valve,casting or fitted detail
-ez.RH.cover.flange,ez.RH.cover.lug.0.1,valve,valve,casting or fitted detail
-ez.RH.cover.flange,ez.RH.cover.lug.1.-1,valve,valve,casting or fitted detail
-ez.RH.cover.flange,ez.RH.cover.lug.1.1,valve,valve,casting or fitted detail
-ez.RH.cover.flange,ez.RH.cover.lug.2.-1,valve,valve,casting or fitted detail
-ez.RH.cover.flange,ez.RH.cover.lug.2.1,valve,valve,casting or fitted detail
-ez.RH.cover.flange,ez.RH.cover.lug.3.-1,valve,valve,casting or fitted detail
-ez.RH.cover.flange,ez.RH.cover.lug.3.1,valve,valve,casting or fitted detail
 ez.RH.cover.flange,ez.RH.cover.seal,valve,valve,sealing interface
 ez.RH.cover.flange,ez.RH.valve.cover,valve,valve,casting or fitted detail
 ez.RH.cover.lug.0.-1,ez.RH.valve.cover,valve,valve,casting or fitted detail
@@ -832,10 +815,13 @@ ez.RH.diagonal.web.0,ez.centre.chain.lug.6,timing,timing,casting or fitted detai
 ez.RH.diagonal.web.0,ez.centre.chain.lug.7,timing,timing,casting or fitted detail
 ez.RH.diagonal.web.0,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.RH.diagonal.web.1,ez.centre.accessory.mount.0,timing,hardware,accessory or mount
+ez.RH.diagonal.web.1,ez.centre.accessory.mount.1,timing,hardware,accessory or mount
 ez.RH.diagonal.web.1,ez.centre.bracket.0,timing,hardware,accessory or mount
 ez.RH.diagonal.web.1,ez.centre.bracket.1,timing,hardware,accessory or mount
 ez.RH.diagonal.web.1,ez.centre.chain.lug.4,timing,timing,casting or fitted detail
+ez.RH.diagonal.web.1,ez.centre.mount.stud.0.seat,timing,hardware,fastener or seat
 ez.RH.diagonal.web.1,ez.centre.tension.arm,timing,accessories,accessory or mount
+ez.RH.diagonal.web.1,ez.centre.tensioner.shaft,timing,drive,shaft interface
 ez.RH.diagonal.web.1,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.RH.engine.coupler,ez.RH.wiring.bend,loom,loom,wiring or clip
 ez.RH.fire.ring.1,ez.RH.head.gasket,gasket,gasket,sealing interface

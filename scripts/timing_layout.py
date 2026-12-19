@@ -9,7 +9,7 @@ from scipy.optimize import brentq
 
 def unit(t):return np.array([cos(t),sin(t)])
 def pitchr(n,p):return n*p/(2*pi)
-def loop(name,D,W=310,H=65,bend=198):
+def loop(name,D,W=310,H=57,bend=198):
     main=name=='main'
     p=9.525 if main else 8.
     route=[];gears=[];spans=[]
@@ -106,7 +106,7 @@ def solve():
     def xy(a):return np.column_stack([a.real,a.imag]).round(6).tolist()
     print('rotor inner, outer',min(abs(inner)),max(abs(inner)),min(abs(outer)),max(abs(outer)))
     assert max(abs(outer))<37.8
-    out=dict(routes=routes,idlerZ=-D,camStation=W,pump=dict(e=e,inner=xy(inner[::3]),outer=xy(outer[::2]),diameter=76,width=30.2))
+    out=dict(routes=routes,idlerZ=-D,camStation=W,camHeight=57,pump=dict(e=e,inner=xy(inner[::3]),outer=xy(outer[::2]),diameter=76,width=30.2))
     Path('dist/timing-layout.json').write_text(json.dumps(out,separators=(',',':'))+'\n',newline='\n')
 
 if __name__=='__main__':solve()

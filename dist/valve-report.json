@@ -1,0 +1,225 @@
+{
+  "meshes": 422,
+  "angles": 721,
+  "cams": 4,
+  "valves": 24,
+  "camSteps": 360,
+  "liftSteps": 41,
+  "phaserSteps": {
+    "intake": 51,
+    "exhaust": 41
+  },
+  "crossGroupPairs": 0,
+  "methods": [
+    "Triangle checks at initial pose, then shaft rotation, relative vane travel and axial valve strokes separately.",
+    "Each lobe measured against its own bucket plane at half-degree cam increments. Spring travel and coil gaps are geometric estimates.",
+    "Piston and opposing valve bounds checked for each whole crank degree and every whole degree of independent AVCS travel.",
+    "No thermal, oil-pressure, inertial, tolerance-stack or engine control model."
+  ],
+  "results": [
+    {
+      "id": "vt.RH.intake.1A",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01191,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.RH.intake.1B",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01191,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.RH.exhaust.1A",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01193,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.RH.exhaust.1B",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01193,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.RH.intake.3A",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01195,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.RH.intake.3B",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01195,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.RH.exhaust.3A",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01194,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.RH.exhaust.3B",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01194,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.RH.intake.5A",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01191,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.RH.intake.5B",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01191,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.RH.exhaust.5A",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01194,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.RH.exhaust.5B",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01194,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.LH.intake.2A",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01192,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.LH.intake.2B",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01192,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.LH.exhaust.2A",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01194,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.LH.exhaust.2B",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01194,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.LH.intake.4A",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01191,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.LH.intake.4B",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01191,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.LH.exhaust.4A",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01195,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.LH.exhaust.4B",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01195,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.LH.intake.6A",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01193,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.LH.intake.6B",
+      "peakMM": 9.75,
+      "pistonPlaneMinMM": 0.591,
+      "followerMinMM": 0.01193,
+      "springHeightMinMM": 21.25,
+      "springPitchMinMM": 3.4305
+    },
+    {
+      "id": "vt.LH.exhaust.6A",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01193,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    },
+    {
+      "id": "vt.LH.exhaust.6B",
+      "peakMM": 8.35,
+      "pistonPlaneMinMM": 1.1244,
+      "followerMinMM": 0.01193,
+      "springHeightMinMM": 22.65,
+      "springPitchMinMM": 3.6971,
+      "opposingPlaneMinMM": 4.6644
+    }
+  ]
+}

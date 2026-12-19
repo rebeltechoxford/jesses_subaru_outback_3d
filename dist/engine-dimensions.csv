@@ -27,6 +27,6 @@ RH liner 3 max depth,124.0,124,ME-00586 scaled estimate
 RH bore 3,92.0,92,ME-2 nominal
 RH pitch 1,98.4,98.4,secondary EZ36D reference
 RH pitch 2,98.4,98.4,secondary EZ36D reference
-overall width,794.4,,model only / ez.RH.lock.tab.0 to ez.LH.lock.tab.2
+overall width,798.0,,model only / ez.centre.chain.case.seal to ez.centre.timing.cover
 overall length,530.65,,model only / ez.centre.ac.clutch.nut.hex to ez.centre.intake.bell
 overall height,531.8061,,model only / ez.centre.drain.plug.hex to ez.centre.insulator.boot

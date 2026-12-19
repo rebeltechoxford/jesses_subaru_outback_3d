@@ -156,7 +156,7 @@ for route in data['routes']:
         hole=15 if k=='crank' else 9
         build(k+'.wheel',label+' gear','gear',*ring(outer,circle(hole,len(outer),a),Y,3.6),c,teeth=n,**info)
         if k in ('intake','exhaust'):
-            cyl(k+'.drum',label+' phaser shell','dark',c,Y-5.7,41,7.8,9,**info)
+            cyl(k+'.drum',label+' phaser shell','dark',c,Y-5.7,41,7.8,36.5,**info)
             cyl(k+'.cap',label+' cover','hub',c,Y+5,42,6.4,9,**info)
             cyl(k+'.band',label+' turned rim','edge',c,Y+8.8,40,1.2,37,**info)
             cyl(k+'.collar',label+' boss','gear',c,Y+9.5,19,2.6,9,**info)

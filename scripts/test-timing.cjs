@@ -66,9 +66,9 @@ server.listen(8352, "127.0.0.1");
       ]) {
         await panel.locator("[data-plane]").selectOption(mode);
         const total = +(await panel.getAttribute("data-visible-count"));
-        if (mode === "installed") assert.equal(total, 2291);
+        if (mode === "installed") assert.equal(total, 2713);
         if (mode === "open" || mode === "well")
-          assert.ok(total > 1107 && total < 2291);
+          assert.ok(total > 1107 && total < 2713);
         if (mode === "pan" || mode === "cover")
           assert.equal(total, mode === "pan" ? 34 : 135);
         else assert.ok(+(await panel.getAttribute("data-timing-count")) > 10);
@@ -124,6 +124,43 @@ server.listen(8352, "127.0.0.1");
       await p.getByText("Drive + crankshaft", { exact: true }).click();
       await panel.locator("[data-plane]").waitFor();
       assert.equal(await panel.locator("[data-plane]").inputValue(), "crank");
+      await p.goto("http://127.0.0.1:8352/?cycle=492#engine-valves");
+      await panel.locator("[data-avcs]").waitFor();
+      const mode = panel.locator("[data-plane]");
+      assert.equal(await mode.inputValue(), "valves");
+      assert.equal(await panel.getAttribute("data-intake-mm"), "9.75");
+      await shot("valves");
+      await mode.selectOption("single");
+      await shot("single");
+      await mode.selectOption("springs");
+      await shot("springs");
+      await mode.selectOption("piston");
+      assert.ok(+(await panel.getAttribute("data-visible-count")) > 48);
+      await shot("piston");
+      await panel.locator("[data-advance]").selectOption("50");
+      await panel.locator("input").fill("442");
+      assert.equal(await panel.getAttribute("data-intake-mm"), "9.75");
+      await panel.locator("[data-retard]").selectOption("40");
+      await panel.locator("input").fill("290");
+      assert.equal(await panel.getAttribute("data-exhaust-mm"), "8.35");
+      await panel.locator("[data-bank-cylinder]").selectOption("2");
+      assert.match(await panel.innerText(), /LH · #2/);
+      for (const layer of ["head", "ports", "avcs"]) {
+        await mode.selectOption(layer);
+        assert.ok(+(await panel.getAttribute("data-visible-count")) > 12);
+        if (width === 1350 || layer === "avcs") await shot(layer);
+      }
+      await press("Turn");
+      await p.waitForFunction(
+        () => +document.querySelector(".engine-panel").dataset.cycle > 295,
+      );
+      await press("Turn");
+      await p.goto("http://127.0.0.1:8352/valves.html");
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
       assert.deepEqual(errors, []);
       await p.close();
       console.log("Timing passed", width);

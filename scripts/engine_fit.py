@@ -48,8 +48,8 @@ faces=np.array([(i,i+j,i+k) for i in range(0,14,2) for j,k in [(1,3),(3,2)]],dty
 old=build({'ref.shield01':(wall,faces)})
 previous={}
 hits(exterior,old,previous,0)
-d.update(load('dist/assets',['ez36-internals','ez36-timing']))
-assert len(d)==2291
+d.update(load('dist/assets',['ez36-internals','ez36-timing','ez36-valves']))
+assert len(d)==2713
 summary['installedMeshes']=len(d)
 base=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})
 # Keep the 26 original IDs as a regression fixture. Repositioned thermostat

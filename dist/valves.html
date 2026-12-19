@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EZ36D · Valves and dual AVCS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 780px;
+      background: #101c29;
+      color: #dbe6f0;
+      padding: clamp(18px, 5vw, 52px);
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+    }
+    a {
+      color: #ffb675;
+      text-underline-offset: 4px;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    h1,
+    h2 {
+      color: #f6f9fb;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0;
+    }
+    small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94adbf;
+      margin-top: 2.6rem;
+    }
+    section,
+    footer {
+      border-top: 1px solid #35495d;
+      padding: 22px 0;
+    }
+    p {
+      margin: 10px 0;
+    }
+    figure {
+      margin: 24px 0;
+      background: #192b3d;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    figcaption,
+    footer {
+      font-size: 0.93rem;
+      color: #b6cada;
+    }
+    strong {
+      color: #7fdfef;
+    }
+    a:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 5px;
+    }
+  </style>
+  <nav>
+    <a href="./#engine-valves">← Valvetrain</a
+    ><a href="./?layer=avcs&amp;advance=50&amp;retard=40#engine-timing"
+      >Open phasers</a
+    ><a href="./timing.html">Timing drive</a>
+  </nav>
+  <small>Phase 06 · Inspection preview</small>
+  <h1>One cycle, four camshafts</h1>
+  <p>
+    Start at
+    <a href="./?layer=single&amp;cycle=492#engine-timing"
+      >peak intake lift on cylinder 1</a
+    >. Drag the crank slider or press Turn. The cam nose presses the bucket
+    directly, the valve moves into the chamber and the spring compresses against
+    its seat. Select another cylinder to follow the firing order of 1, 6, 3, 2,
+    5, 4.
+  </p>
+  <p>
+    Use the
+    <a href="./?layer=springs&amp;cycle=492#engine-timing">spring cutaway</a> to
+    look through the buckets, or
+    <a
+      href="./?layer=piston&amp;cycle=360&amp;advance=50&amp;retard=40#engine-timing"
+      >watch the piston pass through valve overlap</a
+    >
+    at maximum phase travel.
+  </p>
+  <figure>
+    <svg
+      viewBox="0 0 600 232"
+      width="100%"
+      role="img"
+      aria-label="Exhaust opens at 136 and closes at 364 crank degrees. Intake opens at 370 and closes at 614. Maximum shifts create 84 degrees of overlap."
+    >
+      <g font-family="system-ui" font-size="18" fill="#dbe6f0">
+        <g stroke="#536779" stroke-dasharray="4 4">
+          <path d="M132 35v150" />
+          <path d="M240 35v150" />
+          <path d="M348 35v150" />
+          <path d="M456 35v150" />
+          <path d="M564 35v150" />
+        </g>
+        <g text-anchor="middle">
+          <text x="132" y="22">0°</text>
+          <text x="240" y="22">180°</text>
+          <text x="348" y="22">360°</text>
+          <text x="456" y="22">540°</text>
+          <text x="564" y="22">720°</text>
+        </g>
+        <text x="12" y="58">Base EX</text>
+        <text x="12" y="89">Base IN</text>
+        <text x="12" y="136">EX −40°</text>
+        <text x="12" y="167">IN +50°</text>
+        <rect
+          x="213.6"
+          y="42"
+          width="136.79999999999998"
+          height="21"
+          rx="5"
+          fill="#ffb675"
+        />
+        <rect x="354" y="73" width="146.4" height="21" rx="5" fill="#7fdfef" />
+        <rect
+          x="237.6"
+          y="120"
+          width="136.79999999999998"
+          height="21"
+          rx="5"
+          fill="#ffb675"
+        />
+        <rect x="324" y="151" width="146.4" height="21" rx="5" fill="#7fdfef" />
+        <path stroke="#f8faff" fill="none" d="M324 179v9h50.4v-9" />
+        <text x="349" y="215" text-anchor="middle">84° overlap</text>
+      </g>
+    </svg>
+    <figcaption>
+      Crank degrees from firing top dead center. Amber shows exhaust, blue shows
+      intake. The last two rows combine both travel limits to test clearance.
+      Actual control strategy varies with operating conditions.
+    </figcaption>
+  </figure>
+  <section>
+    <h2>What changes with AVCS</h2>
+    <p>
+      The chain turns the phaser shell at half crank speed. The rotor moves with
+      the camshaft. Choose IN to advance intake by up to 50° of crank rotation
+      or EX to retard exhaust by up to 40°. Each control moves both banks. In
+      the <a href="./?layer=avcs#engine-timing">open view</a>, watch the three
+      vanes move between chamber walls as the lock disengages.
+    </p>
+    <p>
+      Compare the
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=110"
+        >2010 US valve events</a
+      >
+      and
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=111"
+        >cam and spring dimensions</a
+      >
+      with Subaru’s photos of the
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=62"
+        >oil controls</a
+      >,
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=63"
+        >camshafts</a
+      >,
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=64"
+        >rotors and locks</a
+      >
+      and
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=65"
+        >exhaust return mechanism</a
+      >.
+    </p>
+  </section>
+  <section>
+    <h2>From the chamber to the cam</h2>
+    <p>
+      Compare the
+      <a href="./?layer=ports&amp;cycle=492#engine-timing">chamber side</a> and
+      <a href="./?layer=head#engine-timing">open head</a> with the factory
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=118"
+        >head assembly</a
+      >,
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=120"
+        >valve components</a
+      >
+      and
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=69"
+        >bucket photographs</a
+      >. The modeled 36 mm base circles, nominal lobe heights and cold gaps give
+      9.75 mm intake and 8.35 mm exhaust lift.
+    </p>
+  </section>
+  <section>
+    <h2>How much room is left?</h2>
+    <p>
+      Across 721 crank positions and each whole degree of independent phase
+      travel, the closest valve came <strong>0.591 mm</strong> from the model’s
+      flat piston plane. The smallest separation between opposing valve
+      envelopes was 4.664 mm. These estimates depend on the reconstructed
+      chamber, seat positions, valve angles, piston datum and lift curve.
+    </p>
+    <p>
+      Verify those dimensions on actual parts before drawing service
+      conclusions. Port shapes, spring winding and phaser internals are
+      approximate. The animation omits oil pressure, transient control, heat and
+      inertia. Use the factory manual for repairs.
+    </p>
+  </section>
+  <footer>
+    <nav>
+      <a href="./valve-sweep.csv" download>Lift data · CSV</a
+      ><a href="./valve-report.json" download>Clearance checks</a
+      ><a href="./assets/ez36-valves.glb" download>Valvetrain · GLB</a>
+    </nav>
+  </footer>
+</html>

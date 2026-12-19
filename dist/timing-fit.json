@@ -29,7 +29,7 @@
   },
   "mainNoseLowerBoundMM": 3.8232,
   "LHNoseLowerBoundMM": 81.3811,
-  "RHNoseLowerBoundMM": 81.4064,
+  "RHNoseLowerBoundMM": 81.4066,
   "movingFit": {
     "states": 721,
     "crankMechanismToRigidDrivePairs": 0,

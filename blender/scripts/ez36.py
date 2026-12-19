@@ -284,19 +284,19 @@ else:
         for y in [stations[0]-42,offset-49.2,offset+49.2,stations[2]+42]:
             for z in [-46.45,46.45]:drill(gasket,point(202,y,z),u,5.55,15)
         group,drawing,shift,kind=setgroup('head','ME-03338',u*187)
-        headshape=[(-181,-74),(-161,-87),(-140,-87),(-128,-98),(131,-98),(146,-85),(179,-85),(185,-65),(185,86),(150,86),(138,99),(-145,99),(-165,89),(-181,89)]
-        head=outline('Cylinder head',point(265.2,0,0),Y,Z,headshape,124,'Alloy',4)
+        # Ported casting from valve_layout.py, with bucket wells and cam galleries.
+        with open(R+'.work/station06/heads.json') as stream:
+            points,faces=json.load(stream)[channel]
+        head=add('Cylinder head',[(k*x,y,z) for x,y,z in points],faces,'Alloy')
+        head['basis']='ME-03338 and ME-04445. Port and chamber contours estimated.'
         seat=box('Exhaust mounting face',point(254,0,-105.5),(86,252,15),'Cut',2)
         for j,y in enumerate([-82,0,82]):
             drill(seat,point(254,y,-105),Z,18,33)
-            drill(head,point(254,y,-96),Z,18,68)
             for sign in [-1,1]:
                 drill(seat,point(254+31*sign,y+22*sign,-106),Z,5.6,40)
-                drill(head,point(254+31*sign,y+22*sign,-94),Z,5.6,44)
         for j,y in enumerate(stations):
             flange=box('Intake seat '+str(j),point(234,y,104),(61,88,12),'Cut',4)
             drill(flange,point(234,y,101),Z,24,40)
-            drill(head,point(234,y,95),Z,24,68)
             for l in [-1,1]:
                 box('Cam web '+str(j)+' '+str(l),point(283,y+30*l,93 if k==1 and j==2 and l==1 else 101),(24,5,26 if k==1 and j==2 and l==1 else 10),'Alloy',2)
         for j,y in enumerate([-120,-60,59,120]):
@@ -308,12 +308,15 @@ else:
         for j in range(15):box('Rear cross rib '+str(j),point(276,193,-55+j*8),(86,2.7,2),'Cam',.6)
         group,drawing,shift,kind=setgroup('valve','ME-03338',u*260)
         def outboard(x,y,z):return point(x+11.2,y,z)
-        coverform=[(-180,-56),(-171,-83),(-133,-91),(154,-91),(186,-68),(186,61),(165,91),(-150,91),(-180,74)]
+        coverform=[(-181,-83),(-175,-93),(-149,-96),(155,-96),(185,-86),(185,84),(167,96),(-153,96),(-181,94)]
         seal=loft('Cover seal',[[outboard(x,y*f,z*g) for y,z in coverform] for x,f,g in [(316,1,1),(318,1,1),(318,.969,.937),(316,.969,.937)]],'rubber',loop=True)
-        flange=outline('Cover flange',outboard(321,0,0),Y,Z,coverform,6,'Cam',1.5)
-        skin=loft('Valve cover',[[outboard(x,y*f,z*g) for y,z in coverform] for x,f,g in [(324,.99,.96),(352,.96,.93),(363,.9,.85)]],'Cam',edge=6)
+        flange=loft('Cover flange',[[outboard(x,y*f,z*g) for y,z in coverform] for x,f,g in [(318,1,1),(324,1,1),(324,.969,.937),(318,.969,.937)]],'Cam',loop=True)
+        skin=loft('Valve cover',[[outboard(x,y*f,z*g) for y,z in coverform] for x,f,g in [(363,.91,.87),(361,.935,.91),(352,.99,.98),(324,1,1),(324,.974,.944),(352,.964,.94),(359,.92,.875)]],'Cam')
+        for sign in [-1,1]:
+            for part in [seal,flange,skin]:
+                drill(part,point(329.457,-181,57*sign),Y,22,22)
         for j,y in enumerate(stations):
-            for part in [skin,flange]:drill(part,outboard(343,y,0),u,18,99)
+            drill(skin,outboard(343,y,0),u,18,99)
             cyl('Plug seal '+str(j),outboard(357,y,0),u,19,13,'rubber',bore=12)
             cyl('Coil boot '+str(j),outboard(343,y,0),u,11.95,53,'rubber')
             box('Ignition coil '+str(j),outboard(374,y,0),(20,51,40),'socket',5)
@@ -323,7 +326,7 @@ else:
             bolt('Coil fastener '+str(j),outboard(373.9,y+33,0),u,5)
         for j,y in enumerate([-150,-52,52,150]):
             for sign in [-1,1]:
-                cyl('Cover lug '+str(j)+' '+str(sign),outboard(344,y,77*sign),u,11,43,'Cam')
+                cyl('Cover lug '+str(j)+' '+str(sign),outboard(355.95,y,77*sign),u,10,19,'Cam')
                 bolt('Cover bolt '+str(j)+' '+str(sign),outboard(365.45,y,77*sign),u)
         for sign in [-1,1]:
             box('Cam gallery '+str(sign),outboard(363,0,sign*52),(5,304,6),'Cam',2)
@@ -469,13 +472,13 @@ else:
     group,drawing,shift,kind=setgroup('timing','ME-04256',-Y*120)
     # ME-03499 and 104-H6 figs. 141-147. The rear is open against
     # the heads, crankcase and upper pan. Dimensions are fitted to the drive.
-    chain=[(-386,-79),(-376,-106),(-349,-128),(-302,-132),(-245,-139),
+    chain=[(-399,-79),(-385,-106),(-349,-128),(-302,-132),(-245,-139),
         (-176,-139),(-154,-150),(-148,-195),(-122,-208),(-59,-213),(-26,-224),
         (36,-224),(60,-211),(119,-205),(147,-198),(160,-170),(236,-160),
-        (298,-145),(348,-129),(374,-108),(386,-79),(386,76),(374,109),
+        (298,-145),(348,-129),(386,-108),(399,-79),(399,76),(386,109),
         (346,132),(289,132),(264,115),(228,80),(191,81),(150,71),
         (116,81),(75,108),(-118,108),(-158,85),(-211,91),(-240,100),
-        (-288,127.5),(-345,127.5),(-373,111),(-386,82)]
+        (-288,122),(-347,121),(-380,102),(-399,74)]
     def section(depth,offset):
         # Intersect adjacent displaced lines for an even return wall.
         row=[]
@@ -496,15 +499,15 @@ else:
     drill(timing,D+G*67,G,4.8,61)
     cyl('Oil seal',(0,-235,0),Y,38,10,'rubber',bore=29,n=192)
     for k,channel in [(1,'LH'),(-1,'RH')]:
-        for j,z in enumerate([-65,65]):
-            c=point(318.742,-237,z)
+        for j,z in enumerate([-57,57]):
+            c=point(329.457,-237,z)
             drill(timing,c,Y,46,32)
             # Open-backed AVCS dome. The last two rings close the crown.
             spin('Cam boss '+str(j),c,-Y,[(8,8),(7,24),(6,34),(4,41),
                 (2,45),(0,46),(-1,46),(-1,52),(2,52),(5,50),(8,44),
                 (10,35),(11,23),(12,8)],'Cam',bore=6)
             cyl('Cam centre '+str(j),c-Y*10,Y,8,5,'Cam')
-            bridge('Diagonal web '+str(j),point(268,-238,z),point(62,-238,z-22*k),4,'Alloy')
+            bridge('Diagonal web '+str(j),point(279,-238,z),point(62,-238,z-22*k),4,'Alloy')
         if k<0:
             box('Chain tower',point(211,-231,68),(27,12,46),'Alloy',3)
             cyl('Cam sensor',point(211,-231,103),Z,12,26,'socket')
@@ -512,10 +515,10 @@ else:
     channel='centre'
     # ME-04264. Keep all 39 fasteners and register the seats to the new face.
     group,drawing,shift,kind=setgroup('timing','ME-04264',-Y*120)
-    stations=[(-378,-54),(-378,46),(-340,122),(-250,94),(-154,79),(-229,10),(-146,-55),(-74,-32),
+    stations=[(-389,-54),(-389,46),(-352,115),(-250,94),(-154,79),(-229,10),(-146,-55),(-74,-32),
         (-68,24),(-320,-123),(-244,-128),(-190,-95),(-160,-92),
         (-140,-180),(-112,-195),(-78,-201),(-32,-211),(25,-212),(65,-201),(103,-195),(125,-155),(150,-162),
-        (164,-148),(194,-148),(245,-143),(313,-126),(378,-50),(378,51),(333,122),
+        (164,-148),(194,-148),(245,-143),(313,-126),(389,-50),(389,51),(333,122),
         (252,85),(235,3),(187,-63),(120,-82),(76,-32),(73,37),(190,65),(-11,95),(20,93),(113,74)]
     assert len(stations)==39
     for j,(x,z) in enumerate(stations):
