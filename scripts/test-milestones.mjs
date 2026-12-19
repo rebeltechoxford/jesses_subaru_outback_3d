@@ -1245,20 +1245,69 @@ assert.equal(
 );
 const mountFit = await load("front-mount", 28);
 const section = await load("ez36-case", 10);
-assert.equal(checkedGeometries.size, 1654);
-assert.equal(texturedTriangles, 1067524);
+import { timingPose } from "../timing.mjs";
+const timingParts = await load("ez36-timing", 940);
+{
+  const fit = JSON.parse(fs.readFileSync("dist/timing-fit.json"));
+  assert.equal(fit.movingFit.states, 721);
+  assert.equal(fit.movingFit.crankMechanismToRigidDrivePairs, 0);
+  assert.equal(fit["ez36-internals"].count, 0);
+  const drive = JSON.parse(fs.readFileSync("dist/timing-layout.json"));
+  const motion = timingPose(drive);
+  const rows = fs
+    .readFileSync("dist/timing-sweep.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1);
+  assert.equal(rows.length, 721);
+  const getPart = (name) => {
+    const o = timingParts.get("tm." + name);
+    return { o, base: o.position.clone(), orientation: o.quaternion.clone() };
+  };
+  const pins = ["main", "LH", "RH"].map((k) => getPart(k + ".pin.0"));
+  const gears = [
+    "main.crank.wheel",
+    "RH.intake.wheel",
+    "pump.rotor",
+    "pump.annulus",
+    "LH.water.wheel",
+  ].map(getPart);
+  rows.forEach((row, index) => {
+    const values = row.split(",").map(Number);
+    assert.equal(values[0], index);
+    pins.forEach((p, j) => {
+      motion(p, index, "all");
+      close(p.o.position.x * 1000, values[4 + 2 * j]);
+      close(p.o.position.y * 1000, values[5 + 2 * j]);
+    });
+    gears.forEach((p, j) => {
+      motion(p, index, "crank");
+      assert.ok(p.o.visible);
+      const d = values[[0, 1, 1, 2, 3][j]];
+      const q = p.o.quaternion.clone().multiply(p.orientation.clone().invert());
+      close(q.z, -Math.sin((d * Math.PI) / 360));
+      close(q.w, Math.cos((d * Math.PI) / 360));
+    });
+    assert.ok(values.slice(-3).every((x) => x > 0));
+  });
+  console.log(
+    "Timing · 721 crank angles match three chain paths, five shaft rotations and fit report.",
+  );
+}
+assert.equal(checkedGeometries.size, 1683);
+assert.equal(texturedTriangles, 1080472);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
   .split("\n")
   .slice(1);
 // 151 Phase 05 slots plus 7 uniform finishes on the Phase 06 internals.
-assert.equal(finishRows.length, 161);
+assert.equal(finishRows.length, 173);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
   7,
 );
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 15);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 16);
 console.log(
   "Materials ·",
   checkedGeometries.size,

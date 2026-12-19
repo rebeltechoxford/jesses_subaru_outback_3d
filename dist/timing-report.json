@@ -1,0 +1,60 @@
+{
+  "meshes": 940,
+  "sampleStepDegrees": 1,
+  "poses": 721,
+  "routes": {
+    "main": {
+      "links": 60,
+      "pitchMM": 9.525,
+      "uniqueGuidePoses": 40,
+      "guidePairs": 0,
+      "maxChordErrorMM": 0.0493,
+      "rollerProfileGapMM": {
+        "crank": 0.4865,
+        "idler": 0.4862
+      }
+    },
+    "LH": {
+      "links": 154,
+      "pitchMM": 8.0,
+      "uniqueGuidePoses": 36,
+      "guidePairs": 0,
+      "maxChordErrorMM": 0.03354,
+      "rollerProfileGapMM": {
+        "intake": 0.2955,
+        "exhaust": 0.2958,
+        "water": 0.2864,
+        "idler": 0.2949
+      }
+    },
+    "RH": {
+      "links": 150,
+      "pitchMM": 8.0,
+      "uniqueGuidePoses": 36,
+      "guidePairs": 0,
+      "maxChordErrorMM": 0.00844,
+      "rollerProfileGapMM": {
+        "intake": 0.2957,
+        "idler": 0.2948,
+        "exhaust": 0.2958
+      }
+    }
+  },
+  "methods": [
+    "Projected roller circles against the exported sprocket teeth, including opposite wrap on the water pump.",
+    "Triangle contact of plates and rollers against guides over one full alternating link period. Rigid groups compared at zero.",
+    "Exported inner and outer pump meshes at each degree. Estimated lobes and eccentricity. No hydraulic performance inferred.",
+    "Separate cutaway. No installed case, cover, fastener access, chain dynamics, load, wear or AVCS phasing test."
+  ],
+  "pump": {
+    "innerTeeth": 7,
+    "outerTeeth": 8,
+    "outerDiameterMM": 76,
+    "thicknessMM": 30.2,
+    "minimumModelGapsMM": [
+      0.094953,
+      0.030803,
+      0.174999
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EZ36D · Timing drive and oil pump</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 780px;
+      background: #101c29;
+      color: #dbe6f0;
+      padding: clamp(18px, 5vw, 52px);
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+    }
+    a {
+      color: #ffb675;
+      text-underline-offset: 4px;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    h1,
+    h2 {
+      color: #f6f9fb;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0;
+    }
+    small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94adbf;
+      margin-top: 2.6rem;
+    }
+    section,
+    footer {
+      border-top: 1px solid #35495d;
+      padding: 22px 0;
+    }
+    p {
+      margin: 10px 0;
+    }
+    figure {
+      margin: 24px 0;
+      background: #192b3d;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    figcaption,
+    footer {
+      font-size: 0.93rem;
+      color: #b6cada;
+    }
+    strong {
+      color: #7fdfef;
+    }
+    a:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 5px;
+    }
+  </style>
+  <nav>
+    <a href="./#engine-timing">← Timing drive</a
+    ><a href="./?layer=crank#engine-timing">Drive + crankshaft</a
+    ><a href="./?layer=pump#engine-timing">Open pump</a>
+  </nav>
+  <small>Phase 06 · Inspection preview</small>
+  <h1>Three chains and one oil pump</h1>
+  <p>
+    Follow the amber chain down from the crankshaft to the compound idler. Its
+    other two sprockets turn the camshafts. A pin drives the oil pump behind the
+    idler. On the vehicle’s left bank, the back of the chain turns the water
+    pump in the opposite direction.
+  </p>
+  <figure>
+    <svg
+      viewBox="-400 -134 800 364"
+      role="img"
+      aria-label="Front view of the three modeled chain paths with the water pump on the left bank at viewer right"
+    >
+      <g fill="none" stroke="#ffb675">
+        <circle cx="0" cy="0" r="22" stroke-width="1.5" />
+        <circle cx="0" cy="154" r="50" stroke-width="1.5" />
+        <path
+          d="M-27,3 -23,-15 -8,-26 11,-25 25,-12 27,7 27,26 29,45 33,63 39,81 44,100 49,118 53,137 55,156 51,174 41,190 26,202 8,208 -11,207 -29,200 -43,188 -52,171 -55,152 -52,133 -47,115 -42,96 -37,78 -33,59 -29,41 -27,22Z"
+          stroke-width="5"
+        />
+      </g>
+      <g fill="none" stroke="#7fdfef">
+        <circle cx="319" cy="-65" r="46" stroke-width="1.5" />
+        <circle cx="319" cy="65" r="46" stroke-width="1.5" />
+        <circle cx="99" cy="163" r="20" stroke-width="1.5" />
+        <circle cx="0" cy="154" r="46" stroke-width="1.5" />
+        <path
+          d="M269,-76 275,-90 285,-103 298,-112 313,-116 329,-115 344,-109 357,-99 365,-86 369,-70 370,-54 370,-38 370,-22 370,-6 370,10 370,26 370,42 370,58 369,74 364,89 354,101 341,111 326,115 310,116 294,115 278,117 262,119 246,121 231,125 215,128 200,131 184,135 168,138 152,140 136,141 120,140 105,138 89,140 77,150 66,161 54,172 42,183 31,194 17,202 1,205 -14,203 -29,196 -40,185 -48,171 -51,155 -49,139 -42,125 -31,114 -17,106 -1,103 15,104 30,106 46,107 62,107 78,107 94,106 110,103 126,100 141,95 156,89 170,82 184,74 196,64 208,53 219,41 228,28 237,14 244,0 251,-14 256,-29 261,-45 265,-60Z"
+          stroke-width="5"
+        />
+      </g>
+      <g fill="none" stroke="#cab1ff">
+        <circle cx="-319" cy="-65" r="46" stroke-width="1.5" />
+        <circle cx="0" cy="154" r="46" stroke-width="1.5" />
+        <circle cx="-319" cy="65" r="46" stroke-width="1.5" />
+        <path
+          d="M-370,-65 -367,-81 -360,-95 -349,-106 -334,-113 -319,-116 -303,-113 -289,-106 -277,-95 -266,-84 -255,-72 -244,-60 -233,-49 -222,-38 -210,-26 -199,-15 -187,-4 -176,7 -164,17 -152,28 -139,38 -127,48 -114,58 -101,67 -87,76 -74,84 -59,91 -45,97 -29,102 -13,104 3,103 18,106 32,114 43,126 49,141 51,156 48,172 40,186 28,197 13,203 -3,205 -18,201 -32,194 -43,182 -52,169 -63,157 -75,146 -88,137 -102,129 -116,122 -131,117 -146,112 -162,109 -178,106 -194,105 -210,104 -226,104 -242,104 -258,106 -274,108 -289,111 -305,114 -321,116 -336,113 -350,105 -361,93 -368,79 -370,63 -370,47 -370,31 -370,15 -370,-1 -370,-17 -370,-33 -370,-49Z"
+          stroke-width="5"
+        />
+      </g>
+      <g
+        font-family="system-ui"
+        font-size="23"
+        font-weight="600"
+        text-anchor="middle"
+      >
+        <text x="-180" y="-50" fill="#cab1ff">RH · 150</text>
+        <text x="0" y="-55" fill="#ffb675">Main · 60</text>
+        <text x="180" y="-50" fill="#7fdfef">LH · 154</text>
+      </g>
+    </svg>
+    <figcaption>
+      Front view from the model. Numbers show estimated link counts. Choose a
+      bank to isolate it, tap a part to see its name and use Marks to return to
+      the initial pose.
+    </figcaption>
+  </figure>
+  <section>
+    <h2>What the factory material establishes</h2>
+    <p>
+      The 2010 US service manual shows the
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=116"
+        >assembly and part names</a
+      >,
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=175"
+        >chain paths and index marks</a
+      >
+      and
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=276"
+        >pump and strainer</a
+      >. Its
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=273"
+        >LU-2 specification</a
+      >
+      gives seven inner and eight outer rotor teeth, a 76 mm outer diameter and
+      30.2 mm thickness.
+    </p>
+    <p>
+      Subaru’s H6 training photos show the
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=52"
+        >front of the engine</a
+      >,
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=56"
+        >idler and pump coupling</a
+      >,
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=58"
+        >different chain lengths</a
+      >
+      and
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=59"
+        >bank routing</a
+      >. RH is shorter than LH. An
+      <a
+        href="https://www.autodoc.co.uk/car-parts/timing-chain-10511/subaru/tribeca/tribeca-b9/55271-3-6"
+        >EZ36D replacement catalog</a
+      >
+      lists the three counts.
+      <a
+        href="https://www.hjlautoparts.com/products/timing-chain-kit-for-subaru-legacy-outback-tribeca-3-6l-h6-dohc-ez36d-2008-2015-hj-95036"
+        >Another listing</a
+      >
+      conflicts, so the counts remain provisional.
+    </p>
+  </section>
+  <section>
+    <h2>What the model assumes</h2>
+    <p>
+      The 9.525 and 8 mm pitches, tooth counts, shaft centers, 29.8 mm crank
+      seat diameter, offsets, guide curves, pump profile and mounting features
+      are estimates. The study holds cam phasing fixed. Index colors aid
+      inspection. Do not use the display to set engine timing or determine
+      service clearances.
+    </p>
+    <p>
+      Two crank revolutions turn the cams and inner rotor once. The outer rotor
+      turns 315°. The colored links keep moving past the marks as you rotate.
+      The pump cutaway hides the cover and drive coupling. It illustrates motion
+      only, with no flow or pressure simulation.
+    </p>
+  </section>
+  <section>
+    <h2>Where the parts fit</h2>
+    <p>
+      Checks at 721 whole-degree positions found no crank mechanism contact with
+      the rigid drive, no sampled roller profile crossings and no rotor
+      collisions. The guide test covered 112 repeating chain poses. The largest
+      link pitch approximation was 0.0493 mm.
+    </p>
+    <p>
+      <strong>The installed housing still needs work.</strong> At the starting
+      angle the drive touches or crosses 527 mesh pairs in the earlier exterior,
+      including 263 at the timing cover, and eight pairs in the alternate split
+      case. These counts include possible mating faces. The drive stays in a
+      separate inspection view until the cover, pan, bosses and surrounding
+      hardware are resolved.
+    </p>
+  </section>
+  <footer>
+    <nav>
+      <a href="./timing-layout.json">Geometry inputs</a
+      ><a href="./timing-report.json">Drive checks</a
+      ><a href="./timing-sweep.csv" download>721 angles · CSV</a
+      ><a href="./timing-fit.json">Fit and pair list</a>
+    </nav>
+  </footer>
+</html>

@@ -1,0 +1,127 @@
+const { chromium } = require("playwright-core"),
+  assert = require("node:assert/strict"),
+  fs = require("node:fs");
+const server = require("http-server").createServer({ root: "dist", cache: -1 });
+server.listen(8352, "127.0.0.1");
+(async () => {
+  const browser = await chromium.launch({
+    channel: "chrome",
+    args: ["--enable-unsafe-swiftshader"],
+  });
+  try {
+    for (const [width, height] of [
+      [1350, 900],
+      [390, 844],
+      [1024, 768],
+    ]) {
+      const p = await browser.newPage({ viewport: { width, height } }),
+        errors = [];
+      p.on("pageerror", (e) => {
+        console.error(e.message);
+        errors.push(e.message);
+      });
+      p.on("response", (r) => {
+        if (r.status() >= 400) errors.push(r.url());
+      });
+      p.setDefaultTimeout(35000);
+      const panel = p.locator(".engine-panel");
+      const press = (name) =>
+        panel.getByRole("button", { name, exact: true }).click();
+      const shot = async (mode) => {
+        await p.waitForTimeout(330);
+        await p.screenshot({
+          path: "screenshots/timing-" + mode + "-" + width + ".png",
+        });
+        assert.ok(
+          await panel.evaluate((e) => e.scrollWidth <= e.clientWidth + 2),
+        );
+      };
+      await p.goto("http://127.0.0.1:8352/?cycle=60#engine-timing");
+      await panel.locator("[data-plane]").waitFor();
+      assert.equal(await panel.getAttribute("data-timing-count"), "940");
+      assert.match(await panel.innerText(), /cams 30°/);
+      await press("Marks");
+      await shot("all");
+      if (width === 1350) {
+        await p.mouse.click(795, 416);
+        assert.match(await panel.innerText(), /Study geometry/);
+        await panel.locator("[data-plane]").selectOption("crank");
+        await panel.locator("input").fill("120");
+        assert.match(await panel.innerText(), /cams 60°/);
+        await press("Marks");
+      }
+      for (const mode of [
+        "crank",
+        "main",
+        "RH",
+        "LH",
+        "stack",
+        "closed",
+        "pump",
+      ]) {
+        await panel.locator("[data-plane]").selectOption(mode);
+        assert.ok(+(await panel.getAttribute("data-timing-count")) > 10);
+        if (width === 1350 || mode === "pump") await shot(mode);
+      }
+      await panel.locator("input").fill("720");
+      assert.match(await panel.innerText(), /outer 315°/);
+      await press("Marks");
+      await press("Turn");
+      await p.waitForFunction(
+        () => +document.querySelector(".engine-panel").dataset.cycle > 5,
+      );
+      await press("Turn");
+      await panel.locator("input").fill("90");
+      if (width === 1350) {
+        for (const [text, path] of [
+          ["GLB", "assets/ez36-timing.glb"],
+          ["Sweep", "timing-sweep.csv"],
+          ["Checks", "timing-report.json"],
+        ]) {
+          const [f] = await Promise.all([
+            p.waitForEvent("download"),
+            panel.getByText(text, { exact: true }).click(),
+          ]);
+          assert.ok(
+            fs
+              .readFileSync(await f.path())
+              .equals(fs.readFileSync("dist/" + path)),
+          );
+        }
+      }
+      await press("Reset");
+      assert.equal(await panel.locator("[data-plane]").isVisible(), false);
+      await p.goto("http://127.0.0.1:8352/?layer=pump#engine-timing");
+      await panel.locator("[data-plane]").waitFor();
+      assert.equal(await panel.locator("[data-plane]").inputValue(), "pump");
+      assert.equal(
+        await panel.getByText("Evidence", { exact: true }).getAttribute("href"),
+        "./timing.html",
+      );
+      await p.goto("http://127.0.0.1:8352/timing.html");
+      assert.equal(await p.locator("figure path").count(), 3);
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      for (const path of await p
+        .locator("footer a")
+        .evaluateAll((as) => as.map((a) => a.href)))
+        assert.ok((await p.request.get(path)).ok());
+      await p.getByText("Drive + crankshaft", { exact: true }).click();
+      await panel.locator("[data-plane]").waitFor();
+      assert.equal(await panel.locator("[data-plane]").inputValue(), "crank");
+      assert.deepEqual(errors, []);
+      await p.close();
+      console.log("Timing passed", width);
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+  server.close();
+});

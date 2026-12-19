@@ -1,4 +1,5 @@
 import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
+import { timingPose } from "./timing.mjs";
 import fitReport from "./engine-report.json";
 import roll from "./dist/engine-roll.json";
 import {
@@ -32,6 +33,12 @@ const views = {
     "",
     115,
     "Exterior preview. Select a part for its finish or separate the assemblies. Dimensions estimated.",
+  ],
+  chains: [
+    "Timing chains & oil pump · Phase 06",
+    "timingStudy",
+    116,
+    "Three chains and the idler-driven oil pump.",
   ],
   crank: [
     "Crank and pistons · Phase 06",
@@ -195,6 +202,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions"><button data-angle="front">Front</button><button data-angle="rear">Rear</button><button data-angle="left">Left</button><button data-angle="top">Top</button><button data-angle="below">Below</button></div>
  <div class="ref-row"><label for="eng-split">Separate</label><input id="eng-split" style="min-width:40px;flex:2;accent-color:#ffa44c" type="range" min="0" max="100" value="0"><output>0%</output></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-ref target="_blank" rel="noopener">Manual</a><a href="https://www.ebay.com/itm/316021369811" target="_blank" rel="noopener">Photo</a></div><span></span></div>
+ <div class="ref-row frame-actions" data-timing hidden><select aria-label="Timing view" data-plane><option value="all">Complete drive</option><option value="crank">Drive + crankshaft</option><option value="stack">Exploded layers</option><option value="main">Crank to idler</option><option value="LH">LH + water pump</option><option value="RH">RH chain</option><option value="pump">Oil pump · cutaway</option><option value="closed">Oil pump · closed</option></select><button data-spin>Turn</button><button data-home>Marks</button></div>
  <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="compare">Compare axes</option></select></div>
  <div class="ref-row" data-station hidden><select aria-label="Trace cylinder" data-cylinder>${kin.cylinders.map((c) => '<option value="' + c.n + '">#' + c.n + " · " + c.bank + "</option>").join("")}</select><button data-trace>Trace</button><a href="./case-fit.json" download>Case checks</a><a href="./assets/ez36-case.glb" download>Case GLB</a></div>
  <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a data-engine-download download="ez36.glb">GLB</a><a data-travel-file href="./engine-sweep.csv" download>Travel</a><a data-review href="./engine-contacts.csv" download>Contacts</a><a data-finishes href="./materials.csv" download>Finishes</a></div>`;
@@ -212,6 +220,9 @@ export function engineStudy({ scene, side, frame, draw }) {
     selected,
     engineBlob,
     turning = 0;
+  let placeTiming,
+    timerAngle = 0;
+  const plane = $("[data-plane]");
   const internals = [],
     refs = new Group(),
     ghosts = new Map(),
@@ -309,24 +320,28 @@ export function engineStudy({ scene, side, frame, draw }) {
     cancelAnimationFrame(turning);
     turning = 0;
     $("[data-turn]").classList.remove("on");
+    $("[data-spin]").classList.remove("on");
   }
   function load(_, study) {
     return (ready ??= (async () => {
       const l = new GLTFLoader();
       // Sites caps file size. Decode once for both the parser and original GLB download.
-      const [bytes, up, abs, apron, mount, inner, casting] = await Promise.all([
-        fetch("./assets/ez36.bin").then(async (response) => {
-          if (!response.ok)
-            throw Error("Engine file unavailable (" + response.status + ")");
-          return gunzipSync(new Uint8Array(await response.arrayBuffer()));
-        }),
-        l.loadAsync("./assets/upstream.glb"),
-        l.loadAsync("./assets/abs.glb"),
-        study.engineSupports(new Set(roll.structure.map((row) => row.fixed))),
-        l.loadAsync("./assets/front-mount.glb"),
-        l.loadAsync("./assets/ez36-internals.glb"),
-        l.loadAsync("./assets/ez36-case.glb"),
-      ]);
+      const [bytes, up, abs, apron, mount, inner, casting, timing, layout] =
+        await Promise.all([
+          fetch("./assets/ez36.bin").then(async (response) => {
+            if (!response.ok)
+              throw Error("Engine file unavailable (" + response.status + ")");
+            return gunzipSync(new Uint8Array(await response.arrayBuffer()));
+          }),
+          l.loadAsync("./assets/upstream.glb"),
+          l.loadAsync("./assets/abs.glb"),
+          study.engineSupports(new Set(roll.structure.map((row) => row.fixed))),
+          l.loadAsync("./assets/front-mount.glb"),
+          l.loadAsync("./assets/ez36-internals.glb"),
+          l.loadAsync("./assets/ez36-case.glb"),
+          l.loadAsync("./assets/ez36-timing.glb"),
+          fetch("./timing-layout.json").then((r) => r.json()),
+        ]);
       const engine = await l.parseAsync(bytes.buffer, "");
       engineBlob = $("[data-engine-download]").href = URL.createObjectURL(
         new Blob([bytes], { type: "model/gltf-binary" }),
@@ -439,6 +454,18 @@ export function engineStudy({ scene, side, frame, draw }) {
         });
         root.add(o);
       }
+      if (timing.scene.children.length !== 940)
+        throw Error("Incomplete timing assembly");
+      placeTiming = timingPose(layout);
+      for (const o of [...timing.scene.children]) {
+        parts.push({
+          o,
+          base: o.position.clone(),
+          orientation: o.quaternion.clone(),
+          key: "timingStudy",
+        });
+        root.add(o);
+      }
       buildRefs();
     })().catch((err) => {
       ready = null;
@@ -452,6 +479,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     filler: [0.29, 1, 0.74],
     iso: [0.74, 0.49, 1],
     front: [0, 0.015, 1],
+    sprocket: [0.26, 0.24, 1],
     rear: [0.1, 0.1, -1],
     left: [1, 0.09, 0.05],
     top: [0, 1, 0.001],
@@ -518,7 +546,8 @@ export function engineStudy({ scene, side, frame, draw }) {
   function update(reframe = true) {
     const [title, list, page, desc] = views[sel.value],
       crankView = sel.value === "crank",
-      amount = crankView ? 0 : split.valueAsNumber / 100;
+      timingView = sel.value === "chains",
+      amount = crankView || timingView ? 0 : split.valueAsNumber / 100;
     const test =
       sel.value === "clamp"
         ? clampRows
@@ -546,6 +575,17 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const p of parts) {
       const { o, base, move, key, orientation } = p;
       p.material ??= o.material;
+      if (key === "timingStudy") {
+        o.material = selected === o ? tint(p.material) : p.material;
+        if (timingView) placeTiming(p, timerAngle, plane.value);
+        else o.visible = false;
+        continue;
+      }
+      if (timingView) {
+        o.visible = plane.value === "crank" && key === "internal";
+        o.material = selected === o ? tint(p.material) : p.material;
+        continue;
+      }
       o.material =
         crankView && shell.value === "ghost" && key !== "internal"
           ? ghost(p.material)
@@ -738,6 +778,7 @@ export function engineStudy({ scene, side, frame, draw }) {
             gap.fixed.split(".").slice(1).join(" ") +
             ". Hypothetical crank-axis roll."
         : desc;
+    $("[data-timing]").hidden = !timingView;
     crankRow.hidden = !crankView;
     $("[data-station]").hidden = !crankView;
     refs.visible = crankView && shell.value === "compare";
@@ -798,6 +839,89 @@ export function engineStudy({ scene, side, frame, draw }) {
             ? "Cyan · installed 49.2 mm stagger (inferred). Pink · retired 18 mm layout. Each bank moved 15.6 mm."
             : "91 mm stroke. Rear thrust #7 inferred. Rod 125 mm and liner depth 117–124 mm estimated.");
     }
+    if (timingView) {
+      const mode = plane.value,
+        pump = mode === "pump" || mode === "closed",
+        d = selected?.userData;
+      if (mode === "crank") pose(timerAngle);
+      const s = timerAngle,
+        angle = (t) => +(t % 360).toFixed(1);
+      panel.dataset.cycle = String(s);
+      panel.dataset.timingCount = String(
+        parts.filter((p) => p.key === "timingStudy" && p.o.visible).length,
+      );
+      $("output").textContent = split.value + "°";
+      $(".ref-title span").textContent = "Phase 06 · Preview";
+      $("[data-ref]").href =
+        manual +
+        "#page=" +
+        (d?.channel === "pump"
+          ? 276
+          : pump
+            ? 273
+            : mode === "LH"
+              ? 179
+              : mode === "RH"
+                ? 181
+                : mode === "main"
+                  ? 176
+                  : 116);
+      photo.textContent = "Photos";
+      photo.href =
+        "https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=" +
+        (pump
+          ? 57
+          : mode === "main"
+            ? 56
+            : mode === "LH"
+              ? 59
+              : mode === "RH"
+                ? 60
+                : 52);
+      engineLink.href = "./assets/ez36-timing.glb";
+      engineLink.download = "ez36-timing.glb";
+      review.href = "./timing-report.json";
+      review.textContent = "Checks";
+      travel.href = "./timing-sweep.csv";
+      travel.textContent = "Sweep";
+      finishes.href = "./timing.html";
+      finishes.textContent = "Evidence";
+      finishes.removeAttribute("download");
+      $(".frame-info strong").textContent = d
+        ? d.phase06 && d.body
+          ? d.part + " · " + d.feature
+          : d.channel + " · " + d.part
+        : pump
+          ? "Trochoid pump · 7 / 8 lobes"
+          : "Crank " + split.value + "° · cams " + angle(s / 2) + "°";
+      $(".frame-info span").textContent = d
+        ? d.phase06 && d.body
+          ? d.basis
+          : d.finish +
+            " · " +
+            d.drawing +
+            (d.teeth
+              ? " · " + d.teeth + (d.channel === "pump" ? " lobes" : " teeth")
+              : "") +
+            (d.marker ? " · " + d.marker + " index" : "") +
+            " · Study geometry"
+        : pump
+          ? "Inner " +
+            angle(s / 2) +
+            "° · outer " +
+            angle((s * 7) / 16) +
+            "° · Ø76 × 30.2 mm outer rotor. Profile estimated."
+          : {
+              RH: "RH · 150 links modeled. Long guide above, tensioner below.",
+              LH: "LH · 154 links modeled. Reverse water-pump wrap.",
+              main: "60 links modeled. Compound idler drives the oil pump.",
+              stack:
+                "Front to rear · RH, LH, main and pump. Inspection spacing only.",
+              crank:
+                "Shared crank angle · estimated sprocket seat and cam phase.",
+              all: "Three chains · estimated paths. Cover and pan fit pending.",
+            }[mode];
+    } else finishes.setAttribute("download", "");
     if (reframe) fit();
     else draw();
   }
@@ -822,6 +946,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         underside: "underside",
         valve: "left",
         timing: "front",
+        chains: "sprocket",
         oil: "below",
         exhaust: "below",
         intake: "rear",
@@ -829,13 +954,14 @@ export function engineStudy({ scene, side, frame, draw }) {
         crank: "crank",
       }[sel.value] || "iso";
     const measuring = ["rail", "pipe", "clamp"].includes(sel.value),
-      crankView = sel.value === "crank";
+      crankView = sel.value === "crank",
+      timingView = sel.value === "chains";
     if (measuring) angle = sel.value === "rail" ? "top" : "rear";
     split.min = measuring ? -3 : 0;
-    split.max = measuring ? 3 : crankView ? 720 : 100;
+    split.max = measuring ? 3 : crankView || timingView ? 720 : 100;
     $("label[for=eng-split]").textContent = measuring
       ? "Roll"
-      : crankView
+      : crankView || timingView
         ? "Crank"
         : "Separate";
     const params = new URLSearchParams(location.search);
@@ -853,7 +979,17 @@ export function engineStudy({ scene, side, frame, draw }) {
       else if (shell.value === "other") angle = "iso";
     }
     const start = +params.get("cycle");
-    split.value = crankView && start >= 0 && start <= 720 ? start : 0;
+    split.value =
+      (crankView || timingView) && start >= 0 && start <= 720 ? start : 0;
+    timerAngle = split.valueAsNumber;
+    if (timingView) {
+      plane.value = Array.from(plane.options).some(
+        (o) => o.value === params.get("layer"),
+      )
+        ? params.get("layer")
+        : "all";
+      if (["stack", "crank"].includes(plane.value)) angle = "iso";
+    }
     update();
   }
   sel.onchange = reset;
@@ -897,15 +1033,29 @@ export function engineStudy({ scene, side, frame, draw }) {
         (kin.firing[+cylinder.value] + Number(b.dataset.cycle)) % 720;
       update(false);
     };
-  $("[data-turn]").onclick = () => {
+  plane.onchange = () => {
+    selected = null;
+    angle = ["stack", "crank"].includes(plane.value) ? "iso" : "sprocket";
+    update();
+  };
+  $("[data-home]").onclick = () => {
+    stopTurn();
+    split.value = 0;
+    timerAngle = 0;
+    selected = null;
+    update(false);
+  };
+  $("[data-spin]").onclick = $("[data-turn]").onclick = () => {
     if (turning) return stopTurn();
-    $("[data-turn]").classList.add("on");
+    const timing = sel.value === "chains";
+    $(timing ? "[data-spin]" : "[data-turn]").classList.add("on");
     let last = performance.now(),
-      position = split.valueAsNumber;
+      position = timing ? timerAngle : split.valueAsNumber;
     const step = (now) => {
-      position = (position + Math.min(100, now - last) * 0.09) % 720;
+      position += Math.min(100, now - last) * (timing ? 0.065 : 0.09);
+      if (timing) timerAngle = Math.floor(position);
       last = now;
-      split.value = Math.floor(position);
+      split.value = Math.floor(position % 720);
       update(false);
       turning = requestAnimationFrame(step);
     };
@@ -913,8 +1063,9 @@ export function engineStudy({ scene, side, frame, draw }) {
   };
   split.oninput = () => {
     // Scrubbing the crank keeps the selected part and the camera.
-    if (sel.value === "crank") {
+    if (sel.value === "crank" || sel.value === "chains") {
       stopTurn();
+      timerAngle = split.valueAsNumber;
       return update(false);
     }
     selected = null;

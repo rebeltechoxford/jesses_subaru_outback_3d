@@ -21,3 +21,4 @@ Jesse authorized estimated digital geometry while unresolved verification is con
 | 06-B | Measure rod center distance, piston pin height and offset, wrist pin length, cap split and skirt profile. The two photographs support the working 125 mm but cannot certify it. |
 | 06-C | Inspect #7 flanges against the center-bearing text. Confirm the modeled 117–124 mm liner depth and local cuts, web dimensions and counterweight profile. |
 | 06-D | Confirm actual roll axes and travel. The latest clamp minima are 22.6421 and 14.6933 mm. Investigate mount ear, alternate intake-to-pipe and coil-to-structure contacts. |
+| 06-E | [Timing and pump](phase06-timing.md) • Measure the shaft step and key, chains, pitch, gear counts, axes, guide fasteners, pin, rotors and gallery seats. Rebuild cover and pan cavities. Classify the 527 exterior and eight alternate casting pairs separately, rerun under motion and check valve phasing before any service guide. |

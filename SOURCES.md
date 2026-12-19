@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-19 · Phase 06 timing drive and oil pump preview
+
+[Inspect all three chains](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-timing) · [Drive and crank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=crank#engine-timing) · [Open pump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pump#engine-timing) · [Factory sources, estimates and tests](documentation/phase06-timing.md)
+
+The 940-piece drive runs through 721 sampled crank angles with no detected crank mechanism contacts. The housing fit remains open. The static comparison records 527 surface pairs against the earlier exterior and eight against the alternate case. Preserve the separate inspection view until those fits are resolved. The 3,640-state installed sweep passed moving-corner checks with existing roll flags still open. Earlier entries are historical.
+
 ## 2026-12-19 · Phase 06 registered engine preview
 
 [Review the geometry, source measurements and checks](documentation/phase06-registration.md) · [Compare the old and installed axes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=compare#engine-crank). Both exports now share the inferred 49.2 mm bank stagger. The 18 mm datum is retired. Rod length, relief dimensions and thrust confirmation remain on the measurement list. Zero sampled mechanism contacts and zero moving-corner contacts. The mount and alternate roll flags remain open. Earlier entries are historical.

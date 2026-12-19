@@ -182,8 +182,8 @@ for c in cyls:
               feature='Web and counterweight · pin %d %s' % (n, side), station=n,
               basis='Shape, thickness and counterweight estimated. ' + src('counterweightRadiusMM'))
 front = mainY[0] - wM / 2
-shaft('Crank nose', (0, 0, 0), Y, [(front, 0.001), (front, 30), (-182, 30), (-182, 28.99), (-214, 28.99), (-214, 0.001)], 'crank',
-      occurrence='ezi.crank.nose', feature='Nose to oil seal (sprocket seat)', basis='Joins the Phase 05 crank snout at y = -214. Diameters estimated.')
+shaft('Crank nose', (0, 0, 0), Y, [(front, 0.001), (front, 30), (-182, 30), (-182, 14.9), (-214, 14.9), (-214, 0.001)], 'crank',
+      occurrence='ezi.crank.nose', feature='Nose to oil seal (sprocket seat)', basis='Joins the Phase 05 crank snout at y = -214. Estimated 29.8 mm shaft fits the study sprocket bore.')
 rear = mainY[-1] + wM / 2
 shaft('Crank tail', (0, 0, 0), Y, [(rear, 0.001), (rear, 37.99), (177, 37.99), (177, 0.001)], 'crank',
       occurrence='ezi.crank.tail', feature='Rear shaft to outlet', basis='Joins the installed crank outlet at y = 177. The exterior owns the seal land and signal disc.')
