@@ -18,5 +18,36 @@
         "reservoir"
       ]
     }
+  },
+  "fuel08": {
+    "faces": 117328,
+    "groups": {
+      "cabin": 1,
+      "emissions": 27,
+      "fuel": 85,
+      "intake": 48
+    },
+    "images": 21,
+    "materials": 12,
+    "parts": 161,
+    "phase": "08",
+    "retire": [
+      "epb.Fuel.saddle.tank.envelope",
+      "ref.RH.liner"
+    ],
+    "sections": {
+      "cabin": [
+        ""
+      ],
+      "emissions": [
+        ""
+      ],
+      "fuel": [
+        ""
+      ],
+      "intake": [
+        ""
+      ]
+    }
   }
 }

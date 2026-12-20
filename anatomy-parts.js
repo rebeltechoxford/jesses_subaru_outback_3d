@@ -8,6 +8,7 @@ import systems from "./dist/systems/index.json";
 const retired = new Set(Object.values(systems).flatMap((x) => x.retire));
 const names = {
   cooling: "Cooling",
+  cabin: "Cabin",
   fuel: "Fuel delivery",
   intake: "Intake",
   emissions: "Emissions",
