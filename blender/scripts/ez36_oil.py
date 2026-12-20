@@ -12,6 +12,7 @@ s.unit_settings.system='METRIC'
 s.unit_settings.length_unit='MILLIMETERS'
 materials={}
 for finish,color,metal,rough in [
+    ('Copper',(.77,.28,.09),.92,.31),
     ('Tinplate',(.43,.48,.49),.88,.3),('Steel',(.22,.24,.26),.9,.38),
     ('Cellulose',(.73,.375,.092),0,.86),('Rubber',(.018,.023,.025),0,.68),
     ('Sealant',(.17,.19,.21),.05,.62)]:

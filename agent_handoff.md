@@ -1,5 +1,11 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-19 · Phase 06 pressure relief and oil circuit preview
+
+[Relief valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=relief#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Evidence and rebuild](documentation/phase06-relief.md)
+
+The new relief study supersedes the front-facing pump seats and one-journal-per-pin layout. Preserve the 120373b input GLBs and bee0cc7 unported block. Read the updated obstruction checks before editing cooler or pan geometry. Verify relief routing, crank angles and cooler internals on loose components before attempting a repair sequence.
+
 ## 2026-12-19 · Phase 06 oil system inspection preview
 
 [Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)

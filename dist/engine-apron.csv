@@ -1,8 +1,8 @@
 engine_piece,retired_surface,nearest_cover_piece,gap_mm,installed_contacts
 ez.centre.cooler.connector,ref.shield01,structure.ub.apron.hem,176.0652,0
 ez.centre.cooler.mount,ref.shield01,structure.ub.apron.hem,148.0362,0
-ez.centre.cooler.o.ring,ref.shield01,structure.ub.apron.hem,151.9934,0
-ez.centre.cooler.return,ref.shield01,structure.ub.apron.hem,110.6464,0
+ez.centre.cooler.o.ring,ref.shield01,structure.ub.apron.hem,153.9858,0
+ez.centre.cooler.return,ref.shield01,structure.ub.apron.hem,104.1727,0
 ez.centre.filter.base,ref.shield01,structure.ub.apron.hem,148.0899,0
 ez.centre.filter.gasket,ref.shield01,structure.ub.apron.hem,152.1502,0
 ez.centre.filter.rolled.edge,ref.shield01,structure.ub.apron.hem,144.3718,0

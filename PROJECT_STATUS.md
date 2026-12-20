@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-19 · Phase 06 pressure relief and oil circuit preview
+
+[Relief valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=relief#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Evidence and rebuild](documentation/phase06-relief.md)
+
+There are 6,596 physical occurrences and 2,745 engine meshes. The oil audit adds a 71-position valve check, 13 nominal seal dimensions and independent obstruction tests on the cooler, pump, pan and crank. [Phase 16](documentation/phase16.md) tracks the remaining measurements.
+
 ## 2026-12-19 · Phase 06 oil system inspection preview
 
 [Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)

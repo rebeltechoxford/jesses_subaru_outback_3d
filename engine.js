@@ -1,5 +1,6 @@
 import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import { valvePose } from "./valvetrain.mjs";
+import oilAudit from "./dist/oil-report.json";
 import valveConfig from "./dist/valvetrain.json";
 import { timingPose } from "./timing.mjs";
 import fitReport from "./engine-report.json";
@@ -222,7 +223,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row"><label for="eng-split">Separate</label><input id="eng-split" style="min-width:40px;flex:2;accent-color:#ffa44c" type="range" min="0" max="100" value="0"><output>0%</output></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-ref target="_blank" rel="noopener">Manual</a><a href="https://www.ebay.com/itm/316021369811" target="_blank" rel="noopener">Photo</a></div><span></span></div>
  <div class="ref-row frame-actions" data-timing hidden><select aria-label="Timing view" data-plane><option value="all">Complete drive</option><option value="valves">Cams &amp; valves</option><option value="single">One cylinder</option><option value="springs">Springs · cutaway</option><option value="piston">Piston + valves</option><option value="head">Head · cover off</option><option value="ports">Chamber side</option><option value="avcs">AVCS · open</option><option value="open">Engine · cover off</option><option value="installed">Engine · assembled</option><option value="well">Engine · sump off</option><option value="cover">Cover · inside face</option><option value="pan">Pan · inside face</option><option value="crank">Drive + crankshaft</option><option value="stack">Exploded layers</option><option value="main">Crank to idler</option><option value="LH">LH + water pump</option><option value="RH">RH chain</option><option value="pump">Oil pump · cutaway</option><option value="closed">Oil pump · closed</option></select><button data-spin>Turn</button><button data-home>Marks</button></div>
- <div class="ref-row frame-actions" data-oil hidden><select data-oil-stage aria-label="Oil assembly" style="flex:1.3;min-width:0"><option value="cartridge">Oil filter</option><option value="cooler">Cooler</option><option value="pump">Pump &amp; pickup</option><option value="pan">Upper pan</option><option value="drill">Crank drillings</option><option value="seals">Seals</option><option value="system">Whole circuit</option></select><select data-oil-view aria-label="Oil display" style="flex:1;min-width:0"><option value="slice">Section</option><option value="ghost">See inside</option><option value="paths">Paths only</option></select><button data-intact>Uncut</button></div>
+ <div class="ref-row frame-actions" data-oil hidden><select data-oil-stage aria-label="Oil assembly" style="flex:1.3;min-width:0"><option value="relief">Relief valve</option><option value="cartridge">Oil filter</option><option value="cooler">Cooler</option><option value="pump">Pump &amp; pickup</option><option value="pan">Upper pan</option><option value="drill">Crank drillings</option><option value="seals">Seals</option><option value="system">Whole circuit</option></select><select data-oil-view aria-label="Oil display" style="flex:1;min-width:0"><option value="slice">Section</option><option value="ghost">See inside</option><option value="paths">Paths only</option></select><button data-intact>Uncut</button></div>
  <div class="ref-row frame-actions" data-fluid hidden><select style="flex:1;min-width:0" data-circuit aria-label="Circuit"><option value="all">All passages</option><option value="coolant">Coolant</option><option value="pressure">Pressure oil</option><option value="return">Oil drains</option></select><select style="flex:1;min-width:0" aria-label="Surrounding parts" data-walls><option value="bare">Passages only</option><option value="ghost">Ghost castings</option><option value="liners">Liners</option><option value="solid">Cut castings</option></select><button data-whole>Uncut</button></div>
  <div data-avcs hidden class="ref-row frame-actions"><select data-bank-cylinder aria-label="Cylinder" title="Cylinder" style="min-width:0;flex:1;padding:5px"><option value="1">#1 RH</option><option value="2">#2 LH</option><option value="3">#3 RH</option><option value="4">#4 LH</option><option value="5">#5 RH</option><option value="6">#6 LH</option></select><select data-advance aria-label="Intake advance in crank degrees" title="Intake advance in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">IN +0°</option><option value="5">IN +5°</option><option value="10">IN +10°</option><option value="15">IN +15°</option><option value="20">IN +20°</option><option value="25">IN +25°</option><option value="30">IN +30°</option><option value="35">IN +35°</option><option value="40">IN +40°</option><option value="45">IN +45°</option><option value="50">IN +50°</option></select><select data-retard aria-label="Exhaust retard in crank degrees" title="Exhaust retard in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">EX −0°</option><option value="5">EX −5°</option><option value="10">EX −10°</option><option value="15">EX −15°</option><option value="20">EX −20°</option><option value="25">EX −25°</option><option value="30">EX −30°</option><option value="35">EX −35°</option><option value="40">EX −40°</option></select></div>
  <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="compare">Compare axes</option></select></div>
@@ -249,10 +250,49 @@ export function engineStudy({ scene, side, frame, draw }) {
     station = $("[data-bank-cylinder]"),
     advance = $("[data-advance]"),
     retard = $("[data-retard]");
+  const strokeRow = document.createElement("div");
+  strokeRow.className = "ref-row";
+  strokeRow.innerHTML =
+    '<label for="eng-relief">Valve lift</label><input type="range" id="eng-relief" style="flex:1;min-width:42px;accent-color:#ffa44c" min="0" max="7" step=".1" value="0"><span style="font-size:13px;min-width:112px;text-align:right" data-window></span>';
+  const stroke = strokeRow.querySelector("input");
+  stroke.oninput = () => update(false);
+  // Compress the pitch around the plug end. Keep each wire cross section rigid.
+  function reliefPose(p, lift) {
+    const o = p.o;
+    if (o.userData.occurrence === "oil.valve.piston")
+      o.position.x = p.base.x + lift * 0.001;
+    if (o.userData.occurrence !== "oil.valve.spring" || p.lift === lift) return;
+    const attr = o.geometry.attributes.position;
+    if (!p.turns) {
+      p.rest = attr.array.slice();
+      p.turns = Array.from({ length: attr.count }, (_, i) => {
+        const phase =
+          Math.atan2(attr.getY(i) + 0.172, 0.104 - attr.getZ(i)) /
+          (2 * Math.PI);
+        return (
+          (phase + Math.round((attr.getX(i) * 1000 + 36.36) / 4.372 - phase)) /
+          10
+        );
+      });
+    }
+    for (let i = 0; i < attr.count; i++)
+      attr.setX(i, p.rest[i * 3] + 0.001 * lift * (1 - p.turns[i]));
+    attr.needsUpdate = true;
+    o.geometry.computeBoundingBox();
+    o.geometry.computeBoundingSphere();
+    p.lift = lift;
+  }
   const oilStage = $("[data-oil-stage]"),
     oilView = $("[data-oil-view]");
   // Local Z points toward the front bumper in the glTF frame.
   const oilViews = {
+    relief: [
+      0.123,
+      0.038,
+      294,
+      81,
+      "Move the plunger to uncover the return port",
+    ],
     cartridge: [
       0.196,
       0.088,
@@ -269,13 +309,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       71,
       "Six main feeds, two front ports and two coolant ports",
     ],
-    drill: [
-      0.181,
-      0.362,
-      188,
-      71,
-      "Six angled feeds through the rotating webs",
-    ],
+    drill: [0.181, 0.362, 123, 73, "Mains 1, 3, 5 and 7 · branch angle 66.36°"],
     seals: [
       0.25,
       0.5,
@@ -289,8 +323,13 @@ export function engineStudy({ scene, side, frame, draw }) {
     const m = p.o.userData,
       id = m.occurrence || "";
     if (p.key === "oilCore" || p.key === "oilDetail")
-      return section === "system" || m.section === section;
+      return (
+        section === "system" ||
+        m.section === section ||
+        (section === "pump" && m.section === "relief")
+      );
     const relevant = {
+      relief: false,
       cartridge: p.key === "filter" || id === "ez.centre.cooler.connector",
       cooler:
         /^ez\.centre\.(heat\.exchanger|oil\.cooler\.plate|cooler\.(connector|mount|o\.ring))/.test(
@@ -306,7 +345,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     };
     return section === "system"
       ? Object.values(relevant).some(Boolean)
-      : relevant[section];
+      : Boolean(relevant[section]);
   }
   const circuit = $("[data-circuit]"),
     walls = $("[data-walls]"),
@@ -610,8 +649,8 @@ export function engineStudy({ scene, side, frame, draw }) {
         root.add(o);
       }
       for (const [asset, key, count] of [
-        [hardware, "oilDetail", 24],
-        [cores, "oilCore", 18],
+        [hardware, "oilDetail", 32],
+        [cores, "oilCore", 24],
       ]) {
         if (asset.scene.children.length !== count)
           throw Error("Incomplete oil system");
@@ -756,6 +795,21 @@ export function engineStudy({ scene, side, frame, draw }) {
     const flow = sel.value === "passages",
       lube = sel.value === "lube";
     $("[data-oil]").hidden = !lube;
+    const valveStudy =
+      lube && oilStage.value === "relief" && oilView.value !== "paths";
+    if (valveStudy) {
+      if (!strokeRow.parentNode) $("[data-oil]").after(strokeRow);
+      const [lift, fraction] =
+        oilAudit.relief.liftMMAndExposedWidth[
+          Math.round(stroke.valueAsNumber * 10)
+        ];
+      const readout =
+        lift.toFixed(1) +
+        " mm · " +
+        (fraction === 0 ? "Closed" : fraction === 1 ? "Open" : "Opening");
+      strokeRow.querySelector("[data-window]").textContent = readout;
+      stroke.setAttribute("aria-valuetext", readout);
+    } else strokeRow.remove();
     if (lube) {
       root.updateWorldMatrix(true, false);
       const [start, range] = oilViews[oilStage.value];
@@ -807,6 +861,8 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const p of parts) {
       const { o, base, move, key, orientation } = p;
       p.material ??= o.material;
+      if (!valveStudy && key === "oilDetail" && o.userData.section === "relief")
+        reliefPose(p, 0);
       if (lube) {
         const core = key === "oilCore",
           section = oilStage.value;
@@ -817,7 +873,11 @@ export function engineStudy({ scene, side, frame, draw }) {
         const dim =
           reveal &&
           !core &&
-          !(surface && ["cartridge", "seals", "pump"].includes(section));
+          !(
+            surface &&
+            ["cartridge", "seals", "pump", "relief"].includes(section) &&
+            o.userData.occurrence !== "oil.valve.body"
+          );
         p.oilGhost = dim;
         o.visible =
           oilMember(p, section) &&
@@ -825,6 +885,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         if (o.visible) {
           o.position.copy(base);
           o.quaternion.copy(orientation);
+          if (valveStudy) reliefPose(p, stroke.valueAsNumber);
           o.material = cutMaterial(
             o === selected ? tint(p.material) : p.material,
             dim,
@@ -1400,12 +1461,30 @@ export function engineStudy({ scene, side, frame, draw }) {
     if (lube) {
       const section = oilStage.value,
         [, , page, figure, caption] = oilViews[section];
-      panel.dataset.oilCount = String(parts.filter((p) => p.o.visible).length);
+      panel.dataset.oilCount = String(
+        parts.filter((p) => p.o.visible !== false).length,
+      );
       $(".ref-title span").textContent = "Phase 06 · Preview";
       $(".frame-info strong").textContent =
         data?.feature || data?.part || oilStage.selectedOptions[0].textContent;
-      $(".frame-info span").textContent =
-        (data?.drawing || caption) + " · Estimated";
+      const seal = oilAudit.sealSchedule[data?.occurrence],
+        branch = oilAudit[data?.part];
+      $(".frame-info span").textContent = seal
+        ? seal[0] +
+          " · ID " +
+          seal[1] +
+          " / OD " +
+          seal[2] +
+          " × " +
+          seal[3] +
+          " mm · Nominal"
+        : branch?.web
+          ? "Main " +
+            branch.main +
+            " · " +
+            branch.modelAxisDeg.toFixed(2) +
+            "° to shaft · Estimated"
+          : (data?.drawing || caption) + " · Estimated";
       $("[data-ref]").href = manual + "#page=" + page;
       photo.textContent = "Photos";
       photo.href =
@@ -1491,6 +1570,9 @@ export function engineStudy({ scene, side, frame, draw }) {
     timerAngle = split.valueAsNumber;
     if (sel.value === "lube") {
       oilStage.value = params.get("oil") || "cartridge";
+      stroke.value = String(
+        Math.min(7, Math.max(0, Number(params.get("lift")) || 0)),
+      );
       if (oilStage.selectedIndex < 0) oilStage.selectedIndex = 0;
       setOilView(params.get("display"), params.get("slice"));
     }
@@ -1529,14 +1611,20 @@ export function engineStudy({ scene, side, frame, draw }) {
     const k = oilStage.value;
     oilView.options[2].disabled = ["cartridge", "seals"].includes(k);
     oilView.value =
-      mode || (k === "cartridge" || k === "seals" ? "slice" : "ghost");
+      mode ||
+      (["relief", "cartridge", "seals"].includes(k) ? "slice" : "ghost");
     if (oilView.selectedIndex < 0 || oilView.selectedOptions[0].disabled)
       oilView.value = "slice";
     split.value =
       value ?? (oilView.value === "slice" && k !== "seals" ? 50 : 0);
     angle =
-      { drill: "crank", pan: "flow", system: "flow", seals: "flow" }[k] ||
-      "sprocket";
+      {
+        relief: "front",
+        drill: "crank",
+        pan: "flow",
+        system: "flow",
+        seals: "flow",
+      }[k] || "sprocket";
   }
   oilStage.onchange = () => {
     selected = null;

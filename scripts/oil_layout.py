@@ -24,6 +24,11 @@ def record(key,obj,**attrs):
     obj=obj.simplify(.0003)
     assert obj.status().name=='NoError' and obj.volume()>0,key
     chunks=[x for x in obj.decompose() if abs(x.volume())>.00001]
+    if key.startswith('ez.centre.oil.cooler.plate.'):
+        # Each interrupted fin has two arcs supported by the exchanger.
+        assert len(chunks)==2 and min(m.volume() for m in chunks)>100
+        changes[key]=serialize(obj)
+        return
     if len(chunks)!=1:print(key,'bodies',[round(m.volume(),4) for m in chunks])
     assert len(chunks)==1,key
     data=serialize(chunks[0])
@@ -46,20 +51,43 @@ def check_cut(key,cutter,stock,expected):
     path(key,'drill',cutter-merge(vents))
     checks[key]=dict(openings=len(vents),removedMM3=round(cutter.volume()-outside.volume(),4))
 def crank():
+    # 104-H6 220 and ME-03958. Only the near mouths and shell pattern are
+    # visible. Cross drilling and the branch-to-pin assignments are estimates.
     Y=np.array([0.,1.,0.])
+    journal={}
+    cutters={}
+    for n in range(1,8,2):
+        y=(n-4)*pitch
+        journal[n]=bore(Y*(y-8),Y*(y+8),32,96)
+        axes=[np.array([cos(a),0,sin(a)]) for a in [-tau/12,tau/12]]
+        cutter=merge([bore(Y*y-36*v,Y*y+36*v,1.8,32) for v in axes])
+        check_cut(f'main{n}',cutter,[journal[n]],4)
+        cutters[n]=[cutter]
     for c in ref['cylinders']:
         n=c['n']
-        y=(n-4)*pitch
+        main=n if n%2 else n+1
+        y=(main-4)*pitch
+        web='front' if n%2 else 'rear'
         phi=c['phaseDeg']*tau/360
         R=np.array([cos(phi),0,sin(phi)])
         T=np.array([-sin(phi),0,cos(phi)])
-        P=Y*(y+pitch/2)+R*ref['values']['throwMM']['value']
-        # An angled cross-feed from the journal groove, dogleg inside the main.
-        tool=pipe(1.5,Y*y+R*36,Y*y+R*18,P+T*30)
-        keys=['ezi.crank.'+x for x in (f'journal.{n}',f'web.{n}.front',f'pin.{n}')]
-        stock=[bore(Y*(y-8),Y*(y+8),32,96),original(keys[1]),bore(P-9*Y,P+9*Y,26,96)]
-        check_cut('throw'+str(n),tool,stock,2)
-        for key,m in zip(keys,stock):record(key,m-tool)
+        P=Y*((n-3.5)*pitch)+R*ref['values']['throwMM']['value']
+        # Straight 3 mm diameter drilling from the pin to the main cross.
+        pin=P+26*(R*sin(tau/36)+T*cos(tau/36))
+        A=Y*y
+        tool=bore(A,pin+.12*(pin-A),1.5,32)
+        w=f'ezi.crank.web.{n}.{web}'
+        b=f'ezi.crank.pin.{n}'
+        stock=[journal[main],original(w),bore(P-9*Y,P+9*Y,26,96)]
+        check_cut('throw'+str(n),tool,stock,1)
+        checks['throw'+str(n)].update(main=main,web=web,
+            modelAxisDeg=round(float(np.degrees(np.arccos(abs(pin[1]-y)/np.linalg.norm(pin-A)))),4),
+            basis='Straight branch to assumed cross-drill. Drilling angle not published.')
+        cutters[main].append(tool)
+        record(w,stock[1]-tool)
+        record(b,stock[2]-tool)
+    for n in journal:
+        record(f'ezi.crank.journal.{n}',journal[n]-merge(cutters[n]))
     for n in range(1,8):
         y=(n-4)*pitch
         r,dy=(.43,5.925) if n==7 else (.81,6.39)
@@ -68,7 +96,7 @@ def crank():
         feed=bore((-20,y+dy,-44),end+.15*(end-[-20,y+dy,-44]),r)
         for half in ['LH','RH']:
             name=f'ezi.main.{n}.{half}'
-            record(name,original(name)-groove-feed)
+            record(name,(original(name)-groove if n%2 else original(name))-feed)
 crank()
 
 C='ez.centre.'
@@ -130,22 +158,78 @@ def cooler():
         if j%2:oil.append(layer-via(water_axes,5.4)-merge([bore(at(-197.25,dy,dz),at(-197.25,dy*2.2,dz*2.2),5) for dy,dz in water_axes]))
         else:water.append(layer-via(oil_axes,5.4))
     # Short radial connections into water headers, between the fins.
+    sockets=[]
     for (dy,dz),p,q in zip(water_axes,[at(-192,-30,7),at(-192,20,-15)],[at(-192,-74,7),at(-192,31,-53)]):
         u=(q-p)/np.linalg.norm(q-p)
-        water.append(pipe(3.2,at(-197.25,dy,dz),p+[-5.25,0,0],p+u*14+[-5.25,0,0]))
+        start=p+[-5.25,0,0]
+        end=start+u*(11 if dy<0 else 21)
+        sockets.append(bore(start,end,7,48))
+        water.append(pipe(3.2,at(-197.25,dy,dz),start,end+u))
     wet,lube=merge(water),merge(oil)
     assert (wet^lube).volume()<1.e-6
     assert len(wet.decompose())==len(lube.decompose())==1
-    path('Water stack','cooler',wet^original(name))
+    # Two socket exteriors meet the hose ends. Cut the intervening fins
+    # independently to avoid obstructed water paths and doubled metal.
+    for j,m in enumerate(sockets):
+        add('nipple.'+str(j),'Coolant '+('inlet' if j==0 else 'outlet')+' neck','cooler',
+            'Aluminum',m-original(name)-wet)
+    for j in (4,5):
+        key=C+'oil.cooler.plate.'+str(j)
+        record(key,original(key)-merge(sockets))
+    path('Water stack','cooler',wet^(original(name)+merge(sockets)))
     path('Oil stack','cooler',lube^original(name))
     record(name,original(name)-wet-lube)
     # Cooler adapter, separate feed and hollow union return.
     plate=C+'cooler.mount'
-    record(plate,original(plate)-bore(at(-170),at(-161.9),10.03,96)-bore(at(-170,0,21),at(-127,0,21),3.55))
+    # AJUSA 24018000 cross-reference. Lip shape and gland depth estimated.
+    profile=CrossSection([[(30,0),(33,0),(33,4.4),(32.55,5),(32.1,5),(31.7,4.5),
+                           (31.25,4.5),(30.85,5),(30.4,5),(30,4.45)]])
+    record(C+'cooler.o.ring',profile.revolve(96).rotate([0,90,0]).translate(at(-169)))
+    record(plate,original(plate)-sleeve(-168,-163.98,33.15,29.85)-bore(at(-170),at(-161.9),10.03,96)-bore(at(-170,0,21),at(-127,0,21),3.55))
     path('Supply to cooler','cooler',bore(at(-169,0,21),at(-129,0,21),3.55))
     path('Filtered return','cooler',bore(at(-228),at(-129),6.2))
     checks['cooler']=dict(oilLayers=3,waterLayers=4,sharedMM3=round((wet^lube).volume(),6))
 cooler()
+
+def relief(out,delivery):
+    # Photo 235 locates the valve in the cover plane. The internal shape,
+    # 7 mm demonstration stroke and suction return are reconstructed.
+    def v(x):return (x,-104,-172)
+    def cylinder(x,y,r,n=64):return bore(v(x),v(y),r,n)
+    def put(key,label,finish,obj):
+        add('valve.'+key,label,'relief',finish,obj,'104-H6 photo 235')
+    # Pressure beneath the spool nose. A 4 mm return window opens over travel.
+    feed=[out,(-49,-109,-154),(-49,-104,-172),v(-41)]
+    drain=[(-37.5,-104,-177),(-37.5,-104,-192),(-25,-104,-210),(12,-120,-210),(12,-120,-222)]
+    exhaust=pipe(2,*drain)
+    supply=pipe(2.8,*feed)
+    # Bore in a reinforced aluminium sleeve with a narrow vent at the plug.
+    casting=cylinder(-55,16,10.3)+pipe(5,*feed)+pipe(4.7,*drain[:-1],(12,-120,-211))
+    slide=cylinder(-41,10,6.04)
+    mouth=cylinder(8,17,7.15)
+    vent=bore((3,-104,-170),(3,-104,-159),.85)
+    put('body','Relief valve housing','Aluminum',casting-slide-mouth-vent-supply-exhaust-delivery)
+    plunger=cylinder(-41,-25,5.97)-cylinder(-37,-24,4.86)
+    put('piston','Pressure regulating plunger','Tinplate',plunger)
+    cap=cylinder(8,16.8,7.08)+cylinder(16.8,21,9.2)
+    cap=cap-cylinder(17.3,22,4.7,6)
+    put('plug','Recessed hex plug','Steel',cap)
+    put('washer','Plug sealing washer','Copper',ring(v(16),v(16.8),9.1,7.18))
+    # Closed wire mesh. Axial pitch changes in the inspection view.
+    circles=[]
+    for a in np.linspace(0,tau*10,301):
+        circles.append([[ -36.36+a/(tau*10)*43.72+.63*sin(b),
+                         -104+(3.85+.63*cos(b))*cos(a),-172+(3.85+.63*cos(b))*sin(a)]
+                        for b in np.arange(12)*tau/12])
+    spring=trimesh.Trimesh(np.vstack(circles),[
+        tri for i in range(300) for j in range(12)
+        for a,b in [(12*i+j,12*i+(j+1)%12)] for tri in [[a,b,b+12],[a,b+12,a+12]]]+
+        [[0,i,i+1] for i in range(1,11)]+[[3600,i+1,i] for i in range(3601,3611)])
+    spring.fix_normals()
+    put('spring','Relief spring','Steel',solid(spring.vertices,spring.faces))
+    path('Relief feed','relief',supply)
+    path('Return window','relief',exhaust-slide)
+    return casting,exhaust,supply
 
 def pan():
     z=json.loads(Path('dist/timing-layout.json').read_text())['idlerZ']
@@ -153,22 +237,24 @@ def pan():
     shaft='tm.pump.'
     # 104-H6 photos 197–200, LU-02380. Recess the pickup and delivery
     # kidneys in the back plate, leaving the rotor running face intact.
-    x0,x1=center-53,center+53
-    high=z+25
-    inlet=(x1,-145,high)
-    outlet=(x0,-145,high)
+    # LU-02380 and photos 198–200. Offset upper seats on a common plane.
+    x0,x1=-49,-4
+    inlet=(x1,-97,-126)
+    outlet=(x0,-109,-126)
     seats=[]
-    for sign,x in [(-1,x0),(1,x1)]:
+    for sign,(x,y,h) in [(-1,outlet),(1,inlet)]:
         kidney=[(center+sign*31*cos(a),-125.35,z+31*sin(a)) for a in np.linspace(.62,-.64,8)]
-        tool=pipe(3.6,(x,-146,high),(x,-127,high),(x-sign*14,-127,high),*kidney)
+        trace=[(x,y,h-17),(center+sign*27,y,-141),kidney[0]]
+        tool=pipe(3.6,(x,y,h+1),*trace,*kidney[1:])
+        if sign<0:valve,exhaust,supply=relief((x0,-109,-143),tool)
         seats.append(tool)
-        # Keep the seat bore blind behind the side branch.
-        cap=bore((x,-143,high),(x,-121,high),12,48)+pipe(6,(x,-127,high),(x-sign*19,-127,high),kidney[0])
+        cap=bore((x,y,h-18),(x,y,h),12,48)+pipe(6.6,*trace)
         for item in ['housing','back']:cap=cap-original(shaft+item)
-        # End the shoulder at the rotor running clearance cylinder.
         cap=cap-bore((center,-157,z),(center,-118,z),38.35,144)
+        if sign<0:cap=cap-valve-supply
         record(shaft+'port.'+str(sign),cap-tool)
-        path('Delivery pocket' if sign<0 else 'Inlet pocket','pump',tool)
+        record(shaft+'oring.'+str(sign),torus((x,y,h+.95),8.05,.95))
+        path('Delivery pocket' if sign<0 else 'Inlet pocket','pump',tool^M.cube([200,100,250]).translate([-100,-125.72,-250]))
     pocket=merge(seats)
     for item in ['housing','back']:
         name=shaft+item
@@ -177,37 +263,45 @@ def pan():
     stem=(18,-120,z-68)
     knee=(0,-120,z-68)
     tip=(0,-74,z-68)
-    neck=pipe(5.9,(19,-120,z-68),knee,(0,-72,z-68))
-    record(shaft+'pickup',pipe(11,stem,knee,(0,-110,z-68))-neck)
-    record(shaft+'bend',ring((0,-110,z-68),tip,11,5.9))
+    neck=pipe(5.9,(18,-120,z-68),knee,(0,-72,z-68))
+    record(shaft+'pickup',pipe(11,stem,knee,(0,-110,z-68))-neck-valve-exhaust)
+    record(shaft+'bend',ring((0,-110,z-68),tip,11,5.9)-valve-exhaust)
     path('Pickup bore','pump',neck)
     add('strainerSeal','Strainer liquid gasket','seals','Sealant',
         ring(tip,(0,-73,z-68),11.95,10),'LU-02588')
-    suction=[inlet,(x1,-154,high),(62,-154,-154),(62,-142,-190),(37,-120,z-68),stem]
-    pressure=[outlet,(x0,-154,high),(-75,-154,-150),(-111,-152,-150),(-129,-152,-150)]
+    suction=[inlet,(x1,-97,-117),(43,-97,-117),(58,-103,-160),(58,-111,-193),(37,-120,z-68),stem]
+    pressure=[outlet,(x0,-109,-117),(-65,-130,-117),(-76,-144,-140),(-111,-152,-150),(-129,-152,-150)]
     clean=[(-129,-152,-171),(-115,-152,-171),(-94,-164,-151),(-94,-164,-116),
-           (-94,-105,-116),(-32,-105,-116),(-32,148,-116)]
-    jacket=[(-104,-93,-106.06),(-104,-93,-142),(104,-93,-142),(104,-93,-106.06)]
+           (-94,-122,-116),(-67,-102,-116),(-57,-87,-116),(-32,-87,-116),(-32,-98.4,-116)]
+    jacket=[(-87,-73,-106.06),(-87,-73,-142),(87,-73,-142),(87,-73,-106.06)]
     stations=[(-32,(j-3)*pitch,2.35) for j in range(1,7)]+[(-94,-164,3),(94,-164,3)]
     # The front crossover is in the block. The opposite port terminates
     # at a short blind pocket in the pan (downstream consumer unresolved).
-    holes=[pipe(3.55,*pressure),pipe(4,*clean),pipe(7.4,*jacket),pipe(4.5,*suction)]
-    stock=[pipe(7,*pressure),pipe(7.6,*clean),pipe(10.6,*jacket),pipe(7.2,*suction)]
-    for sign in [-1,1]:
-        x=center+sign*53
-        stock.append(bore((x,-154,high),(x,-145,high),10.5,40))
-        holes.append(bore((x,-146,high),(x,-144,high),4.5))
+    holes=[pipe(3.55,*pressure),pipe(4,*clean),pipe(4,(-32,-98.4,-116),(-32,148,-116)),pipe(7.4,*jacket),pipe(4.5,*suction)]
+    stock=[pipe(7,*pressure),pipe(7.6,*clean),pipe(7.6,(-32,-98.4,-116),(-32,148,-116)),pipe(10.6,*jacket),pipe(7.2,*suction)]
+    seatsCut=[]
+    for x,y,h in (inlet,outlet):
+        stock.append(bore((x,y,h),(x,y,h+12),12,48))
+        holes.append(bore((x,y,h-1),(x,y,h+9),3.6))
+        seatsCut.append(torus((x,y,h+.95),8.05,1.04))
     # Join the blind port to the front wall with a cast web.
     stock.append(M.cube([15,14,12],True).translate([94,-172,-115]))
     recess=[]
-    for j,(x,y,r) in enumerate(stations+[(-104,-93,7.4),(104,-93,7.4)]):
-        R=r+2.3
-        seat=(x,y,-106.94)
-        stock.append(bore((x,y,-121),(x,y,-106.06),R+2.8,48))
+    checks['sealSchedule']={}
+    for j,(x,y,r) in enumerate(stations+[(-87,-73,7.4),(87,-73,7.4)]):
+        pn,ID,section=(('806911040',11.6,2.1) if j<7 else
+                       ('806915100',15.8,2.4) if j==7 else ('806936020',36.9,2.7))
+        R=(ID+section)/2
+        seat=(x,y,-106-section/2)
+        stock.append(bore((x,y,-121),(x,y,-106.06),R+section/2+1.6,64))
         holes.append(bore((x,y,-116.4),(x,y,-105),r))
-        recess.append(torus(seat,R,1.11))
+        recess.append(torus(seat,R,section/2+.11))
+        checks['sealSchedule']['oil.ring.'+str(j+1)]=[pn,ID,ID+2*section,section]
         label='Main feed '+str(j+2) if j<6 else ('Front transfer' if j<8 else 'Coolant transfer')+(' RH' if x<0 else ' LH')
-        add('ring.'+str(j+1),label+' O-ring','seals','Rubber',torus(seat,R,.94),'ME-03422')
+        add('ring.'+str(j+1),label+' O-ring','seals','Rubber',torus(seat,R,section/2),'ME-03422 · '+pn)
+    for sign in [-1,1]:
+        checks['sealSchedule'][shaft+'oring.'+str(sign)]=['806914120',14.2,18,1.9]
+    checks['sealSchedule'][C+'cooler.o.ring']=['21370KA001',60,66,5]
     # Place the liquid bead within the upper flange width.
     outline=[(-156,-181),(158,-181),(164,-135),(128,-91),(118,93),(135,136),(157,159),(166,181),(-165,181),(-155,151),(-119,95),(-118,-76),(-158,-124)]
     def line(f):return CrossSection([[(x*(1-.12*f),y*(1-.05*f)) for x,y in outline]])
@@ -216,13 +310,16 @@ def pan():
         record(C+name,original(C+name)-bead)
     add('panSeal','Upper pan liquid gasket','seals','Sealant',bead,'ME-03438')
     channels=merge(holes)
+    if len(channels.decompose())!=5:
+        from itertools import combinations
+        print([(i,j,round((holes[i]^holes[j]).volume(),3)) for i,j in combinations(range(len(holes)),2) if (holes[i]^holes[j]).volume()>.01])
     assert len(channels.decompose())==5
     for component in channels.decompose():
         x,y,h,X,Y,H=component.bounding_box()
-        label=('Jacket bridge' if X>100 else 'Pickup to pump' if h<-200 else
+        label=('Jacket bridge' if X>80 and x<0 else 'Pickup to pump' if h<-200 else
                'Front pocket' if x>80 else 'Bearing supply' if Y>0 else 'Pump to cooler')
-        path(label,'pan',component)
-    cuts=merge(holes+recess)
+        path(label,'pan',component^M.cube([300,400,150]).translate([-150,-200,-256.06]))
+    cuts=merge(holes+recess+seatsCut)
     print('Gallery circuits',len(merge(holes).decompose()),flush=True)
     wall=merge(stock)-cuts-bead
     # Integrate the cast network with the upper pan. Trim the flange, lower
@@ -230,7 +327,11 @@ def pan():
     for item in ['upper.pan.flange','upper.oil.pan','lower.pan.land']:
         name=C+item
         part=original(name)
-        record(name,part-cuts-wall-bead)
+        if item=='upper.oil.pan':
+            part=part-bore(at(-169),at(-128.98),39,96)
+        trimmed=sorted((part-merge(stock)-bead-merge(recess)).decompose(),key=lambda m:-m.volume())
+        assert sum(abs(m.volume()) for m in trimmed[1:])<2
+        record(name,trimmed[0])
     # Split physically separate galleries for the inspection controls.
     for j,m in enumerate(sorted(wall.decompose(),key=lambda a:a.volume(),reverse=True)):
         if m.volume()<.001:continue

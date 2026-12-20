@@ -1585,17 +1585,8 @@ ez.centre.cooler.mount,ez.centre.lower.pan.land,cooling,oil,plumbing or switch
 ez.centre.cooler.mount,ez.centre.timing.cover,cooling,timing,plumbing or switch
 ez.centre.cooler.mount,ez.centre.upper.oil.pan,cooling,oil,plumbing or switch
 ez.centre.cooler.o.ring,ez.centre.heat.exchanger,cooling,cooling,sealing interface
-ez.centre.cooler.return,ez.centre.heat.exchanger,cooling,cooling,plumbing or switch
-ez.centre.cooler.return,ez.centre.oil.cooler.plate.3,cooling,cooling,plumbing or switch
-ez.centre.cooler.return,ez.centre.oil.cooler.plate.4,cooling,cooling,plumbing or switch
-ez.centre.cooler.return,ez.centre.oil.cooler.plate.5,cooling,cooling,plumbing or switch
 ez.centre.cooler.return,ez.centre.timing.cover,cooling,timing,plumbing or switch
-ez.centre.cooler.supply,ez.centre.heat.exchanger,cooling,cooling,plumbing or switch
-ez.centre.cooler.supply,ez.centre.oil.cooler.plate.3,cooling,cooling,plumbing or switch
-ez.centre.cooler.supply,ez.centre.oil.cooler.plate.4,cooling,cooling,plumbing or switch
-ez.centre.cooler.supply,ez.centre.oil.cooler.plate.5,cooling,cooling,plumbing or switch
 ez.centre.cooler.supply,ez.centre.timing.cover,cooling,timing,plumbing or switch
-ez.centre.cooler.supply,ez.centre.upper.oil.pan,cooling,oil,plumbing or switch
 ez.centre.cover.screw.0.hex,ez.centre.cover.screw.0.seat,timing,timing,fastener or seat
 ez.centre.cover.screw.1.hex,ez.centre.cover.screw.1.seat,timing,timing,fastener or seat
 ez.centre.cover.screw.10.hex,ez.centre.cover.screw.10.seat,timing,timing,fastener or seat

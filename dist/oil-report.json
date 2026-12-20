@@ -1,38 +1,162 @@
 {
+  "main1": {
+    "openings": 4,
+    "removedMM3": 1257.9465,
+    "remainingMM3": 0.000259
+  },
+  "main3": {
+    "openings": 4,
+    "removedMM3": 1257.9465,
+    "remainingMM3": 0.000276
+  },
+  "main5": {
+    "openings": 4,
+    "removedMM3": 1257.9465,
+    "remainingMM3": 0.000126
+  },
+  "main7": {
+    "openings": 4,
+    "removedMM3": 1257.9465,
+    "remainingMM3": 0.000182
+  },
   "throw1": {
-    "openings": 2,
-    "removedMM3": 376.1107,
-    "remainingMM3": 0.001045
+    "openings": 1,
+    "removedMM3": 430.2857,
+    "main": 1,
+    "web": "front",
+    "modelAxisDeg": 66.3555,
+    "basis": "Straight branch to assumed cross-drill. Drilling angle not published.",
+    "remainingMM3": 0.001923
   },
   "throw2": {
-    "openings": 2,
-    "removedMM3": 376.1106,
-    "remainingMM3": 0.000919
+    "openings": 1,
+    "removedMM3": 430.2857,
+    "main": 3,
+    "web": "rear",
+    "modelAxisDeg": 66.3555,
+    "basis": "Straight branch to assumed cross-drill. Drilling angle not published.",
+    "remainingMM3": 0.002354
   },
   "throw3": {
-    "openings": 2,
-    "removedMM3": 376.1078,
-    "remainingMM3": 0.001517
+    "openings": 1,
+    "removedMM3": 430.2857,
+    "main": 3,
+    "web": "front",
+    "modelAxisDeg": 66.3555,
+    "basis": "Straight branch to assumed cross-drill. Drilling angle not published.",
+    "remainingMM3": 0.000332
   },
   "throw4": {
-    "openings": 2,
-    "removedMM3": 376.1078,
-    "remainingMM3": 8.3e-05
+    "openings": 1,
+    "removedMM3": 430.2857,
+    "main": 5,
+    "web": "rear",
+    "modelAxisDeg": 66.3555,
+    "basis": "Straight branch to assumed cross-drill. Drilling angle not published.",
+    "remainingMM3": 0.000192
   },
   "throw5": {
-    "openings": 2,
-    "removedMM3": 376.1144,
-    "remainingMM3": 0.000719
+    "openings": 1,
+    "removedMM3": 430.2857,
+    "main": 5,
+    "web": "front",
+    "modelAxisDeg": 66.3555,
+    "basis": "Straight branch to assumed cross-drill. Drilling angle not published.",
+    "remainingMM3": 0.000407
   },
   "throw6": {
-    "openings": 2,
-    "removedMM3": 376.1144,
-    "remainingMM3": 0.001474
+    "openings": 1,
+    "removedMM3": 430.2857,
+    "main": 7,
+    "web": "rear",
+    "modelAxisDeg": 66.3555,
+    "basis": "Straight branch to assumed cross-drill. Drilling angle not published.",
+    "remainingMM3": 0.000933
   },
   "cooler": {
     "oilLayers": 3,
     "waterLayers": 4,
     "sharedMM3": 0.0
+  },
+  "sealSchedule": {
+    "oil.ring.1": [
+      "806911040",
+      11.6,
+      15.8,
+      2.1
+    ],
+    "oil.ring.2": [
+      "806911040",
+      11.6,
+      15.8,
+      2.1
+    ],
+    "oil.ring.3": [
+      "806911040",
+      11.6,
+      15.8,
+      2.1
+    ],
+    "oil.ring.4": [
+      "806911040",
+      11.6,
+      15.8,
+      2.1
+    ],
+    "oil.ring.5": [
+      "806911040",
+      11.6,
+      15.8,
+      2.1
+    ],
+    "oil.ring.6": [
+      "806911040",
+      11.6,
+      15.8,
+      2.1
+    ],
+    "oil.ring.7": [
+      "806911040",
+      11.6,
+      15.8,
+      2.1
+    ],
+    "oil.ring.8": [
+      "806915100",
+      15.8,
+      20.6,
+      2.4
+    ],
+    "oil.ring.9": [
+      "806936020",
+      36.9,
+      42.3,
+      2.7
+    ],
+    "oil.ring.10": [
+      "806936020",
+      36.9,
+      42.3,
+      2.7
+    ],
+    "tm.pump.oring.-1": [
+      "806914120",
+      14.2,
+      18,
+      1.9
+    ],
+    "tm.pump.oring.1": [
+      "806914120",
+      14.2,
+      18,
+      1.9
+    ],
+    "ez.centre.cooler.o.ring": [
+      "21370KA001",
+      60,
+      66,
+      5
+    ]
   },
   "interfaceGapsMM": {
     "Pickup bore / Pickup to pump": 0,
@@ -40,14 +164,327 @@
     "Delivery pocket / Pump to cooler": 0,
     "Pump to cooler / Supply to cooler": 0,
     "Supply to cooler / Oil stack": 1.5e-05,
-    "Filtered return / Bearing supply": 0
+    "Filtered return / Bearing supply": 0,
+    "Relief feed / Delivery pocket": 0,
+    "Return window / Pickup bore": 0
+  },
+  "relief": {
+    "poses": 71,
+    "travelMM": 7,
+    "windowXMM": [
+      -39.5,
+      -35.5
+    ],
+    "clearanceMethod": "Boolean interference screen, 0.002 mm\u00b3 maximum threshold. Window fraction measures exposed axial width only, not flow or pressure.",
+    "liftMMAndExposedWidth": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.1,
+        0.0
+      ],
+      [
+        0.2,
+        0.0
+      ],
+      [
+        0.3,
+        0.0
+      ],
+      [
+        0.4,
+        0.0
+      ],
+      [
+        0.5,
+        0.0
+      ],
+      [
+        0.6,
+        0.0
+      ],
+      [
+        0.7,
+        0.0
+      ],
+      [
+        0.8,
+        0.0
+      ],
+      [
+        0.9,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.1,
+        0.0
+      ],
+      [
+        1.2,
+        0.0
+      ],
+      [
+        1.3,
+        0.0
+      ],
+      [
+        1.4,
+        0.0
+      ],
+      [
+        1.5,
+        0.0
+      ],
+      [
+        1.6,
+        0.025
+      ],
+      [
+        1.7,
+        0.05
+      ],
+      [
+        1.8,
+        0.075
+      ],
+      [
+        1.9,
+        0.1
+      ],
+      [
+        2.0,
+        0.125
+      ],
+      [
+        2.1,
+        0.15
+      ],
+      [
+        2.2,
+        0.175
+      ],
+      [
+        2.3,
+        0.2
+      ],
+      [
+        2.4,
+        0.225
+      ],
+      [
+        2.5,
+        0.25
+      ],
+      [
+        2.6,
+        0.275
+      ],
+      [
+        2.7,
+        0.3
+      ],
+      [
+        2.8,
+        0.325
+      ],
+      [
+        2.9,
+        0.35
+      ],
+      [
+        3.0,
+        0.375
+      ],
+      [
+        3.1,
+        0.4
+      ],
+      [
+        3.2,
+        0.425
+      ],
+      [
+        3.3,
+        0.45
+      ],
+      [
+        3.4,
+        0.475
+      ],
+      [
+        3.5,
+        0.5
+      ],
+      [
+        3.6,
+        0.525
+      ],
+      [
+        3.7,
+        0.55
+      ],
+      [
+        3.8,
+        0.575
+      ],
+      [
+        3.9,
+        0.6
+      ],
+      [
+        4.0,
+        0.625
+      ],
+      [
+        4.1,
+        0.65
+      ],
+      [
+        4.2,
+        0.675
+      ],
+      [
+        4.3,
+        0.7
+      ],
+      [
+        4.4,
+        0.725
+      ],
+      [
+        4.5,
+        0.75
+      ],
+      [
+        4.6,
+        0.775
+      ],
+      [
+        4.7,
+        0.8
+      ],
+      [
+        4.8,
+        0.825
+      ],
+      [
+        4.9,
+        0.85
+      ],
+      [
+        5.0,
+        0.875
+      ],
+      [
+        5.1,
+        0.9
+      ],
+      [
+        5.2,
+        0.925
+      ],
+      [
+        5.3,
+        0.95
+      ],
+      [
+        5.4,
+        0.975
+      ],
+      [
+        5.5,
+        1.0
+      ],
+      [
+        5.6,
+        1.0
+      ],
+      [
+        5.7,
+        1.0
+      ],
+      [
+        5.8,
+        1.0
+      ],
+      [
+        5.9,
+        1.0
+      ],
+      [
+        6.0,
+        1.0
+      ],
+      [
+        6.1,
+        1.0
+      ],
+      [
+        6.2,
+        1.0
+      ],
+      [
+        6.3,
+        1.0
+      ],
+      [
+        6.4,
+        1.0
+      ],
+      [
+        6.5,
+        1.0
+      ],
+      [
+        6.6,
+        1.0
+      ],
+      [
+        6.7,
+        1.0
+      ],
+      [
+        6.8,
+        1.0
+      ],
+      [
+        6.9,
+        1.0
+      ],
+      [
+        7.0,
+        1.0
+      ]
+    ]
   },
   "transferRings": 10,
-  "installedParts": 2737,
-  "hardware": 24,
-  "recut": 49,
-  "inspectionVolumes": 18,
+  "installedParts": 2745,
+  "hardware": 32,
+  "recut": 52,
+  "inspectionVolumes": 24,
+  "maxObstructionMM3": {
+    "Water stack": 0.00117,
+    "Oil stack": 0.0,
+    "Supply to cooler": 0.0,
+    "Filtered return": 0.0,
+    "Relief feed": 0.001345,
+    "Return window": 5.5e-05,
+    "Delivery pocket": 0.001856,
+    "Inlet pocket": 0.003069,
+    "Pickup bore": 0.004192,
+    "Bearing supply": 0.00197,
+    "Pump to cooler": 0.001302,
+    "Jacket bridge": 0.000162,
+    "Pickup to pump": 0.002599,
+    "Front pocket": 0.0
+  },
   "hardOverlaps": 0,
-  "boundsCandidates": 153,
-  "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Negative spaces excluded. No hydraulic seal or pressure test."
+  "boundsCandidates": 178,
+  "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Physical pairs exclude display volumes. maxObstructionMM3 independently checks each non-crank passage against physical parts. No hydraulic seal or pressure test."
 }

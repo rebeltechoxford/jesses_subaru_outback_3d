@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-19 · Phase 06 pressure relief and oil circuit preview
+
+[Relief valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=relief#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Evidence and rebuild](documentation/phase06-relief.md)
+
+[Photo 235](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=81) shows the pump relief bore. [Photos 220–221](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73) and [ME-03958](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=123) inform the journal and bearing pattern. Use the dimension table in the evidence notes for the seal catalogs. The model's 66.36° drill inclination and assumed stack count remain estimates.
+
 ## 2026-12-19 · Phase 06 oil system inspection preview
 
 [Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)

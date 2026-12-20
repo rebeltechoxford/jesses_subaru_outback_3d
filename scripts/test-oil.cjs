@@ -38,7 +38,7 @@ server.listen(8357, "127.0.0.1");
         );
         await p.screenshot({
           path:
-            (width === 1350 && ["cartridge", "cooler", "drill"].includes(key)
+            (width === 1350 && ["relief", "relief-open"].includes(key)
               ? "screenshots/"
               : ".work/oil06/") +
             "oil-" +
@@ -49,6 +49,22 @@ server.listen(8357, "127.0.0.1");
         });
       };
       await shot("cartridge", 15);
+      await stage.selectOption("relief");
+      const lift = panel.locator("#eng-relief"),
+        label = panel.locator("[data-window]");
+      assert.match(await label.innerText(), /Closed/);
+      await shot("relief", 5);
+      await lift.fill("3.5");
+      assert.match(await label.innerText(), /Opening/);
+      await lift.fill("7");
+      assert.match(await label.innerText(), /Open$/);
+      await shot("relief-open", 5);
+      await mode.selectOption("ghost");
+      await shot("relief-ghost", 7);
+      await mode.selectOption("paths");
+      await shot("relief-paths", 2);
+      await stage.selectOption("cartridge");
+      assert.ok((await lift.count()) === 0);
       await panel.locator("[data-intact]").click();
       assert.equal(await panel.locator("input").inputValue(), "0");
       for (const key of ["cooler", "pump", "pan", "drill", "seals", "system"]) {
@@ -58,7 +74,7 @@ server.listen(8357, "127.0.0.1");
         await mode.selectOption("paths");
         await shot(
           key + "-paths",
-          { cooler: 4, pump: 3, pan: 5, drill: 6, system: 18 }[key],
+          { cooler: 4, pump: 5, pan: 5, drill: 10, system: 24 }[key],
         );
       }
       await mode.selectOption("slice");
@@ -68,7 +84,7 @@ server.listen(8357, "127.0.0.1");
       await p.goto("http://127.0.0.1:8357/?oil=drill&display=paths#engine-oil");
       await stage.waitFor();
       assert.equal(await stage.inputValue(), "drill");
-      await shot("direct", 6);
+      await shot("direct", 10);
       await panel.locator("[data-finishes]").click();
       await p.locator("footer").waitFor();
       assert.ok(

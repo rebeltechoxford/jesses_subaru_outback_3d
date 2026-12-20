@@ -15,7 +15,7 @@ report=json.loads(out.read_text())
 fills=load(assets,['ez36-passages'])
 engine=load(assets,['ez36','ez36-valves','ez36-oil','ez36-internals','ez36-timing'])
 neighbors={n:obj[:2] for n,obj in engine.items() if n not in report['castings']}
-assert len(neighbors)==2729
+assert len(neighbors)==2737
 assert set(fills)=={'flow.coolant','flow.pressure','flow.return'}
 for n,(p,f,meta) in fills.items():
     part=trimesh.Trimesh(p,f,process=False)

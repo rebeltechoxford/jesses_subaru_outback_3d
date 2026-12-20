@@ -385,7 +385,8 @@ else:
     group,drawing,shift,kind=setgroup('cooling','LU-02384',V((-55,-104,-93)))
     center=V((-148,-152,-171))
     cyl('Cooler mount',center,X,39,38,'Alloy',bore=9)
-    cyl('Cooler O ring',center-X*20,X,35,2,'rubber',bore=31)
+    seal=cyl('Cooler O ring',center-X*20,X,35,2,'red',bore=31)
+    seal['catalogue']='21370KA001'
     cyl('Heat exchanger',center-X*44,X,36,46,'Cam',bore=10)
     for j in range(8):cyl('Oil cooler plate '+str(j),center-X*(24+j*5.6),X,38,2,'plate',bore=35.75)
     spin('Cooler connector',center,-X,[(14,9.95),(67,9.95),(68,9.9),(79,9.9),(80,9)],'Cut',bore=6.3)
@@ -414,13 +415,14 @@ else:
     shell['flats']=15
     cyl('Filter rolled edge',center-X*72,X,41.7,4.6,'Enamel',bore=37.8,n=90)
     group,drawing,shift,kind=setgroup('cooling','LU-02384',V((-55,-104,-93)))
-    tube('Cooler supply',[(-197.25,-182,-164),(-192,-226,-164),(-147,-226,-164),(-147,-163,-164)],7,'rubber',1.75)
-    tube('Cooler return',[(-197.25,-132,-186),(-192,-121,-224),(-192,-168,-238),(-138,-208,-225),(-88,-244,-189)],7,'rubber',1.75)
+    tube('Cooler supply',[(-197.25,-193,-164),(-197.25,-226,-164),(-147,-226,-164),(-147,-163,-164)],7,'rubber',1.75)
+    hoseEnd=V((-197.25,-132,-186))+V((0,11,-38)).normalized()*21
+    tube('Cooler return',[hoseEnd,(-197.25,-117.5,-236.09090909),(-192,-162,-252),(-138,-208,-225),(-88,-244,-189)],7,'rubber',1.75)
     tube('Cooler crossover',[(-88,-244,-189),(-76,-244,-160),(-47,-244,-160),(104,-244,-160),(152,-241,-200),(164,-172,-198),(145,-165,-163)],6,'Cam',1.5)
     for j,x in enumerate([-46,65]):
         cyl('Pipe clamp '+str(j),(x,-244,-160),X,8,8,'plate',bore=5.95)
         bridge('Pipe foot '+str(j),V((x,-244,-160)),V((x,-236,-152)),4,'Cam')
-    for j,(x,y,z) in enumerate([(-192,-212,-164),(-147,-208,-164)]):
+    for j,(x,y,z) in enumerate([(-197.25,-212,-164),(-147,-208,-164)]):
         cyl('Cooler clip '+str(j),(x,y,z),Y,9,7,'ferrule',bore=6.9)
     group,drawing,shift,kind=setgroup('service','LU-02560',V((-54,-55,0)))
     bridge('Pressure port',V((-138,-247,-118)),V((-135,-235,-110)),7,'Alloy')

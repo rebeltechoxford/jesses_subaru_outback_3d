@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-19 · Phase 06 pressure relief and oil circuit preview
+
+[Relief valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=relief#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Evidence and rebuild](documentation/phase06-relief.md)
+
+Added the interactive pressure regulator and checks for the spring and plunger. Corrected two upward pump seals and 10 pan rings, the cooler lip, 4 grooved mains and 6 branch drillings. Cleared the pan adapter opening, two intruding fins and coolant hose ends.
+
 ## 2026-12-19 · Phase 06 oil system inspection preview
 
 [Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)

@@ -102,6 +102,31 @@
       flex-wrap: wrap;
       gap: 18px;
     }
+    table {
+      border-collapse: collapse;
+      font-size: clamp(12px, 3.35vw, 16px);
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      margin: 18px 0;
+    }
+    th,
+    td {
+      border-bottom: 1px solid #35495d;
+      padding: 7px 2px;
+      text-align: right;
+    }
+    th:first-child,
+    td:first-child,
+    th:nth-child(2),
+    td:nth-child(2) {
+      text-align: left;
+    }
+    h2 {
+      margin-top: 24px;
+    }
+    section > h2:first-child {
+      margin-top: 0;
+    }
   </style>
   <nav>
     <a href="./#engine-oil">← Oil filter</a
@@ -117,6 +142,28 @@
     marks coolant.
   </p>
   <section>
+    <h2><a href="./?oil=relief#engine-oil">Oil pressure relief valve</a></h2>
+    <p>
+      Move <b>Valve lift</b> to shift the plunger against the spring. The return
+      window opens as the plunger moves to the right. Compare the
+      <a href="./?oil=relief&amp;lift=0#engine-oil">seated</a> and
+      <a href="./?oil=relief&amp;lift=7#engine-oil">open</a> positions. The
+      filter bypass is a separate valve.
+    </p>
+    <p>
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=81"
+        >Subaru photo 235</a
+      >
+      shows the bore along the pump cover and the end plug.
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=294"
+        >LU-23</a
+      >
+      identifies the relief valve inside the pump. Its 7 mm travel, spring
+      geometry, outlet to suction and port widths are estimates. The slider
+      shows motion only. It cannot predict opening pressure.
+    </p>
     <h2><a href="./?oil=pump#engine-oil">Pickup and pump</a></h2>
     <p>
       The strainer feeds the idler-driven pump through a hollow elbow. Compare
@@ -134,7 +181,11 @@
         href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=81"
         >Subaru’s pump photos</a
       >. The pocket shapes, connection angles and internal routes are estimates.
-      The relief valve internals are still open for inspection.
+      The two pump rings now face upward on staggered seats, following
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=68"
+        >photos 198 and 199</a
+      >.
     </p>
     <h2>
       <a href="./?oil=cooler#engine-oil">Cooler</a> and
@@ -145,6 +196,17 @@
       inlets. Oil passes through the pleated medium into the perforated tube and
       returns through the hollow union. Four separate water layers surround the
       oil layers.
+      <a
+        href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/oil_cooler_engine.html"
+        >The 36D catalog</a
+      >
+      identifies 21311AA140.
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=274"
+        >LU-02508</a
+      >
+      supports the off-axis port, hollow union and two coolant connections. The
+      diagrams do not reveal the plate count.
     </p>
     <p>
       <a
@@ -179,21 +241,136 @@
       sizes and casting paths are inferred. The opposite front pocket ends in
       the model until its destination can be verified.
     </p>
+    <p>
+      Nominal dimensions in millimeters. The last column gives ring section or
+      gasket thickness. Tap a part number for its dimension source. The
+      <a
+        href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/oil_pan.html"
+        >pan</a
+      >
+      and
+      <a
+        href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/oil_pump_filter.html"
+        >pump</a
+      >
+      diagrams identify the parts.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>Location</th>
+          <th>ID</th>
+          <th>OD</th>
+          <th>Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a
+              href="https://e-subaru.pl/en/subaru/5283-806911040-subaru-oring-uszczelka-bloku-silnika-podstawy-miski-olejowej-36-h6-116x21-o-ring.html"
+              >806911040</a
+            >
+          </td>
+          <td>Pan × 7</td>
+          <td>11.6</td>
+          <td>15.8</td>
+          <td>2.1</td>
+        </tr>
+        <tr>
+          <td>
+            <a
+              href="https://www.subarupartsdeal.com/parts/subaru-o-ring~806915100.html"
+              >806915100</a
+            >
+          </td>
+          <td>Pan × 1</td>
+          <td>15.8</td>
+          <td>20.6</td>
+          <td>2.4</td>
+        </tr>
+        <tr>
+          <td>
+            <a
+              href="https://subarak.pl/en/engine-lubrication/1342-o-ring-engine-oil-pan-gasket-for-subaru-h6-30-36-806936020.html"
+              >806936020</a
+            >
+          </td>
+          <td>Pan × 2</td>
+          <td>36.9</td>
+          <td>42.3</td>
+          <td>2.7</td>
+        </tr>
+        <tr>
+          <td>
+            <a
+              href="https://partsouq.com/shop/product/806914120-subaru-o-ring-14-2x1-9/1129151"
+              >806914120</a
+            >
+          </td>
+          <td>Pump × 2</td>
+          <td>14.2</td>
+          <td>18</td>
+          <td>1.9</td>
+        </tr>
+        <tr>
+          <td>
+            <a
+              href="https://www.automag.ro/inel-etansare-radiator-ulei/ajusa/td24018000"
+              >21370KA001</a
+            >
+          </td>
+          <td>Cooler</td>
+          <td>60</td>
+          <td>66</td>
+          <td>5</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      The model treats 14.2 mm as the pump ring’s inside diameter based on
+      <a
+        href="https://www.subarupartsdeal.com/parts/subaru-o-ring~806914120.html"
+        >the photographed proportions</a
+      >. The
+      <a
+        href="https://www.subarupartsdeal.com/parts/subaru-gasket-oil-cooler~21370ka001.html"
+        >cooler gasket</a
+      >
+      uses AJUSA equivalent dimensions and an estimated lip profile. Verify
+      compression and installed groove depths on actual parts.
+    </p>
     <h2><a href="./?oil=drill#engine-oil">Crankshaft</a></h2>
     <p>
-      Each colored path passes through a journal, a web and a crankpin. The
-      model pairs pins 1–6 with mains 1–6. The seventh main retains its thrust
-      faces and gets a separate feed. The actual pairing, entry angles and plugs
-      need physical verification.
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73"
+        >Photos 220 and 221</a
+      >
+      and
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=123"
+        >ME-03958</a
+      >
+      support pairs of visible openings on mains 1, 3, 5 and 7 and alternating
+      grooved and plain bearings. The projected mouth spacing suggests roughly
+      60° around the shaft. The hidden cross-drills are reconstructed.
+    </p>
+    <p>
+      From front to rear, the model connects pins 1–6 to mains 1, 3, 3, 5, 5 and
+      7. Its six branches run at 66.36° to the crank axis. This angle comes from
+      the model geometry. The actual drilling angles and pairings remain
+      unverified.
     </p>
   </section>
   <section>
     <h2>What the checks establish</h2>
     <p>
-      All ten transfer rings line up with the block mouths. The six drillings
-      each have two openings. The modeled oil and water layers have zero shared
-      volume. None of the 153 candidate pairs involving new hardware exceeded
-      0.01 mm³ of overlap at crank zero.
+      All ten transfer rings line up with the block mouths. All six pin feeds
+      meet a cross-drill. The valve cleared 71 sampled positions. The two
+      modeled cooler fluids share zero volume. The geometry audit checks the
+      passages against surrounding hardware and tests the added parts for
+      intersections above 0.01 mm³ at crank zero.
     </p>
     <p>
       These geometric checks cannot establish oil flow, running pressure, seal

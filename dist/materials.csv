@@ -48,7 +48,7 @@ epb,EPB shell,25,0,Factor,0.56,0.28,Estimated
 epb,EPB tank,1,0,Factor,0.71,0.37,Estimated
 epb,EPB tread,2,0,Factor,0.03,0.57,Estimated
 epb,EPB zinc,60,0,Factor,0.8,0.29,Estimated
-ez36,EZ36 / Black elastomer,50,512,Map,0.0118,0.7308,Estimated
+ez36,EZ36 / Black elastomer,49,512,Map,0.0118,0.7308,Estimated
 ez36,EZ36 / Bright steel,9,512,Map,0.8784,0.3244,Estimated
 ez36,EZ36 / Cast aluminium,172,512,Map,0.6834,0.5583,Estimated
 ez36,EZ36 / Composite gasket,4,512,Map,0.4588,0.6096,Estimated
@@ -62,7 +62,7 @@ ez36,EZ36 / Plated hardware,188,512,Map,0.7804,0.3971,Estimated
 ez36,EZ36 / Pressed steel,206,512,Map,0.8392,0.3446,Estimated
 ez36,EZ36 / Safety yellow nylon,8,512,Map,0.0196,0.4422,Estimated
 ez36,EZ36 / Sump enamel,21,512,Map,0.1608,0.3186,Estimated
-ez36,EZ36 / Terminal boot,1,512,Map,0.0196,0.4207,Estimated
+ez36,EZ36 / Terminal boot,2,512,Map,0.0196,0.4207,Estimated
 ez36,EZ36 / Winding copper,1,512,Map,0.7216,0.4284,Estimated
 ez36-case,EZ36 / Cast aluminium,2,512,Map,0.6834,0.5583,Estimated
 ez36-case,EZ36 / Ground steel,6,512,Map,0.8196,0.3669,Estimated
@@ -77,8 +77,14 @@ ez36-galleries,Oil stack,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,Pickup bore,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,Pickup to pump,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,Pump to cooler,1,0,Factor,0.19,0.34,Estimated
+ez36-galleries,Relief feed,1,0,Factor,0.19,0.34,Estimated
+ez36-galleries,Return window,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,Supply to cooler,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,Water stack,1,0,Factor,0.19,0.34,Estimated
+ez36-galleries,main1,1,0,Factor,0.19,0.34,Estimated
+ez36-galleries,main3,1,0,Factor,0.19,0.34,Estimated
+ez36-galleries,main5,1,0,Factor,0.19,0.34,Estimated
+ez36-galleries,main7,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,throw1,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,throw2,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,throw3,1,0,Factor,0.19,0.34,Estimated
@@ -93,11 +99,12 @@ ez36-internals,EZ36 internals / Forged rod steel,24,0,Factor,1,0.5,Estimated
 ez36-internals,EZ36 internals / Ground journal,13,0,Factor,1,0.16,Estimated
 ez36-internals,EZ36 internals / Ring and pin steel,36,0,Factor,1,0.32,Estimated
 ez36-oil,Cellulose,1,0,Factor,0,0.86,Estimated
-ez36-oil,EZ36 / Cast aluminium,3,512,Map,0.6834,0.5583,Estimated
+ez36-oil,Copper,1,0,Factor,0.92,0.31,Estimated
+ez36-oil,EZ36 / Cast aluminium,7,512,Map,0.6834,0.5583,Estimated
 ez36-oil,Rubber,11,0,Factor,0,0.68,Estimated
 ez36-oil,Sealant,2,0,Factor,0.05,0.62,Estimated
-ez36-oil,Steel,3,0,Factor,0.9,0.38,Estimated
-ez36-oil,Tinplate,4,0,Factor,0.88,0.3,Estimated
+ez36-oil,Steel,5,0,Factor,0.9,0.38,Estimated
+ez36-oil,Tinplate,5,0,Factor,0.88,0.3,Estimated
 ez36-passages,Bearing and cam oil feeds,1,0,Factor,0.19,0.34,Estimated
 ez36-passages,Head oil drains,1,0,Factor,0.19,0.34,Estimated
 ez36-passages,Parallel coolant jackets,1,0,Factor,0.19,0.34,Estimated

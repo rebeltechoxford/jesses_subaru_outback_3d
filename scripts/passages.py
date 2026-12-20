@@ -34,7 +34,7 @@ def serialize(m):
     return [np.round(t.vert_properties,6).tolist(),t.tri_verts.tolist()]
 
 def layout():
-    water=[pipe(7.4,(k*104,-93,-108),(k*104,-93,-77),(k*108,-93,-77)) for k in (-1,1)]
+    water=[pipe(7.4,(k*87,-73,-108),(k*87,-73,-94),(k*108,-73,-90),(k*108,-73,-77)) for k in (-1,1)]
     water.extend([
            pipe(4.3,(-108,-170,-77),(108,-170,-77)),
            pipe(4.1,(-100,147.6,72),(100,147.6,72)),
