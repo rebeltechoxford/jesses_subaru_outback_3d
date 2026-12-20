@@ -21,7 +21,8 @@ def cut_case(blanks, pitch, root, load, solid, bore, merge):
             blanks[f'ez.{side}.{target}']=solid(*base[f'case06.{side}.{source}'][:2])
     open_bays(blanks,pitch)
     upper_joint(blanks,bore,merge)
-    cutters={'RH':[], 'LH':[]}
+    from main_shell import pocket
+    cutters={side:[pocket((n-4)*pitch,side) for n in range(1,8)] for side in ['LH','RH']}
     for name,y,z in sites(pitch):
         def axis(x0,x1,r):
             return bore((x0,y,z),(x1,y,z),r,64)

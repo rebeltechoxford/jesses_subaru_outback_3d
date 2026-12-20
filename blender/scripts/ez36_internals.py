@@ -54,6 +54,47 @@ for key, label, rgb, metal, rough in [
     m.diffuse_color = (*rgb, 1)
     mats[key] = m
 
+# Estimated satin lining, separate from the rod shells and bronze bushings.
+m=bpy.data.materials.new('EZ36 internals / Main bearing lining')
+m.use_nodes=True
+nodes=m.node_tree.nodes
+link=m.node_tree.links.new
+shader=next(n for n in nodes if n.type=='BSDF_PRINCIPLED')
+def shell_texture(label,y):
+    t=nodes.new('ShaderNodeTexImage')
+    t.location=(-770,y)
+    t.image=bpy.data.images.load(str(ROOT/'.work/shell06'/(label+'.png')))
+    if label!='Color':t.image.colorspace_settings.name='Non-Color'
+    t.image.pack()
+    return t.outputs[0]
+
+sep=nodes.new('ShaderNodeSeparateColor')
+sep.location=(-375,20)
+normal=nodes.new('ShaderNodeNormalMap')
+normal.location=(-375,-230)
+link(shell_texture('Color',340),shader.inputs['Base Color'])
+link(shell_texture('ORM',25),sep.inputs[0])
+link(sep.outputs[1],shader.inputs['Roughness'])
+link(sep.outputs[2],shader.inputs['Metallic'])
+link(shell_texture('Normal',-290),normal.inputs['Color'])
+link(normal.outputs[0],shader.inputs['Normal'])
+mats['main']=m
+
+def shell_uv(mesh,side):
+    # Circumferential UV on the curved faces. Project the flange ends,
+    # relief edges and hole walls on their own dominant planes.
+    uv=mesh.uv_layers.new(name='Bearing')
+    sign=1 if side=='LH' else -1
+    for t in mesh.polygons:
+        pts=[mesh.vertices[mesh.loops[i].vertex_index].co for i in t.loop_indices]
+        radial=V((t.center.x,0,t.center.z)).normalized()
+        axis=max(range(3),key=lambda i:abs(t.normal[i]))
+        for i,p in zip(t.loop_indices,pts):
+            if abs(t.normal.dot(radial))>.90:
+                uv.data[i].uv=(math.atan2(sign*p.z,sign*p.x)*.033/.018,p.y/.018)
+            else:
+                uv.data[i].uv=(p[(axis+1)%3]/.018,p[(axis+2)%3]/.018)
+
 parts = []
 body = None  # dict describing the current rigid body
 
@@ -67,7 +108,12 @@ def add(name, pts, faces, mat, **props):
         points,faces=recut[props['occurrence']]
         assert not body['rotY']
         pts=[V(p)-V(body['origin']) for p in points]
-        props['basis']+=' Oil passages, grooves and port placement estimated.'
+        if body['id']=='mains':
+            props['basis']+=' Nominal 2 mm modeled wall. ME-101 locking lip. Lip side, seat, edge relief and oil opening geometry estimated.'
+            mat='main'
+            props['shellType']=17 if props['station']==7 else 15 if props['station']%2 else 16
+        else:
+            props['basis']+=' Oil passages, grooves and port placement estimated.'
         props['confidence']='E'
     mesh.from_pydata([V(p) * .001 for p in pts], [], faces)
     mesh.materials.append(mats[mat])
@@ -85,6 +131,9 @@ def add(name, pts, faces, mat, **props):
     assert all(e.is_manifold for e in bm.edges) and bm.calc_volume() > 0, name
     bm.to_mesh(mesh)
     bm.free()
+    if mat=='main':
+        mesh.update()
+        shell_uv(mesh,props['occurrence'].split('.')[-1])
     o['phase06'] = True
     o['body'] = body['id']
     o['part'] = body['part']

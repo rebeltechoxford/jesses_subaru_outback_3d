@@ -1,0 +1,455 @@
+{
+  "scope": "One stripped bank. No crank, opposite bank, preload, tooling or retention model.",
+  "stepDeg": 0.5,
+  "endDeg": 180,
+  "stations": [
+    {
+      "id": "ezi.main.1.LH",
+      "bank": "LH",
+      "main": 1,
+      "journal": "ezi.crank.journal.1",
+      "seat": "case06.LH.casting",
+      "installedSeat": "ez.LH.crankcase",
+      "yMM": -147.6,
+      "item": 15,
+      "groove": true,
+      "flanges": 0,
+      "lipZ": 1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 4.2992
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": 0.72629,
+      "seatGapMM": 0.019554,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.2.LH",
+      "bank": "LH",
+      "main": 2,
+      "journal": "ezi.crank.journal.2",
+      "seat": "case06.LH.casting",
+      "installedSeat": "ez.LH.crankcase",
+      "yMM": -98.4,
+      "item": 16,
+      "groove": false,
+      "flanges": 0,
+      "lipZ": 1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 4.2992
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": 0.7263,
+      "seatGapMM": 0.019554,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.3.LH",
+      "bank": "LH",
+      "main": 3,
+      "journal": "ezi.crank.journal.3",
+      "seat": "case06.LH.casting",
+      "installedSeat": "ez.LH.crankcase",
+      "yMM": -49.2,
+      "item": 15,
+      "groove": true,
+      "flanges": 0,
+      "lipZ": 1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 4.2992
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": 0.7263,
+      "seatGapMM": 0.019554,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.4.LH",
+      "bank": "LH",
+      "main": 4,
+      "journal": "ezi.crank.journal.4",
+      "seat": "case06.LH.casting",
+      "installedSeat": "ez.LH.crankcase",
+      "yMM": 0.0,
+      "item": 16,
+      "groove": false,
+      "flanges": 0,
+      "lipZ": 1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 4.2992
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": 0.7263,
+      "seatGapMM": 0.019554,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.5.LH",
+      "bank": "LH",
+      "main": 5,
+      "journal": "ezi.crank.journal.5",
+      "seat": "case06.LH.casting",
+      "installedSeat": "ez.LH.crankcase",
+      "yMM": 49.2,
+      "item": 15,
+      "groove": true,
+      "flanges": 0,
+      "lipZ": 1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 4.2992
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": 0.7263,
+      "seatGapMM": 0.019554,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.6.LH",
+      "bank": "LH",
+      "main": 6,
+      "journal": "ezi.crank.journal.6",
+      "seat": "case06.LH.casting",
+      "installedSeat": "ez.LH.crankcase",
+      "yMM": 98.4,
+      "item": 16,
+      "groove": false,
+      "flanges": 0,
+      "lipZ": 1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 4.2992
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": 0.7263,
+      "seatGapMM": 0.019554,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.7.LH",
+      "bank": "LH",
+      "main": 7,
+      "journal": "ezi.crank.journal.7",
+      "seat": "case06.LH.journal.insert",
+      "installedSeat": "ez.LH.journal.insert",
+      "yMM": 147.6,
+      "item": 17,
+      "groove": true,
+      "flanges": 2,
+      "lipZ": 1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 1.1995
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999866,
+        1.999997
+      ],
+      "feedProbeGapMM": 1.17173,
+      "seatGapMM": 0.019561,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.1.RH",
+      "bank": "RH",
+      "main": 1,
+      "journal": "ezi.crank.journal.1",
+      "seat": "case06.RH.casting",
+      "installedSeat": "ez.RH.crankcase",
+      "yMM": -147.6,
+      "item": 15,
+      "groove": true,
+      "flanges": 0,
+      "lipZ": -1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 0.0
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": null,
+      "seatGapMM": 0.019766,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.2.RH",
+      "bank": "RH",
+      "main": 2,
+      "journal": "ezi.crank.journal.2",
+      "seat": "case06.RH.casting",
+      "installedSeat": "ez.RH.crankcase",
+      "yMM": -98.4,
+      "item": 16,
+      "groove": false,
+      "flanges": 0,
+      "lipZ": -1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 0.0
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": null,
+      "seatGapMM": 0.019766,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.3.RH",
+      "bank": "RH",
+      "main": 3,
+      "journal": "ezi.crank.journal.3",
+      "seat": "case06.RH.casting",
+      "installedSeat": "ez.RH.crankcase",
+      "yMM": -49.2,
+      "item": 15,
+      "groove": true,
+      "flanges": 0,
+      "lipZ": -1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 0.0
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": null,
+      "seatGapMM": 0.019766,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.4.RH",
+      "bank": "RH",
+      "main": 4,
+      "journal": "ezi.crank.journal.4",
+      "seat": "case06.RH.casting",
+      "installedSeat": "ez.RH.crankcase",
+      "yMM": 0.0,
+      "item": 16,
+      "groove": false,
+      "flanges": 0,
+      "lipZ": -1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 0.0
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": null,
+      "seatGapMM": 0.019766,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.5.RH",
+      "bank": "RH",
+      "main": 5,
+      "journal": "ezi.crank.journal.5",
+      "seat": "case06.RH.casting",
+      "installedSeat": "ez.RH.crankcase",
+      "yMM": 49.2,
+      "item": 15,
+      "groove": true,
+      "flanges": 0,
+      "lipZ": -1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 0.0
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": null,
+      "seatGapMM": 0.019766,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.6.RH",
+      "bank": "RH",
+      "main": 6,
+      "journal": "ezi.crank.journal.6",
+      "seat": "case06.RH.casting",
+      "installedSeat": "ez.RH.crankcase",
+      "yMM": 98.4,
+      "item": 16,
+      "groove": false,
+      "flanges": 0,
+      "lipZ": -1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 0.0
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999906,
+        1.999997
+      ],
+      "feedProbeGapMM": null,
+      "seatGapMM": 0.019766,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    },
+    {
+      "id": "ezi.main.7.RH",
+      "bank": "RH",
+      "main": 7,
+      "journal": "ezi.crank.journal.7",
+      "seat": "case06.RH.journal.insert",
+      "installedSeat": "ez.RH.journal.insert",
+      "yMM": 147.6,
+      "item": 17,
+      "groove": true,
+      "flanges": 2,
+      "lipZ": -1,
+      "ports": [
+        {
+          "deg": -66.5,
+          "pressureOverlapMM3": 0.0
+        },
+        {
+          "deg": 32,
+          "pressureOverlapMM3": 0.0
+        }
+      ],
+      "liningRangeMM": [
+        1.999866,
+        1.999997
+      ],
+      "feedProbeGapMM": null,
+      "seatGapMM": 0.019771,
+      "reverseOverlapMM3": 6.7754,
+      "samples": 361,
+      "contacts": 0
+    }
+  ]
+}

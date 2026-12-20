@@ -15,7 +15,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Fit the rear inserts, seal and outlet, and resolve the cast web overlaps](phase06-rear-joint.md). Check the housing and rotating shoulder.
 - [x] [Map sixteen seal tracks, partition the rear web and test RH travel](phase06-seam.md) in a stripped inspection view.
 - [x] [Study rear seal travel, crank lift and shell identity](phase06-lift.md) with the LH bank held fixed. External support is assumed.
-- [ ] Check each main shell at its own seat, including locking lips, oil holes, grooves, thrust faces and identity after separation.
+- [x] [Inspect all fourteen modeled shells in their own seats](phase06-shells.md), including locking lips, oil openings, grooves, provisional thrust faces and reversible travel.
+- [ ] Preserve each shell’s bank and station through removal, inspection, reload and return. Verify each lip, pocket, opening and feed against a marked loose set and the actual case.
 - [ ] Verify actual dimensions, sealing, separation and support before enabling repair steps.
 - [ ] Resolve the thrust discrepancy and obtain verified measurements and current service data before implementing fit decisions.
 - [ ] Validate independent reassembly, recovery, synchronization, touch and headset use, and obtain expert review before service use.

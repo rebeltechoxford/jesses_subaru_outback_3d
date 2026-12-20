@@ -1402,6 +1402,8 @@ const mountFit = await load("front-mount", 28);
 }
 const section = await load("ez36-case", 12);
 const seam = await load("ez36-seam", 32);
+const seats = await load("ez36-seats", 21);
+const inner = await load("ez36-internals", 167);
 {
   const fit = JSON.parse(fs.readFileSync("dist/seam-fit.json"));
   const { traces, partitions, owners, translation } = fit;
@@ -1703,9 +1705,9 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1792);
+assert.equal(checkedGeometries.size, 1820);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1629732);
+assert.equal(texturedTriangles, 1682044);
 {
   const rear = JSON.parse(fs.readFileSync("dist/rear-joint.json"));
   assert.ok(rear.testedPairs > 350 && rear.maxOverlapMM3 < 0.01);
@@ -1857,12 +1859,12 @@ const finishRows = fs
   .split("\n")
   .slice(1);
 // Include the case, drive, crank and valvetrain finishes.
-assert.equal(finishRows.length, 226);
+assert.equal(finishRows.length, 230);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
-  7,
+  8,
 );
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 21);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 22);
 console.log(
   "Materials ·",
   checkedGeometries.size,
@@ -1962,7 +1964,51 @@ const kin = crankKinematics(crankRef);
     assert.ok(Math.abs(kin.state(t)[companion - 1].travelMM) < 1e-6);
   }
 }
-const inner = await load("ez36-internals", 167);
+{
+  const test = JSON.parse(fs.readFileSync("dist/main-shells.json"));
+  assert.equal(new Set(test.stations.map((s) => s.id)).size, 14);
+  assert.equal(test.endDeg, 180);
+  assert.equal(test.stepDeg, 0.5);
+  let sampleCount = 0;
+  for (const s of test.stations) {
+    const part = inner.get(s.id);
+    assert.equal(s.id, "ezi.main." + s.main + "." + s.bank);
+    assert.equal(s.item, s.main === 7 ? 17 : s.main % 2 ? 15 : 16);
+    assert.equal(part.userData.shellType, s.item);
+    assert.equal(part.userData.station, s.main);
+    assert.ok(part.material.map && part.material.normalMap);
+    assert.equal(s.groove, s.main % 2 === 1);
+    assert.equal(s.flanges, s.main === 7 ? 2 : 0);
+    assert.equal(s.ports.length, 2);
+    assert.equal(
+      s.ports.filter((p) => p.pressureOverlapMM3 > 0).length,
+      s.bank === "LH" ? 1 : 0,
+    );
+    const sector = seats.get("seat." + s.id);
+    assert.equal(sector.userData.parentPart, s.installedSeat);
+    assert.ok(section.has(s.seat) && engine.has(s.installedSeat));
+    assert.equal(seats.has("feed." + s.id), s.bank === "LH");
+    assert.ok(s.seatGapMM > 0 && s.seatGapMM < 0.05);
+    assert.equal(s.contacts, 0);
+    assert.ok(s.reverseOverlapMM3 > 6);
+    assert.ok(s.liningRangeMM[0] >= 1.9997 && s.liningRangeMM[1] < 2.0001);
+    if (s.bank === "LH") assert.ok(s.feedProbeGapMM > 0.7);
+    else assert.equal(s.feedProbeGapMM, null);
+    assert.equal(s.samples, 361);
+    sampleCount += s.samples;
+    // Both banks map their own lip to the right edge. The split faces
+    // rotate upwards while the case stays below the split.
+    assert.equal(s.lipZ, s.bank === "LH" ? 1 : -1);
+    const axis = new Vector3(0, 0, 1);
+    const lip = new Vector3(0, s.lipZ, 0).applyAxisAngle(
+      axis, (-s.lipZ * Math.PI) / 2,
+    );
+    assert.ok(lip.x > 0.999);
+    assert.ok(lip.applyAxisAngle(axis, Math.PI / 2).y > 0.999);
+  }
+  assert.equal(sampleCount, 5054);
+  console.log("Main bearings · 14 indexed shells and 5,054 roll positions.");
+}
 {
   const { liftGroups, liftPose, placeLift } = await import("../crank-lift.mjs");
   const report = JSON.parse(fs.readFileSync("dist/crank-lift.json"));
@@ -2124,7 +2170,7 @@ assert.equal(kin.values.thrust, 7);
 for (let i = 1; i <= 7; i++)
   for (const bank of ["LH", "RH"]) {
     const shell = inner.get("ezi.main." + i + "." + bank);
-    close(1000 * bounds(shell).getSize(new Vector3()).y, i === 7 ? 75.4 : 68);
+    close(1000 * bounds(shell).getSize(new Vector3()).y, i === 7 ? 75.4 : 69.131071);
   }
 assert.equal(caseFit.states, 360);
 assert.deepEqual(caseFit.collisions, []);

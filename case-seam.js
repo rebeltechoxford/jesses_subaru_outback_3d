@@ -1,4 +1,5 @@
 import { MeshBasicMaterial, Vector3 } from "three";
+import { mainShells } from "./main-shells.js";
 import { crankLift } from "./crank-lift.js";
 import fit from "./dist/seam-fit.json";
 
@@ -42,10 +43,12 @@ export function caseSeam(panel, shell, refresh) {
     </div>`,
   );
   const lift = crankLift(panel, refresh);
+  const bearings = mainShells(panel, refresh);
   const track = get("[data-track]"),
     owner = get("[data-owner]"),
     slider = get("#rh-travel");
-  const active = () => ["seam", "parting", "web", "lift"].includes(shell.value);
+  const active = () =>
+    ["seam", "parting", "web", "lift", "shells"].includes(shell.value);
   const pigment = new MeshBasicMaterial({ color: 0xff710b });
   const narrow = new MeshBasicMaterial({ color: 0xe21e50 });
   const tone = new Map();
@@ -87,6 +90,7 @@ export function caseSeam(panel, shell, refresh) {
   const printed = (b) => b.getAttribute("aria-pressed") === "true";
   function reset(params) {
     lift.reset(params);
+    bearings.reset(params);
     for (const [control, param] of [
       [track, "seat"],
       [owner, "owner"],
@@ -106,8 +110,9 @@ export function caseSeam(panel, shell, refresh) {
     if (orientation) o.quaternion.copy(orientation);
     o.visible = false;
     o.material = material;
-    if (shell.value === "lift") {
-      lift.place(o, id, tint);
+    if (shell.value === "lift" || shell.value === "shells") {
+      if (shell.value === "lift") lift.place(o, id, tint);
+      else bearings.place(o, id);
       if (o === selected) o.material = focus(material);
       return;
     }
@@ -145,6 +150,7 @@ export function caseSeam(panel, shell, refresh) {
   }
   function bounds(box, parts, root) {
     if (shell.value === "lift") lift.bounds(box, root);
+    if (shell.value === "shells") bearings.bounds(box, root);
     if (shell.value === "seam" && track.value) {
       const focus = parts.find((p) => p.o.userData.sealTrack === track.value).o;
       box.setFromObject(focus, true);
@@ -156,6 +162,7 @@ export function caseSeam(panel, shell, refresh) {
     }
   }
   function controls(enabled) {
+    bearings.el.hidden = !enabled || shell.value !== "shells";
     lift.el.hidden = !enabled || shell.value !== "lift";
     get("[data-land]").hidden = !enabled || shell.value !== "seam";
     get("[data-division]").hidden = !enabled || shell.value !== "web";
@@ -166,6 +173,8 @@ export function caseSeam(panel, shell, refresh) {
     const id = d?.occurrence;
     const visible = parts.filter((p) => p.o.visible);
     panel.dataset.seamCount = visible.length;
+    if (shell.value === "shells")
+      return bearings.describe(selected, manual, review, link);
     if (shell.value === "lift")
       return lift.describe(selected, manual, review, link);
     let title, caption;
@@ -219,5 +228,11 @@ export function caseSeam(panel, shell, refresh) {
     link.href = "./assets/ez36-seam.glb";
     link.download = "ez36-seam.glb";
   }
-  return { active, place, reset, bounds, controls, describe };
+  const bench = () =>
+    shell.value === "shells"
+      ? bearings.bench()
+      : shell.value === "lift"
+        ? -Math.PI / 2
+        : 0;
+  return { active, place, reset, bounds, controls, describe, bench, shellAngle: bearings.direction };
 }

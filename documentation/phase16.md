@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Main bearing shells and saddle pockets · 20 December 2026
+
+Verify a marked, loose set and both bare case halves before relying on lip size, pocket depth, split relief, port diameter or orientation. Seven of 28 openings align with modeled direct pressure feeds. The other 21 have no verified direct feed. Resolve the thrust position and measure the thin M7 wall (0.495 mm in the model). Shell roll assumes a stripped case without bearing crush, preload or tools. This preview cannot determine fit or approve a repair.
+
+See [main bearing checks](phase06-shells.md).
+
 ## Phase 06 · Rear seal travel and crank lift · 20 December 2026
 
 This is a stripped-engine inspection. The 240 mm case spacing, 44 mm seal travel and 120 mm lift are display distances. Verify the support fixture, grip and tool access, lip profile, seal deformation, crank support, shell retention and the disputed thrust position before any service use. Keep the 0.495 mm M7 oil wall, rod tool paths and installed motion limits on the Phase 16 list.

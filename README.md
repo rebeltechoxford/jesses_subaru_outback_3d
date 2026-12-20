@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Main bearing shells and saddle pockets · 20 December 2026
+
+[M7 saddle](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells#engine-crank) · [Plain M2](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&main=2&bank=RH&roll=78.5#engine-crank) · [Locking lip](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&main=7&bank=RH&surface=lip#engine-crank) · [M3 pressure feed](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&main=3&bank=LH&surface=feed#engine-crank) · [Shell checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/main-shells.json)
+
+Open Crank and pistons → Main shells to select a bearing half by bank and station. See it in its saddle, inspect both faces, zoom in on the locking lip or trace an oil opening. The installed twin now has fourteen matching pockets and lips, relief at the split and two modeled openings per half. The display sections come from the installed case geometry.
+
+Verify a marked, loose set and both bare case halves before relying on lip size, pocket depth, split relief, port diameter or orientation. Seven of 28 openings align with modeled direct pressure feeds. The other 21 have no verified direct feed. Resolve the thrust position and measure the thin M7 wall (0.495 mm in the model). Shell roll assumes a stripped case without bearing crush, preload or tools. This preview cannot determine fit or approve a repair.
+
+[Geometry, references and checks](documentation/phase06-shells.md)
+
 ## Phase 06 · Rear seal travel and crank lift · 20 December 2026
 
 [RH case up](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=lift&stage=case#engine-crank) · [Rear seal](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=lift&stage=seal#engine-crank) · [Crank lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=lift#engine-crank) · [Both banks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=lift&rh=1#engine-crank) · [Lift report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crank-lift.json)

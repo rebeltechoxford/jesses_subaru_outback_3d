@@ -388,7 +388,7 @@
         -30.0
       ]
     },
-    "minimumGrooveSpaceMM": 0.6626,
+    "minimumGrooveSpaceMM": 0.6789,
     "gaugeDiameterMM": 65.1,
     "gaugeWidthMM": 3.3,
     "method": "0\u2013720\u00b0 in 1\u00b0 steps. Radial gap to the shell at groove center, measured from the outermost mouth vertex. A 3.3 mm band of each 3.6 mm opening is screened continuously. Not bearing running clearance or a flow calculation."

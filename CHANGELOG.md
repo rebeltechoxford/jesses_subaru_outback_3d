@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Main bearing shells and saddle pockets · 20 December 2026
+
+Open Crank and pistons → Main shells to select a bearing half by bank and station. See it in its saddle, inspect both faces, zoom in on the locking lip or trace an oil opening. The installed twin now has fourteen matching pockets and lips, relief at the split and two modeled openings per half. The display sections come from the installed case geometry.
+
+All 14 shells cleared the stripped bank across 5,054 half-degree samples. Each lip caught in the reverse-direction control. Seven modeled LH feeds cleared the lining by at least 0.726 mm at the gauge. Both 3,640-pose sweeps had zero wheel contacts, with minima of 94.355 and 84.7503 mm. The browser checks covered 390, 1024 and 1350 px.
+
+Verify a marked, loose set and both bare case halves before relying on lip size, pocket depth, split relief, port diameter or orientation. Seven of 28 openings align with modeled direct pressure feeds. The other 21 have no verified direct feed. Resolve the thrust position and measure the thin M7 wall (0.495 mm in the model). Shell roll assumes a stripped case without bearing crush, preload or tools. This preview cannot determine fit or approve a repair.
+
+[Geometry, references and checks](documentation/phase06-shells.md)
+
 ## Phase 06 · Rear seal travel and crank lift · 20 December 2026
 
 Added three reversible inspection views using the installed engine geometry. The right bank faces up, the seal moves aft and the complete crank lifts with both shaft ends. The fourteen main shells keep their original bank and journal. A wrong-order test found 56.32 mm³ of overlap when the crank moved just 0.5 mm with the seal seated. The viewer keeps that combination unavailable.

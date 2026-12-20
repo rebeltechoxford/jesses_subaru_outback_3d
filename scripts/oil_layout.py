@@ -108,15 +108,12 @@ def crank():
         record(b,stock[2]-tool)
     for n in journal:
         record(f'ezi.crank.journal.{n}',journal[n]-merge(cutters[n]))
+    from main_shell import make,finish
+    finish()
     for n in range(1,8):
-        y=(n-4)*pitch
-        r,dy=(.43,5.925) if n==7 else (.81,6.39)
-        groove=bore(Y*(y-1.7),Y*(y+1.7),32.68,96)
-        end=np.array([12.65,y,-29.53])
-        feed=bore((20,y+dy,-44),end+.15*(end-[20,y+dy,-44]),r)
         for half in ['LH','RH']:
             name=f'ezi.main.{n}.{half}'
-            record(name,(original(name)-groove if n%2 else original(name))-feed)
+            record(name,make(original(name),n,half,pitch,bore,merge))
 crank()
 
 C='ez.centre.'

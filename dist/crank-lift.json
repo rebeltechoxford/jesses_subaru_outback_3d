@@ -7,98 +7,98 @@
       "station": 1,
       "bank": "LH",
       "journal": "ezi.crank.journal.1",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.1.RH",
       "station": 1,
       "bank": "RH",
       "journal": "ezi.crank.journal.1",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.2.LH",
       "station": 2,
       "bank": "LH",
       "journal": "ezi.crank.journal.2",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.2.RH",
       "station": 2,
       "bank": "RH",
       "journal": "ezi.crank.journal.2",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.3.LH",
       "station": 3,
       "bank": "LH",
       "journal": "ezi.crank.journal.3",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.3.RH",
       "station": 3,
       "bank": "RH",
       "journal": "ezi.crank.journal.3",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.4.LH",
       "station": 4,
       "bank": "LH",
       "journal": "ezi.crank.journal.4",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.4.RH",
       "station": 4,
       "bank": "RH",
       "journal": "ezi.crank.journal.4",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.5.LH",
       "station": 5,
       "bank": "LH",
       "journal": "ezi.crank.journal.5",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.5.RH",
       "station": 5,
       "bank": "RH",
       "journal": "ezi.crank.journal.5",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.6.LH",
       "station": 6,
       "bank": "LH",
       "journal": "ezi.crank.journal.6",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.6.RH",
       "station": 6,
       "bank": "RH",
       "journal": "ezi.crank.journal.6",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.7.LH",
       "station": 7,
       "bank": "LH",
       "journal": "ezi.crank.journal.7",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     },
     {
       "id": "ezi.main.7.RH",
       "station": 7,
       "bank": "RH",
       "journal": "ezi.crank.journal.7",
-      "meshGapMM": 0.027132
+      "meshGapMM": 0.011069
     }
   ],
   "shaft": [

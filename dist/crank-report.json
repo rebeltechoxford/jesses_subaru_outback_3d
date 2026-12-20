@@ -202,7 +202,7 @@
   "minClearanceMM": {
    "crank | mains": {
     "mm": 0.01,
-    "atDeg": 2
+    "atDeg": 4
    },
    "crank | rod.1": {
     "mm": 0.024,
