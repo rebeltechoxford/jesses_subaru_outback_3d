@@ -84,6 +84,37 @@
       ]
     }
   },
+  "electric11": {
+    "faces": 98630,
+    "groups": {
+      "Structure": 4,
+      "electrical": 207,
+      "lighting": 38,
+      "wiring": 56
+    },
+    "images": 21,
+    "materials": 16,
+    "parts": 305,
+    "phase": "11",
+    "retire": [
+      "ref.floor",
+      "structure.ub.heelPan"
+    ],
+    "sections": {
+      "Structure": [
+        ""
+      ],
+      "electrical": [
+        ""
+      ],
+      "lighting": [
+        ""
+      ],
+      "wiring": [
+        ""
+      ]
+    }
+  },
   "exhaust09": {
     "faces": 68340,
     "groups": {

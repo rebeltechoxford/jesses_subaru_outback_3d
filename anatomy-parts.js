@@ -5,6 +5,27 @@ import { crankMM } from "./engine-report.json";
 import { master } from "./abs-index.json";
 import systems from "./dist/systems/index.json";
 
+const sections = {
+  "FU(H6DO)-15": "Filler",
+  "FU(H6DO)-16, -73 and -74": "Pump",
+  "FU(H6DO)-69, -71": "Level senders",
+  "FU-04653 · FU-05016": "Injection",
+  "FU-05076 · FU-05081": "Lines",
+  "FU-05148 · FU-05056": "Tank",
+  "EC(H6DO)-10, -19 · FU-04653": "Engine ventilation",
+  "EC(H6DO)-6 · FU-05076": "Canister",
+  "WI-15 · WI-25393": "Engine fuses",
+  "WI-15, WI-72, WI-215 · Battery": "Battery and box",
+  "WI-16 · WI-24813": "Cabin fuses",
+  "WI-215 · WI-25594 · B14": "Starter",
+  "WI-241, WI-242 · WI-25613": "Controllers",
+  "WI-154 to WI-156 · WI-234 and WI-235": "Front lamps",
+  "WI-262, WI-263 · WI-25623": "Rear circuits",
+  "WI-229, WI-235, WI-242": "Bulkhead",
+  "WI-234, WI-235, WI-247, WI-248 · WI-25611, WI-25617": "Engine harness",
+  "WI-69 to WI-71 · CAN bus": "CAN bus",
+  "WI-72 · WI-25448 · WI-215": "Power and ground",
+};
 const retired = new Set(Object.values(systems).flatMap((x) => x.retire));
 const names = {
   cooling: "Cooling",
@@ -161,7 +182,10 @@ async function assemble() {
           mesh.material = seats.get(mat);
         }
       }
-      if (systems[file]) d.phase = systems[file].phase;
+      if (systems[file]) {
+        d.phase = systems[file].phase;
+        d.section ||= sections[d.drawing];
+      }
       d.system = category;
       d.label = label(file, d);
       mesh.updateMatrix();
