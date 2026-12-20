@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Review and restore crankshaft readings · 20 December 2026
+
+Use Import JSON in the crankshaft record to compare a saved inspection with the current browser. Select Local or File for each conflicting reading, uncheck any new values you want to omit and choose Apply. A blank in the file leaves a known reading alone. A zero stays zero. Import stops if another tab saves a change during review. This transfers observations only. Practice tags and installation positions remain separate.
+
+Verified all 131 fields against the current journal schema and 63 distinct part IDs against the installed engine export. Rejected 91 invalid files in automated tests. Chrome checked fresh-profile transfers, partial selection, cancel, loaded-page offline import, reload, export and a competing edit at 390, 1024 and 1350 px. Build, milestone tests and the Site checkout regression suite passed. The installed geometry and motion are unchanged. Existing sweep results were rechecked without regenerating the coupled sweeps.
+
+Only the 131-field EZ36 v1 export with matching hardware is supported. The original 113-field prototype omitted rod hardware and cannot establish that match. Files carry model identities only. Confirm the engine and session yourself. Automatic synchronization, offline launch and physical iPhone, iPad and Quest 2 tests remain open. Phase 16 retains tool access, real seal geometry, M7 thrust identification, measured clearances and expert review. Keep the Phase 03 watchlist open.
+
+[Journal restore and test results](documentation/phase06-journal-restore.md)
+
 ## Phase 06 · Resume crankshaft inspection · 20 December 2026
 
 Resume opens the last main shell and bank, rod pin, journal station or piston installation sample in a new tab. A first visit offers starting positions. Practice tags, journal readings and view positions stay separate. A journal edit now checks for changes saved by another tab and protects unreadable data. Export a conflicting draft before choosing Load saved copy.

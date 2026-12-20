@@ -2310,6 +2310,7 @@ const kin = crankKinematics(crankRef);
   assert.equal(sampleCount, 5054);
   await import("./test-shell-practice.mjs");
   (await import("./test-rod-practice.mjs")).checkRodPractice(inner);
+  (await import("./test-journal-file.mjs")).checkJournalFile(inner);
   console.log("Main bearings · 14 indexed shells and 5,054 roll positions.");
 }
 {

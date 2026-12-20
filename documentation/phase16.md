@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Review and restore crankshaft readings · 20 December 2026
+
+Only the 131-field EZ36 v1 export with matching hardware is supported. The original 113-field prototype omitted rod hardware and cannot establish that match. Files carry model identities only. Confirm the engine and session yourself. Automatic synchronization, offline launch and physical iPhone, iPad and Quest 2 tests remain open. Phase 16 retains tool access, real seal geometry, M7 thrust identification, measured clearances and expert review. Keep the Phase 03 watchlist open.
+
+See [journal restore checks](phase06-journal-restore.md).
+
 ## Phase 06 · Resume crankshaft inspection · 20 December 2026
 
 Recovery is local to one browser profile and Site. Editing after a network drop worked in a loaded page. Cold offline launch, cloud sync, conflict merging and physical iPhone, iPad and Quest 2 checks remain open. Phase 16 still needs vehicle measurements, seal and tool access checks, M7 thrust evidence and expert review. The Phase 03 watchlist stays open.

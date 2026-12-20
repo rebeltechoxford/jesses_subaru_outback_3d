@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Review and restore crankshaft readings · 20 December 2026
+
+The original [Subaru journal inspection illustrations](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=222) and [technician photos 219–221](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73) remain the mechanical references. File validation uses dist/journals.json, rod-practice.mjs and the installed EZ36 internals. No new dimensions, service limits or bearing selections were introduced.
+
+[Journal restore and test results](documentation/phase06-journal-restore.md)
+
 ## Phase 06 · Resume crankshaft inspection · 20 December 2026
 
 The recovery tests use the existing EZ36 station map in dist/journals.json and the rod identities in rod-practice.mjs. The previously documented [Subaru drawing ME-03437](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=214) and [technician photos 213–216](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=72) remain the cap references. The A and B labels are model positions. No tightening order or new service value is inferred.

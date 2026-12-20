@@ -4,13 +4,13 @@
 
 [Crankshaft](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m1#engine-crank) · [Rear main](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&bearing=split#engine-crank) · [Rod shells](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p3&bearing=split#engine-crank) · [Mesh audit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/journals.json)
 
-Inspect all seven main journals and six crankpins. Tap a journal or pin on the shaft, isolate it or compare its fitted and separated bearing halves. Record keeps 113 optional fields in this browser and exports JSON with part identities. Blanks stay unknown. No bearing selection or repair approval.
+Inspect all seven main journals and six crankpins. Tap a journal or pin on the shaft, isolate it or compare its fitted and separated bearing halves. Record now keeps 131 optional fields in this browser. [Review and restore JSON files](phase06-journal-restore.md) with matched part identities. Blanks stay unknown. No bearing selection or repair approval.
 
 ## From a journal to a record
 
 In Engine → Crank and pistons choose Inspect journals in the case display. The station list runs from the timing end to the transmission end. M1–M7 use LH and RH halves. P1–P6 use the rod and cap sides. The model follows the selected throw as the crank turns. Split offsets each shell 55 mm along its local axis for visibility. This is an illustration. The shaft remains a single forging even when the viewer isolates one surface.
 
-Record pauses motion. Its 113 entries comprise three shaft observations, eight for each main and nine for each crankpin. The export includes labels and identifiers for both shells at each station. The browser stores a single local draft. Unknowns export as null, and an explicit zero stays zero where meaningful. A comma or period works as the decimal separator. Invalid fields block export. Input checks concern format only. Keep copies of exports outside the browser. Storage can be cleared, simultaneous edits in different tabs can overwrite one another and cloud sync is pending. There is no import or verified service pass.
+Record pauses motion. Its 131 entries comprise three shaft observations, eight for each main and twelve for each crankpin including the cap and two bolt positions. The export includes labels and identifiers for both shells at each station. The browser stores a single local draft. Unknowns export as null, and an explicit zero stays zero where meaningful. A comma or period works as the decimal separator. Invalid fields block export. Input checks concern format only. Keep copies of exports outside the browser. Storage can be cleared. A stale draft stops a later write, although simultaneous writes are still possible. Cloud sync and service validation remain open.
 
 ## Evidence and scope
 
@@ -43,6 +43,6 @@ node scripts/test-journals.cjs
 
 Chrome tests covered 1350 and 390 px with an additional 1024 px engine pass. The journal test switches all 13 stations, checks four display modes, taps a crankpin on desktop, rejects malformed entries, tests a real zero and an unknown separately, reloads the draft, verifies the exported map and returns to the case. Native iOS and Quest remain untested. The live Blender inspection used a new scene with the 167 shipped internal meshes, isolating the 27 shaft features and a separated rear pair. Previous scenes remain intact.
 
-## Next inspection
+## Original handoff · superseded by the [rod checks](phase06-rods.md)
 
 Next, compare the twelve rod cap fasteners and six split lines with ME-03421–03429 and Subaru 104-H6. Audit the installed model for bolt holes, cap seating, orientation, access and original-position tracking before any removal animation. Keep the mount brace parked for new evidence.

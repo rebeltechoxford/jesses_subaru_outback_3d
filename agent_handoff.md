@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Review and restore crankshaft readings · 20 December 2026
+
+[Pin 4 record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&sheet=1#engine-crank) · [Main 7 record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&sheet=1#engine-crank) · [Resume inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&resume=1#engine-crank)
+
+Private preview published and verified. Use Import JSON in the crankshaft record to compare a saved inspection with the current browser. Select Local or File for each conflicting reading, uncheck any new values you want to omit and choose Apply. A blank in the file leaves a known reading alone. A zero stays zero. Import stops if another tab saves a change during review. This transfers observations only. Practice tags and installation positions remain separate.
+
+Verified all 131 fields against the current journal schema and 63 distinct part IDs against the installed engine export. Rejected 91 invalid files in automated tests. Chrome checked fresh-profile transfers, partial selection, cancel, loaded-page offline import, reload, export and a competing edit at 390, 1024 and 1350 px. Build, milestone tests and the Site checkout regression suite passed. The installed geometry and motion are unchanged. Existing sweep results were rechecked without regenerating the coupled sweeps.
+
+Only the 131-field EZ36 v1 export with matching hardware is supported. The original 113-field prototype omitted rod hardware and cannot establish that match. Files carry model identities only. Confirm the engine and session yourself. Automatic synchronization, offline launch and physical iPhone, iPad and Quest 2 tests remain open. Phase 16 retains tool access, real seal geometry, M7 thrust identification, measured clearances and expert review. Keep the Phase 03 watchlist open.
+
+Next in Phase 06, study independent crankshaft placement into the LH bearing shells and the subsequent RH case approach. Trace the factory assembly drawings and photos separately from removal, check shell identity, support assumptions, bearing and web clearances and the rear seal sequence. Keep service sign-off disabled. Carry unmeasured fit and handling questions into Phase 16.
+
+[Journal restore and test results](documentation/phase06-journal-restore.md)
+
 ## Phase 06 · Resume crankshaft inspection · 20 December 2026
 
 [Resume inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&resume=1#engine-crank) · [Main shells](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&tray=1#engine-crank) · [Rod tray](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&rods=1#engine-crank) · [Pin 4 record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&sheet=1#engine-crank) · [Cylinder 4 bolt B](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=4&scope=boltB&sample=613#engine-crank)

@@ -1,3 +1,5 @@
+import { keyName, marks, outcomes, stationList, journalFile, fieldsFor, shaftFields, acceptable } from "./journal-file.mjs";
+import { connectImport } from "./journal-review.js";
 import { remember } from "./resume.mjs";
 import { practiceStore } from "./shell-practice.mjs";
 import windowFit from "./dist/case-windows.json";
@@ -104,54 +106,8 @@ function socketPaths(root) {
   return show;
 }
 
-const stations = Object.entries(audit.stations).map(([key, s]) => {
-  const pin = key.startsWith("p"),
-    n = Number(key.slice(1));
-  return {
-    ...s,
-    key,
-    pin,
-    n,
-    label: pin ? "Pin " + n + (n % 2 ? " RH" : " LH") : "Main " + n,
-    sides: pin ? ["Rod", "Cap"] : ["LH", "RH"],
-  };
-});
-const keyName = "ez36.journal-observations.v1";
-const shaftFields = [
-  ["penetrant", "Liquid penetrant inspection", "condition"],
-  ["bend", "Bend"],
-  ["thrust", "Crank endplay"],
-];
-function fieldsFor(s) {
-  return [
-    ["diameter", "Outside diameter"],
-    ["round", "Out-of-roundness"],
-    ["form", "Cylindricality"],
-    ["oil", "Oil clearance"],
-    ...(s.pin
-      ? [
-          ["side", "Rod side clearance"],
-          ["capID", "Cap number and front mark", "identity"],
-          ["boltA", "Bolt A position", "identity"],
-          ["boltB", "Bolt B position", "identity"],
-        ]
-      : []),
-    ...s.sides.flatMap((side, i) => [
-      ["shell" + i, side + " shell thickness"],
-      ["surface" + i, side + " shell condition", "condition"],
-    ]),
-  ];
-}
-const marks = ["", "Identified", "Review needed"];
-const outcomes = ["", "No defect reported", "Review needed"];
-function acceptable(v, [name, , type]) {
-  if (type) return (type === "identity" ? marks : outcomes).includes(v);
-  return (
-    /^\d{1,3}(?:[.,]\d{1,6})?$/.test(v) &&
-    (!["diameter", "shell0", "shell1"].includes(name) ||
-      Number(v.replace(",", ".")) > 0)
-  );
-}
+const stations = stationList(audit.stations);
+const {schema, exportRecord, review} = journalFile(stations);
 const training =
   "https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73";
 const css = `
@@ -172,7 +128,12 @@ dialog.ez-sheet{font:14px/1.45 system-ui,sans-serif;box-sizing:border-box;max-wi
 .ez-sheet input[aria-invalid=true],.ez-sheet select[data-alert=true]{border-color:#ff926e}
 .ez-sheet label{display:grid;align-items:center;grid-template-columns:1fr minmax(130px,42%);gap:8px;margin:5px 0}
 .ez-sheet .ez-footer{flex-wrap:wrap}
+.ez-sheet .ez-footer [data-import-message]{flex-basis:100%;margin:0;color:#ffbf80;overflow-wrap:anywhere}
+.ez-sheet .ez-footer button:disabled{opacity:.5;cursor:default}
+.ez-sheet .ez-footer [hidden]{display:none}
 .ez-sheet .ez-footer span{flex:1 1 185px}
+@media(max-width:510px){.ez-sheet .ez-footer span{flex-basis:100%}.ez-sheet .ez-footer button{flex:1;min-height:40px}.ez-sheet button[data-read-saved]{flex-basis:100%}.ez-sheet input,.ez-sheet select{scroll-margin-bottom:150px}}
+@media(max-height:480px){.ez-sheet .ez-section .ez-footer{position:static}}
 .ez-sheet .ez-footer{border-top:1px solid #334659;margin-top:14px;padding:10px 0;font-size:13px;background:#101a26;position:sticky;bottom:0}
 .ez-sheet input,.ez-sheet select{scroll-margin-block:90px}
 .ez-sheet button{cursor:pointer;white-space:nowrap}
@@ -251,7 +212,7 @@ export function journalStudy({
   });
   kitButton.onclick = () => kit.open(current().key);
   let draft = {}, store;
-  function sheet() {
+  function sheet(notice="") {
     const s = current(),
       id = s.key;
     remember("sheet", id);
@@ -314,7 +275,7 @@ export function journalStudy({
   <details><summary>Model dimensions and evidence</summary>
   <p>At 0° the modeled center is (${s.installedXYZ.join(", ")}) mm in vehicle coordinates. Estimated width ${s.width} mm. The digital surface spans Ø${s.envelopeOD} mm across corners and ${s.acrossFlats} mm across flats. This difference comes from the polygons.</p>
   <p>${link(228, "Crankshaft · ME-120")} · ${link(204, "Block · ME-96")} · <a target="_blank" rel="noopener" href="${training}">Subaru photos 219–220</a> · <a download href="./journals.json">Mesh audit</a></p></details>
-  <div class="ez-footer"><span aria-live="polite" data-status></span><button data-read-saved hidden>Load saved copy</button><button data-export>Export JSON</button></div>
+  <div class="ez-footer"><span aria-live="polite" data-status></span><button data-read-saved hidden>Load saved copy</button><button data-export>Export JSON</button><button data-import-journal>Import JSON</button><input hidden type="file" data-journal-file accept=".json,application/json"><p role="status" data-import-message hidden></p></div>
   </div>`;
 
     const q = (selector) => dialog.querySelector(selector);
@@ -355,6 +316,7 @@ export function journalStudy({
       }
       const state=store.state;
       q("[data-export]").disabled = !!bad.length || state==="invalid";
+      q("[data-import-journal]").disabled=!!bad.length || state==="invalid" || state==="stale";
       q("[data-read-saved]").hidden=!["invalid","stale"].includes(state);
       for(const el of controls)el.disabled=state==="invalid";
       if(state==="invalid"){
@@ -373,6 +335,7 @@ export function journalStudy({
       const code = el.dataset.field;
       el.value = draft[code] || "";
       el.oninput = () => {
+        q("[data-import-message]").hidden=true;
         if (el.value) draft[code] = el.value;
         else delete draft[code];
         store.save({ ...draft });
@@ -380,6 +343,24 @@ export function journalStudy({
       };
     }
     status();
+    const message=q("[data-import-message]");
+    if(notice){
+      message.textContent=notice;
+      message.hidden=false;
+    }
+    connectImport(dialog, review, ()=>draft, patch=>{
+      const next={...draft,...patch};
+      if(!store.save(next)){
+        status();
+        message.textContent="Import stopped. Load the current record and review the file again.";
+        message.hidden=false;
+        return;
+      }
+      draft=next;
+      const count=Object.keys(patch).length;
+      sheet("Applied "+count+(count===1?" reading.":" readings.")+(store.state==="memory"?" Export before closing.":""));
+      q("[data-import-journal]").focus({preventScroll:true});
+    });
     q("[data-read-saved]").onclick = () => {
       if(store.state==="stale" && !confirm("Replace your unsaved edits with the saved record?"))return;
       store.read();
@@ -389,32 +370,7 @@ export function journalStudy({
       }else status();
     };
     q("[data-export]").onclick = () => {
-      const record = {
-        schema: keyName,
-        units: "mm",
-        purpose: "Unverified observations only. No fit decision.",
-        stations: Object.fromEntries(
-          stations.map(({ key, shaft, halves, sides }) => [
-            key,
-            { shaft, halves, sides },
-          ]),
-        ),
-        fields: Object.fromEntries(
-          [...schema].map(([k, [, name]]) => [k, name]),
-        ),
-        rodHardware: Object.fromEntries(
-          stations.filter((s) => s.pin).map((s) => [s.key, idsFor(s.n)]),
-        ),
-        readings: {},
-      };
-      for (const [code, [, , type]] of schema) {
-        const v = draft[code];
-        record.readings[code] = !v
-          ? null
-          : type
-            ? v
-            : Number(v.replace(",", "."));
-      }
+      const record = exportRecord(draft);
       const a = document.createElement("a");
       a.href = URL.createObjectURL(
         new Blob([JSON.stringify(record, null, 2)], {
@@ -426,9 +382,6 @@ export function journalStudy({
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     };
   }
-  const schema = new Map(shaftFields.map((f) => ["shaft." + f[0], f]));
-  for (const s of stations)
-    for (const f of fieldsFor(s)) schema.set(s.key + "." + f[0], f);
   row.querySelector("button").onclick = () => {
     stop();
     if(!store)store=practiceStore({
