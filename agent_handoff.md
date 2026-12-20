@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Oil returns and tool access preview · 20 December 2026
+
+Start with [Oil access and validation](documentation/phase06-access.md). Next resolve the 12 socket-envelope contacts against actual tool dimensions, cooler position and port angle. Confirm the E11 wire diameter, boot and harness path. Keep the revised side pickups, pan geometry and crossover flagged as estimates until measured. Retain the Phase 03 watchlist, mount sensitivity flags and Phase 16 register.
+
 ## Phase 06 · Installed steering and access review · 20 December 2026
 
 [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Power steering](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Power%20steering#anatomy) · [Battery](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Battery#anatomy) · [Checks and limitations](documentation/steering06.md)

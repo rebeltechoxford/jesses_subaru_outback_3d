@@ -1,4 +1,5 @@
 import { Group, Box3, Vector3, Plane, DoubleSide } from "three";
+import { accessStudy } from "./oil-access.js";
 import { loadAnatomy } from "./anatomy-parts.js";
 
 const eye = (on) =>
@@ -19,7 +20,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
  <div class="at-hits"></div><div class="at-layers"></div>`;
   panel.className = "brake-panel anatomy-panel";
   panel.innerHTML = `<div class="ref-title"><strong aria-live="polite"></strong><button data-all>Show hidden</button></div>
- <div class="at-note"></div><div data-powertrain hidden><a data-crank-link href="#engine-crank">Inspect crank &amp; pistons ↗</a> · <a data-timing-link href="#engine-timing">Chains &amp; oil pump ↗</a> · <a href="#engine-valves">Valves &amp; AVCS ↗</a> · <a href="#engine-passages">Block passages ↗</a> · <a href="#engine-oil">Oil system ↗</a> · <a href="?system=Power%20steering&section=Pump#anatomy">Steering pump ↗</a></div>
+ <div class="at-note"></div><div data-powertrain hidden><a data-crank-link href="#engine-crank">Inspect crank &amp; pistons ↗</a> · <a data-timing-link href="#engine-timing">Chains &amp; oil pump ↗</a> · <a href="#engine-valves">Valves &amp; AVCS ↗</a> · <a href="#engine-passages">Block passages ↗</a> · <a href="#engine-oil">Oil system ↗</a> · <a href="?access=filter#anatomy" data-extract>Filter &amp; switch access ↗</a> · <a href="?system=Power%20steering&section=Pump#anatomy">Steering pump ↗</a></div>
  <div class="ref-row"><button data-focus>Focus</button><button data-only>Isolate</button><button data-hide>Hide</button><button data-slice>Slice</button><button data-reset>Reset</button></div>
  <div data-cut hidden><div class="ref-row"><select aria-label="Slice axis"><option value="x">Across</option><option value="z">Length</option><option value="y">Height</option></select>
  <input type="range" aria-label="Slice depth" min="1" max="99" value="50"><button data-flip>Flip</button><button data-clear>Clear</button></div></div>`;
@@ -235,7 +236,25 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   function mobileClose() {
     side.classList.remove("show");
   }
+  const access = accessStudy({
+    cam,
+    panel,
+    root,
+    draw,
+    frame,
+    finish: () => showGroup("Engine"),
+  });
+  function inspectAccess(key) {
+    reset();
+    shadow.visible = contact.visible = false;
+    access.open(key, parts);
+  }
+  $("[data-extract]").onclick = (e) => {
+    e.preventDefault();
+    inspectAccess("filter");
+  };
   function showGroup(name, sub = "") {
+    access.close();
     const members = new Set(groups.get(name) || []);
     const sectionOf = (m) =>
       m.userData.system === name
@@ -276,6 +295,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     sync(true, true);
   }
   function toggleGroup(name) {
+    access.close();
     const list = groups.get(name),
       hide = list.some((m) => m.visible);
     for (const m of list) hide ? hidden.add(m) : hidden.delete(m);
@@ -301,6 +321,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       b.title = m.userData.system;
       b.classList.toggle("active", m === selected);
       b.onclick = () => {
+        access.close();
         mobileClose();
         activeGroup = "";
         hidden.delete(m);
@@ -313,6 +334,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       t.title = (hidden.has(m) ? "Show " : "Hide ") + m.userData.label;
       t.setAttribute("aria-label", t.title);
       t.onclick = () => {
+        access.close();
         hidden.has(m) ? hidden.delete(m) : hidden.add(m);
         cut = null;
         sync();
@@ -413,9 +435,11 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   return {
     nav,
     panel,
-    fit: () => fit(),
+    fit: () => {
+      if (!access.active) fit();
+    },
     get verticalSpan() {
-      return span;
+      return access.active ? access.height : span;
     },
     load() {
       return (ready ??= loadAnatomy()
@@ -507,13 +531,18 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
           ? "Power steering"
           : params.get("system");
       if (groups.has(group)) showGroup(group, params.get("section"));
+      const key = params.get("access");
+      if (["filter", "switch", "socket", "e11"].includes(key))
+        inspectAccess(key);
     },
     close() {
+      access.close();
       root.visible = false;
       menu.hidden = true;
       if (shadow) shadow.visible = contact.visible = false;
     },
     pick(ray) {
+      if (access.active) return;
       const hit = ray
         .intersectObjects(
           parts.filter((m) => m.visible),

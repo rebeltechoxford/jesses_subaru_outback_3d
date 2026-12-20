@@ -1,0 +1,361 @@
+import {
+  Group,
+  Mesh,
+  Vector3,
+  Quaternion,
+  MeshStandardMaterial,
+  LatheGeometry,
+  Vector2,
+  Line,
+  BufferGeometry,
+  LineDashedMaterial,
+  DoubleSide,
+} from "three";
+import { crankMM } from "./engine-report.json";
+import paths from "./dist/access06.json";
+import lead from "./dist/e11.json";
+const terminalStudy = {
+  ids: [],
+  stops: [0, 20, 48, 80],
+  pivot: [-199, -166, -122.1],
+  poses: lead.gaps.map(([x, gap, id]) => [x, 0, 0, gap, id]),
+};
+function sampleLead(moving, cleanup) {
+  const finishes = {
+    "Natural sleeve": [0xded9c4, 0, 0.47],
+    "Tin receptacle": [0xbfc8cd, 0.84, 0.32],
+    Copper: [0xd98e57, 0.88, 0.32],
+    "Green insulation": [0x147040, 0, 0.5],
+    "Orange stripe": [0xff832c, 0, 0.5],
+  };
+  for (const [label, [v, f]] of Object.entries(lead.meshes)) {
+    const [color, metalness, roughness] = finishes[label];
+    const geo = new BufferGeometry().setFromPoints(v.map(mm));
+    geo.setIndex(f.flat());
+    geo.computeVertexNormals();
+    const mat = new MeshStandardMaterial({
+      color,
+      metalness,
+      roughness,
+      flatShading: true,
+    });
+    const sample = new Mesh(geo, mat);
+    sample.name = label;
+    sample.position.copy(crank);
+    moving.add(sample);
+    cleanup.push(geo, mat);
+  }
+}
+
+const mm = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
+const crank = mm(crankMM),
+  axis = new Vector3(1, 0, 0);
+
+// Use the exact checked poses. A disposable group keeps inspection transforms
+// off the installed objects, including when the user changes systems mid-step.
+export function accessStudy({ cam, panel, root, draw, frame, finish }) {
+  const ui = document.createElement("div");
+  ui.hidden = true;
+  ui.innerHTML = `<div class="ref-title"><b>Oil access · Preview</b><button data-exit>Back to engine</button></div>
+  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
+  <div class="at-note" data-phase></div>
+  <div class="ref-row"><button data-prev aria-label="Previous position">‹</button><input style="flex:1;min-width:0;accent-color:#ffaf55" aria-label="Extraction position" type="range" min="0" value="0" step="1"><button data-next>Next ›</button></div>
+  <div style="font-size:12px;color:#ffba80" data-gap></div>
+  <div class="at-note" data-limit></div>`;
+  panel.append(ui);
+  const $ = (q) => ui.querySelector(q),
+    slider = $("input"),
+    select = $("select");
+  let data, objects, stage, moving, center, wide, hidden, cleanup, visibility;
+  function close() {
+    if (!stage) return;
+    root.remove(stage);
+    objects.forEach((m, i) => (m.visible = visibility[i]));
+    for (const item of cleanup) item.dispose();
+    for (const [node, value] of hidden) node.hidden = value;
+    ui.hidden = true;
+    stage = data = objects = moving = null;
+  }
+  function position(refit = true, initial = false) {
+    const i = +slider.value,
+      [x, z, degrees, gap, id] = data.poses[i];
+    const [_, release, corner, end] = data.stops;
+    const q = new Quaternion().setFromAxisAngle(
+      axis,
+      (degrees * Math.PI) / 180,
+    );
+    moving.quaternion.copy(q);
+    moving.position
+      .copy(center)
+      .sub(center.clone().applyQuaternion(q))
+      .add(mm([-x, 0, z]));
+    const leadView = data === terminalStudy;
+    const phase =
+      i === 0
+        ? "Seated"
+        : i <= release
+          ? "Thread travel"
+          : i <= corner
+            ? "Withdraw"
+            : "Lower";
+    $("[data-phase]").textContent =
+      phase +
+      " · " +
+      x.toFixed(1) +
+      " mm out · " +
+      Math.abs(z).toFixed(1) +
+      " mm " +
+      (z > 0 ? "up" : "down");
+    $("[data-gap]").textContent =
+      gap.toFixed(2) +
+      " mm modeled gap · " +
+      (objects.find((o) => o.userData.occurrence === id)?.userData.label || id);
+    if (leadView) {
+      $("[data-phase]").textContent =
+        "E11 · " + x.toFixed(1) + " mm withdrawal";
+      $("[data-gap]").textContent = "GOr · Green / orange · Natural connector";
+      $("[data-limit]").textContent =
+        "2.06 mm OD estimated · Sample ends before the loom";
+    }
+    $("[data-prev]").disabled = i === 0;
+    $("[data-next]").textContent = i === end ? "Reset" : "Next ›";
+    slider.setAttribute("aria-valuetext", $("[data-phase]").textContent);
+    if (refit) {
+      const isSwitch = select.value !== "filter";
+      const target = crank
+        .clone()
+        .add(
+          mm(
+            leadView
+              ? [-211, -166, -122.1]
+              : isSwitch
+                ? [-180, -166, -119]
+                : [-255, -152, -171],
+          ),
+        );
+      target.add(
+        mm(
+          wide
+            ? [-data.poses[corner][0] / 2, 0, data.poses[end][1] / 2]
+            : [-x, 0, z],
+        ),
+      );
+      const size = leadView
+        ? wide
+          ? 1.14
+          : 0.67
+        : wide
+          ? 6.4
+          : isSwitch
+            ? 1.24
+            : 2.34;
+      frame(
+        target.multiplyScalar(10),
+        size,
+        (initial
+          ? new Vector3(
+              leadView ? 0.2 : -0.66,
+              isSwitch ? 0.12 : -0.38,
+              1,
+            ).normalize()
+          : cam.getWorldDirection(new Vector3()).negate()
+        ).multiplyScalar(78),
+      );
+    }
+    draw();
+  }
+  function open(key, parts) {
+    close();
+    objects = parts;
+    visibility = objects.map((m) => m.visible);
+    for (const m of objects) m.visible = false;
+    hidden = [...panel.children]
+      .filter((n) => n !== ui)
+      .map((n) => [n, n.hidden]);
+    hidden.forEach(([n]) => (n.hidden = true));
+    ui.hidden = false;
+    const blocked = key === "socket";
+    data = key === "e11" ? terminalStudy : blocked ? paths.switch : paths[key];
+    slider.parentNode.hidden = blocked;
+    $("[data-near]").hidden = blocked || data === terminalStudy;
+    $("[data-view]").hidden = blocked;
+    select.value = key;
+    center = crank.clone().add(mm(data.pivot));
+    slider.max = data.poses.length - 1;
+    slider.value = 0;
+    wide = false;
+    $("[data-view]").textContent = "Wide";
+    const filter = key === "filter";
+    $("[data-limit]").textContent =
+      "Under cover off · " +
+      (filter ? "Cup envelope estimated" : "Bare switch · No wire") +
+      " · Clearance study only";
+    stage = new Group();
+    moving = new Group();
+    stage.add(moving);
+    root.add(stage);
+    const shell = new MeshStandardMaterial({
+      color: 0xb8cad4,
+      metalness: 0.36,
+      roughness: 0.56,
+      transparent: true,
+      opacity: 0.18,
+      depthWrite: false,
+    });
+    const highlight = new MeshStandardMaterial({
+      color: 0xed9c38,
+      metalness: 0.55,
+      roughness: 0.34,
+    });
+    const tool = new MeshStandardMaterial({
+      color: 0x41c9ed,
+      metalness: 0.28,
+      roughness: 0.33,
+      transparent: true,
+      opacity: 0.58,
+      depthWrite: false,
+      side: DoubleSide,
+    });
+    cleanup = [shell, highlight, tool];
+    const context = new Set([
+      ...paths.filter.ids,
+      ...paths.switch.ids,
+      ...(blocked ? data.socketContacts : []),
+      ...data.poses.map((p) => p[4]),
+      "ez.centre.cooler.connector",
+      "ez.centre.cooler.mount",
+      "ez.centre.heat.exchanger",
+      "ez.centre.pressure.boss",
+      "ez.centre.pressure.port",
+      "ez.centre.timing.cover",
+      "ez.centre.upper.pan.flange",
+      "ez.centre.upper.oil.pan",
+      "ez.centre.lower.oil.pan",
+      "ez.centre.chain.case.seal",
+      "ref.RH.front.inner",
+    ]);
+    for (const src of parts) {
+      const id = src.userData.occurrence;
+      if (!context.has(id)) continue;
+      const o = src.clone(false);
+      o.visible = true;
+      if (data.ids.includes(id)) {
+        if (
+          id === "ez.centre.spin.on.filter" ||
+          id === "ez.centre.oil.pressure.switch"
+        )
+          o.material = highlight;
+        moving.add(o);
+      } else {
+        if (
+          (!id.startsWith("ez.") && !id.startsWith("oil.")) ||
+          /timing.cover|upper.pan|upper.oil|lower.oil/.test(id)
+        )
+          o.material = shell;
+        stage.add(o);
+      }
+    }
+    if (moving.children.length !== data.ids.length)
+      throw Error("Access selection incomplete");
+    if (data === terminalStudy) sampleLead(moving, cleanup);
+    if (filter || blocked) {
+      if (blocked) tool.color.setHex(0xe53d35);
+      const profile = (
+        blocked
+          ? [
+              [0, -58],
+              [17, -58],
+              [17, -2],
+              [15.05, -2],
+              [15.05, -54],
+              [0, -54],
+            ]
+          : [
+              [0, -300],
+              [43, -300],
+              [43, -269],
+              [40.25, -269],
+              [40.25, -296],
+              [0, -296],
+            ]
+      ).map(([r, x]) => new Vector2(r * 0.001, x * 0.001));
+      const geo = new LatheGeometry(profile, 96);
+      const cup = new Mesh(geo, tool);
+      cup.rotation.z = -Math.PI / 2;
+      cup.position.copy(center);
+      moving.add(cup);
+      cleanup.push(geo);
+    }
+    const trace = new BufferGeometry().setFromPoints(
+      data.poses
+        .filter((p, i) => i >= data.stops[1] || i === 0)
+        .map(([x, z]) => {
+          return crank
+            .clone()
+            .add(
+              mm([
+                -(filter ? 255 : 180) - x,
+                filter ? -152 : -166,
+                (filter ? -171 : -119) + z,
+              ]),
+            );
+        }),
+    );
+    const mat = new LineDashedMaterial({
+      color: 0xffb862,
+      dashSize: 0.007,
+      gapSize: 0.005,
+    });
+    const line = new Line(trace, mat);
+    line.computeLineDistances();
+    stage.add(line);
+    cleanup.push(trace, mat);
+    if (data === terminalStudy) line.visible = false;
+    position(true, true);
+    if (blocked) {
+      line.visible = false;
+      $("[data-phase]").textContent = "Straight socket · Estimated 34 × 56 mm";
+      $("[data-gap]").textContent = "Blocked by the filter and oil cooler";
+      $("[data-limit]").textContent =
+        "Red envelope · " +
+        data.socketContacts.length +
+        " modeled contacts · Verify tool and port position";
+      draw();
+    }
+  }
+  select.onchange = () => open(select.value, objects);
+  slider.oninput = () => position(!wide);
+  slider.onchange = () => position();
+  $("[data-view]").onclick = () => {
+    wide = !wide;
+    $("[data-view]").textContent = wide ? "Close-up" : "Wide";
+    position();
+  };
+  $("[data-exit]").onclick = () => finish();
+  $("[data-next]").onclick = () => {
+    slider.value = data.stops.find((i) => i > +slider.value) ?? 0;
+    position();
+  };
+  $("[data-prev]").onclick = () => {
+    slider.value = data.stops.findLast((i) => i < +slider.value) ?? 0;
+    position();
+  };
+  $("[data-near]").onclick = () => {
+    slider.value = data.poses.reduce(
+      (min, p, i) => (p[3] < data.poses[min][3] ? i : min),
+      0,
+    );
+    position();
+  };
+  return {
+    open,
+    close,
+    get active() {
+      return !!stage;
+    },
+    get height() {
+      if (data === terminalStudy) return wide ? 1.14 : 0.67;
+      return wide ? 6.4 : select.value !== "filter" ? 1.24 : 2.34;
+    },
+  };
+}

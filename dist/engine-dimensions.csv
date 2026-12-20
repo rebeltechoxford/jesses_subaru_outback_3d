@@ -1,7 +1,7 @@
 feature,measured_mm,target_mm,basis
-LH block to deck,202.0,202,ME-110 standard
-LH head thickness,124.0,124,ME-92 standard
-LH gasket stack,1.2,1.2,estimated
+LH block to deck,202.0003,202,ME-110 standard
+LH head thickness,124.0003,124,ME-92 standard
+LH gasket stack,1.1995,1.2,estimated
 LH station 1,-73.8,-73.80000000000001,"ME-03430 and photos 219-221, inferred"
 LH liner 1 max depth,124.0,124,ME-00586 scaled estimate
 LH bore 1,92.0,92,ME-2 nominal
@@ -13,9 +13,9 @@ LH liner 3 max depth,124.0,124,ME-00586 scaled estimate
 LH bore 3,92.0,92,ME-2 nominal
 LH pitch 1,98.4,98.4,secondary EZ36D reference
 LH pitch 2,98.4,98.4,secondary EZ36D reference
-RH block to deck,202.0,202,ME-110 standard
-RH head thickness,124.0,124,ME-92 standard
-RH gasket stack,1.2,1.2,estimated
+RH block to deck,202.0002,202,ME-110 standard
+RH head thickness,124.0002,124,ME-92 standard
+RH gasket stack,1.1997,1.2,estimated
 RH station 1,-123.0,-123.0,"ME-03430 and photos 219-221, inferred"
 RH liner 1 max depth,124.0,124,ME-00586 scaled estimate
 RH bore 1,92.0,92,ME-2 nominal

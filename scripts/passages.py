@@ -13,6 +13,13 @@ root=Path('.work/station06')
 config=json.loads(Path('dist/valvetrain.json').read_text())
 ref=json.loads(Path('crank-reference.json').read_text())['values']
 pitch=ref['pinPitchMM']['value']
+# Estimated drain centerline. The previous lower cam pocket pickup at z=-78
+# required a 51 mm climb. The deck ends at -74, so this revision uses a
+# higher side opening in the same recess. Preserve both upper pan outlets.
+# The actual pickup height, retained oil depth and installed tilt are unknown.
+RETURN_RADIUS=3.05
+RETURN_ROUTE=((289,158,-58),(266,158,-59.5),(216,155,-69.4),(190,155,-69.55),
+              (176,165,-73),(153,167,-76),(102,167,-82),(102,167,-108))
 def merge(parts):
     return M.batch_boolean(parts,OpType.Add)
 def bore(a,b,r,n=20):
@@ -79,9 +86,7 @@ def layout():
             for y in config['banks'][bank]['journals']:
                 route(oil,1.33,(277,y,s*67),(289,y,s*61))
             route(oil,1.45,(277,-176,s*67),(281,-177,s*41),(289,-173.5,s*41))
-        # Gravity return from the low cam recess to the pan rail.
-        route(drains,3.05,(289,150,-78),(259,150,-78),(249,177.6,-53),(232,177.6,-27),(221,174,-27),
-              (180,174,-27),(156,167,-36.8),(102,167,-36.8),(102,167,-108))
+        route(drains,RETURN_RADIUS,*RETURN_ROUTE)
     return {'coolant':merge(water),'pressure':merge(oil),'return':merge(drains)}
 
 if __name__=='__main__':

@@ -1,5 +1,10 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Oil returns and tool access preview · 20 December 2026
+
+- [Phase 06 inspection](phase06-access.md) · Measure the cooler, switch axis, current part revision, wrench profile and E11 boot. The proposed straight socket overlaps 12 meshes. Verify the actual cable path and jacket dimensions.
+- Check the new rear pickup heights for trapped oil and verify gravity slope with the engine installed. Confirm the upper-pan bead tails and internal pressure route.
+
 ## Phase 06 · Installed steering and access review · 20 December 2026
 
 - [Steering](steering06.md) · Measure the column opening, dashboard, rack joints, tie studs, hydraulic fittings, flexible line bends, hose ODs and actual brake-pipe gaps through travel. Confirm the reservoir stays, clamp seats and pump inlet depth.

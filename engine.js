@@ -8,6 +8,9 @@ import roll from "./dist/engine-roll.json";
 import {
   Mesh,
   MeshBasicMaterial,
+  CurvePath,
+  LineCurve3,
+  TubeGeometry,
   Plane,
   SphereGeometry,
   CylinderGeometry,
@@ -434,9 +437,18 @@ export function engineStudy({ scene, side, frame, draw }) {
         return false;
       return sensor;
     }
+    if (p.key === "guide") return section === "pan" && rail.value === "sense";
+    if (p.key === "passage")
+      return (
+        section === "pan" && rail.value === "drains" && id === "flow.return"
+      );
     if (section === "pan") {
       if (rail.value === "sense")
-        return sensor || m.part === "Front sensing rail" || id === "oil.ring.8";
+        return (
+          sensor ||
+          m.part === "Front sensing rail" ||
+          ["oil.ring.7", "oil.ring.8"].includes(id)
+        );
       if (rail.value === "drains")
         return /^(LH|RH) drain$/.test(m.part) || /^oil\.bed\.(LH|RH)$/.test(id);
       if (sensor) return true;
@@ -815,6 +827,29 @@ export function engineStudy({ scene, side, frame, draw }) {
         });
         root.add(o);
       }
+      // Highlight the checked path through the RH supply and block crossover.
+      // The rest of the sender route uses the actual exported negative spaces.
+      const guide = new CurvePath();
+      const nodes = oilAudit.switch.guideMM.map(([x, y, z]) =>
+        new Vector3(x, z, -y).multiplyScalar(0.001),
+      );
+      nodes.slice(1).forEach((v, i) => guide.add(new LineCurve3(nodes[i], v)));
+      const trace = new Mesh(
+        new TubeGeometry(guide, 420, 0.0018, 16, false),
+        new MeshBasicMaterial({ color: 0xffac42 }),
+      );
+      trace.userData = {
+        occurrence: "guide.pressure",
+        part: "RH supply to LH transfer",
+        drawing: "Proposed 3.6 mm guide",
+      };
+      root.add(trace);
+      parts.push({
+        o: trace,
+        base: trace.position.clone(),
+        orientation: trace.quaternion.clone(),
+        key: "guide",
+      });
       buildRefs();
     })().catch((err) => {
       ready = null;
@@ -1048,7 +1083,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       )
         reliefPose(p, 0);
       if (lube) {
-        const core = key === "oilCore",
+        const core = ["oilCore", "guide", "passage"].includes(key),
           section = oilStage.value;
         const surface =
           key === "oilDetail" ||
@@ -1120,7 +1155,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         }
         continue;
       }
-      if (key === "oilCore") {
+      if (key === "oilCore" || key === "guide") {
         o.visible = false;
         continue;
       }
@@ -1714,9 +1749,9 @@ export function engineStudy({ scene, side, frame, draw }) {
           : section === "switch" && !data
             ? caption
             : section === "pan" && !data && rail.value === "sense"
-              ? "LH front transfer to E11 · Route estimated"
+              ? "Amber crossover → green switch feed · Estimated"
               : section === "pan" && !data && rail.value === "drains"
-                ? "Open slopes · Red paths are estimated"
+                ? "Head to sump · 0.33° minimum fall · Estimated"
                 : section === "drill" && !data && oilView.value !== "slice"
                   ? "Amber main · Blue pin feed · Estimated 66.36°"
                   : section === "bypass" && !data
@@ -1737,8 +1772,11 @@ export function engineStudy({ scene, side, frame, draw }) {
       engineLink.download = filename;
       engineLink.textContent =
         oilView.value === "paths" ? "Paths GLB" : "Parts GLB";
-      travel.href = "./oil-report.json";
-      travel.textContent = "Checks";
+      const access = ["cartridge", "switch"].includes(section);
+      travel.href = access
+        ? "?access=" + (section === "switch" ? "switch" : "filter") + "#anatomy"
+        : "./oil-report.json";
+      travel.textContent = access ? "Access ↗" : "Checks";
       review.href = "./passage-ports.csv";
       review.textContent = "Ports";
       finishes.href = "./lubrication.html";

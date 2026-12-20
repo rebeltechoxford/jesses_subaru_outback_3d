@@ -2,7 +2,7 @@
 import numpy as np
 import fcl
 from linked_sweep import build,rot
-from passages import solid, bore
+from passages import solid, bore, pipe, M
 
 def verify_switch(parts,cores,ports):
     c='ez.centre.'
@@ -42,6 +42,35 @@ def verify_switch(parts,cores,ports):
             hits.append(ids[0])
             checks.append(label)
         assert (hits[0]==hits[1])==(fluid=='pressure'),hits
+    # A chain of probes checks the exported cavities end to end, rather
+    # than just the two seats. Allow 0.06 mm between pan and case faces.
+    # Guide is the upstream portion rendered alongside the three switch cores.
+    guide=[[-128,-152,-171],[-115,-152,-171],[-94,-164,-151],[-94,-164,-116],
+           [-94,-164,-89],[-94,-177,-89],[94,-177,-89],[94,-164,-89],[94,-164,-113.5]]
+    # Round the inside corner of the intersecting drillings. A centered
+    # 1.8 mm radius ball at the square end would enter the casting.
+    sense=guide[-1:]+[[93,-164.81818,-114.5],[91,-166.45455,-115.72727],[83,-173,-115],[-108.5,-173,-115]]
+    port=sense[-1:]+[[-120,-173,-115],[-130,-166,-119],[-139,-166,-119],[-155,-166,-119]]
+    chamber=[port[-1],[-171.4,-166,-119]]
+    segments=[
+        (wet['Bearing supply'],1.8,guide[:4]+[[-94,-164,-106.06]]),
+        (solid(*ports['flow.pressure'][:2]),1.8,[[-94,-164,-106],*guide[4:8],[94,-164,-106]]),
+        (wet['Front sensing rail'],1.4,[[94,-164,-106.06],*sense]),
+        (wet['Switch port'],1.8,port),
+        (wet['Sensing chamber'],.56,chamber)]
+    missing=[]
+    for volume,radius,path in segments:
+        deficit=(pipe(radius,*path)-volume).volume()
+        assert deficit<.002,(path,deficit)
+        missing.append(round(deficit,6))
+    for n,x in [(7,-94),(8,94)]:
+        bridge=bore([x,-164,-108.5],[x,-164,-105.5],1.8)
+        assert (bridge^solid(*parts['oil.ring.'+str(n)][:2])).volume()<.001
+    gasket=solid(*parts['oil.panSeal'][:2])
+    # The front edge is deliberately open between the two turned ends.
+    assert (gasket^M.cube([275,14,3],True).translate([0,-176,-106])).volume()<.001
+    for x in [-152,154]:
+        assert (gasket^bore([x,-174.2,-107],[x,-174.2,-105],.7)).volume()>.9
     # Each open return must extend into the bowl, below the lower-pan lip.
     # Check all the projected ports from the actual exported path vertices.
     for side,s in [('LH',1),('RH',-1)]:
@@ -104,6 +133,6 @@ def verify_switch(parts,cores,ports):
     return dict(removal=dict(poses=len(gaps),minimumMM=round(least,4),atMM=round(float(at),4),neighbor=key,
         straightHits=hits,offsetMM=5,
         method='12 turns in 15 degree steps using estimated pitch, then to 45 mm. Raise 5 mm between 15 and 30 mm on the offset path. Engine only. Mating threads, wiring and tool access excluded.'),
-        feedToSupplyMM=round(gap,4),poses=len(poses),contactTravelMM=.65,registered=checks,freeExits=2,bladeHoleProbeMM=1.88,
+        guideMM=guide,probeRadiiMM=[row[1] for row in segments],probeDeficitsMM3=missing,feedToSupplyMM=round(gap,4),poses=len(poses),contactTravelMM=.65,registered=checks,freeExits=2,bladeHoleProbeMM=1.88,
         panPassages=5,openReturns=2,portProbeMM=1.12,commonBlockCrossover=True,
         method='Geometric probes on the reconstructed assembly. The proposed LH feed and contact stroke are not factory measurements.')

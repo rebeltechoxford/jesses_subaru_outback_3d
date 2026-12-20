@@ -1,5 +1,11 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Oil returns and tool access preview · 20 December 2026
+
+[Oil access and validation](documentation/phase06-access.md) · [Filter and cup](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=filter#anatomy) · [Switch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=switch#anatomy) · [Socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=socket#anatomy) · [E11 lead](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=e11#anatomy) · [Head to sump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=drains#engine-oil) · [Proposed sensing path](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=sense#engine-oil)
+
+Use Next and Closest to inspect the clearance samples. The 34 mm socket proxy intersects the cooler and filter. Keep Phase 06 open for measurements.
+
 ## Phase 06 · Installed steering and access review · 20 December 2026
 
 [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Power steering](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Power%20steering#anatomy) · [Battery](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Battery#anatomy) · [Checks and limitations](documentation/steering06.md)

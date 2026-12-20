@@ -461,7 +461,13 @@ def pan():
     # Place the liquid bead within the upper flange width.
     outline=[(-156,-181),(158,-181),(164,-135),(128,-91),(118,93),(135,136),(157,159),(166,181),(-165,181),(-155,151),(-119,95),(-118,-76),(-158,-124)]
     def line(f):return CrossSection([[(x*(1-.12*f),y*(1-.05*f)) for x,y in outline]])
-    bead=(line(.26)-line(.5)).extrude(.72).translate([0,0,-106.72])
+    # ME-03438 and 104-H6 fig. 226 show an open front, with short
+    # outward tails at the timing face. The lower pan has a closed bead.
+    strip=(line(.26)-line(.5))-CrossSection.square((380,30),True).translate((0,-190))
+    for x in [-151,153]:
+        strip+=CrossSection.square((9.4,2.2),True).translate((x,-174.2))
+    bead=strip.extrude(.72).translate([0,0,-106.72])
+    assert len(strip.decompose())==1 and strip.num_contour()==1
     for name in ['bellhousing.flange','bell.seat.7','bell.seat.10','rear.rib.8','rear.rib.9']:
         record(C+name,original(C+name)-bead)
     add('panSeal','Upper pan liquid gasket','seals','Sealant',bead,'ME-03438')

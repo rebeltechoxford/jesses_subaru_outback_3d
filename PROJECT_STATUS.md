@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Oil returns and tool access preview · 20 December 2026
+
+[Oil access and validation](documentation/phase06-access.md) supersedes the previous 84 mm access limit. The cover-off studies reach below the modeled pan. The bare switch clears by 0.694 mm but the straight socket envelope interferes. The two returns now descend throughout the model. The minimum 0.33° slope and higher pickups need physical checks. The front seal bead is open per ME-03438. Phase 06 stays open.
+
 ## Phase 06 · Installed steering and access review · 20 December 2026
 
 [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Power steering](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Power%20steering#anatomy) · [Battery](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Battery#anatomy) · [Checks and limitations](documentation/steering06.md)

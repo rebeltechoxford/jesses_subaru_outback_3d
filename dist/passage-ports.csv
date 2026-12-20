@@ -37,7 +37,7 @@ pressure,Pan oil supply,LH,44.0,98.4,-107.0
 pressure,Pan oil supply,LH,44.0,147.6,-107.0
 pressure,Pan oil supply,LH,94.0,-164.0,-107.0
 pressure,Pan oil supply,RH,-94.0,-164.0,-107.0
-return,Lower cam recess,LH,287.5,150.0,-78.0
-return,Lower cam recess,RH,-287.5,150.0,-78.0
+return,Lower cam recess,LH,287.599,158.0,-58.104
+return,Lower cam recess,RH,-287.599,158.0,-58.104
 return,Pan drain,LH,102.0,167.0,-107.0
 return,Pan drain,RH,-102.0,167.0,-107.0

@@ -18,39 +18,39 @@
     "return": {
       "outletsAndInlets": 4,
       "connectedVolumes": 2,
-      "expectedCutMM3": 17167.327,
-      "numericalResidualMM3": 0.03439,
-      "fillVolumeMM3": 17167.329
+      "expectedCutMM3": 12244.785,
+      "numericalResidualMM3": 0.05844,
+      "fillVolumeMM3": 12244.789
     }
   },
   "castings": {
     "ez.RH.crankcase": {
-      "removedMM3": 204982.224,
+      "removedMM3": 203722.413,
       "caseMatched": true
     },
     "ez.RH.deck": {
-      "removedMM3": 1732.342,
+      "removedMM3": 1732.311,
       "caseMatched": true
     },
     "ez.RH.head.gasket": {
-      "removedMM3": 207.437
+      "removedMM3": 207.439
     },
     "ez.RH.cylinder.head": {
-      "removedMM3": 44043.084
+      "removedMM3": 42841.792
     },
     "ez.LH.crankcase": {
-      "removedMM3": 209026.688,
+      "removedMM3": 207766.862,
       "caseMatched": true
     },
     "ez.LH.deck": {
-      "removedMM3": 1732.343,
+      "removedMM3": 1732.265,
       "caseMatched": true
     },
     "ez.LH.head.gasket": {
-      "removedMM3": 207.437
+      "removedMM3": 207.432
     },
     "ez.LH.cylinder.head": {
-      "removedMM3": 44043.1
+      "removedMM3": 42841.626
     }
   },
   "sharedMM3": {
@@ -59,7 +59,7 @@
     "pressure-return": 0.0
   },
   "units": "mm",
-  "netCutDiscrepancyMM3": -2.984,
+  "netCutDiscrepancyMM3": -2.957,
   "installed": {
     "otherMeshes": 2739,
     "otherSurfaceContacts": 0,

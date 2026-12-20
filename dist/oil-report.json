@@ -118,6 +118,67 @@
       "offsetMM": 5,
       "method": "12 turns in 15 degree steps using estimated pitch, then to 45 mm. Raise 5 mm between 15 and 30 mm on the offset path. Engine only. Mating threads, wiring and tool access excluded."
     },
+    "guideMM": [
+      [
+        -128,
+        -152,
+        -171
+      ],
+      [
+        -115,
+        -152,
+        -171
+      ],
+      [
+        -94,
+        -164,
+        -151
+      ],
+      [
+        -94,
+        -164,
+        -116
+      ],
+      [
+        -94,
+        -164,
+        -89
+      ],
+      [
+        -94,
+        -177,
+        -89
+      ],
+      [
+        94,
+        -177,
+        -89
+      ],
+      [
+        94,
+        -164,
+        -89
+      ],
+      [
+        94,
+        -164,
+        -113.5
+      ]
+    ],
+    "probeRadiiMM": [
+      1.8,
+      1.8,
+      1.4,
+      1.8,
+      0.56
+    ],
+    "probeDeficitsMM3": [
+      5.7e-05,
+      0.0,
+      3.7e-05,
+      3.8e-05,
+      1e-06
+    ],
     "feedToSupplyMM": 3.0701,
     "poses": 27,
     "contactTravelMM": 0.65,

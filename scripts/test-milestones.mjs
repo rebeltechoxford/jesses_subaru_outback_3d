@@ -1508,7 +1508,21 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
 assert.equal(checkedGeometries.size, 1737);
-assert.equal(texturedTriangles, 1269254);
+// Recut both descending returns and the open upper-pan seal seat.
+assert.equal(texturedTriangles, 1269464);
+const access = JSON.parse(fs.readFileSync("dist/access06.json", "utf8"));
+for (const [name, count, minimum, cover] of [
+  ["filter", 601, 2.42, 129],
+  ["switch", 794, 0.69, 214],
+]) {
+  const run = access[name];
+  assert.equal(run.poses.length, count);
+  assert.equal(run.stops[3], count - 1);
+  assert.equal(run.coverHitMM, cover);
+  assert.ok(run.poses.every((p) => p[3] >= minimum && p[4]));
+  assert.ok(run.poses.at(-1)[1] <= -300);
+}
+
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()

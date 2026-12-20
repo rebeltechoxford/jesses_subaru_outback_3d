@@ -1,5 +1,9 @@
 # Change log
 
+## Phase 06 · Oil returns and tool access preview · 20 December 2026
+
+Recut both block-to-pan drains and the upper-pan bead seat, checked five sections of the proposed switch feed and added interactive withdrawal, socket and E11 studies. The 3,640-state baseline and texture checks passed after repairing one collapsed flange triangle. See [Oil access and validation](documentation/phase06-access.md).
+
 ## Phase 06 · Installed steering and access review · 20 December 2026
 
 [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Power steering](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Power%20steering#anatomy) · [Battery](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Battery#anatomy) · [Checks and limitations](documentation/steering06.md)
