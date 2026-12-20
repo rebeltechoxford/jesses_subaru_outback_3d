@@ -1,0 +1,274 @@
+{
+  "scope": "Estimated RH joint trace and stripped-case translation. No mechanical support, clamping or leak test.",
+  "registration": {
+    "gain": 0.77569,
+    "height": 0.77635,
+    "radius": 6.9792,
+    "maxRegistrationMM": 0.7402
+  },
+  "traces": [
+    {
+      "id": "crown",
+      "closed": false,
+      "lengthMM": 418.202,
+      "nominalMarginMM": 0.3168,
+      "upperMarginMM": 0.2168,
+      "projectedOffFaceMM": 33.8177,
+      "maxDeviationMM": 13.2275
+    },
+    {
+      "id": "return",
+      "closed": false,
+      "lengthMM": 66.145,
+      "nominalMarginMM": 0.5,
+      "upperMarginMM": 0.4,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 10.049
+    },
+    {
+      "id": "M1.high",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M1.low",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M2.high",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M2.low",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M3.high",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M3.low",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M4.high",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M4.low",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M5.high",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M5.low",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M6.high",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M6.low",
+      "closed": true,
+      "lengthMM": 41.716,
+      "nominalMarginMM": 0.36,
+      "upperMarginMM": 0.26,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.3412
+    },
+    {
+      "id": "M7.high",
+      "closed": true,
+      "lengthMM": 42.721,
+      "nominalMarginMM": 0.25,
+      "upperMarginMM": 0.15,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.1812
+    },
+    {
+      "id": "M7.low",
+      "closed": true,
+      "lengthMM": 42.721,
+      "nominalMarginMM": 0.25,
+      "upperMarginMM": 0.15,
+      "projectedOffFaceMM": 0.0,
+      "maxDeviationMM": 0.1812
+    }
+  ],
+  "partitions": [
+    {
+      "part": "ez.centre.bell.seat.7",
+      "pieces": 2,
+      "differenceMM3": 1.5e-05,
+      "overlapMM3": 0.0
+    },
+    {
+      "part": "ez.centre.bell.seat.10",
+      "pieces": 2,
+      "differenceMM3": 1.5e-05,
+      "overlapMM3": 0.0
+    },
+    {
+      "part": "ez.centre.bellhousing.flange",
+      "pieces": 3,
+      "differenceMM3": 1.8e-05,
+      "overlapMM3": 0.0
+    },
+    {
+      "part": "ez.centre.machined.bell.face",
+      "pieces": 3,
+      "differenceMM3": 4e-06,
+      "overlapMM3": 0.0
+    },
+    {
+      "part": "ez.centre.rear.main.housing",
+      "pieces": 2,
+      "differenceMM3": 0.0,
+      "overlapMM3": 0.0
+    },
+    {
+      "part": "ez.centre.rear.rib.5",
+      "pieces": 2,
+      "differenceMM3": 0.000462,
+      "overlapMM3": 0.0
+    },
+    {
+      "part": "ez.centre.rear.rib.6",
+      "pieces": 2,
+      "differenceMM3": 0.000462,
+      "overlapMM3": 0.0
+    }
+  ],
+  "owners": {
+    "seam.RH.bell.seat.7": "RH",
+    "seam.pan.bell.seat.7": "pan",
+    "seam.LH.bell.seat.10": "LH",
+    "seam.pan.bell.seat.10": "pan",
+    "seam.LH.bellhousing.flange": "LH",
+    "seam.RH.bellhousing.flange": "RH",
+    "seam.pan.bellhousing.flange": "pan",
+    "seam.LH.machined.bell.face": "LH",
+    "seam.RH.machined.bell.face": "RH",
+    "seam.pan.machined.bell.face": "pan",
+    "seam.LH.rear.main.housing": "LH",
+    "seam.RH.rear.main.housing": "RH",
+    "seam.LH.rear.rib.5": "LH",
+    "seam.pan.rear.rib.5": "pan",
+    "seam.RH.rear.rib.6": "RH",
+    "seam.pan.rear.rib.6": "pan",
+    "ez.centre.bell.seat.0": "LH",
+    "ez.centre.bell.seat.1": "LH",
+    "ez.centre.bell.seat.2": "LH",
+    "ez.centre.bell.seat.3": "RH",
+    "ez.centre.bell.seat.4": "RH",
+    "ez.centre.bell.seat.5": "RH",
+    "ez.centre.bell.seat.6": "RH",
+    "ez.centre.bell.seat.8": "pan",
+    "ez.centre.bell.seat.9": "pan",
+    "ez.centre.bell.seat.11": "LH",
+    "ez.centre.rear.rib.0": "LH",
+    "ez.centre.rear.rib.11": "RH",
+    "ez.centre.rear.rib.1": "LH",
+    "ez.centre.rear.rib.10": "RH",
+    "ez.centre.rear.rib.2": "LH",
+    "ez.centre.rear.rib.9": "RH",
+    "ez.centre.rear.rib.3": "LH",
+    "ez.centre.rear.rib.8": "RH",
+    "ez.centre.rear.rib.4": "LH",
+    "ez.centre.rear.rib.7": "RH"
+  },
+  "padToWeb6AxialMM": {
+    "ez.LH.crankcase": 0.45,
+    "case06.LH.casting": 0.45,
+    "ez.RH.crankcase": 0.45,
+    "case06.RH.casting": 0.45
+  },
+  "translation": {
+    "samples": 281,
+    "stepMM": 0.5,
+    "endMM": 140,
+    "crankDeg": 0,
+    "moving": 27,
+    "stationaryBank": 27,
+    "shaft": 29,
+    "seal": "ez.centre.rear.crank.seal",
+    "stationaryShells": [
+      "ezi.main.1.LH",
+      "ezi.main.2.LH",
+      "ezi.main.3.LH",
+      "ezi.main.4.LH",
+      "ezi.main.5.LH",
+      "ezi.main.6.LH",
+      "ezi.main.7.LH"
+    ],
+    "movingShells": [
+      "ezi.main.1.RH",
+      "ezi.main.2.RH",
+      "ezi.main.3.RH",
+      "ezi.main.4.RH",
+      "ezi.main.5.RH",
+      "ezi.main.6.RH",
+      "ezi.main.7.RH"
+    ],
+    "sealPeakMM3": 0.0,
+    "sealTouchingSamples": 64,
+    "shaftSurfaceHits": 0
+  }
+}

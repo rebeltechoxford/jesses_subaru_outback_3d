@@ -1401,6 +1401,50 @@ const mountFit = await load("front-mount", 28);
   assert.ok(rows.every((r) => +r[4] > 0 && +r[7] > 0 && +r[8] > 0 && !r[9]));
 }
 const section = await load("ez36-case", 12);
+{
+  const seam = await load("ez36-seam", 32);
+  const fit = JSON.parse(fs.readFileSync("dist/seam-fit.json"));
+  const { traces, partitions, owners, translation } = fit;
+  assert.equal(Object.keys(fit.padToWeb6AxialMM).length, 4);
+  assert.ok(Math.min(...Object.values(fit.padToWeb6AxialMM)) > 0.449);
+  assert.equal(traces.length, 16);
+  assert.equal(new Set(traces.map((t) => t.id)).size, 16);
+  assert.equal(traces.filter((t) => t.closed).length, 14);
+  for (const t of traces) {
+    const track = seam.get("seam.trace." + t.id);
+    assert.equal(track.userData.sealTrack, t.id);
+    assert.ok(t.nominalMarginMM > 0.22 && t.upperMarginMM > 0.12, t.id);
+  }
+  assert.equal(partitions.length, 7);
+  for (const p of partitions) {
+    assert.ok(engine.has(p.part) && !Object.hasOwn(owners, p.part));
+    assert.ok(p.differenceMM3 < 0.001 && p.overlapMM3 < 0.001);
+    const children = [...seam.values()].filter(
+      (o) => o.userData.parentPart === p.part,
+    );
+    assert.equal(children.length, p.pieces);
+    for (const { userData: d } of children)
+      assert.equal(owners[d.occurrence], d.channel);
+  }
+  for (const id of Object.keys(owners))
+    assert.ok(engine.has(id) !== seam.has(id), id);
+  assert.deepEqual(
+    ["RH", "LH", "pan"].map(
+      (k) => Object.values(owners).filter((v) => v === k).length,
+    ),
+    [14, 14, 8],
+  );
+  assert.equal(translation.samples, 281);
+  assert.equal((translation.samples - 1) * translation.stepMM, 140);
+  assert.equal(translation.endMM, 140);
+  assert.equal(translation.shaftSurfaceHits, 0);
+  assert.ok(translation.sealPeakMM3 < 0.001);
+  assert.ok(translation.sealTouchingSamples > 0);
+  for (let j = 1; j <= 7; j++) {
+    assert.equal(translation.movingShells[j - 1], "ezi.main." + j + ".RH");
+    assert.equal(translation.stationaryShells[j - 1], "ezi.main." + j + ".LH");
+  }
+}
 import { timingPose } from "../timing.mjs";
 const timingParts = await load("ez36-timing", 940);
 {
@@ -1659,9 +1703,9 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1760);
+assert.equal(checkedGeometries.size, 1792);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1541572);
+assert.equal(texturedTriangles, 1629732);
 {
   const rear = JSON.parse(fs.readFileSync("dist/rear-joint.json"));
   assert.ok(rear.testedPairs > 350 && rear.maxOverlapMM3 < 0.01);
@@ -1813,12 +1857,12 @@ const finishRows = fs
   .split("\n")
   .slice(1);
 // Include the case, drive, crank and valvetrain finishes.
-assert.equal(finishRows.length, 222);
+assert.equal(finishRows.length, 226);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
   7,
 );
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 20);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 21);
 console.log(
   "Materials ·",
   checkedGeometries.size,

@@ -25,7 +25,7 @@
   },
   "castings": {
     "ez.RH.crankcase": {
-      "removedMM3": 203723.254,
+      "removedMM3": 203723.253,
       "caseMatched": true
     },
     "ez.RH.deck": {
@@ -39,7 +39,7 @@
       "removedMM3": 42841.206
     },
     "ez.LH.crankcase": {
-      "removedMM3": 207767.575,
+      "removedMM3": 207767.574,
       "caseMatched": true
     },
     "ez.LH.deck": {
@@ -59,7 +59,7 @@
     "pressure-return": 0.0
   },
   "units": "mm",
-  "netCutDiscrepancyMM3": -2.578,
+  "netCutDiscrepancyMM3": -2.58,
   "installed": {
     "otherMeshes": 2758,
     "otherSurfaceContacts": 0,

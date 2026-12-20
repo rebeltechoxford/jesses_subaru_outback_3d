@@ -113,6 +113,10 @@ ez36-oil,Tinplate,6,0,Factor,0.88,0.3,Estimated
 ez36-passages,Bearing and cam oil feeds,1,0,Factor,0.19,0.34,Estimated
 ez36-passages,Head oil drains,1,0,Factor,0.19,0.34,Estimated
 ez36-passages,Parallel coolant jackets,1,0,Factor,0.19,0.34,Estimated
+ez36-seam,EZ36 / Cast aluminium,7,512,Map,0.6834,0.5583,Estimated
+ez36-seam,EZ36 / Cover alloy,6,512,Map,0.6588,0.4318,Estimated
+ez36-seam,EZ36 / Grey silicone FIPG,16,512,Map,0.0,0.6107,Estimated
+ez36-seam,EZ36 / Milled deck,3,512,Map,0.8706,0.3137,Estimated
 ez36-timing,Amber wear strip,8,0,Factor,0,0.46,Estimated
 ez36-timing,Blue timing index,7,0,Factor,0.42,0.31,Estimated
 ez36-timing,Blued link steel,3,0,Factor,0.86,0.4,Estimated

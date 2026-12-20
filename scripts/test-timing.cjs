@@ -46,7 +46,7 @@ server.listen(8352, "127.0.0.1");
         await p.mouse.click(795, 416);
         assert.match(await panel.innerText(), /Study geometry/);
         await panel.locator("[data-plane]").selectOption("crank");
-        await panel.locator("input").fill("120");
+        await panel.locator("#eng-split").fill("120");
         assert.match(await panel.innerText(), /cams 60°/);
         await press("Marks");
       }
@@ -66,16 +66,19 @@ server.listen(8352, "127.0.0.1");
       ]) {
         await panel.locator("[data-plane]").selectOption(mode);
         const total = +(await panel.getAttribute("data-visible-count"));
-        if (mode === "installed") assert.equal(total, 2747);
+        // Exterior, crank, valvetrain, timing drive and oil assemblies.
+        // Exclude the split case, section replacements and seal tracks.
+        const installed = 1205 + 167 + 422 + 940 + 34;
+        if (mode === "installed") assert.equal(total, installed);
         if (mode === "open" || mode === "well")
-          assert.ok(total > 1107 && total < 2747);
+          assert.ok(total > 1107 && total < installed);
         if (mode === "pan" || mode === "cover")
           assert.equal(total, mode === "pan" ? 34 : 135);
         else assert.ok(+(await panel.getAttribute("data-timing-count")) > 10);
         if (width === 1350 || mode === "pump" || mode === "open")
           await shot(mode);
       }
-      await panel.locator("input").fill("720");
+      await panel.locator("#eng-split").fill("720");
       assert.match(await panel.innerText(), /outer 315°/);
       await press("Marks");
       await press("Turn");
@@ -83,7 +86,7 @@ server.listen(8352, "127.0.0.1");
         () => +document.querySelector(".engine-panel").dataset.cycle > 5,
       );
       await press("Turn");
-      await panel.locator("input").fill("90");
+      await panel.locator("#eng-split").fill("90");
       if (width === 1350) {
         for (const [text, path] of [
           ["GLB", "assets/ez36-timing.glb"],
@@ -138,10 +141,10 @@ server.listen(8352, "127.0.0.1");
       assert.ok(+(await panel.getAttribute("data-visible-count")) > 48);
       await shot("piston");
       await panel.locator("[data-advance]").selectOption("50");
-      await panel.locator("input").fill("442");
+      await panel.locator("#eng-split").fill("442");
       assert.equal(await panel.getAttribute("data-intake-mm"), "9.75");
       await panel.locator("[data-retard]").selectOption("40");
-      await panel.locator("input").fill("290");
+      await panel.locator("#eng-split").fill("290");
       assert.equal(await panel.getAttribute("data-exhaust-mm"), "8.35");
       await panel.locator("[data-bank-cylinder]").selectOption("2");
       assert.match(await panel.innerText(), /LH · #2/);

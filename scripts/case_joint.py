@@ -54,8 +54,18 @@ def upper_joint(blanks,bore,merge):
         lh=side=='LH'
         end=34 if lh else -UPPER_SEAT
         lands=[rib(side,10.8,[(-178,102),(173,102),(173,172),(161,174),
-                                (152,150),(135,126),(119,111),(98,109.5),
-                                (-145,109.5),(-171,120),(-178,116)])]
+                                (152,150),(135,126),(119,118),(98,118),
+                                (-145,118),(-171,120),(-178,116)])]
+        # ME-03431. Behind M7 the two seal tracks previously spanned
+        # an open pocket. Carry the contact face to the seal shoulder,
+        # retaining the bore, iron key, and the final transverse passage.
+        for sign in (-1,1):
+            # Extend only the outboard M7 pads toward web 6. Preserve
+            # the narrower saddle at the thrust flange and return.
+            lands.append(rib(side,10.8,[(140.05,41*sign),(142,41*sign),
+                                         (142,94*sign),(140.05,94*sign)][::sign]))
+            lands.append(rib(side,10.8,[(153.7,41*sign),(166,41*sign),
+                                         (166,94*sign),(153.7,94*sign)][::sign]))
         cuts=[]
         for i,(y,z,r) in enumerate(UPPER):
             lands.append(bore((0,y,z),(end,y,z),r,64))

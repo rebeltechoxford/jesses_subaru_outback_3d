@@ -100,7 +100,7 @@ server.listen(8325, "127.0.0.1");
       ]) {
         await sel.selectOption(key);
         if (["rail", "pipe", "clamp"].includes(key)) {
-          const input = panel.locator("input");
+          const input = panel.locator("#eng-split");
           assert.match(
             await panel.innerText(),
             /(clearance|RR pipe) · [0-9.]+ mm/,
@@ -115,7 +115,7 @@ server.listen(8325, "127.0.0.1");
         if (key === "fit")
           assert.match(await panel.innerText(), /\d+\.\d{2} mm/);
         if (key === "deck") {
-          await panel.locator("input").fill("80");
+          await panel.locator("#eng-split").fill("80");
           await press("Front");
         }
         if (
@@ -165,12 +165,12 @@ server.listen(8325, "127.0.0.1");
               /#page=290$/,
             );
             await press("Left");
-            await panel.locator("input").fill("85");
+            await panel.locator("#eng-split").fill("85");
             await snap("apron-lowered");
           }
         }
         if (key === "filter") {
-          await panel.locator("input").fill("100");
+          await panel.locator("#eng-split").fill("100");
           await snap("filter-out");
         }
         if (["filler", "cap"].includes(key)) {
@@ -178,7 +178,7 @@ server.listen(8325, "127.0.0.1");
             await panel.locator("[data-ref]").getAttribute("href"),
             /#page=281$/,
           );
-          await panel.locator("input").fill("100");
+          await panel.locator("#eng-split").fill("100");
           await press("Front");
           await snap(key + "-lift");
         }
@@ -195,7 +195,7 @@ server.listen(8325, "127.0.0.1");
         "Crank",
       );
       await snap("crank-open");
-      const cyc = panel.locator("input");
+      const cyc = panel.locator("#eng-split");
       for (const [deg, travel] of [
         ["180", "91.000"],
         ["90", "54.075"],
@@ -338,7 +338,7 @@ server.listen(8325, "127.0.0.1");
       assert.equal(await panel.getAttribute("data-traced"), "3");
       assert.equal(await sel.inputValue(), "crank");
       await press("Reset");
-      await panel.locator("input").fill("90");
+      await panel.locator("#eng-split").fill("90");
       await snap("spread");
       await panel.locator('a[href="#structure"]').click();
       const choice = p.getByRole("combobox", { name: "Vehicle finish" });

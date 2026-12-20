@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · RH seal tracks and crankcase separation · 20 December 2026
+
+[Open the case](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=parting&gap=140#engine-crank) · [Seal tracks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=seam#engine-crank) · [M7 lower ring](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=seam&seat=M7.low#engine-crank) · [Rear web sections](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=web#engine-crank) · [Geometry report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/seam-fit.json)
+
+Private preview published and verified. Added a reversible RH case inspection with the crank held on the LH side. The two case halves and upper pan now have separately selectable rear web sections. Revised both castings so that all sixteen estimated seal tracks fit the common face. The narrowest modeled margin is 0.250 mm at nominal width and 0.150 mm at the upper width, both at M7.
+
+All 281 RH positions cleared the shaft. The rear seal touched at 64 positions with zero modeled penetration. Both 3,640-position coupled sweeps found zero wheel contacts with minimum gaps of 94.355 and 84.7503 mm. The 360° crankcase sweep, 180 crank frames, 720° timing and firing sequence, 42 ports, 208 oil pairs and 366 rear candidates passed their regression checks. Verified 1,792 mapped geometries and 1,629,732 textured triangles. The mount tests still reproduce the known movement limits. Chrome passed the case, journal, anatomy, engine, timing, oil and passage checks.
+
+Inspection only. Confirm the actual land widths, bead route, shell retention, seal lip, end float, case support and rear parting planes. Physical separation, sealing and reassembly remain unverified. Keep the M7 thrust discrepancy, 0.495 mm modeled oil wall, tool paths, intake height, alternator gap and engine movement limits open for Phase 16.
+
+Next in Phase 06, study rear seal extraction and crank lift independently with the LH case retained. Check shaft ends, both sets of shells and support orientation before linking the states. Keep the repair walkthrough locked.
+
+[Geometry, references and checks](documentation/phase06-seam.md)
+
 ## Phase 06 · Rear web, M7 inserts and crank seal · 20 December 2026
 
 [Cast-in iron](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=insert#engine-crank) · [M7 with shaft](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=journalfit#engine-crank) · [Rear web](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=rearface#engine-crank) · [Seal and outlet](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=rearseal#engine-crank) · [Joint checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rear-joint.json)

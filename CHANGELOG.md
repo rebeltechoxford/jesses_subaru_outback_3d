@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · RH seal tracks and crankcase separation · 20 December 2026
+
+Added a reversible RH case inspection with the crank held on the LH side. The two case halves and upper pan now have separately selectable rear web sections. Revised both castings so that all sixteen estimated seal tracks fit the common face. The narrowest modeled margin is 0.250 mm at nominal width and 0.150 mm at the upper width, both at M7.
+
+All 281 RH positions cleared the shaft. The rear seal touched at 64 positions with zero modeled penetration. Both 3,640-position coupled sweeps found zero wheel contacts with minimum gaps of 94.355 and 84.7503 mm. The 360° crankcase sweep, 180 crank frames, 720° timing and firing sequence, 42 ports, 208 oil pairs and 366 rear candidates passed their regression checks. Verified 1,792 mapped geometries and 1,629,732 textured triangles. The mount tests still reproduce the known movement limits. Chrome passed the case, journal, anatomy, engine, timing, oil and passage checks.
+
+Inspection only. Confirm the actual land widths, bead route, shell retention, seal lip, end float, case support and rear parting planes. Physical separation, sealing and reassembly remain unverified. Keep the M7 thrust discrepancy, 0.495 mm modeled oil wall, tool paths, intake height, alternator gap and engine movement limits open for Phase 16.
+
+[Geometry, references and checks](documentation/phase06-seam.md)
+
 ## Phase 06 · Rear web, M7 inserts and crank seal · 20 December 2026
 
 Rebuilt the rear web and seal housing. The split case and installed engine now share two sintered iron inserts around the rear main bearing. Corrected the seal from 76 × 104 × 10 to 86 × 103 × 10 mm nominal, opened the eight drive holes and relieved the rotating shaft shoulder. Each bank now has 0.809 mm of modeled clearance to the outlet, with a conservative 0.808 mm lower bound through rotation.

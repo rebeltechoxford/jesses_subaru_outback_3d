@@ -236,13 +236,13 @@
   "maxOverlapMM3": 0.009348,
   "inserts": {
     "LH": {
-      "volumeMM3": 18701.285,
+      "volumeMM3": 18862.536,
       "bearingGapMM": 0.01998,
       "landToCaseMM": 0.80901,
       "fullRotationBoundMM": 0.808
     },
     "RH": {
-      "volumeMM3": 18593.983,
+      "volumeMM3": 18755.234,
       "bearingGapMM": 0.01998,
       "landToCaseMM": 0.80901,
       "fullRotationBoundMM": 0.808

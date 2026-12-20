@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · RH seal tracks and crankcase separation · 20 December 2026
+
+Inspection only. Confirm the actual land widths, bead route, shell retention, seal lip, end float, case support and rear parting planes. Physical separation, sealing and reassembly remain unverified. Keep the M7 thrust discrepancy, 0.495 mm modeled oil wall, tool paths, intake height, alternator gap and engine movement limits open for Phase 16.
+
+See [joint checks](phase06-seam.md).
+
 ## Phase 06 · Rear web, M7 inserts and crank seal · 20 December 2026
 
 Confirm the insert contour, iron surface, seal lip, shaft shoulder, seating depth, case sealant path and actual bell pattern. The twelve existing mate axes remain estimates. M7 thrust remains disputed. The 0.495 mm oil wall, rod access, 0.71 mm alternator gap, intake height and mount limits still require evidence.

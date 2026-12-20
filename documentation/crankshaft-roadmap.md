@@ -13,7 +13,9 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Open the RH entries, revise the rear spacing and inspect all fourteen transverse bolt stacks](phase06-case-joint.md). Check the firing sequence through 720°.
 - [x] [Fit the five upper positions and the raised rear ear](phase06-upper.md). Check tool paths, the intake and the bell flange.
 - [x] [Fit the rear inserts, seal and outlet, and resolve the cast web overlaps](phase06-rear-joint.md). Check the housing and rotating shoulder.
-- [ ] Map the sealant trace and partition the rear web. Verify actual dimensions, sealing, separation and support before enabling case movement.
+- [x] [Map sixteen seal tracks, partition the rear web and test RH travel](phase06-seam.md) in a stripped inspection view.
+- [ ] Study rear seal extraction, crank lift and shell identity with a supported LH bank.
+- [ ] Verify actual dimensions, sealing, separation and support before enabling repair steps.
 - [ ] Resolve the thrust discrepancy and obtain verified measurements and current service data before implementing fit decisions.
 - [ ] Validate independent reassembly, recovery, synchronization, touch and headset use, and obtain expert review before service use.
 

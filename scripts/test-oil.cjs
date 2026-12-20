@@ -104,7 +104,7 @@ server.listen(8357, "127.0.0.1");
       await stage.selectOption("cartridge");
       assert.ok((await lift.count()) === 0);
       await panel.locator("[data-intact]").click();
-      assert.equal(await panel.locator("input").inputValue(), "0");
+      assert.equal(await panel.locator("#eng-split").inputValue(), "0");
       for (const key of ["cooler", "pump", "pan", "drill", "seals", "system"]) {
         await stage.selectOption(key);
         await shot(key);
@@ -116,7 +116,7 @@ server.listen(8357, "127.0.0.1");
         );
       }
       await mode.selectOption("slice");
-      await panel.locator("input").fill("42");
+      await panel.locator("#eng-split").fill("42");
       await panel.locator("[data-reset]").click();
       assert.ok(await stage.isHidden());
       await p.goto("http://127.0.0.1:8357/?oil=drill&display=paths#engine-oil");
