@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Fourteen case bolts and firing order · 20 December 2026
+
+Opened all fourteen RH case bolt paths and replaced the mirrored LH recesses with blind receiver holes. Added fourteen bolts, fourteen washers and twelve rubber inlays to the installed engine and Full model. The rear two positions use plain washers and the closer spacing shown by both Subaru drawings. The crank viewer can isolate any of the fourteen stacks.
+
+Verified the EZ36D firing order 1 → 6 → 3 → 2 → 5 → 4 through 720° with piston travel, compression and all four valves checked at each power TDC. All fourteen 18.5 mm socket probes cleared the headless casting. The oil, passage, crank, valve, timing, material and browser checks passed. Neither 3,640-position wheel sweep found wheel contact. The minimum gaps remained 94.355 and 84.7503 mm.
+
+The model leaves only 0.495 mm between the lower M7 receiver and the pressure feed, and 0.58 mm at the other six lower receivers. Measure the drillings, wall thickness, LH engagement, recess depth, bolt profile, tool size and inlay section. The modeled socket has about 0.25 mm of radial clearance. These are geometric estimates. The six blocked rod-cap tool paths and the mount, bridge and brake pipe limits remain open.
+
+[Evidence, firing sequence and checks](documentation/phase06-case-joint.md)
+
 ## Phase 06 · Lower crankcase openings and pan support · 20 December 2026
 
 Opened all six crank bays in both the installed engine and the inspection model. Comparing the pan seal to the block exposed 1,244 mm² of unsupported sealant at four corners. Extended the casting there and verified full support in the sampled sections. In Inspect journals, choose a pin and open Underside to see the actual seal meshes and the moving rod.

@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Fourteen case bolts and firing order · 20 December 2026
+
+The model leaves only 0.495 mm between the lower M7 receiver and the pressure feed, and 0.58 mm at the other six lower receivers. Measure the drillings, wall thickness, LH engagement, recess depth, bolt profile, tool size and inlay section. The modeled socket has about 0.25 mm of radial clearance. These are geometric estimates. The six blocked rod-cap tool paths and the mount, bridge and brake pipe limits remain open.
+
+See [case joint](phase06-case-joint.md).
+
 ## Phase 06 · Case bolt drawing and installed access audit · 20 December 2026
 
 The drawings place the rear pair closer to the crank axis. Simply mirroring the head recess at that height would cut through the LH liner and coolant. Verify bolt length, engagement, recess depth, washer dimensions, rear insert and upper boss locations. The audit changes no viewer geometry.

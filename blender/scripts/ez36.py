@@ -883,6 +883,57 @@ else:
                 if name in changes:ob['basis']='LU-02384 / ME-03422. Internal shape and routing estimated.'
                 if 'pressure.' in name and name in changes:
                     ob['basis']='ME-03445, LU-02560 and photo 209. Registered pan location. Thread, feed and depth estimated.'
+    # ME-03430–32. The two rear washers lack the inlay (104-H6 p.73).
+    # Geometry is estimated. Recess and receiver are cut by case_joint.py.
+    sys.path.insert(0,R+'scripts')
+    from case_joint import sites, SEAT
+    channel='RH'
+    group,drawing,shift,kind=setgroup('case','ME-03432',-X*64)
+    for index,(site,y,z) in enumerate(sites(halfStagger*2)):
+        label='Case joint '+site+' '
+        origin=V((-SEAT,y,z))
+        sealed=index<12
+        seat=cyl(label+'washer',origin-X,X,9,2,'plate',bore=6.55 if sealed else 5.25,n=48)
+        seat['catalogue']='11034AA010' if sealed else '803010120'
+        items=[seat]
+        if sealed:
+            insert=spin(label+'inlay',origin,X,[(-2,6.32),(-1.79,6.55),(-.21,6.55),(0,6.32)],'rubber',bore=5.1,n=48)
+            items.append(insert)
+        # Single-piece, chamfered 12 mm AF study head and reduced shank.
+        # Sample a right-handed thread over the final 20 mm. The LH
+        # receiver is a major-diameter envelope without female threads.
+        def row(x,r,hexagon=False):
+            points=[]
+            for i in range(24):
+                a=tau*i/24
+                rad=r if not hexagon else r/cos((a%(tau/6))-tau/12)
+                points.append((x,y+rad*cos(a),z+rad*sin(a)))
+            return points
+        rows=[row(-SEAT+t,r,h) for t,r,h in [
+              (-10,5.45,True),(-9.4,6,True),(-3.8,6,True),
+              (-3.4,7.45,False),(-3.18,7.75,False),(-2.22,7.75,False),
+              (-2,7.55,False),(-2,5.1,False),(-1.62,4.83,False),
+              (2,4.83,False),(3,4.48,False)]]
+        rows.append(row(7.65,4.48))
+        for step in range(129):
+            x=8+1.25*step/8
+            ring=[]
+            for i in range(24):
+                a=tau*i/24
+                phase=abs((step/8-i/24)%1-.5)
+                r=4.28+min(.67,max(0,(.43-phase)*1.95))
+                r=min(r,4.28+(x-8)*.84,4.1+(28-x)*.85)
+                ring.append((x,y+r*cos(a),z+r*sin(a)))
+            rows.append(ring)
+        fastener=loft(label+'bolt',rows,'zinc')
+        fastener['catalogue']='10941AA020'
+        items.append(fastener)
+        for item in items:
+            item['caseSeat']=site
+            item['feature']='Cross bolt · '+site
+            item['basis']='ME-03430–32 and 104-H6 p.73. Position and hardware profile estimated.'
+            item['part']=site+' · '+('Cross bolt' if item==fastener else
+                'Rubber inlay' if item!=seat else 'Sealing washer' if sealed else 'Plain washer')
     export_parts('ez36')
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':

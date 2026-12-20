@@ -1,6 +1,8 @@
 # Phase 06 · Block fastener evidence and access audit
 
-**20 December 2026 · Engineering inventory**
+**20 December 2026 · Historical pre-cut inventory**
+
+See the [revised casting, fitted hardware and new clearance measurements](phase06-case-joint.md). The baseline below predates the correction.
 
 Mapped fourteen transverse case bolts, twelve sealing washers, two rear plain washers and five upper positions. Checked all 56 numbered callouts across four Subaru drawings. The current eight vertical top fasteners are placeholders. All fourteen RH recesses stop behind 6 mm of casting and 10 mm of deck in both exports.
 

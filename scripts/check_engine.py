@@ -27,7 +27,7 @@ contacts={}
 hits(build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()}),build({n:(v,f) for n,(v,f,m) in h.items()}),contacts,0)
 print(len(contacts),sorted(contacts)[:17])
 
-assert not bad and len(seen)==len(d)==1184
+assert not bad and len(seen)==len(d)==1224
 assert set(contacts)=={('ez.'+side+'.exhaust.mounting.face','h6.'+side+'.port.'+str(j)+'.fire.ring') for side in ['LH','RH'] for j in [1,2,3]}
 for side in ['LH','RH']:
     for j in [1,2,3]:

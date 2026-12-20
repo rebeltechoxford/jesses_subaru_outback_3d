@@ -10,7 +10,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Open all six bays and test the pan interface](phase06-bays.md). Twelve socket envelopes seat. Only six straight approaches clear the casting in the paired poses.
 - [ ] Verify the actual seam, marking orientation, fastener dimensions, lower face height and extension path on a real block.
 - [x] [Trace the main and upper case hardware and map dependencies](phase06-case-bolts.md) through ME-96–104.
-- [ ] Correct the closed RH entries and rear geometry, add both bolt groups and verify access, sealing, case separation and support.
+- [x] [Open the RH entries, revise the rear spacing and inspect all fourteen transverse bolt stacks](phase06-case-joint.md). Check the firing sequence through 720°.
+- [ ] Complete the upper group and rear reinforcement, verify measured dimensions, sealing, case separation and support.
 - [ ] Resolve the thrust discrepancy and obtain verified measurements and current service data before implementing fit decisions.
 - [ ] Validate independent reassembly, recovery, synchronization, touch and headset use, and obtain expert review before service use.
 

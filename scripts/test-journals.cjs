@@ -171,6 +171,38 @@ const base = "http://127.0.0.1:8372/";
         /coolant ports/,
       );
       await snap("bottom");
+      await p.goto(base + "?case=seats#engine-crank");
+      const shell = panel.locator("[data-shell]"),
+        joint = panel.locator("[data-joint]");
+      await shell.waitFor();
+      assert.equal(await shell.inputValue(), "seats");
+      assert.equal(await panel.getAttribute("data-joint-parts"), "0");
+      await snap("bores");
+      await shell.selectOption("fastened");
+      assert.equal(await panel.getAttribute("data-joint-parts"), "40");
+      await snap("fitted");
+      await shell.selectOption("bolts");
+      await snap("bolts");
+      for (let i = 1; i <= 7; i++)
+        for (const level of ["high", "low"]) {
+          await joint.selectOption("M" + i + "." + level);
+          assert.equal(
+            await panel.getAttribute("data-joint-parts"),
+            i === 7 ? "2" : "3",
+          );
+          assert.match(
+            await panel.locator(".frame-info").innerText(),
+            i === 7 ? /Plain washer/ : /Sealing washer/,
+          );
+        }
+      await snap("rearbolt");
+      await p.goto(base + "?case=bolts&seat=M1.high#engine-crank");
+      await joint.waitFor();
+      assert.equal(await joint.inputValue(), "M1.high");
+      await snap("frontbolt");
+      await shell.selectOption("open");
+      assert.ok(await panel.locator("#eng-split").isVisible());
+      assert.ok(await joint.isHidden());
       assert.deepEqual(errors, []);
       await p.close();
       console.log(

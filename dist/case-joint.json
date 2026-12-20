@@ -1,0 +1,187 @@
+{
+  "scope": "Head-off 18.5 mm OD cylindrical probe. Estimated 12 mm hex and bolt sizes. No torque, drive engagement, compression or service validation.",
+  "seats": [
+    {
+      "site": "M1.high",
+      "yMM": -147.6,
+      "zMM": 60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 34.06645,
+        "return": 316.59401
+      },
+      "socketGapMM": 0.24968,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M1.low",
+      "yMM": -147.6,
+      "zMM": -60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 0.58,
+        "return": 290.20434
+      },
+      "socketGapMM": 0.24968,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M2.high",
+      "yMM": -98.4,
+      "zMM": 60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 70.0,
+        "return": 272.04511
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M2.low",
+      "yMM": -98.4,
+      "zMM": -60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 0.58,
+        "return": 241.03584
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M3.high",
+      "yMM": -49.2,
+      "zMM": 60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 70.0,
+        "return": 229.24026
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M3.low",
+      "yMM": -49.2,
+      "zMM": -60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 0.58,
+        "return": 191.88349
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M4.high",
+      "yMM": 0.0,
+      "zMM": 60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 70.0,
+        "return": 189.41144
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M4.low",
+      "yMM": 0.0,
+      "zMM": -60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 0.58,
+        "return": 142.75095
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M5.high",
+      "yMM": 49.2,
+      "zMM": 60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 70.0,
+        "return": 154.64922
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M5.low",
+      "yMM": 49.2,
+      "zMM": -60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 0.58,
+        "return": 93.68508
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M6.high",
+      "yMM": 98.4,
+      "zMM": 60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 70.0,
+        "return": 128.76073
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M6.low",
+      "yMM": 98.4,
+      "zMM": -60,
+      "inlay": true,
+      "coreGapMM": {
+        "coolant": 1.50275,
+        "pressure": 0.58,
+        "return": 44.87847
+      },
+      "socketGapMM": 0.24969,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M7.high",
+      "yMM": 147.6,
+      "zMM": 49.3,
+      "inlay": false,
+      "coreGapMM": {
+        "coolant": 10.02187,
+        "pressure": 70.47865,
+        "return": 106.45469
+      },
+      "socketGapMM": 0.24968,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "site": "M7.low",
+      "yMM": 147.6,
+      "zMM": -49.3,
+      "inlay": false,
+      "coreGapMM": {
+        "coolant": 20.3935,
+        "pressure": 0.495,
+        "return": 8.94036
+      },
+      "socketGapMM": 0.24968,
+      "maxOverlapMM3": 0.0
+    }
+  ]
+}

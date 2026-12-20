@@ -23,6 +23,10 @@ assets = Path("dist/assets")
 installed = load(assets, ["ez36"])
 section = load(assets, ["ez36-case"])
 cores = {k: solid(*v) for k,v in json.loads((root/"passages.json").read_text())["cores"].items()}
+# This script records the pre-cut geometry at 8254051. A fresh export
+# uses different axes. Protect the source map used by check_case_joint.py.
+if any(data.get("caseSeat") for _,_,data in installed.values()):
+    raise SystemExit("For the revised block run scripts/check_case_joint.py. The historical audit requires the pre-cut export at 8254051.")
 legacy = [name for name in installed if re.fullmatch(r"ez\.[LR]H\.main\.(boss\.\d+|cap\.\d+\.(seat|hex))",name)]
 print("Legacy top hardware meshes",len(legacy))
 for name in legacy:

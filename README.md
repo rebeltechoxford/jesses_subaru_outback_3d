@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Fourteen case bolts and firing order · 20 December 2026
+
+[RH bores](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=seats#engine-crank) · [Bolts fitted](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=fastened#engine-crank) · [All 14](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts#engine-crank) · [Sealed M1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts&seat=M1.high#engine-crank) · [Plain M7](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts&seat=M7.low#engine-crank) · [Fit results](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-joint.json)
+
+Opened all fourteen RH case bolt paths and replaced the mirrored LH recesses with blind receiver holes. Added fourteen bolts, fourteen washers and twelve rubber inlays to the installed engine and Full model. The rear two positions use plain washers and the closer spacing shown by both Subaru drawings. The crank viewer can isolate any of the fourteen stacks.
+
+The model leaves only 0.495 mm between the lower M7 receiver and the pressure feed, and 0.58 mm at the other six lower receivers. Measure the drillings, wall thickness, LH engagement, recess depth, bolt profile, tool size and inlay section. The modeled socket has about 0.25 mm of radial clearance. These are geometric estimates. The six blocked rod-cap tool paths and the mount, bridge and brake pipe limits remain open.
+
+[Evidence, firing sequence and checks](documentation/phase06-case-joint.md)
+
 ## Phase 06 · Lower crankcase openings and pan support · 20 December 2026
 
 [Underside at cylinder 2](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p2&bearing=bays&cycle=80#engine-crank) · [E12 paths at cylinder 4](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&bearing=tools#engine-crank) · [Opening and seal checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-windows.json) · [Socket sweep](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-fit.json)

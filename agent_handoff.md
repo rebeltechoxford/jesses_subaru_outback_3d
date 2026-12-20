@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Fourteen case bolts and firing order · 20 December 2026
+
+[RH bores](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=seats#engine-crank) · [Bolts fitted](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=fastened#engine-crank) · [All 14](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts#engine-crank) · [Sealed M1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts&seat=M1.high#engine-crank) · [Plain M7](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts&seat=M7.low#engine-crank) · [Fit results](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-joint.json)
+
+Opened all fourteen RH case bolt paths and replaced the mirrored LH recesses with blind receiver holes. Added fourteen bolts, fourteen washers and twelve rubber inlays to the installed engine and Full model. The rear two positions use plain washers and the closer spacing shown by both Subaru drawings. The crank viewer can isolate any of the fourteen stacks.
+
+Verified the EZ36D firing order 1 → 6 → 3 → 2 → 5 → 4 through 720° with piston travel, compression and all four valves checked at each power TDC. All fourteen 18.5 mm socket probes cleared the headless casting. The oil, passage, crank, valve, timing, material and browser checks passed. Neither 3,640-position wheel sweep found wheel contact. The minimum gaps remained 94.355 and 84.7503 mm.
+
+The model leaves only 0.495 mm between the lower M7 receiver and the pressure feed, and 0.58 mm at the other six lower receivers. Measure the drillings, wall thickness, LH engagement, recess depth, bolt profile, tool size and inlay section. The modeled socket has about 0.25 mm of radial clearance. These are geometric estimates. The six blocked rod-cap tool paths and the mount, bridge and brake pipe limits remain open.
+
+Next, trace the five upper fastener bosses and raised rear ear against ME-03433 and the 36D catalog before retiring the eight vertical placeholders. Inspect bellhousing and timing-cover fit, then the rear journal insert and case separation dependencies. Preserve the suspended crank and bearing identities in any separation study. Remain in Phase 06.
+
+[Evidence, firing sequence and checks](documentation/phase06-case-joint.md)
+
 ## Phase 06 · Case bolt drawing and installed access audit · 20 December 2026
 
 Mapped fourteen transverse case bolts, twelve sealing washers, two rear plain washers and five upper positions. Checked all 56 numbered callouts across four Subaru drawings. The current eight vertical top fasteners are placeholders. All fourteen RH recesses stop behind 6 mm of casting and 10 mm of deck in both exports.

@@ -230,7 +230,8 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions" data-oil hidden><select data-oil-stage aria-label="Oil assembly" style="flex:1.3;min-width:0"><option value="relief">Pump relief</option><option value="bypass">Filter bypass</option><option value="cartridge">Oil filter</option><option value="cooler">Cooler</option><option value="pump">Pump &amp; pickup</option><option value="switch">Pressure switch</option><option value="pan">Upper pan</option><option value="drill">Crank drillings</option><option value="seals">Seals</option><option value="system">Whole circuit</option></select><select data-oil-view aria-label="Oil display" style="flex:1;min-width:0"><option value="slice">Section</option><option value="ghost">See inside</option><option value="paths">Paths only</option></select><button data-intact>Uncut</button></div>
  <div class="ref-row frame-actions" data-fluid hidden><select style="flex:1;min-width:0" data-circuit aria-label="Circuit"><option value="all">All passages</option><option value="coolant">Coolant</option><option value="pressure">Pressure oil</option><option value="return">Oil drains</option></select><select style="flex:1;min-width:0" aria-label="Surrounding parts" data-walls><option value="bare">Passages only</option><option value="ghost">Ghost castings</option><option value="liners">Liners</option><option value="solid">Cut castings</option></select><button data-whole>Uncut</button></div>
  <div data-avcs hidden class="ref-row frame-actions"><select data-bank-cylinder aria-label="Cylinder" title="Cylinder" style="min-width:0;flex:1;padding:5px"><option value="1">#1 RH</option><option value="2">#2 LH</option><option value="3">#3 RH</option><option value="4">#4 LH</option><option value="5">#5 RH</option><option value="6">#6 LH</option></select><select data-advance aria-label="Intake advance in crank degrees" title="Intake advance in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">IN +0°</option><option value="5">IN +5°</option><option value="10">IN +10°</option><option value="15">IN +15°</option><option value="20">IN +20°</option><option value="25">IN +25°</option><option value="30">IN +30°</option><option value="35">IN +35°</option><option value="40">IN +40°</option><option value="45">IN +45°</option><option value="50">IN +50°</option></select><select data-retard aria-label="Exhaust retard in crank degrees" title="Exhaust retard in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">EX −0°</option><option value="5">EX −5°</option><option value="10">EX −10°</option><option value="15">EX −15°</option><option value="20">EX −20°</option><option value="25">EX −25°</option><option value="30">EX −30°</option><option value="35">EX −35°</option><option value="40">EX −40°</option></select></div>
- <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="compare">Compare axes</option><option value="inspect">Inspect journals</option></select></div>
+ <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="seats">RH bores</option><option value="fastened">RH fitted</option><option value="bolts">Case bolts</option><option value="compare">Compare axes</option><option value="inspect">Inspect journals</option></select></div>
+ <div class="ref-row" data-joint-row hidden><select aria-label="Block fastener" data-joint style="flex:1;min-width:0"><option value="">All 14 positions</option>${Array.from({ length: 7 }, (_, i) => ["high", "low"].map((level) => '<option value="M' + (i + 1) + "." + level + '">M' + (i + 1) + " · " + level + "</option>").join("")).join("")}</select><a href="./case-joint.json" download>Fit checks</a></div>
  <div class="ref-row" data-station hidden><select aria-label="Trace cylinder" data-cylinder>${kin.cylinders.map((c) => '<option value="' + c.n + '">#' + c.n + " · " + c.bank + "</option>").join("")}</select><button data-trace>Trace</button><a href="./case-fit.json" download>Case checks</a><a href="./assets/ez36-case.glb" download>Case GLB</a></div>
  <div class="ref-row" style="font-size:13px"><a href="#structure">Body</a><a href="#front-exhaust">Exhaust</a><a data-engine-download download="ez36.glb">GLB</a><a data-travel-file href="./engine-sweep.csv" download>Travel</a><a data-review href="./engine-contacts.csv" download>Contacts</a><a data-finishes href="./materials.csv" download>Finishes</a></div>`;
   const $ = (s) => panel.querySelector(s),
@@ -534,6 +535,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     refs = new Group(),
     ghosts = new Map(),
     shell = $("[data-shell]"),
+    joint = $("[data-joint]"),
     crankRow = $("[data-crank]");
   refs.visible = false;
   root.add(refs);
@@ -902,6 +904,9 @@ export function engineStudy({ scene, side, frame, draw }) {
     top: [0, 1, 0.001],
     below: [0, -1, 0.24],
     // From the RH side, ahead and above, looking into the opened bank.
+    boreFace: [-1, 0, 0.0001],
+    fasteners: [-0.62, 0.37, 1],
+    fastener: [-0.33, 0.26, 1],
     crank: [-0.86, 0.42, 0.56],
   };
   const marker = new Group(),
@@ -942,7 +947,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const { o, key } of parts)
       if (o.visible && !(toolView && key === "section")) box.expandByObject(o);
     if (toolView) journals.frameTools(box);
-    if (sel.value === "crank" && !journals.active()) {
+    if (sel.value === "crank" && !journals.active() && !jointView()) {
       // Fixed bounds keep the view centered across the stroke.
       box.expandByPoint(root.localToWorld(toThree([-202, -214, -106])));
       box.expandByPoint(root.localToWorld(toThree([202, 193, 106])));
@@ -1006,7 +1011,18 @@ export function engineStudy({ scene, side, frame, draw }) {
     o.position.x -= 0.084 * amount;
     o.quaternion.setFromAxisAngle(filterAxis, angle).multiply(p.orientation);
   }
+  const jointView = () =>
+    sel.value === "crank" &&
+    ["seats", "fastened", "bolts"].includes(shell.value);
+  const jointAngle = () =>
+    shell.value === "bolts"
+      ? joint.value
+        ? "fastener"
+        : "fasteners"
+      : "boreFace";
   function update(reframe = true) {
+    const jointStudy = jointView(),
+      isolated = jointStudy && shell.value === "bolts";
     const [title, list, page, desc] = views[sel.value],
       crankView = sel.value === "crank",
       timingView = sel.value === "chains",
@@ -1380,6 +1396,21 @@ export function engineStudy({ scene, side, frame, draw }) {
             /^(Cooler (mount|O ring|connector)|Heat exchanger|Oil cooler plate)/.test(
               o.userData.part,
             ));
+      if (jointStudy) {
+        const d = o.userData;
+        o.position.copy(base);
+        o.visible = isolated
+          ? !!d.caseSeat && (!joint.value || d.caseSeat === joint.value)
+          : (key === "section" && d.channel === "RH") ||
+            (shell.value === "fastened" && !!d.caseSeat);
+        // Exploded detail only. Keep the inlay concentric with its washer
+        // in the installed and all-position views.
+        if (isolated && joint.value && o.visible) {
+          if (d.occurrence.endsWith(".washer")) o.position.x += 0.156;
+          if (d.occurrence.endsWith(".inlay")) o.position.x += 0.176;
+        }
+        continue;
+      }
       if (key === "section") {
         const mode = shell.value,
           bank = o.userData.channel;
@@ -1393,7 +1424,10 @@ export function engineStudy({ scene, side, frame, draw }) {
             (mode === "other" && bank === "RH"));
       } else if (key === "internal") {
         o.visible = crankView || sel.value === "all";
-      } else if (crankView) o.visible = false;
+      } else if (crankView) {
+        o.visible =
+          !!o.userData.caseSeat && ["solid", "ghost"].includes(shell.value);
+      }
       o.position.copy(base);
       if (sel.value === "mount" || sel.value === "mounts") {
         if (["bracket", "isolator"].includes(key))
@@ -1480,6 +1514,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       "ME-04256": 115,
       "ME-04411": 114,
       "LU-02508": 274,
+      "ME-03432": 210,
       "LU-02384": 287,
       "FU-04653": 2,
       "EX-02586": 237,
@@ -1523,9 +1558,12 @@ export function engineStudy({ scene, side, frame, draw }) {
     crankRow.hidden = !crankView;
     const inspecting = crankView && journals.active();
     journals.show(inspecting);
-    $("[data-station]").hidden = !crankView || inspecting;
+    $("[data-station]").hidden = !crankView || inspecting || jointStudy;
+    $("[data-joint-row]").hidden = !isolated;
+    $("[data-turn]").hidden = jointStudy;
+    split.parentElement.hidden = jointStudy;
     for (const b of panel.querySelectorAll("[data-cycle]"))
-      b.hidden = inspecting;
+      b.hidden = inspecting || jointStudy;
     refs.visible = crankView && shell.value === "compare";
     $(".ref-title span").textContent = crankView
       ? "Phase 06 · Preview"
@@ -1588,6 +1626,35 @@ export function engineStudy({ scene, side, frame, draw }) {
           (refs.visible
             ? "Cyan · installed 49.2 mm stagger (inferred). Pink · retired 18 mm layout. Each bank moved 15.6 mm."
             : "91 mm stroke. Rear thrust #7 inferred. Rod 125 mm and liner depth 117–124 mm estimated.");
+    }
+    if (jointStudy) {
+      panel.dataset.jointParts = parts.filter(
+        (p) => p.o.visible && p.o.userData.caseSeat,
+      ).length;
+      const station = isolated && joint.value;
+      const caption = isolated
+        ? station
+          ? station.replace(".", " · ")
+          : "14 transverse case bolts"
+        : shell.value === "seats"
+          ? "RH deck · 14 open bores"
+          : "RH deck · bolts fitted";
+      $(".frame-info strong").textContent = data?.part || caption;
+      $(".frame-info span").textContent = data?.caseSeat
+        ? (data.catalogue || "Rubber inlay") + " · " + data.basis
+        : station
+          ? (station.startsWith("M7.")
+              ? "Plain washer"
+              : "Sealing washer with rubber inlay") +
+            " · Exploded view. Bolt length and thread estimated."
+          : "Front to right · M1–M6 use sealing washers. The rear pair sits closer to the crank. Positions estimated.";
+      $("[data-ref]").href = manual + "#page=209";
+      photo.href =
+        "https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73";
+      engineLink.href = engineBlob;
+      engineLink.download = "ez36.glb";
+      review.href = "./case-joint.json";
+      review.textContent = "Bolt checks";
     }
     if (inspecting)
       journals.display(
@@ -1895,8 +1962,11 @@ export function engineStudy({ scene, side, frame, draw }) {
       )
         ? params.get("case")
         : tracedBank();
+      joint.value = params.get("seat") || "";
+      if (joint.selectedIndex < 0) joint.value = "";
       journals.reset(params);
       if (journals.active()) angle = journals.angle();
+      else if (jointView()) angle = jointAngle();
       else if (shell.value === "compare") angle = "top";
       else if (shell.value === "other") angle = "iso";
     }
@@ -2028,8 +2098,19 @@ export function engineStudy({ scene, side, frame, draw }) {
     trace.classList.toggle("on");
     update(false);
   };
-  shell.onchange = () => {
+  joint.onchange = () => {
     selected = null;
+    angle = jointAngle();
+    update();
+  };
+  shell.onchange = () => {
+    stopTurn();
+    selected = null;
+    if (jointView()) {
+      angle = jointAngle();
+      update();
+      return;
+    }
     angle = journals.active()
       ? journals.angle()
       : shell.value === "other"

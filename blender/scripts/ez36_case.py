@@ -23,7 +23,8 @@ with bpy.data.libraries.load(str(ROOT/'blender/systems/EngineExterior.blend')) a
 alloy,steel,cut=[bpy.data.materials['EZ36 / '+k] for k in ('Cast aluminium','Ground steel','Milled deck')]
 parts=[]
 import sys
-ported={} if '--uncut' in sys.argv else json.loads((ROOT/'.work/station06/passages.json').read_text())['solids']
+blank='--case-blank' in sys.argv
+ported={} if blank or '--uncut' in sys.argv else json.loads((ROOT/'.work/station06/passages.json').read_text())['solids']
 
 def loft(rows,loop=False):
     size=len(rows[0])
@@ -114,10 +115,8 @@ for side,k in [('LH',1),('RH',-1)]:
     for a,b in bays:
         outline=[(-3,-92),(60,-92),(74,-84),(86,-72),(86,70),(73,83),(50,91),(-3,91)]
         remove(block,loft([[(k*x,y,z) for x,z in outline] for y in (a,b)]))
-    for y in mains:
-        for z in [-59,59]:
-            remove(block,bore('X',-3*k,112*k,y,z,5.35,32))
-            remove(block,bore('X',105*k,186*k,y,z,8.4,32))
+    # Case bolt cuts are asymmetric. Generate a closed blank for passages.py
+    # so the old counterbores never survive inside the LH bank.
     deckform=[(-180,-56),(-159,-74),(159,-74),(180,-50),(180,48),(159,72),(-159,72),(-180,48)]
     face=loft([[(k*x,y,z) for y,z in deckform] for x in (192,deck)])
     for n,y in bank:
@@ -143,12 +142,13 @@ for side,k in [('LH',1),('RH',-1)]:
             remove(face,bore('X',189*k,206*k,y,z,5.55,32))
             remove(block,bore('X',131*k,206*k,y,z,5.55,32))
     finish(block,'casting','Hollow crankcase',alloy,'ME-03431',
-           'Seven saddles. Six alternating bottom openings per ME-03422 and 104-H6 photos 210, 215 and 221. Window sizes, coolant ledges, ME-03438 pan supports and bolt bores estimated.')
+           'Seven saddles. Six alternating bottom openings per ME-03422 and 104-H6 photos 210, 215 and 221. RH access and LH blind holes per ME-03430–32. Openings, pan supports, bore sizes and depth estimated.')
     finish(face,'deck','Deck face',cut,'ME-03430','202 mm from the crank axis. Estimated outline and holes.')
 bpy.ops.object.select_all(action='DESELECT')
 for o in parts:o.select_set(True)
 assert len(parts)==10
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-bpy.ops.export_scene.gltf(filepath=str(ROOT/'dist/assets/ez36-case.glb'),use_selection=True,export_extras=True,export_yup=True,export_format='GLB')
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'blender/systems/EngineCase.blend'),compress=True)
+out=ROOT/('.work/station06/case-blank.glb' if blank else 'dist/assets/ez36-case.glb')
+bpy.ops.export_scene.gltf(filepath=str(out),use_selection=True,export_extras=True,export_yup=True,export_format='GLB')
+if not blank:bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'blender/systems/EngineCase.blend'),compress=True)
 print('Phase 06 case',len(parts),'meshes')
