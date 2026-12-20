@@ -14,6 +14,11 @@ original={k:solid(*base[k][:2]) for k in data['solids']}
 cut_case(original,pitch,root,load,solid,bore,merge)
 for bank in ('LH','RH'):original[f'ez.{bank}.cylinder.head']=head_blank(bank)
 carved={k:solid(*current[k][:2]) for k in original}
+from rear_joint import seat
+for bank in ('LH','RH'):
+    key=f'ez.{bank}.crankcase'
+    original[key]-=seat()
+    carved[key]+=solid(*current[f'ez.{bank}.journal.insert'][:2])
 cores={k:solid(*obj) for k,obj in data['cores'].items()}
 report={'method':'Compare uncut solids with the installed GLB. Ports are classified where each cutter exits the eight original solids. Dimensions are estimated. No hydraulic or thermal solver.',
         'cores':{},'castings':{},'sharedMM3':{},'units':'mm'}
@@ -28,6 +33,8 @@ for n,m in carved.items():
     if n.endswith(('crankcase','deck')):
         casekey='case06.'+n.split('.')[1]+('.casting' if n.endswith('crankcase') else '.deck')
         study=solid(*section[casekey][:2])
+        if n.endswith('crankcase'):
+            study+=solid(*section[casekey.replace('.casting','.journal.insert')][:2])
         assert abs(study.volume()-m.volume())<.05
         row['caseMatched']=True
 

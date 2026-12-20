@@ -1,7 +1,7 @@
 {
   "stepDeg": 1,
   "states": 360,
-  "caseMeshes": 10,
+  "caseMeshes": 12,
   "liners": [
     {
       "cylinder": 2,
@@ -70,7 +70,7 @@
       "planeMM": 177.0
     }
   ],
-  "installedMeshes": 1237,
+  "installedMeshes": 1239,
   "installedContacts": [],
   "collisions": [],
   "notes": [

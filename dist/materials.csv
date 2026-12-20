@@ -55,7 +55,7 @@ ez36,EZ36 / Composite gasket,3,512,Map,0.4588,0.6096,Estimated
 ez36,EZ36 / Connector polymer,186,512,Map,0.0196,0.4783,Estimated
 ez36,EZ36 / Cover alloy,183,512,Map,0.6588,0.4318,Estimated
 ez36,EZ36 / Grey silicone FIPG,1,512,Map,0.0,0.6107,Estimated
-ez36,EZ36 / Ground steel,50,512,Map,0.8196,0.3669,Estimated
+ez36,EZ36 / Ground steel,52,512,Map,0.8196,0.3669,Estimated
 ez36,EZ36 / Milled deck,45,512,Map,0.8706,0.3137,Estimated
 ez36,EZ36 / Moulded intake,59,512,Map,0.0235,0.3905,Estimated
 ez36,EZ36 / Oil cap lettering,1,512,Map,0.0196,0.4406,Estimated
@@ -66,7 +66,7 @@ ez36,EZ36 / Sump enamel,21,512,Map,0.1608,0.3186,Estimated
 ez36,EZ36 / Terminal boot,2,512,Map,0.0196,0.4207,Estimated
 ez36,EZ36 / Winding copper,1,512,Map,0.7216,0.4284,Estimated
 ez36-case,EZ36 / Cast aluminium,2,512,Map,0.6834,0.5583,Estimated
-ez36-case,EZ36 / Ground steel,6,512,Map,0.8196,0.3669,Estimated
+ez36-case,EZ36 / Ground steel,8,512,Map,0.8196,0.3669,Estimated
 ez36-case,EZ36 / Milled deck,2,512,Map,0.8706,0.3137,Estimated
 ez36-galleries,Bearing supply,1,0,Factor,0.19,0.34,Estimated
 ez36-galleries,Delivery pocket,1,0,Factor,0.19,0.34,Estimated

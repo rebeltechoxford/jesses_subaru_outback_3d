@@ -26,6 +26,9 @@ import sys
 blank='--case-blank' in sys.argv
 ported={} if blank or '--uncut' in sys.argv else json.loads((ROOT/'.work/station06/passages.json').read_text())['solids']
 
+if ported:
+    ported.update(json.loads((ROOT/'.work/station06/rear.json').read_text()))
+
 def loft(rows,loop=False):
     size=len(rows[0])
     faces=[] if loop else [list(reversed(range(size))),list(range(size*(len(rows)-1),size*len(rows)))]
@@ -143,10 +146,18 @@ for side,k in [('LH',1),('RH',-1)]:
             remove(block,bore('X',131*k,206*k,y,z,5.55,32))
     finish(block,'casting','Hollow crankcase',alloy,'ME-03431',
            'Seven saddles. Six alternating bottom openings per ME-03422 and 104-H6 photos 210, 215 and 221. RH access and LH blind holes per ME-03430–32. Openings, pan supports, bore sizes and depth estimated.')
+    if ported:
+        points,faces=ported['ez.'+side+'.journal.insert']
+        obj=bpy.data.objects.new('M7',bpy.data.meshes.new('M7'))
+        scene.collection.objects.link(obj)
+        obj.data.from_pydata([Vector(p)*.001 for p in points],[],faces)
+        obj.data.update()
+        finish(obj,'journal.insert','Cast-in iron · M7',steel,'ME-04340',
+               'Sintered iron cast into the rear web. Fitted contour, finish and keys estimated. Stays with the bank.')
     finish(face,'deck','Deck face',cut,'ME-03430','202 mm from the crank axis. Estimated outline and holes.')
 bpy.ops.object.select_all(action='DESELECT')
 for o in parts:o.select_set(True)
-assert len(parts)==10
+assert len(parts)==(12 if ported else 10)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 out=ROOT/('.work/station06/case-blank.glb' if blank else 'dist/assets/ez36-case.glb')
 bpy.ops.export_scene.gltf(filepath=str(out),use_selection=True,export_extras=True,export_yup=True,export_format='GLB')

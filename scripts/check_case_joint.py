@@ -13,6 +13,10 @@ assert len(drawing)==14
 cores={k:solid(*v) for k,v in json.loads((root/"passages.json").read_text())["cores"].items()}
 case={k:solid(*v[:2]) for k,v in engine.items() if k.endswith((".crankcase",".deck"))}
 section={k:solid(*v[:2]) for k,v in study.items() if k.endswith((".casting",".deck"))}
+for side in ('LH','RH'):
+    for collection,source,prefix,key in [(case,engine,'ez.','crankcase'),(section,study,'case06.','casting')]:
+        k=prefix+side+'.'
+        collection[k+key]+=solid(*source[k+'journal.insert'][:2])
 hardware={k:solid(*v[:2]) for k,v in engine.items() if v[2].get("caseSeat")}
 assert len(hardware)==40
 rows=[]

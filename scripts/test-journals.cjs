@@ -118,7 +118,7 @@ const base = "http://127.0.0.1:8372/";
           );
           if (v === "bays") {
             assert.equal(await panel.getAttribute("data-seals"), "11");
-            assert.equal(await panel.getAttribute("data-case-count"), "2");
+            assert.equal(await panel.getAttribute("data-case-count"), "4");
             assert.match(
               await panel.locator(".frame-info strong").innerText(),
               new RegExp("Bay " + n),
@@ -131,7 +131,7 @@ const base = "http://127.0.0.1:8372/";
                 ? /B clears\. A hits LH case\. Both sockets seat/
                 : /A clears\. B hits RH case\. Both sockets seat/,
             );
-            assert.equal(await panel.getAttribute("data-case-count"), "2");
+            assert.equal(await panel.getAttribute("data-case-count"), "4");
           }
           if (n === 1 || n === 4) await snap(v + n);
           if (width === 1350 && n === 1 && v === "cap") {
@@ -153,7 +153,7 @@ const base = "http://127.0.0.1:8372/";
       assert.equal(await panel.locator("#eng-split").isDisabled(), false);
       await panel.locator("[data-shell]").selectOption("open");
       assert.ok(await select.isHidden());
-      assert.equal(await panel.getAttribute("data-case-count"), "5");
+      assert.equal(await panel.getAttribute("data-case-count"), "6");
       await p.goto(base + "?journal=p1&bearing=cap#engine-crank");
       await mode.waitFor();
       assert.equal(await mode.inputValue(), "cap");
@@ -161,7 +161,7 @@ const base = "http://127.0.0.1:8372/";
       await p.goto(base + "?journal=p4&bearing=tools#engine-crank");
       await mode.waitFor();
       assert.equal(await mode.inputValue(), "tools");
-      assert.equal(await panel.getAttribute("data-case-count"), "2");
+      assert.equal(await panel.getAttribute("data-case-count"), "4");
       await snap("access");
       await p.goto(base + "?journal=p2&bearing=bays&cycle=80#engine-crank");
       await mode.waitFor();
@@ -202,6 +202,20 @@ const base = "http://127.0.0.1:8372/";
       assert.ok(await roof.isHidden());
       assert.match(await panel.locator(".frame-info").innerText(), /9.9 mm/);
       await snap("tower");
+      for (const [view, count, label] of [
+        ["insert", 4, /Cast-in iron/],
+        ["journalfit", 7, /Shaft fitted/],
+        ["rearface", 33, /Rear web/],
+        ["rearseal", 4, /86 × 103 × 10/],
+      ]) {
+        await p.goto(base + "?case=" + view + "#engine-crank");
+        await shell.waitFor();
+        assert.equal(await shell.inputValue(), view);
+        assert.equal(await panel.getAttribute("data-rear-parts"), String(count));
+        assert.match(await panel.locator(".frame-info").innerText(), label);
+        assert.ok(await panel.locator("[data-turn]").isHidden());
+        await snap(view);
+      }
       await p.goto(base + "?case=upper&seat=U5#engine-crank");
       await roof.waitFor();
       assert.equal(await roof.inputValue(), "U5");

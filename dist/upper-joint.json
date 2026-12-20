@@ -56,11 +56,11 @@
     "timing.cover": 0.19999,
     "alternator.band.2": 0.70601,
     "stator.bar.21": 1.00601,
-    "towerTo.bellhousing.flange": 5.0,
-    "towerTo.bell.seat.2": 6.95095,
-    "towerTo.bell.seat.3": 6.95095,
-    "towerTo.rear.rib.2": 9.69871,
-    "towerTo.rear.rib.3": 9.70748
+    "towerTo.bellhousing.flange": 8.0,
+    "towerTo.bell.seat.2": 13.64424,
+    "towerTo.bell.seat.3": 13.64424,
+    "towerTo.rear.rib.2": 50.0,
+    "towerTo.rear.rib.3": 13.94904
   },
   "intakeInterfaces": 11
 }

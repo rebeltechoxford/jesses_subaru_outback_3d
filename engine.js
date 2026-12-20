@@ -230,7 +230,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions" data-oil hidden><select data-oil-stage aria-label="Oil assembly" style="flex:1.3;min-width:0"><option value="relief">Pump relief</option><option value="bypass">Filter bypass</option><option value="cartridge">Oil filter</option><option value="cooler">Cooler</option><option value="pump">Pump &amp; pickup</option><option value="switch">Pressure switch</option><option value="pan">Upper pan</option><option value="drill">Crank drillings</option><option value="seals">Seals</option><option value="system">Whole circuit</option></select><select data-oil-view aria-label="Oil display" style="flex:1;min-width:0"><option value="slice">Section</option><option value="ghost">See inside</option><option value="paths">Paths only</option></select><button data-intact>Uncut</button></div>
  <div class="ref-row frame-actions" data-fluid hidden><select style="flex:1;min-width:0" data-circuit aria-label="Circuit"><option value="all">All passages</option><option value="coolant">Coolant</option><option value="pressure">Pressure oil</option><option value="return">Oil drains</option></select><select style="flex:1;min-width:0" aria-label="Surrounding parts" data-walls><option value="bare">Passages only</option><option value="ghost">Ghost castings</option><option value="liners">Liners</option><option value="solid">Cut castings</option></select><button data-whole>Uncut</button></div>
  <div data-avcs hidden class="ref-row frame-actions"><select data-bank-cylinder aria-label="Cylinder" title="Cylinder" style="min-width:0;flex:1;padding:5px"><option value="1">#1 RH</option><option value="2">#2 LH</option><option value="3">#3 RH</option><option value="4">#4 LH</option><option value="5">#5 RH</option><option value="6">#6 LH</option></select><select data-advance aria-label="Intake advance in crank degrees" title="Intake advance in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">IN +0°</option><option value="5">IN +5°</option><option value="10">IN +10°</option><option value="15">IN +15°</option><option value="20">IN +20°</option><option value="25">IN +25°</option><option value="30">IN +30°</option><option value="35">IN +35°</option><option value="40">IN +40°</option><option value="45">IN +45°</option><option value="50">IN +50°</option></select><select data-retard aria-label="Exhaust retard in crank degrees" title="Exhaust retard in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">EX −0°</option><option value="5">EX −5°</option><option value="10">EX −10°</option><option value="15">EX −15°</option><option value="20">EX −20°</option><option value="25">EX −25°</option><option value="30">EX −30°</option><option value="35">EX −35°</option><option value="40">EX −40°</option></select></div>
- <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="seats">RH bores</option><option value="fastened">RH fitted</option><option value="bolts">Case bolts</option><option value="upper">Upper joint</option><option value="tower">Rear ear &amp; intake</option><option value="compare">Compare axes</option><option value="inspect">Inspect journals</option></select></div>
+ <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="seats">RH bores</option><option value="fastened">RH fitted</option><option value="bolts">Case bolts</option><option value="upper">Upper joint</option><option value="tower">Rear ear &amp; intake</option><option value="insert">M7 cast-in iron</option><option value="journalfit">M7 with shaft</option><option value="rearface">Rear web</option><option value="rearseal">Rear seal</option><option value="compare">Compare axes</option><option value="inspect">Inspect journals</option></select></div>
  <div class="ref-row" data-upper-row hidden><select aria-label="Upper case bolt" data-upper style="flex:1;min-width:0"><option value="">All five fitted</option>${Array.from({ length: 5 }, (_, i) => '<option value="U' + (i + 1) + '">U' + (i + 1) + (i === 4 ? " · rear tower" : i === 0 ? " · front" : "") + "</option>").join("")}</select><a href="./upper-joint.json" download>Fit checks</a></div>
  <div class="ref-row" data-joint-row hidden><select aria-label="Block fastener" data-joint style="flex:1;min-width:0"><option value="">All 14 positions</option>${Array.from({ length: 7 }, (_, i) => ["high", "low"].map((level) => '<option value="M' + (i + 1) + "." + level + '">M' + (i + 1) + " · " + level + "</option>").join("")).join("")}</select><a href="./case-joint.json" download>Fit checks</a></div>
  <div class="ref-row" data-station hidden><select aria-label="Trace cylinder" data-cylinder>${kin.cylinders.map((c) => '<option value="' + c.n + '">#' + c.n + " · " + c.bank + "</option>").join("")}</select><button data-trace>Trace</button><a href="./case-fit.json" download>Case checks</a><a href="./assets/ez36-case.glb" download>Case GLB</a></div>
@@ -706,7 +706,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         parts.push(entry);
         root.add(o);
       }
-      if (casting.scene.children.length !== 10) throw Error("Incomplete case");
+      if (casting.scene.children.length !== 12) throw Error("Incomplete case");
       for (const o of [...casting.scene.children]) {
         parts.push({
           o,
@@ -908,6 +908,10 @@ export function engineStudy({ scene, side, frame, draw }) {
     // From the RH side, ahead and above, looking into the opened bank.
     roof: [-1, 0.41, 0.09],
     ear: [-1, 0.15, -0.56],
+    insert: [-0.65, 0.12, 1],
+    journalfit: [-1, 0.14, 0.63],
+    rearseal: [-0.6, 0.36, -1],
+    rearface: [-0.15, 0.08, -1],
     boreFace: [-1, 0, 0.0001],
     fasteners: [-0.62, 0.37, 1],
     fastener: [-0.33, 0.26, 1],
@@ -1015,11 +1019,12 @@ export function engineStudy({ scene, side, frame, draw }) {
     o.position.x -= 0.084 * amount;
     o.quaternion.setFromAxisAngle(filterAxis, angle).multiply(p.orientation);
   }
+  const rearStudy = () => ["insert", "journalfit", "rearseal", "rearface"].includes(shell.value);
   const jointView = () =>
     sel.value === "crank" &&
-    ["seats", "fastened", "bolts", "upper", "tower"].includes(shell.value);
+    (rearStudy() || ["seats", "fastened", "bolts", "upper", "tower"].includes(shell.value));
   const jointAngle = () =>
-    shell.value === "upper"
+    rearStudy() ? shell.value : shell.value === "upper"
       ? upper.value
         ? "fastener"
         : "roof"
@@ -1241,7 +1246,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         const liner = /^ez\.(LH|RH)\.cylinder\.liner\./.test(id);
         const body =
           liner ||
-          /^ez\.(LH|RH)\.(crankcase|deck|head\.gasket|cylinder\.head)$/.test(
+          /^ez\.(LH|RH)\.(crankcase|journal\.insert|deck|head\.gasket|cylinder\.head)$/.test(
             id,
           );
         o.visible =
@@ -1409,6 +1414,25 @@ export function engineStudy({ scene, side, frame, draw }) {
       if (jointStudy) {
         const d = o.userData;
         o.position.copy(base);
+        if (rearStudy()) {
+          const id = d.occurrence;
+          const iron = key === "section" && id.endsWith(".journal.insert");
+          const lip = id === "ez.centre.rear.crank.seal";
+          if (shell.value === "insert") {
+            o.visible = iron || /^ezi\.main\.7\./.test(id);
+          } else if (shell.value === "journalfit") {
+            o.visible = iron || /^ezi\.main\.7\./.test(id) ||
+              id === "ezi.crank.journal.7" || id === "ezi.crank.tail" ||
+              id === "ez.centre.crank.outlet";
+          } else if (shell.value === "rearseal") {
+            o.visible = lip || id === "ez.centre.crank.outlet" ||
+              id === "ezi.crank.tail" || id === "ez.centre.rear.main.housing";
+          } else {
+            o.visible = key === "rear" || (key === "section" && (iron || id.endsWith(".casting")));
+          }
+          if (o.visible && !selected && (iron || lip)) o.material = tint(p.material);
+          continue;
+        }
         if (shell.value === "upper" || shell.value === "tower") {
           const tower = shell.value === "tower";
           o.visible = tower
@@ -1448,7 +1472,7 @@ export function engineStudy({ scene, side, frame, draw }) {
           crankView &&
           (mode === "ghost" ||
             ((bays || locked !== null) &&
-              o.userData.occurrence.endsWith(".casting")) ||
+              /\.(casting|journal\.insert)$/.test(o.userData.occurrence)) ||
             mode === "solid" ||
             (mode === "open" && bank === "LH") ||
             (mode === "other" && bank === "RH"));
@@ -1691,7 +1715,24 @@ export function engineStudy({ scene, side, frame, draw }) {
       panel.dataset.upperParts = parts.filter(
         (p) => p.o.visible && p.o.userData.upperSeat,
       ).length;
-      if (shell.value === "upper" || shell.value === "tower") {
+      if (rearStudy()) {
+        const mode = shell.value;
+        const [label, note] = {
+          insert: ["M7 · Cast-in iron", "Aluminium hidden. The iron stays in each case half. Bearing flanges at #7 are inferred. Insert outline estimated."],
+          journalfit: ["M7 · Shaft fitted", "Orange marks the iron around the rear bearing. The 86 mm seal land faces the drive plate. Thrust position at #7 remains inferred."],
+          rearface: ["Rear web · Plate hidden", "The ribs meet the seal housing and bell flange. Rib profiles and all twelve converter seat axes are estimates."],
+          rearseal: ["Rear seal · 806786050", "86 × 103 × 10 mm nominal. The seal rides on the crank outlet. Lip profile, fit and depth are estimated."],
+        }[mode];
+        $(".frame-info strong").textContent = data?.part || label;
+        $(".frame-info span").textContent = data?.basis || note;
+        panel.dataset.rearParts = parts.filter((p) => p.o.visible).length;
+        $("[data-ref]").href = mode === "rearseal" ? manual + "#page=212" : "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/9.%20New%20Car%20Information.pdf#page=62";
+        photo.href = mode === "rearseal"
+          ? "https://www.subarupartsdeal.com/parts/subaru-oil-seal~806786050.html"
+          : photo.href;
+        review.href = "./rear-joint.json";
+        review.textContent = "Rear checks";
+      } else if (shell.value === "upper" || shell.value === "tower") {
         const raised = shell.value === "tower";
         const site = raised ? "" : upper.value || data?.upperSeat;
         $(".frame-info strong").textContent =

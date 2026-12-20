@@ -13,12 +13,16 @@ report=layout['checks']
 parts=load(assets,['ez36','ez36-timing','ez36-internals','ez36-valves','ez36-oil'])
 cores=load(assets,['ez36-galleries'])
 oil={k for k in parts if k.startswith('oil.')}
-assert len(parts)==2766 and len(cores)==28 and len(oil)==34
+assert len(parts)==2768 and len(cores)==28 and len(oil)==34
 def volume(obj):
     v,f=obj[:2]
     return trimesh.Trimesh(v,f,process=False).volume
 
-for k,raw in {**layout['changes'],**{k:v['mesh'] for k,v in layout['added'].items()}}.items():
+# Rear cast features are now built against the final pan plane by
+# rear_joint.py. Their bead/solid contacts are tested in check_rear_joint.
+rear=json.loads(Path('.work/station06/rear.json').read_text())
+recuts={k:v for k,v in layout['changes'].items() if k not in rear}
+for k,raw in {**recuts,**{k:v['mesh'] for k,v in layout['added'].items()}}.items():
     m=solid(*parts[k][:2])
     assert abs(m.volume()-volume(raw))<max(.003,.000025*m.volume()),k
 for k,(v,f,d) in cores.items():
@@ -131,7 +135,7 @@ for side in transfer:
     face=v[(v[:,2]>-106.1)&(np.linalg.norm(v[:,:2]-xy,axis=1)<9)]
     assert len(face)>=12 and np.linalg.norm((face.max(0)+face.min(0))[:2]/2-xy)<.01,side
 report.update(transferRings=len(mouths),installedParts=len(parts),hardware=len(oil),
-              recut=len(layout['changes']),inspectionVolumes=len(cores))
+              recut=len(recuts),inspectionVolumes=len(cores))
 # Screen both containment and intersections against the complete assembly.
 keys=list(parts)
 lo=np.array([parts[k][0].min(0) for k in keys])

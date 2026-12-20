@@ -290,12 +290,12 @@ else:
     import json
     ref=json.loads(open(R+'crank-reference.json',encoding='utf-8').read())
     halfStagger=ref['values']['pinPitchMM']['value']/2
-    # Use the same ten actual solids as the section viewer. Preserve every
+    # Use the same twelve solids as the section viewer. Preserve every
     # installed ID, move vector, material and selection target.
     with bpy.data.libraries.load(R+'blender/systems/EngineCase.blend') as (available, case):
         case.objects=[n for n in available.objects if n.startswith('case06.')]
     studies={o['occurrence']:o for o in case.objects}
-    assert len(studies)==10
+    assert len(studies)==12
     def installed(key,label,material):
         source=studies['case06.'+channel+'.'+key]
         mesh=source.data
@@ -314,6 +314,8 @@ else:
         stations=[-98.4+offset,offset,98.4+offset]
         group,drawing,shift,kind=setgroup('case','ME-04494',u*64)
         block=installed('casting','Crankcase','Alloy')
+        iron=installed('journal.insert','Journal insert','liner')
+        iron['part']='Cast-in iron · M7'
         deck=[(-180,-56),(-159,-74),(159,-74),(180,-50),(180,48),(159,72),(-159,72),(-180,48)]
         face=installed('deck','Deck','Cut')
         for j,y in enumerate(stations):
@@ -490,24 +492,34 @@ else:
         bolt('Level switch '+str(j),V((131,38+20*x,-164)),X,5)
     tube('Switch tail',[(133,38,-164),(150,38,-164),(150,-20,-164),(150,-77,-152)],3.3,'rubber')
     group,drawing,shift,kind=setgroup('rear','ME-04494',V((0,105,0)))
-    cyl('Rear crank seal',(0,182,0),Y,52,10,'rubber',bore=38,n=192)
-    cyl('Crank outlet',(0,183,0),Y,38,12,'Cut')
-
-    # Rear pattern inferred from the take-out photo. Plate hole count per ME-03958.
+    # ME-00570. G78605. Revolved twin lip is illustrative, 86 x 103 x 10 nominal.
     c=V((0,182,0))
-    spin('Rear main housing',c,Y,[(-4,69),(1,67),(4,58)],'Cam',bore=51)
-    # Retain the rear joint plane. The earlier 10 mm forward lip ran
-    # through the LH rear coolant jacket. Keep 4 mm in the trial casting.
-    spin('Bellhousing flange',c,Y,[(-4,142),(4,144),(9,141)],'Alloy',bore=131,n=96)
-    spin('Machined bell face',c,Y,[(9,141),(10,140)],'Cut',bore=131,n=96)
-    for j in range(12):
-        a=tau*(j+.5)/12
-        e=V((cos(a),0,sin(a)))
-        p=c+e*141
-        cyl('Bell seat '+str(j),p,Y,10,22,'Alloy',bore=5.2)
-        bridge('Rear rib '+str(j),c-Y*2+e*61,c-Y*2+e*134,4,'Cam')
+    outlineSeal=[(-5,51),(-4.5,51.5),(4.5,51.5),(5,51),(5,46),(4,45.5),
+                 (3,43),(2.65,43),(2,45.6),(-.15,45.6),(-2.4,43),(-2.85,43),
+                 (-4.25,44.3),(-4.25,46),(-2.1,46.6),(2,47.4),(2,49),(-5,49)]
+    seal=loft('Rear crank seal',[[c+Y*y+r*(X*cos(tau*i/192)+Z*sin(tau*i/192))
+               for i in range(192)] for y,r in outlineSeal],'rubber',loop=True)
+    seal['catalogue']='806786050'
+    seal['drawing']='ME-00570'
+    seal['basis']='G78605 nominal 86 × 103 × 10 mm. Lip shape, seating depth and fit estimated.'
+    # Clear the stationary counterbore shoulder before expanding to the
+    # seal land. The first lip begins at y=179.15.
+    land=spin('Crank outlet',c,Y,[(-5,37.99),(-4.5,37.99),(-3.7,43),
+                                  (6.52,43),(7,42.52)],'Cut',n=192)
+    land['basis']='ME-00570 and 104-H6 photo 220. 86 mm seal land. Transition and drive holes estimated.'
+    # Cold reconstruction of the two cast halves and pan extension as a
+    # shared rear assembly. The split plane through the web is still open.
+    with open(R+'.work/station06/rear.json') as stream:
+        backing=json.load(stream)
+    for label,mat in [('Rear main housing','Cam'),('Bellhousing flange','Alloy'),
+                      ('Machined bell face','Cut')]+[pair for j in range(12)
+                      for pair in [('Bell seat '+str(j),'Alloy'),('Rear rib '+str(j),'Cam')]]:
+        v,f=backing['ez.centre.'+label.lower().replace(' ','.')]
+        ob=add(label,v,f,mat)
+        ob['drawing']='ME-04340 / ME-00570'
+        ob['basis']='Rear web pattern reconstructed. Twelve estimated axes retained for converter registration.'
     group,drawing,shift,kind=setgroup('plate','ME-03958',V((0,189,0)))
-    spin('Signal disc',c,Y,[(7,54),(9,56),(11,56)],'liner',bore=19)
+    disc=spin('Signal disc',c,Y,[(7,54),(9,56),(11,56)],'liner',bore=19)
     for j in range(36):
         a=tau*j/36
         box('Reluctor tab '+str(j),c+Y*9+V((58*cos(a),0,58*sin(a))),(6,4,6),'liner',.35,angle=-j*10,axis='Y')
@@ -519,7 +531,8 @@ else:
         e=X*cos(a)+Z*sin(a)
         drill(plate,c+e*83,Y,22 if j%2==0 else 17,64)
         hole=c+e*34
-        for part in [plate,ring]:drill(part,hole,Y,5,58)
+        for part in [plate,ring,disc]:drill(part,hole,Y,5,58)
+        drill(land,hole+Y*10,Y,4.75,22)
         bolt('Drive plate '+str(j),hole+Y*19,Y,7)
         if j%2==0:
             lug=box('Converter tab '+str(j),c+e*115+Y*22,(19,6,26),'Cut',2,angle=-45*j-4.24,axis='Y')
@@ -889,6 +902,7 @@ else:
             solids=json.load(stream)['solids']
         with open(R+'.work/oil06/layout.json') as stream:
             changes=json.load(stream)['changes']
+        changes={k:v for k,v in changes.items() if k not in backing}
         solids.update(changes)
         for ob in parts:
             name=ob['occurrence']

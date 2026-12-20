@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Rear web, M7 inserts and crank seal · 20 December 2026
+
+Rebuilt the rear web and seal housing. The split case and installed engine now share two sintered iron inserts around the rear main bearing. Corrected the seal from 76 × 104 × 10 to 86 × 103 × 10 mm nominal, opened the eight drive holes and relieved the rotating shaft shoulder. Each bank now has 0.809 mm of modeled clearance to the outlet, with a conservative 0.808 mm lower bound through rotation.
+
+Both 3,640-position sweeps found no wheel contact. Closest gaps were 94.355 and 84.7503 mm. Tested 366 rear candidate pairs, twelve matched converter axes, eight drive holes, fourteen main bolts, five upper bolts, 42 ports, 208 oil pairs, 360 crankcase positions and the 720° cycle. The 1,760 mapped meshes passed the UV check. The rear seal has 2 mm to the signal disc. The largest residual after aligning the converter plane was 0.009348 mm³ at the pan flange.
+
+Confirm the insert contour, iron surface, seal lip, shaft shoulder, seating depth, case sealant path and actual bell pattern. The twelve existing mate axes remain estimates. M7 thrust remains disputed. The 0.495 mm oil wall, rod access, 0.71 mm alternator gap, intake height and mount limits still require evidence.
+
+[Rear web references, before and after measurements, and checks](documentation/phase06-rear-joint.md)
+
 ## Phase 06 · Upper case bolts and rear intake clearance · 20 December 2026
 
 Replaced the eight vertical placeholders with five transverse upper fasteners, bored bosses, a split web and the raised rear support. The former throttle and intake neck occupied the support. Rebuilt that interface and matched the existing intake boot, clamp and hose ends to it in the Full model. The new rear ear clears the plenum by 9.90 mm and the bell flange by 5.00 mm in the reconstruction.

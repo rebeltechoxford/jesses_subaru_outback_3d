@@ -227,7 +227,7 @@ server.listen(8325, "127.0.0.1");
         assert.equal(
           await panel.getAttribute("data-case-count"),
           String(
-            { open: 5, other: 5, compare: 0, solid: 10, ghost: 10, none: 0 }[
+            { open: 6, other: 6, compare: 0, solid: 12, ghost: 12, none: 0 }[
               mode
             ],
           ),

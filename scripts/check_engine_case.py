@@ -16,7 +16,7 @@ length=val['rodLengthMM']
 parts=load(root/'assets',['ez36-internals'])
 case=load(root/'assets',['ez36-case'])
 installed=load(root/'assets',['ez36','ez36-oil'])
-assert len(case)==10 and len(parts)==167
+assert len(case)==12 and len(parts)==167
 report={'stepDeg':1,'states':360,'caseMeshes':len(case),'liners':[]}
 for key,(v,f,m) in case.items():
     geom=trimesh.Trimesh(v,f,process=False)

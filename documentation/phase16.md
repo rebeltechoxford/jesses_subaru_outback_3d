@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Rear web, M7 inserts and crank seal · 20 December 2026
+
+Confirm the insert contour, iron surface, seal lip, shaft shoulder, seating depth, case sealant path and actual bell pattern. The twelve existing mate axes remain estimates. M7 thrust remains disputed. The 0.495 mm oil wall, rod access, 0.71 mm alternator gap, intake height and mount limits still require evidence.
+
+See [rear joint checks](phase06-rear-joint.md).
+
 ## Phase 06 · Upper case bolts and rear intake clearance · 20 December 2026
 
 The front upper axis was fitted to the existing timing-cover plane. The fitted boss is 0.71 mm from an alternator band. The throttle center moved up 46 mm based on photographs and fit. Verify all five axes, bolt variant, thread depth, rear gusset, intake height, brace and hose routing. Existing lower bell flange and rib overlaps remain. The 0.495 mm rear oil wall, rod tool paths and mount limits are still open.

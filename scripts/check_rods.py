@@ -94,7 +94,8 @@ def main():
     block=build({k:(v,f) for k,(v,f,_) in case.items()})
     # Independent installed export includes the same crankcase under different IDs.
     exterior=load(ROOT/"assets",["ez36"])
-    installed=build({side:exterior["ez."+side+".crankcase"][:2] for side in ("LH","RH")})
+    installed=build({side+"."+key:exterior["ez."+side+"."+key][:2]
+                     for side in ("LH","RH") for key in ("crankcase","journal.insert")})
     contact={}
     screened=0
     probe=approach()
@@ -121,14 +122,14 @@ def main():
         if details:
             actual={}
             hits(probe,installed,actual,t)
-            assert {b for a,b in actual}=={b.split('.')[1] for a,b in pairs if b.startswith('case06.')}
+            assert {b.split(".")[0] for a,b in actual}=={b.split('.')[1] for a,b in pairs if b.startswith('case06.')}
             socket[0].setTransform(fcl.Transform(axis@rot(Y,-pi/2),start))
             seated={}
             hits(socket,block,seated,t)
             for body in bodies.values():hits(socket,body,seated,t)
             actual={}
             hits(socket,installed,actual,t)
-            assert {b for a,b in actual}=={b.split(".")[1] for a,b in seated if b.startswith("case06.")}
+            assert {b.split(".")[0] for a,b in actual}=={b.split(".")[1] for a,b in seated if b.startswith("case06.")}
             # First actual case surface intersection on the centre ray.
             # Two-sided tests, case is stationary in this engine frame.
             impact=[]

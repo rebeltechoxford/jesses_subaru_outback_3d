@@ -14,7 +14,7 @@ out=base/'passage-report.json'
 report=json.loads(out.read_text())
 fills=load(assets,['ez36-passages'])
 engine=load(assets,['ez36','ez36-valves','ez36-oil','ez36-internals','ez36-timing'])
-neighbors={n:obj[:2] for n,obj in engine.items() if n not in report['castings']}
+neighbors={n:obj[:2] for n,obj in engine.items() if n not in report['castings'] and not n.endswith('.journal.insert')}
 assert len(neighbors)==2758
 assert set(fills)=={'flow.coolant','flow.pressure','flow.return'}
 for n,(p,f,meta) in fills.items():
@@ -31,5 +31,5 @@ hits(build({n:m[:2] for n,m in fills.items()}),build(neighbors),pairs,0)
 print('passage contacts',len(pairs),sorted(pairs))
 assert not pairs
 report['installed']={'otherMeshes':len(neighbors),'otherSurfaceContacts':len(pairs),
- 'crankDegrees':0,'note':'Triangle contacts at installed zero. The eight ported solids are compared by volume in the casting check.'}
+ 'crankDegrees':0,'note':'Triangle contacts at installed zero. The eight ported assemblies including both cast-in inserts are compared by volume in the casting check.'}
 out.write_text(json.dumps(report,indent=2)+'\n',newline='\n')

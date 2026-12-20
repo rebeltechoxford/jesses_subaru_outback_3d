@@ -1153,7 +1153,7 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-const engine = await load("ez36", 1203);
+const engine = await load("ez36", 1205);
 const finishes = new Set();
 for (const [id, mesh] of engine) {
   const data = mesh.userData;
@@ -1252,7 +1252,7 @@ for (const name of [
 ])
   assert.ok(engine.has("ez.centre." + name), name);
 console.log(
-  "Phase 05 · 1203 exterior parts, six 92 mm bores, 17 mapped finishes.",
+  "Phase 05 · 1205 exterior parts, six 92 mm bores, 17 mapped finishes.",
 );
 
 const contacts = fs
@@ -1261,7 +1261,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2230);
+assert.equal(contacts.length, 2218);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1308,7 +1308,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
 assert.equal(coverRows.length, 28);
-assert.equal(engineFit.installedMeshes, 2766);
+assert.equal(engineFit.installedMeshes, 2768);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1400,7 +1400,7 @@ const mountFit = await load("front-mount", 28);
   assert.equal(coupled.closest.mm, Math.min(...rows.map((r) => +r[4])));
   assert.ok(rows.every((r) => +r[4] > 0 && +r[7] > 0 && +r[8] > 0 && !r[9]));
 }
-const section = await load("ez36-case", 10);
+const section = await load("ez36-case", 12);
 import { timingPose } from "../timing.mjs";
 const timingParts = await load("ez36-timing", 940);
 {
@@ -1608,7 +1608,7 @@ import { valvePose } from "../valvetrain.mjs";
   );
   assert.deepEqual(Object.values(audit.sharedMM3), [0, 0, 0]);
   console.log(
-    "Passages · 8 ported solids, 42 openings and 3 isolated circuits.",
+    "Passages · 8 ported assemblies, 42 openings and 3 isolated circuits.",
   );
 }
 {
@@ -1659,9 +1659,30 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1756);
+assert.equal(checkedGeometries.size, 1760);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1525884);
+assert.equal(texturedTriangles, 1541572);
+{
+  const rear = JSON.parse(fs.readFileSync("dist/rear-joint.json"));
+  assert.ok(rear.testedPairs > 350 && rear.maxOverlapMM3 < 0.01);
+  assert.equal(rear.seatAxes.length, 12);
+  assert.ok(rear.seatAxes.every((p) => p.errorMM < 0.001));
+  assert.equal(rear.driveHoles.length, 8);
+  assert.deepEqual(rear.seal.nominalMM, [86, 103, 10]);
+  assert.equal(rear.seal.part, engine.get("ez.centre.rear.crank.seal").userData.catalogue);
+  assert.ok(rear.seal.toDiscMM >= 1.99);
+  for (const side of ["RH", "LH"]) {
+    assert.ok(rear.inserts[side].bearingGapMM > 0);
+    assert.ok(rear.inserts[side].landToCaseMM > 0.75);
+    assert.ok(rear.inserts[side].fullRotationBoundMM > 0.75);
+    for (const part of [engine.get("ez." + side + ".journal.insert"),
+                        section.get("case06." + side + ".journal.insert")]) {
+      assert.equal(part.userData.drawing, "ME-04340");
+      assert.equal(part.userData.channel, side);
+      assert.ok(part.material.normalMap);
+    }
+  }
+}
 {
   const upper = JSON.parse(fs.readFileSync("dist/upper-joint.json"));
   assert.equal(upper.bolts.length, 5);
@@ -1867,7 +1888,7 @@ console.log(
   "Mount survey · 10 spans, 3,640 coupled states and two flagged crank-axis angles confirmed.",
 );
 
-// Phase 06 · crank, rods and pistons. Separate asset, never part of the 1,203 exterior.
+// Phase 06 · crank, rods and pistons. Separate asset, never part of the 1,205 exterior.
 const { crankKinematics } = await import("../crank.mjs");
 const crankRef = JSON.parse(fs.readFileSync("crank-reference.json", "utf8"));
 const kin = crankKinematics(crankRef);
@@ -1989,7 +2010,7 @@ console.log(
   "Phase 06 · 167 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
-assert.equal(caseFit.installedMeshes, 1237);
+assert.equal(caseFit.installedMeshes, 1239);
 assert.deepEqual(caseFit.installedContacts, []);
 assert.deepEqual(
   caseFit.shaftJoints.map((j) => j.planeMM),
@@ -2043,5 +2064,5 @@ for (const c of kin.cylinders) {
   }
 }
 console.log(
-  "Phase 06 case · six aligned axes, ten mapped meshes, 360 crank poses.",
+  "Phase 06 case · six aligned axes, twelve mapped meshes, 360 crank poses.",
 );
