@@ -65,7 +65,7 @@ server.listen(8341, "127.0.0.1");
         .locator(".at-layers")
         .getByRole("button", { name: "Engine", exact: true })
         .click();
-      assert.match(await panel.innerText(), /2,747/);
+      assert.match(await panel.innerText(), /2,755/);
       await snap("engine");
       assert.equal(
         await panel.locator("[data-crank-link]").getAttribute("href"),

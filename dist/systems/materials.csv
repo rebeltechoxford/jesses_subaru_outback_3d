@@ -28,15 +28,15 @@ electric11,Copper,37,0,Factor,0.93,0.31,Estimated
 electric11,EZ36 / Black elastomer,47,512,Map,0.0118,0.7308,Estimated
 electric11,EZ36 / Bright steel,1,512,Map,0.8784,0.3244,Estimated
 electric11,EZ36 / Cast aluminium,23,512,Map,0.6834,0.5583,Estimated
-electric11,EZ36 / Connector polymer,19,512,Map,0.0196,0.4783,Estimated
+electric11,EZ36 / Connector polymer,25,512,Map,0.0196,0.4783,Estimated
 electric11,EZ36 / Moulded intake,3,512,Map,0.0235,0.3905,Estimated
-electric11,EZ36 / Plated hardware,12,512,Map,0.7804,0.3971,Estimated
+electric11,EZ36 / Plated hardware,14,512,Map,0.7804,0.3971,Estimated
 electric11,EZ36 / Pressed steel,12,512,Map,0.8392,0.3446,Estimated
 electric11,Grey,10,0,Factor,0,0.34,Estimated
 electric11,Lead,2,0,Factor,0.78,0.41,Estimated
-electric11,Pale nylon,38,0,Factor,0,0.44,Estimated
-electric11,Positive,23,0,Factor,0,0.37,Estimated
-electric11,Vapor,33,0,Factor,0.15,0.57,Estimated
+electric11,Pale nylon,39,0,Factor,0,0.44,Estimated
+electric11,Positive,25,0,Factor,0,0.37,Estimated
+electric11,Vapor,29,0,Factor,0.15,0.57,Estimated
 exhaust09,BR | Flange plate,1,0,Factor,0.73,0.49,Estimated
 exhaust09,EZ36 / Black elastomer,5,512,Map,0.0118,0.7308,Estimated
 exhaust09,EZ36 / Bright steel,6,512,Map,0.8784,0.3244,Estimated
@@ -66,3 +66,14 @@ hvac12,AC / Nitrile,12,256,Map,0.0,0.7397,Estimated
 hvac12,AC / Polyamide,48,256,Map,0.0392,0.4701,Estimated
 hvac12,AC / Safety orange,1,256,Map,0.0,0.4999,Estimated
 hvac12,AC / Zinc,12,256,Map,0.8,0.3303,Estimated
+steering06,Cap,1,0,Factor,0,0.42,Estimated
+steering06,EZ36 / Black elastomer,14,512,Map,0.0118,0.7308,Estimated
+steering06,EZ36 / Bright steel,8,512,Map,0.8784,0.3244,Estimated
+steering06,EZ36 / Cast aluminium,7,512,Map,0.6834,0.5583,Estimated
+steering06,EZ36 / Connector polymer,12,512,Map,0.0196,0.4783,Estimated
+steering06,EZ36 / Moulded intake,7,512,Map,0.0235,0.3905,Estimated
+steering06,EZ36 / Plated hardware,22,512,Map,0.7804,0.3971,Estimated
+steering06,EZ36 / Pressed steel,16,512,Map,0.8392,0.3446,Estimated
+steering06,Lead,2,0,Factor,0.83,0.4,Estimated
+steering06,Leather,1,0,Factor,0,0.62,Estimated
+steering06,Nylon,10,0,Factor,0,0.43,Estimated

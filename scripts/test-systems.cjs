@@ -27,13 +27,14 @@ server.listen(8377, "127.0.0.1");
       p.setDefaultTimeout(80000);
       for (const phase of process.argv.slice(2)) {
         const name = [
+          "Power steering",
           "Cooling",
           "Fuel delivery",
           "Exhaust",
           "5-speed automatic",
           "Electrical",
           "HVAC",
-        ][Number(phase) - 7];
+        ][Number(phase) - 6];
         await p.goto(base + "?system=" + encodeURIComponent(name) + "#anatomy");
         const panel = p.locator(".anatomy-panel");
         await panel
@@ -48,7 +49,38 @@ server.listen(8377, "127.0.0.1");
           "./systems/phase" + phase + ".html",
         );
         const sec = panel.locator("[data-section]");
-        if (phase === "07") {
+        if (phase === "06" || phase === "11") {
+          const capture = async (tag) => {
+            await p.waitForTimeout(350);
+            await p.screenshot({
+              path:
+                (width === 390 ? ".work/recheck12/" : "screenshots/") +
+                tag +
+                ".png",
+            });
+          };
+          if (phase === "06") {
+            for (const label of [
+              "Pump",
+              "Reservoir",
+              "Lines",
+              "Rack",
+              "Tie rods",
+              "Column",
+            ]) {
+              await panel.locator("[data-advance]").click();
+              assert.equal(await sec.inputValue(), label);
+              if (["Pump", "Reservoir", "Rack"].includes(label))
+                await capture("steering-" + label);
+            }
+            await panel.locator("[data-advance]").click();
+            assert.equal(await sec.inputValue(), "");
+          } else {
+            await sec.selectOption("Battery");
+            await capture("battery-25");
+            await sec.selectOption("");
+          }
+        } else if (phase === "07") {
           await sec.selectOption("fans");
           await panel.getByLabel("Fan angle").fill("51");
         } else if (await sec.isVisible()) {
@@ -81,6 +113,19 @@ server.listen(8377, "127.0.0.1");
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         );
+        if (phase === "06" || phase === "11") {
+          const target = phase === "06" ? "Pump" : "Battery";
+          await p.goto(
+            base +
+              "?system=" +
+              encodeURIComponent(name) +
+              "&section=" +
+              target +
+              "#anatomy",
+          );
+          await sec.waitFor();
+          assert.equal(await sec.inputValue(), target);
+        }
         assert.deepEqual(errors, []);
         console.log(phase, width, "OK");
       }

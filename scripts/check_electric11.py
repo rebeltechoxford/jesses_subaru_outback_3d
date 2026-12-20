@@ -32,8 +32,30 @@ def getAsset(name):
  if not (path/(name+'.glb')).exists():path=Path('dist/assets')
  return load(path,[name])
 parts=getAsset('electric11')
-assert len(parts)==305
+assert len(parts)==312
 from passages import solid
+def battery(key):
+ return parts['p11.electrical.'+key][0]
+# MT-25 dimensions include both posts, excluding shield, clamps and hold-down.
+shell=np.vstack([battery(key) for key in ('battery.case','battery.lid','positive.post','negative.post')])
+assert np.allclose(np.ptp(shell,axis=0),np.array([6+7/8,9+1/16,8])*25.4,atol=.001)
+for sign,dia,y in [('positive',19.5,-566),('negative',17.9,-394)]:
+ post=battery(sign+'.post')
+ assert np.allclose(np.ptp(post,axis=0)[:2],dia,atol=.002)
+ assert np.allclose((post.max(0)+post.min(0))[:2]/2,[498,y],atol=.002)
+assert abs(shell[:,2].min()-battery('lh.battery.cradle')[:,2].max())<.001
+print('Group 25 registered top-post envelope',np.round(np.ptp(shell,axis=0),4))
+# Screen battery, clamps, hardware and all three cable exits as closed
+# volumes. Intentional copper lug engagements are the only accepted overlaps.
+battery_solids={k:solid(v,f) for k,(v,f,m) in parts.items()
+ if (' · Battery' in m['drawing'] and 'box' not in k) or
+ k in {'p11.wiring.battery.link','p11.wiring.battery.earth','p11.wiring.starter.feed'}}
+assert len(battery_solids)==33
+accepted={('p11.wiring.'+line,'p11.electrical.'+sign+'.cable.lug') for line,sign in
+ [('battery.link','positive'),('starter.feed','positive'),('battery.earth','negative')]}
+overlaps={(k,j) for k,x in battery_solids.items() for j,y in battery_solids.items()
+          if k>j and (x^y).volume()>.01}
+assert overlaps==accepted,overlaps^accepted
 from scipy.spatial import cKDTree
 base=load('dist/assets',['structure','frames'])
 panels=np.vstack([base['structure.ub.'+k][0] for k in ['frontPan','heelPan','cargo']])

@@ -4,11 +4,11 @@ from pathlib import Path
 from urllib.parse import quote
 
 folder=Path('dist/systems')
-groups=['Cooling','Fuel delivery','Exhaust','5-speed automatic','Electrical','HVAC']
+groups=['Power steering','Cooling','Fuel delivery','Exhaust','5-speed automatic','Electrical','HVAC']
 for entry in json.loads((folder/'index.json').read_text()).values():
     phase=entry['phase']
-    target=quote(groups[int(phase)-7])
-    source=Path(f'documentation/phase{phase}.md').read_text(encoding='utf8')
+    target=quote(groups[int(phase)-6])
+    source=Path('documentation/steering06.md' if phase=='06' else f'documentation/phase{phase}.md').read_text(encoding='utf8')
     assert not re.search(r'4S4[A-Z0-9]{14}|[A-Z]:[\\/]',source)
     html=markdown.markdown(source,extensions=['tables','fenced_code','sane_lists'])
     html=re.sub(r'href="(?!https?://|#)(?:\.\./)?',r'href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/',html)

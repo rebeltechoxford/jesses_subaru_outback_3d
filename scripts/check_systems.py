@@ -1,4 +1,4 @@
-"""Exercise published packs and screen all phase 07-12 interfaces against each other.
+"""Exercise published packs and screen all phase 06-12 interfaces against each other.
 Creates missing local QA inputs. Rejects divergent staged exports without overwriting them.
 """
 from pathlib import Path
@@ -28,7 +28,7 @@ for name,spec in packs.items():
         path=work/'retire.json'
         if not path.exists():path.write_text(json.dumps(spec['retire']))
         assert json.loads(path.read_text())==spec['retire']
-base=load('dist/assets',['structure','frames','epb','upstream','abs','suspension','motion'])
+base=load('dist/assets',['structure','frames','epb','upstream','abs','suspension','motion','ez36'])
 assert not retire-set(base)
 keys=list(items)
 lo=np.array([v.min(0) for v,f,m in items.values()])

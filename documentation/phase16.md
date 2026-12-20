@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Installed steering and access review · 20 December 2026
+
+- [Steering](steering06.md) · Measure the column opening, dashboard, rack joints, tie studs, hydraulic fittings, flexible line bends, hose ODs and actual brake-pipe gaps through travel. Confirm the reservoir stays, clamp seats and pump inlet depth.
+- [Battery](phase11.md) · Identify the installed replacement, tray supports, stay and terminal polarity, lead ODs, jacket colors, boot, cable branches and hardware lengths. Keep the catalog battery separate.
+- Verify the sender path, actual cup geometry, switch feed and oil return geometry before treating the new access screen as a repair path.
+
 Jesse authorized estimated digital geometry while unresolved verification is consolidated here. Keep each item open until registered measurements or dimensioned references are available. This list supplements the system-level notes.
 
 | Item | Evidence to capture and rerun |

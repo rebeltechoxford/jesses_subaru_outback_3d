@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Installed steering and access review · 20 December 2026
+
+The [steering evidence](documentation/steering06.md) identifies the H6 pump, hoses, fasteners and factory drawings. The [battery evidence](documentation/phase11.md) separates the catalog, replacement dimensions, retrieved CC0 donor and vehicle verification.
+
 ## Phase 12 · Integrated engineering preview
 
 [Inspection and reproduction guide](documentation/integration12.md) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [HVAC](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=HVAC#anatomy)

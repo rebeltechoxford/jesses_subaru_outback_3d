@@ -85,16 +85,16 @@
     }
   },
   "electric11": {
-    "faces": 98630,
+    "faces": 102556,
     "groups": {
       "Structure": 4,
-      "electrical": 207,
+      "electrical": 214,
       "lighting": 38,
       "wiring": 56
     },
     "images": 21,
     "materials": 16,
-    "parts": 305,
+    "parts": 312,
     "phase": "11",
     "retire": [
       "ref.floor",
@@ -205,6 +205,35 @@
         "distribution",
         "heater",
         "refrigeration"
+      ]
+    }
+  },
+  "steering06": {
+    "faces": 147524,
+    "groups": {
+      "cabin": 1,
+      "steering": 99
+    },
+    "images": 21,
+    "materials": 11,
+    "parts": 100,
+    "phase": "06",
+    "retire": [
+      "ez.centre.pump.inlet",
+      "ref.steering.silhouette",
+      "ref.dash"
+    ],
+    "sections": {
+      "cabin": [
+        "Cabin"
+      ],
+      "steering": [
+        "Column",
+        "Lines",
+        "Pump",
+        "Rack",
+        "Reservoir",
+        "Tie rods"
       ]
     }
   }

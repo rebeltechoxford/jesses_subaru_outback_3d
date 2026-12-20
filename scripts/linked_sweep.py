@@ -136,7 +136,7 @@ def roles(ax,n,g):
         return 'fixed'
     raise ValueError((ax,n,g))
 import struct,trimesh,fcl
-def load(folder, files=('suspension','structure','frames','motion')):
+def load(folder, files=('suspension','structure','frames','motion'), *, include_mirrors=False):
     out={}
     for filename in files:
 
@@ -153,7 +153,8 @@ def load(folder, files=('suspension','structure','frames','motion')):
             node=doc['nodes'][idx]
             key=node.get('extras',{}).get('occurrence')
             meta=node['extras']
-            if filename=='structure' and meta.get('layer') not in ('wheel','shell'):continue
+            if filename=='structure' and meta.get('layer') not in ('wheel','shell'):
+                if not include_mirrors or meta.get('layer')!='mirror':continue
             if filename=='structure' and meta.get('layer')=='wheel' and key.split('.')[-1] in ['rotor','shadow','wear0','wear1','wear2','wear3','wear4','caliper']:continue
             assert 'matrix' not in node and not node.get('children')
             ps=doc['meshes'][node['mesh']]['primitives']

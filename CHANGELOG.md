@@ -1,5 +1,13 @@
 # Change log
 
+## Phase 06 · Installed steering and access review · 20 December 2026
+
+[Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Power steering](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Power%20steering#anatomy) · [Battery](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Battery#anatomy) · [Checks and limitations](documentation/steering06.md)
+
+The preview now contains 8,339 selectable parts. Power steering shares the engine pump and drive. Use Next to follow six sections. The fitted Group 25 battery is a [replacement study](documentation/phase11.md). The factory record and installed hardware remain distinct.
+
+Phase 06 stays open. The modeled hose cleared both named pipes across 49 movement samples. Check the actual bends, clamp positions, jacket diameters and finishes. The next engine pass needs the sender feed, rear returns and a physical access path beyond 84 mm. Keep the Phase 03 watchlist and Phase 16 measurement register open.
+
 ## Phase 12 · Integrated engineering preview
 
 [Inspection and reproduction guide](documentation/integration12.md) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [HVAC](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=HVAC#anatomy)

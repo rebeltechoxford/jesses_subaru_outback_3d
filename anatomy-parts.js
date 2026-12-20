@@ -28,6 +28,7 @@ const sections = {
 };
 const retired = new Set(Object.values(systems).flatMap((x) => x.retire));
 const names = {
+  steering: "Power steering",
   cooling: "Cooling",
   cabin: "Cabin",
   fuel: "Fuel delivery",
@@ -90,14 +91,14 @@ function system(file, { occurrence: id, layer, part, groupID }) {
         : "Body";
     case "frames":
       if (id.startsWith("structure.pitch.")) return;
-      if (part === "rack") return "Steering";
+      if (part === "rack") return "Power steering";
       if (part === "h6" || part === "mount") return "Mounts";
       return "Structure";
     case "suspension":
     case "motion":
       if (part === "sensor") return "Wheels"; // TPMS, separate from ABS
       if (part === "parking") return "Parking brake";
-      if (part === "tie") return "Steering";
+      if (part === "tie") return "Power steering";
       if (["rotor", "shield", "pads", "caliper"].includes(part))
         return "Brakes";
       return "Suspension";
@@ -185,7 +186,12 @@ async function assemble() {
       if (systems[file]) {
         d.phase = systems[file].phase;
         d.section ||= sections[d.drawing];
+        if (file === "electric11" && d.drawing.includes(" · Battery"))
+          d.section = id.includes("box") ? "Engine fuses" : "Battery";
       }
+      if (category === "Power steering" && !d.section)
+        d.section =
+          file === "frames" || id.endsWith(".rack") ? "Rack" : "Tie rods";
       d.system = category;
       d.label = label(file, d);
       mesh.updateMatrix();

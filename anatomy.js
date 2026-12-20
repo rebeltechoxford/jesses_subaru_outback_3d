@@ -19,7 +19,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
  <div class="at-hits"></div><div class="at-layers"></div>`;
   panel.className = "brake-panel anatomy-panel";
   panel.innerHTML = `<div class="ref-title"><strong aria-live="polite"></strong><button data-all>Show hidden</button></div>
- <div class="at-note"></div><div data-powertrain hidden><a data-crank-link href="#engine-crank">Inspect crank &amp; pistons ↗</a> · <a data-timing-link href="#engine-timing">Chains &amp; oil pump ↗</a> · <a href="#engine-valves">Valves &amp; AVCS ↗</a> · <a href="#engine-passages">Block passages ↗</a> · <a href="#engine-oil">Oil system ↗</a></div>
+ <div class="at-note"></div><div data-powertrain hidden><a data-crank-link href="#engine-crank">Inspect crank &amp; pistons ↗</a> · <a data-timing-link href="#engine-timing">Chains &amp; oil pump ↗</a> · <a href="#engine-valves">Valves &amp; AVCS ↗</a> · <a href="#engine-passages">Block passages ↗</a> · <a href="#engine-oil">Oil system ↗</a> · <a href="?system=Power%20steering&section=Pump#anatomy">Steering pump ↗</a></div>
  <div class="ref-row"><button data-focus>Focus</button><button data-only>Isolate</button><button data-hide>Hide</button><button data-slice>Slice</button><button data-reset>Reset</button></div>
  <div data-cut hidden><div class="ref-row"><select aria-label="Slice axis"><option value="x">Across</option><option value="z">Length</option><option value="y">Height</option></select>
  <input type="range" aria-label="Slice depth" min="1" max="99" value="50"><button data-flip>Flip</button><button data-clear>Clear</button></div></div>`;
@@ -27,6 +27,17 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   study.className = "ref-row frame-actions";
   study.innerHTML =
     '<select style="flex:1;min-width:0" aria-label="Assembly section" data-section></select><label data-rotors style="font-size:12px">Fan angle <input aria-label="Fan angle" style="width:74px;vertical-align:middle" type="range" min="0" max="360" value="0"></label><a style="color:#ffb473;font-size:12px" data-evidence>Evidence</a>';
+  const advance = document.createElement("button");
+  advance.textContent = "Next ›";
+  advance.dataset.advance = "";
+  advance.setAttribute("aria-label", "Next assembly section");
+  advance.onclick = () =>
+    showGroup(
+      activeGroup,
+      section.options[(section.selectedIndex + 1) % section.options.length]
+        .value,
+    );
+  study.append(advance);
   panel.append(study);
   study.hidden = true;
   const section = study.querySelector("select");
@@ -159,7 +170,9 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     const group = groups.get(activeGroup) || [];
     const phase =
       selected?.userData.phase ||
-      group.find((m) => m.userData.phase)?.userData.phase;
+      (activeGroup === "Engine" && section.value !== "Power steering"
+        ? null
+        : group.find((m) => m.userData.phase)?.userData.phase);
     study.hidden = !phase;
     if (phase) {
       const info = study.querySelector("a");
@@ -168,6 +181,9 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       study.querySelector("label").hidden =
         activeGroup !== "Cooling" || !["", "fans"].includes(section.value);
       section.hidden = section.options.length < 2 || !activeGroup;
+      advance.hidden = section.hidden || activeGroup === "Cooling";
+      advance.textContent =
+        section.selectedIndex === section.options.length - 1 ? "All" : "Next ›";
     }
     $("[data-powertrain]").hidden =
       (selected?.userData.system || activeGroup) !== "Engine";
@@ -175,6 +191,9 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       ? selected.userData.system +
         " · " +
         original.get(selected).name.replace(/^.*? \/ /, "") +
+        (selected.userData.catalogue
+          ? " · " + selected.userData.catalogue
+          : "") +
         (cuts.has(selected) ? " · Sliced" : "")
       : shown
         ? shown.toLocaleString() +
@@ -224,8 +243,21 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
         : m.userData.sharedSection;
     const sections = new Set([...members].map(sectionOf).filter(Boolean));
     section.replaceChildren(new window.Option("All sections", ""));
-    for (const s of [...sections].sort())
-      section.add(new window.Option(s[0].toUpperCase() + s.slice(1), s));
+    const order =
+      name === "Power steering"
+        ? ["Pump", "Reservoir", "Lines", "Rack", "Tie rods", "Column"]
+        : [];
+    for (const s of [...sections].sort(
+      order.length ? (a, b) => order.indexOf(a) - order.indexOf(b) : undefined,
+    ))
+      section.add(
+        new window.Option(
+          name === "Electrical" && s === "Battery"
+            ? "Battery · Group 25 replacement"
+            : s[0].toUpperCase() + s.slice(1),
+          s,
+        ),
+      );
     section.value = sections.has(sub) ? sub : "";
     activeGroup = name;
     setSelected(null);
@@ -425,6 +457,23 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
             if (id.startsWith("ez.centre.generator."))
               share("Electrical", "Generator");
           }
+          for (const m of parts) {
+            const d = m.userData,
+              id = d.occurrence;
+            if (
+              /^ez\.centre\.(steering\.pump\.|hydraulic\.pump$|pump\.(land|bolt|lug|fitting))/.test(
+                id,
+              )
+            ) {
+              d.sharedSection = "Pump";
+              groups.get("Power steering").push(m);
+              m.searchText += " power steering pump";
+            }
+            if (d.system === "Power steering" && d.section === "Pump") {
+              d.sharedSection = "Power steering";
+              groups.get("Engine").push(m);
+            }
+          }
           for (const name of [...groups.keys()].sort()) {
             const row = document.createElement("div"),
               button = document.createElement("button"),
@@ -453,7 +502,10 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       root.updateMatrixWorld(true);
       reset();
       const params = new URLSearchParams(location.search);
-      const group = params.get("system");
+      const group =
+        params.get("system") === "Steering"
+          ? "Power steering"
+          : params.get("system");
       if (groups.has(group)) showGroup(group, params.get("section"));
     },
     close() {
