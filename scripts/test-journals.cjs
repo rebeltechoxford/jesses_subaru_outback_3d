@@ -1,0 +1,119 @@
+const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict"),
+  fs = require("node:fs");
+const server = require("http-server").createServer({ root: "dist", cache: -1 });
+server.listen(8372, "127.0.0.1");
+const base = "http://127.0.0.1:8372/";
+(async () => {
+  const browser = await chromium.launch({
+    channel: "chrome",
+    args: ["--enable-unsafe-swiftshader"],
+  });
+  try {
+    for (const width of [1350, 390]) {
+      const p = await browser.newPage({
+        viewport: { width, height: width === 390 ? 844 : 900 },
+      });
+      p.setDefaultTimeout(45000);
+      const errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      const panel = p.locator(".engine-panel");
+      const select = panel.getByLabel("Journal station");
+      const mode = panel.getByLabel("Journal view");
+      const dialog = p.locator(".ez-sheet");
+      const snap = async (n) => {
+        await p.waitForTimeout(300);
+        if (process.env.JOURNAL_SHOTS)
+          await p.screenshot({
+            path: process.env.JOURNAL_SHOTS + "/" + n + width + ".png",
+          });
+      };
+      const record = () => panel.getByText("Record", { exact: true }).click();
+      await p.goto(base + "?journal=m7&bearing=split#engine-crank");
+      await select.waitFor();
+      assert.equal(await select.inputValue(), "m7");
+      assert.equal(await mode.inputValue(), "split");
+      await snap("split");
+      await record();
+      await snap("form");
+      const input = (code) => dialog.locator('[data-field="' + code + '"]');
+      assert.equal(await input("m7.oil").inputValue(), "");
+      await input("m7.oil").fill("bad");
+      const exp = dialog.locator("[data-export]");
+      assert.ok(await exp.isDisabled());
+      await input("m7.oil").fill("0,023");
+      await input("m7.shell0").fill("0");
+      assert.ok(await exp.isDisabled());
+      await input("m7.shell0").fill("2.001");
+      await input("shaft.bend").fill("0");
+      await input("m7.surface0").selectOption("Review needed");
+      await dialog.getByLabel("Previous station").click();
+      assert.equal(await select.inputValue(), "p6");
+      assert.equal(await input("p6.oil").inputValue(), "");
+      assert.equal(await input("shaft.bend").inputValue(), "0");
+      await input("p6.oil").fill("0.019");
+      await dialog.getByText("Close", { exact: true }).click();
+      await p.reload();
+      await select.waitFor();
+      await record();
+      assert.equal(await input("m7.surface0").inputValue(), "Review needed");
+      const [download] = await Promise.all([
+        p.waitForEvent("download"),
+        exp.click(),
+      ]);
+      const report = JSON.parse(fs.readFileSync(await download.path(), "utf8"));
+      assert.equal(report.readings["p6.oil"], 0.019);
+      assert.equal(report.readings["m7.oil"], 0.023);
+      assert.equal(report.readings["shaft.bend"], 0);
+      assert.equal(report.readings["m1.oil"], null);
+      assert.equal(Object.keys(report.readings).length, 113);
+      assert.equal(report.stations.p6.halves[1], "ezi.cyl.6.rod.bearing.cap");
+      assert.equal(report.fields["m7.shell0"], "LH shell thickness");
+      assert.equal(report.fields["p6.shell0"], "Rod shell thickness");
+      assert.ok(
+        await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      );
+      await dialog.getByText("Close", { exact: true }).click();
+      const keys = Object.keys(require("../dist/journals.json").stations);
+      for (const [i, key] of keys.entries()) {
+        await select.selectOption(key);
+        assert.equal(await panel.getAttribute("data-journal"), key);
+        assert.equal(await panel.getAttribute("data-journal-count"), "3");
+        await panel.locator("#eng-split").fill(String(i * 59));
+      }
+      for (const [m, count] of [
+        ["pair", "3"],
+        ["bare", "1"],
+        ["shaft", "27"],
+      ]) {
+        await mode.selectOption(m);
+        assert.equal(await panel.getAttribute("data-journal-count"), count);
+      }
+      await select.selectOption("p3");
+      await snap("shaft");
+      if (width === 1350) {
+        await select.selectOption("m1");
+        await p.mouse.click(823, 210);
+        assert.equal(await select.inputValue(), "p3");
+      }
+      await mode.selectOption("split");
+      await snap("pin");
+      await panel.locator("[data-shell]").selectOption("open");
+      assert.ok(await select.isHidden());
+      assert.equal(await panel.getAttribute("data-case-count"), "5");
+      assert.deepEqual(errors, []);
+      await p.close();
+      console.log(
+        width,
+        "passed 13 stations, 4 views, persistence, export and return to case",
+      );
+    }
+  } finally {
+    await browser.close();
+  }
+})()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(() => server.close());

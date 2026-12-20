@@ -1,0 +1,254 @@
+{
+  "units": "mm",
+  "pose": "cycle 0, vehicle coordinates, +Y aft",
+  "scope": "GLB visualization only. Radial bounds compare faceted shell to circumscribed shaft. Never use for fit.",
+  "stations": {
+    "m1": {
+      "shaft": "ezi.crank.journal.1",
+      "halves": [
+        "ezi.main.1.LH",
+        "ezi.main.1.RH"
+      ],
+      "installedXYZ": [
+        0.0,
+        -414.6,
+        590.0
+      ],
+      "width": 16.0,
+      "envelopeOD": 64.0,
+      "acrossFlats": 63.9657,
+      "radialBounds": [
+        0.01,
+        0.01
+      ]
+    },
+    "p1": {
+      "shaft": "ezi.crank.pin.1",
+      "halves": [
+        "ezi.cyl.1.rod.bearing.rod",
+        "ezi.cyl.1.rod.bearing.cap"
+      ],
+      "installedXYZ": [
+        -45.5,
+        -390.0,
+        590.0
+      ],
+      "width": 18.0,
+      "envelopeOD": 52.0,
+      "acrossFlats": 51.9722,
+      "radialBounds": [
+        0.00999,
+        0.00999
+      ]
+    },
+    "m2": {
+      "shaft": "ezi.crank.journal.2",
+      "halves": [
+        "ezi.main.2.LH",
+        "ezi.main.2.RH"
+      ],
+      "installedXYZ": [
+        0.0,
+        -365.4,
+        590.0
+      ],
+      "width": 16.0,
+      "envelopeOD": 64.0,
+      "acrossFlats": 63.9657,
+      "radialBounds": [
+        0.01,
+        0.01
+      ]
+    },
+    "p2": {
+      "shaft": "ezi.crank.pin.2",
+      "halves": [
+        "ezi.cyl.2.rod.bearing.rod",
+        "ezi.cyl.2.rod.bearing.cap"
+      ],
+      "installedXYZ": [
+        45.5,
+        -340.8,
+        590.0
+      ],
+      "width": 18.0,
+      "envelopeOD": 52.0,
+      "acrossFlats": 51.9722,
+      "radialBounds": [
+        0.00999,
+        0.00999
+      ]
+    },
+    "m3": {
+      "shaft": "ezi.crank.journal.3",
+      "halves": [
+        "ezi.main.3.LH",
+        "ezi.main.3.RH"
+      ],
+      "installedXYZ": [
+        0.0,
+        -316.2,
+        590.0
+      ],
+      "width": 16.0,
+      "envelopeOD": 64.0,
+      "acrossFlats": 63.9657,
+      "radialBounds": [
+        0.01,
+        0.01
+      ]
+    },
+    "p3": {
+      "shaft": "ezi.crank.pin.3",
+      "halves": [
+        "ezi.cyl.3.rod.bearing.rod",
+        "ezi.cyl.3.rod.bearing.cap"
+      ],
+      "installedXYZ": [
+        22.75,
+        -291.6,
+        629.4042
+      ],
+      "width": 18.0,
+      "envelopeOD": 52.0,
+      "acrossFlats": 51.9722,
+      "radialBounds": [
+        0.00999,
+        0.00999
+      ]
+    },
+    "m4": {
+      "shaft": "ezi.crank.journal.4",
+      "halves": [
+        "ezi.main.4.LH",
+        "ezi.main.4.RH"
+      ],
+      "installedXYZ": [
+        0.0,
+        -267.0,
+        590.0
+      ],
+      "width": 16.0,
+      "envelopeOD": 64.0,
+      "acrossFlats": 63.9657,
+      "radialBounds": [
+        0.01,
+        0.01
+      ]
+    },
+    "p4": {
+      "shaft": "ezi.crank.pin.4",
+      "halves": [
+        "ezi.cyl.4.rod.bearing.rod",
+        "ezi.cyl.4.rod.bearing.cap"
+      ],
+      "installedXYZ": [
+        -22.75,
+        -242.4,
+        550.5958
+      ],
+      "width": 18.0,
+      "envelopeOD": 52.0,
+      "acrossFlats": 51.9722,
+      "radialBounds": [
+        0.00999,
+        0.00999
+      ]
+    },
+    "m5": {
+      "shaft": "ezi.crank.journal.5",
+      "halves": [
+        "ezi.main.5.LH",
+        "ezi.main.5.RH"
+      ],
+      "installedXYZ": [
+        0.0,
+        -217.8,
+        590.0
+      ],
+      "width": 16.0,
+      "envelopeOD": 64.0,
+      "acrossFlats": 63.9657,
+      "radialBounds": [
+        0.01,
+        0.01
+      ]
+    },
+    "p5": {
+      "shaft": "ezi.crank.pin.5",
+      "halves": [
+        "ezi.cyl.5.rod.bearing.rod",
+        "ezi.cyl.5.rod.bearing.cap"
+      ],
+      "installedXYZ": [
+        22.75,
+        -193.2,
+        550.5958
+      ],
+      "width": 18.0,
+      "envelopeOD": 52.0,
+      "acrossFlats": 51.9722,
+      "radialBounds": [
+        0.00999,
+        0.00999
+      ]
+    },
+    "m6": {
+      "shaft": "ezi.crank.journal.6",
+      "halves": [
+        "ezi.main.6.LH",
+        "ezi.main.6.RH"
+      ],
+      "installedXYZ": [
+        0.0,
+        -168.6,
+        590.0
+      ],
+      "width": 16.0,
+      "envelopeOD": 64.0,
+      "acrossFlats": 63.9657,
+      "radialBounds": [
+        0.01,
+        0.01
+      ]
+    },
+    "p6": {
+      "shaft": "ezi.crank.pin.6",
+      "halves": [
+        "ezi.cyl.6.rod.bearing.rod",
+        "ezi.cyl.6.rod.bearing.cap"
+      ],
+      "installedXYZ": [
+        -22.75,
+        -144.0,
+        629.4042
+      ],
+      "width": 18.0,
+      "envelopeOD": 52.0,
+      "acrossFlats": 51.9722,
+      "radialBounds": [
+        0.00999,
+        0.00999
+      ]
+    },
+    "m7": {
+      "shaft": "ezi.crank.journal.7",
+      "halves": [
+        "ezi.main.7.LH",
+        "ezi.main.7.RH"
+      ],
+      "installedXYZ": [
+        0.0,
+        -119.4,
+        590.0
+      ],
+      "width": 16.0,
+      "envelopeOD": 64.0,
+      "acrossFlats": 63.9657,
+      "radialBounds": [
+        0.01,
+        0.01
+      ]
+    }
+  }
+}

@@ -1,5 +1,13 @@
 # Change log
 
+## Phase 06 · Crankshaft journal inspection · 20 December 2026
+
+Inspect all seven main journals and six crankpins. Tap a journal or pin on the shaft, isolate it or compare its fitted and separated bearing halves. Record keeps 113 optional fields in this browser and exports JSON with part identities. Blanks stay unknown. No bearing selection or repair approval.
+
+Verified 39 unique journal, pin and shell identities in the installed asset. Repeated the 360-position case sweep against ten case solids and 1,218 installed meshes with no detected contacts. The build, npm tests, Chrome engine and anatomy checks, desktop picking and phone-width inspection tests passed. The assembled geometry did not change. Both previous coupled sweep results carry forward.
+
+[Evidence and test details](documentation/phase06-journals.md)
+
 ## Phase 06 · Front mount tool access and 41031W trial · 20 December 2026
 
 The front mount tool preview compares three socket setups at eight installed fasteners and two bracket-only locations. Fourteen of 30 socket paths passed. With the ratchet attached, three installed setups and all six bracket-only setups cleared the 180 mm test at one or more fixed handle angles. These are sampled, unloaded comparisons.

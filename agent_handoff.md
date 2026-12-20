@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Crankshaft journal inspection · 20 December 2026
+
+[Crankshaft](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m1#engine-crank) · [Rear main](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&bearing=split#engine-crank) · [Rod shells](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p3&bearing=split#engine-crank) · [Mesh audit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/journals.json)
+
+Inspect all seven main journals and six crankpins. Tap a journal or pin on the shaft, isolate it or compare its fitted and separated bearing halves. Record keeps 113 optional fields in this browser and exports JSON with part identities. Blanks stay unknown. No bearing selection or repair approval.
+
+Verified 39 unique journal, pin and shell identities in the installed asset. Repeated the 360-position case sweep against ten case solids and 1,218 installed meshes with no detected contacts. The build, npm tests, Chrome engine and anatomy checks, desktop picking and phone-width inspection tests passed. The assembled geometry did not change. Both previous coupled sweep results carry forward.
+
+The mesh spans 64.000 mm at main journal vertices but 63.9657 mm across flats. Crankpins span 52.000 and 51.9722 mm. Polygon error alone rules out using this model as a gauge. Confirm thrust location, journals, shell sizes, clearances and bearing condition on the actual engine. See [Phase 16](documentation/phase16.md).
+
+Next, compare the twelve rod cap fasteners and six split lines with ME-03421–03429 and Subaru 104-H6. Audit the installed model for bolt holes, cap seating, orientation, access and original-position tracking before any removal animation. Keep the mount brace parked for new evidence.
+
+[Evidence and test details](documentation/phase06-journals.md)
+
 ## Phase 06 · Front mount tool access and 41031W trial · 20 December 2026
 
 [Mount tools](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=saddle#anatomy) · [Brace placement](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=brace#anatomy) · [Hardware motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)

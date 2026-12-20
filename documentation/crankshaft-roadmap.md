@@ -1,6 +1,14 @@
 # Phase 06 · Crankshaft replacement acceptance criteria
 
-Jesse wants to inspect the complete EZ36D internally and follow a crankshaft replacement down to the individual parts. The current [engine exterior](phase05.md) is the starting model. This is a design brief for future functionality, not an active repair guide.
+Jesse wants to inspect the complete EZ36D internally and follow a crankshaft replacement down to the individual parts. The [journal inspection preview](phase06-journals.md) now connects the installed crank and its 26 bearing halves to a local observation sheet. The full replacement workflow remains in development.
+
+## Inspection progress · 20 December 2026
+
+- [x] Identify M1–M7 and P1–P6, preserve side and bearing identity, and verify their positions against the installed export.
+- [x] Provide shaft, isolate, fitted and split views with synchronized rotation. Record condition and measurements, preserve unknowns and export the result.
+- [ ] Verify rod cap geometry, fastener assignments and access, then trace case hardware and removal dependencies through ME-96–101.
+- [ ] Resolve the thrust discrepancy and obtain verified measurements and current service data before implementing fit decisions.
+- [ ] Validate independent reassembly, recovery, synchronization, touch and headset use, and obtain expert review before service use.
 
 ## Source map
 

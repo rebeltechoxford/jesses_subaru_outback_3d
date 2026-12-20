@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Crankshaft journal inspection · 20 December 2026
+
+The mesh spans 64.000 mm at main journal vertices but 63.9657 mm across flats. Crankpins span 52.000 and 51.9722 mm. Polygon error alone rules out using this model as a gauge. Confirm thrust location, journals, shell sizes, clearances and bearing condition on the actual engine.
+
+Verify applicable service revisions and the actual bearing set before using the ME-115 table or associating endplay with a station. Confirm shell orientation and feed alignment, counterweight profiles and drillings. Preserve the original identities during inspection. See the [audit](phase06-journals.md).
+
 ## Phase 06 · Front mount tool access and 41031W trial · 20 December 2026
 
 A410001281 identifies 41031W as 41032AJ070. The estimated slotted plate crosses the bow at the long pair. At the short pair, the shanks end 4.38 mm above its lower face. Neither trial establishes the brace location. Verify plate seating, stud and nut assignment, bolt projections, tool sizes and installed movement before adopting a configuration. Keep the earlier LH datum discrepancy and Phase 03 checks open.

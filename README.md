@@ -1,5 +1,13 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Crankshaft journal inspection · 20 December 2026
+
+[Crankshaft](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m1#engine-crank) · [Rear main](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&bearing=split#engine-crank) · [Rod shells](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p3&bearing=split#engine-crank) · [Mesh audit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/journals.json)
+
+Inspect all seven main journals and six crankpins. Tap a journal or pin on the shaft, isolate it or compare its fitted and separated bearing halves. Record keeps 113 optional fields in this browser and exports JSON with part identities. Blanks stay unknown. No bearing selection or repair approval.
+
+[Evidence and test details](documentation/phase06-journals.md)
+
 ## Phase 06 · Front mount tool access and 41031W trial · 20 December 2026
 
 [Mount tools](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=saddle#anatomy) · [Brace placement](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=brace#anatomy) · [Hardware motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
