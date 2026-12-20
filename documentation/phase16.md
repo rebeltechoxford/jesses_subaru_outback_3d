@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Case bolt drawing and installed access audit · 20 December 2026
+
+The drawings place the rear pair closer to the crank axis. Simply mirroring the head recess at that height would cut through the LH liner and coolant. Verify bolt length, engagement, recess depth, washer dimensions, rear insert and upper boss locations. The audit changes no viewer geometry.
+
+See [installed access audit](phase06-case-bolts.md).
+
 ## Phase 06 · Lower crankcase openings and pan support · 20 December 2026
 
 No rod has two demonstrated straight approaches. The other six tool paths intersect the case walls. Check the actual extension, inclination, cap orientation, opening ends, port and seal locations and lower face height against a measured block. Two drawing estimates give 91.56 and 94.34 mm from the crank axis to the pan face. The model retains 106 mm until the datum is resolved. This preview cannot establish service access or leak tightness.

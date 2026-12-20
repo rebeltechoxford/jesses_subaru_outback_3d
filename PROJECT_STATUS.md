@@ -1,5 +1,15 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Case bolt drawing and installed access audit · 20 December 2026
+
+Mapped fourteen transverse case bolts, twelve sealing washers, two rear plain washers and five upper positions. Checked all 56 numbered callouts across four Subaru drawings. The current eight vertical top fasteners are placeholders. All fourteen RH recesses stop behind 6 mm of casting and 10 mm of deck in both exports.
+
+The drawings place the rear pair closer to the crank axis. Simply mirroring the head recess at that height would cut through the LH liner and coolant. Verify bolt length, engagement, recess depth, washer dimensions, rear insert and upper boss locations. The audit changes no viewer geometry.
+
+Next, rebuild the uncut case with separate RH access and LH thread geometry, including the tighter rear pair. Restore surrounding metal before replacing the old bores. Check the feed, rear drain, liner and water jacket first. Replace the eight top placeholders only after locating the five upper axes and rear ear. Keep Phase 07 closed.
+
+[Case bolt study](documentation/phase06-case-bolts.md) · [Position map](documentation/phase06-case-bolts.csv)
+
 ## Phase 06 · Lower crankcase openings and pan support · 20 December 2026
 
 [Underside at cylinder 2](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p2&bearing=bays&cycle=80#engine-crank) · [E12 paths at cylinder 4](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&bearing=tools#engine-crank) · [Opening and seal checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-windows.json) · [Socket sweep](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-fit.json)
