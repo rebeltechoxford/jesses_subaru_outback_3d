@@ -20,6 +20,7 @@ def cut_case(blanks, pitch, root, load, solid, bore, merge):
         for target,source in [('crankcase','casting'),('deck','deck')]:
             blanks[f'ez.{side}.{target}']=solid(*base[f'case06.{side}.{source}'][:2])
     open_bays(blanks,pitch)
+    upper_joint(blanks,bore,merge)
     cutters={'RH':[], 'LH':[]}
     for name,y,z in sites(pitch):
         def axis(x0,x1,r):
@@ -33,3 +34,42 @@ def cut_case(blanks, pitch, root, load, solid, bore, merge):
             shape=blanks[key]-cut
             assert len(shape.decompose())==1 and shape.volume()<blanks[key].volume(),key
             blanks[key]=shape
+
+# Estimated upper bolt axes (Y aft, Z up) from ME-03432/33 and 104-H6
+# photo 221. The front boss fits to the existing timing cover datum.
+UPPER = [(-171.,115.3,9.15),(-74.2,108.4,10.5),(23.6,108.4,10.5),
+         (121.7,113.3,10.5),(165.5,173.,10.5)]
+UPPER_SEAT = 38.
+
+def upper_joint(blanks,bore,merge):
+    from manifold3d import CrossSection as C
+    # One center web per half. The rear ramp supports the last boss
+    # without extending into the bell flange, seats or the rear ribs.
+    def rib(side,width,outline):
+        region=C([outline])
+        slab=region.extrude(width).transform([[0,0,1,0],[1,0,0,0],[0,1,0,0]])
+        return slab if side=='LH' else slab.mirror([1,0,0])
+    for side in ('LH','RH'):
+        key=f'ez.{side}.crankcase'
+        lh=side=='LH'
+        end=34 if lh else -UPPER_SEAT
+        lands=[rib(side,10.8,[(-178,102),(173,102),(173,172),(161,174),
+                                (152,150),(135,126),(119,111),(98,109.5),
+                                (-145,109.5),(-171,120),(-178,116)])]
+        cuts=[]
+        for i,(y,z,r) in enumerate(UPPER):
+            lands.append(bore((0,y,z),(end,y,z),r,64))
+            if i==4:
+                lands.append(rib(side,20.,[(145,104),(169,104),(169,173),
+                                           (157,173),(150,146)]))
+            elif i in (0,3):
+                lands.append(rib(side,abs(end),[(y-r+1,103),(y+r-1,103),
+                                                 (y+r-1,z),(y-r+1,z)]))
+            if lh:
+                cuts.append(bore((-1,y,z),(30,y,z),4.,48))
+            else:
+                cuts.extend([bore((end-1,y,z),(1,y,z),4.45,48),
+                             bore((-142,y,z),(end,y,z),9.85,64)])
+        result=(blanks[key]+merge(lands))-merge(cuts)
+        assert len(result.decompose())==1
+        blanks[key]=result

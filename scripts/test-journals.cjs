@@ -181,6 +181,30 @@ const base = "http://127.0.0.1:8372/";
       await shell.selectOption("fastened");
       assert.equal(await panel.getAttribute("data-joint-parts"), "40");
       await snap("fitted");
+      assert.equal(await panel.getAttribute("data-upper-parts"), "5");
+      await p.goto(base + "?case=upper#engine-crank");
+      const roof = panel.locator("[data-upper]");
+      await roof.waitFor();
+      assert.equal(await panel.getAttribute("data-upper-parts"), "5");
+      await snap("roof");
+      for (let i = 1; i <= 5; i++) {
+        await roof.selectOption("U" + i);
+        assert.equal(await panel.getAttribute("data-upper-parts"), "1");
+        assert.match(
+          await panel.locator(".frame-info").innerText(),
+          i === 5 ? /Raised rear/ : /Intake seats/,
+        );
+      }
+      await snap("last");
+      await p.goto(base + "?case=tower#engine-crank");
+      await shell.waitFor();
+      assert.equal(await panel.getAttribute("data-upper-parts"), "5");
+      assert.ok(await roof.isHidden());
+      assert.match(await panel.locator(".frame-info").innerText(), /9.9 mm/);
+      await snap("tower");
+      await p.goto(base + "?case=upper&seat=U5#engine-crank");
+      await roof.waitFor();
+      assert.equal(await roof.inputValue(), "U5");
       await shell.selectOption("bolts");
       await snap("bolts");
       for (let i = 1; i <= 7; i++)

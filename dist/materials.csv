@@ -50,7 +50,7 @@ epb,EPB tread,2,0,Factor,0.03,0.57,Estimated
 epb,EPB zinc,60,0,Factor,0.8,0.29,Estimated
 ez36,EZ36 / Black elastomer,61,512,Map,0.0118,0.7308,Estimated
 ez36,EZ36 / Bright steel,9,512,Map,0.8784,0.3244,Estimated
-ez36,EZ36 / Cast aluminium,172,512,Map,0.6834,0.5583,Estimated
+ez36,EZ36 / Cast aluminium,162,512,Map,0.6834,0.5583,Estimated
 ez36,EZ36 / Composite gasket,3,512,Map,0.4588,0.6096,Estimated
 ez36,EZ36 / Connector polymer,186,512,Map,0.0196,0.4783,Estimated
 ez36,EZ36 / Cover alloy,183,512,Map,0.6588,0.4318,Estimated
@@ -59,8 +59,8 @@ ez36,EZ36 / Ground steel,50,512,Map,0.8196,0.3669,Estimated
 ez36,EZ36 / Milled deck,45,512,Map,0.8706,0.3137,Estimated
 ez36,EZ36 / Moulded intake,59,512,Map,0.0235,0.3905,Estimated
 ez36,EZ36 / Oil cap lettering,1,512,Map,0.0196,0.4406,Estimated
-ez36,EZ36 / Plated hardware,204,512,Map,0.7804,0.3971,Estimated
-ez36,EZ36 / Pressed steel,218,512,Map,0.8392,0.3446,Estimated
+ez36,EZ36 / Plated hardware,201,512,Map,0.7804,0.3971,Estimated
+ez36,EZ36 / Pressed steel,210,512,Map,0.8392,0.3446,Estimated
 ez36,EZ36 / Safety yellow nylon,8,512,Map,0.0196,0.4422,Estimated
 ez36,EZ36 / Sump enamel,21,512,Map,0.1608,0.3186,Estimated
 ez36,EZ36 / Terminal boot,2,512,Map,0.0196,0.4207,Estimated

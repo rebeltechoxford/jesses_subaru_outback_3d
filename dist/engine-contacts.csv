@@ -175,15 +175,10 @@ ez.LH.cover.lug.2.1,ez.LH.valve.cover,valve,valve,casting or fitted detail
 ez.LH.cover.lug.3.-1,ez.LH.valve.cover,valve,valve,casting or fitted detail
 ez.LH.cover.lug.3.1,ez.LH.valve.cover,valve,valve,casting or fitted detail
 ez.LH.cover.seal,ez.LH.cylinder.head,valve,head,sealing interface
-ez.LH.crankcase,ez.LH.crankcase.joint,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.cylinder.liner.1,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.cylinder.liner.2,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.cylinder.liner.3,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.deck,case,case,casting or fitted detail
-ez.LH.crankcase,ez.LH.main.boss.0,case,case,casting or fitted detail
-ez.LH.crankcase,ez.LH.main.boss.1,case,case,casting or fitted detail
-ez.LH.crankcase,ez.LH.main.boss.2,case,case,casting or fitted detail
-ez.LH.crankcase,ez.LH.main.boss.3,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.shoulder.rib.0,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.shoulder.rib.1,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.shoulder.rib.2,case,case,casting or fitted detail
@@ -193,7 +188,6 @@ ez.LH.crankcase,ez.LH.valley.web.1,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.valley.web.2,case,case,casting or fitted detail
 ez.LH.crankcase,ez.LH.valley.web.3,case,case,casting or fitted detail
 ez.LH.crankcase,ez.RH.crankcase,case,case,casting or fitted detail
-ez.LH.crankcase,ez.RH.crankcase.joint,case,case,casting or fitted detail
 ez.LH.crankcase,ez.centre.bell.seat.0,case,rear,fastener or seat
 ez.LH.crankcase,ez.centre.bell.seat.1,case,rear,fastener or seat
 ez.LH.crankcase,ez.centre.bell.seat.10,case,rear,fastener or seat
@@ -210,8 +204,6 @@ ez.LH.crankcase,ez.centre.rear.rib.2,case,rear,rear assembly
 ez.LH.crankcase,ez.centre.rear.rib.9,case,rear,rear assembly
 ez.LH.crankcase,ez.centre.upper.pan.flange,case,oil,casting or fitted detail
 ez.LH.crankcase,ez.centre.water.gallery,case,cooling,plumbing or switch
-ez.LH.crankcase.joint,ez.RH.crankcase,case,case,casting or fitted detail
-ez.LH.crankcase.joint,ez.RH.crankcase.joint,case,case,casting or fitted detail
 ez.LH.cylinder.head,ez.LH.exhaust.mounting.face,head,head,casting or fitted detail
 ez.LH.cylinder.head,ez.LH.fire.ring.1,head,gasket,sealing interface
 ez.LH.cylinder.head,ez.LH.fire.ring.2,head,gasket,sealing interface
@@ -349,14 +341,6 @@ ez.LH.intake.runner.2,ez.centre.plenum.tab.1,intake,intake,air or fuel system
 ez.LH.intake.runner.2,ez.centre.resonator,intake,intake,air or fuel system
 ez.LH.loom.clamp.0,ez.LH.loom.support.0,loom,loom,wiring or clip
 ez.LH.loom.clamp.1,ez.LH.loom.support.1,loom,loom,wiring or clip
-ez.LH.main.boss.0,ez.LH.main.cap.0.seat,case,case,fastener or seat
-ez.LH.main.boss.1,ez.LH.main.cap.1.seat,case,case,fastener or seat
-ez.LH.main.boss.2,ez.LH.main.cap.2.seat,case,case,fastener or seat
-ez.LH.main.boss.3,ez.LH.main.cap.3.seat,case,case,fastener or seat
-ez.LH.main.cap.0.hex,ez.LH.main.cap.0.seat,case,case,fastener or seat
-ez.LH.main.cap.1.hex,ez.LH.main.cap.1.seat,case,case,fastener or seat
-ez.LH.main.cap.2.hex,ez.LH.main.cap.2.seat,case,case,fastener or seat
-ez.LH.main.cap.3.hex,ez.LH.main.cap.3.seat,case,case,fastener or seat
 ez.LH.plug.seal.0,ez.LH.valve.cover,valve,valve,sealing interface
 ez.LH.plug.seal.1,ez.LH.valve.cover,valve,valve,sealing interface
 ez.LH.plug.seal.2,ez.LH.valve.cover,valve,valve,sealing interface
@@ -561,6 +545,7 @@ ez.LH.runner.bead.1.0,ez.LH.runner.mould.seam.1,intake,intake,air or fuel system
 ez.LH.runner.bead.1.1,ez.LH.runner.mould.seam.1,intake,intake,air or fuel system
 ez.LH.runner.bead.2.0,ez.LH.runner.mould.seam.2,intake,intake,air or fuel system
 ez.LH.runner.bead.2.1,ez.LH.runner.mould.seam.2,intake,intake,air or fuel system
+ez.LH.runner.mould.seam.0,ez.centre.intake.plenum,intake,intake,air or fuel system
 ez.LH.runner.mould.seam.1,ez.centre.intake.plenum,intake,intake,air or fuel system
 ez.LH.runner.mould.seam.2,ez.centre.intake.plenum,intake,intake,air or fuel system
 ez.LH.runner.mould.seam.2,ez.centre.plenum.seam.1,intake,intake,air or fuel system
@@ -812,19 +797,19 @@ ez.RH.cover.lug.2.1,ez.RH.valve.cover,valve,valve,casting or fitted detail
 ez.RH.cover.lug.3.-1,ez.RH.valve.cover,valve,valve,casting or fitted detail
 ez.RH.cover.lug.3.1,ez.RH.valve.cover,valve,valve,casting or fitted detail
 ez.RH.cover.seal,ez.RH.cylinder.head,valve,head,sealing interface
-ez.RH.crankcase,ez.RH.crankcase.joint,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.cylinder.liner.1,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.cylinder.liner.2,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.cylinder.liner.3,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.deck,case,case,casting or fitted detail
-ez.RH.crankcase,ez.RH.main.boss.0,case,case,casting or fitted detail
-ez.RH.crankcase,ez.RH.main.boss.1,case,case,casting or fitted detail
-ez.RH.crankcase,ez.RH.main.boss.2,case,case,casting or fitted detail
-ez.RH.crankcase,ez.RH.main.boss.3,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.shoulder.rib.0,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.shoulder.rib.1,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.shoulder.rib.2,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.shoulder.rib.3,case,case,casting or fitted detail
+ez.RH.crankcase,ez.RH.upper.joint.u1.bolt,case,case,casting or fitted detail
+ez.RH.crankcase,ez.RH.upper.joint.u2.bolt,case,case,casting or fitted detail
+ez.RH.crankcase,ez.RH.upper.joint.u3.bolt,case,case,casting or fitted detail
+ez.RH.crankcase,ez.RH.upper.joint.u4.bolt,case,case,casting or fitted detail
+ez.RH.crankcase,ez.RH.upper.joint.u5.bolt,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.valley.web.0,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.valley.web.1,case,case,casting or fitted detail
 ez.RH.crankcase,ez.RH.valley.web.2,case,case,casting or fitted detail
@@ -983,14 +968,6 @@ ez.RH.intake.runner.2,ez.centre.plenum.tab.0,intake,intake,air or fuel system
 ez.RH.intake.runner.2,ez.centre.resonator,intake,intake,air or fuel system
 ez.RH.loom.clamp.0,ez.RH.loom.support.0,loom,loom,wiring or clip
 ez.RH.loom.clamp.1,ez.RH.loom.support.1,loom,loom,wiring or clip
-ez.RH.main.boss.0,ez.RH.main.cap.0.seat,case,case,fastener or seat
-ez.RH.main.boss.1,ez.RH.main.cap.1.seat,case,case,fastener or seat
-ez.RH.main.boss.2,ez.RH.main.cap.2.seat,case,case,fastener or seat
-ez.RH.main.boss.3,ez.RH.main.cap.3.seat,case,case,fastener or seat
-ez.RH.main.cap.0.hex,ez.RH.main.cap.0.seat,case,case,fastener or seat
-ez.RH.main.cap.1.hex,ez.RH.main.cap.1.seat,case,case,fastener or seat
-ez.RH.main.cap.2.hex,ez.RH.main.cap.2.seat,case,case,fastener or seat
-ez.RH.main.cap.3.hex,ez.RH.main.cap.3.seat,case,case,fastener or seat
 ez.RH.plug.seal.0,ez.RH.valve.cover,valve,valve,sealing interface
 ez.RH.plug.seal.1,ez.RH.valve.cover,valve,valve,sealing interface
 ez.RH.plug.seal.2,ez.RH.valve.cover,valve,valve,sealing interface
@@ -1196,7 +1173,6 @@ ez.RH.runner.bead.1.1,ez.RH.runner.mould.seam.1,intake,intake,air or fuel system
 ez.RH.runner.bead.2.0,ez.RH.runner.mould.seam.2,intake,intake,air or fuel system
 ez.RH.runner.bead.2.1,ez.RH.runner.mould.seam.2,intake,intake,air or fuel system
 ez.RH.runner.mould.seam.1,ez.centre.intake.plenum,intake,intake,air or fuel system
-ez.RH.runner.mould.seam.2,ez.centre.intake.plenum,intake,intake,air or fuel system
 ez.RH.shoulder.rib.0,ez.RH.valley.web.0,case,case,casting or fitted detail
 ez.RH.shoulder.rib.1,ez.RH.valley.web.1,case,case,casting or fitted detail
 ez.RH.shoulder.rib.2,ez.RH.valley.web.2,case,case,casting or fitted detail
@@ -1986,7 +1962,6 @@ ez.centre.pipe.foot.1,ez.centre.timing.cover,cooling,timing,plumbing or switch
 ez.centre.pivot.fixing.0.hex,ez.centre.pivot.fixing.0.seat,accessories,accessories,fastener or seat
 ez.centre.pivot.fixing.1.hex,ez.centre.pivot.fixing.1.seat,accessories,accessories,fastener or seat
 ez.centre.plenum.seam.0,ez.centre.resonator,intake,intake,air or fuel system
-ez.centre.plenum.seam.1,ez.centre.resonator,intake,intake,air or fuel system
 ez.centre.plenum.tab.0,ez.centre.stay.fastener.0.seat,intake,intake,fastener or seat
 ez.centre.plenum.tab.0,ez.centre.throttle.stay,intake,intake,air or fuel system
 ez.centre.plenum.tab.1,ez.centre.stay.fastener.1.seat,intake,intake,fastener or seat

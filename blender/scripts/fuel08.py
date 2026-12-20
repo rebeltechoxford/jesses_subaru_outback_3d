@@ -200,13 +200,19 @@ else:
     add('Air flow meter',block(c+[0,95,42],(35,28,17),3),'Socket')
     add('Meter connector',block(c+[24,95,43],(17,21,14),1),'Vapor')
     for i in [-1,1]:add('Meter screw '+str(i),cyl(c+[13*i,95,52],Z,3,3,0,6),'Zinc')
-    bell=[[-447,-305,884],[-446,-250,885],[-328,-140,914],[-271.206,-119.676,924.795],[-118,-42,897],[0,31,850],[0,28,786],[0,10,786]]+[[0,-26.5,786]]
-    add('Intake boot',tube(bell,38,28)-tube([(-447,-306,884)]+bell[1:-1]+[(0,-28,786)],34,28))
+    # Phase 06 case clearance. Match the revised throttle center at 590 + 242 mm.
+    # Avoid a 0.00002 mm overlap when converting the engine and vehicle
+    # float32 coordinates independently at the nominal -26.5 mm plane.
+    bell=[[-447,-305,884],[-446,-250,885],[-328,-140,914],[-271.206,-119.676,924.795],[-118,-42,897],[-52,5,886],[-22,34,873],[0,37,852],[0,30,832],[0,10,832]]+[[0,-26.49995,832]]
+    outer=tube(bell,38,28)
+    add('Intake boot',outer-tube([(-447,-306,884)]+bell[1:-1]+[(0,-28,832)],34,28))
     for j in range(7):add('Bellows fold '+str(j),cyl(c+[0,123+j*5,0],Y,40,2.8,37.9),'Rubber')
-    for i,p in enumerate([(-447,-299,884),(0,-16,786)]):
-        add('Boot clamp '+str(i),cyl(p,Y,40.5,9,40 if i==0 else 38),'Collar')
-        add('Worm drive '+str(i),cyl(np.array(p)+[0,0,42],X,4,24),'Zinc')
-    add('Boot resonator',block((58,29,832),(44,76,94),9)+cyl((38,31,824),X,13,16,9))
+    for i,p in enumerate([(-447,-299,884),(0,-16,832)]):
+        clamp=cyl(p,Y,40.5,9,40) if not i else cyl(p,Y,40.5,9)-outer
+        add('Boot clamp '+str(i),clamp,'Collar')
+        drive=cyl(np.array(p)+[0,0,42],X,4,24)
+        add('Worm drive '+str(i),drive if not i else drive-cyl(p,Y,40.5,9),'Zinc')
+    add('Boot resonator',(block((58,29,832),(44,76,94),9)+cyl((38,31,824),X,13,16,9))-outer)
     add('Intake snorkel',block((-447,-556,884),(115,121,58),12)-block((-447,-556,884),(107,126,50),10))
     add('Snorkel lip',block((-447,-617,884),(125,9,64),3)-block((-447,-617,884),(109,15,52),5),'Rubber')
     add('Intake silencer',block((-503,-550,803),(60,55,95),12))
@@ -231,15 +237,23 @@ else:
     line('Purge vapor hose',[(401,221,783),(334,88,777),(211,12,769),(129,-21,789),(121,-42,787)],4)
     add('Purge control solenoid valve',cyl((104,-42,789),X,13,40),'Socket')
     add('Purge terminal',block((105,-28,789),(16,17,14),2),'Vapor')
-    line('Purge manifold hose',[(86,-42,789),(91,-66,782),(81,-118,774)],4)
+    # Seat the four revised connections on the actual installed housings.
+    # These remain closed envelopes without internal gas passages.
+    engine=load(root/'dist/assets',['ez36'])
+    def installed(label):
+        return solid(*engine['ez.'+label][:2]).translate([0,-267,590])
+    plenum=installed('centre.intake.plenum')
+    purge=tube([(86,-42,789),(68,-59,781),(47,-84,772),(43,-107,777),(43,-120,801)],4)
+    add('Purge manifold hose',purge-plenum-solid(*parts['p08.emissions.purge.control.solenoid.valve']['mesh']),'Rubber')
     add('PCV valve',cyl((-325,-160,703),Z,8,34),'Zinc')
     add('PCV hex',cyl((-325,-160,700),Z,12,7,8,6),'Steel')
-    line('PCV hose',[(-325,-160,720),(-325,-160,771),(-279,-132,817),(-144,-117,802),(-80,-126,787)],6)
-    line('Blow by hose',[(319,-170,686),(319,-154,743),(272,-87,785),(159,17,813),(112,72,795),(64,84,789),(24,75,796),(18,57,804)],8)
+    add('PCV hose',tube([(-325,-160,720),(-325,-160,771),(-279,-132,817),(-144,-117,802),(-71,-126,790)],6)-plenum,'Rubber')
+    add('Blow by hose',tube([(319,-170,686),(319,-154,743),(272,-87,785),(159,17,813),(112,72,795),(64,84,789),(24,75,796),(16,53,808)],8)-outer-installed('LH.cylinder.head'),'Rubber')
     add('EGR valve',cyl((141,-76,781),Y,23,54),'Alloy')
     add('EGR actuator',cyl((141,-31,781),Y,22,36),'Socket')
     line('EGR pipe',[(141,-81,761),(157,-88,754),(187,-86,741),(199,-83,701),(226,-84,675),(237,-108,674)],10,'Steel')
-    line('EGR inlet',[(127,-81,767),(108,-82,760),(78,-113,765)],10,'Steel')
+    inlet=tube([(127,-81,767),(108,-85,755),(85,-105,746),(62,-118,747),(49,-137,768)],10)
+    add('EGR inlet',inlet-plenum-solid(*parts['p08.emissions.egr.valve']['mesh']),'Steel')
     line('Manifold vacuum',[(81,-203,819),(107,-193,854),(268,-124,842),(339,13,812),(332,105,806)],5)
     data.write_text(json.dumps(parts,separators=(',',':')))
     print(len(parts),'parts')

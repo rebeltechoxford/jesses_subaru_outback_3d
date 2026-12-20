@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Upper case bolts and rear intake clearance · 20 December 2026
+
+[Five upper bolts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=upper#engine-crank) · [U5 detail](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=upper&seat=U5#engine-crank) · [Rear ear and throttle](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=tower#engine-crank) · [Installed joint](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=fastened#engine-crank) · [Fit checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/upper-joint.json)
+
+Private preview published and verified. Replaced the eight vertical placeholders with five transverse upper fasteners, bored bosses, a split web and the raised rear support. The former throttle and intake neck occupied the support. Rebuilt that interface and matched the existing intake boot, clamp and hose ends to it in the Full model. The new rear ear clears the plenum by 9.90 mm and the bell flange by 5.00 mm in the reconstruction.
+
+The stripped-case tool check clears at all five locations. Four modeled approaches hit adjacent components when installed. All eleven tested intake connections seat. Checks include the 14 main bolts, 42 ports, 213 oil pairs, crank, timing, valves, material maps, Full model and two 3,640-position wheel sweeps. No wheel contacts. Minimum wheel gaps stayed at 94.355 and 84.7503 mm.
+
+The front upper axis was fitted to the existing timing-cover plane. The fitted boss is 0.71 mm from an alternator band. The throttle center moved up 46 mm based on photographs and fit. Verify all five axes, bolt variant, thread depth, rear gusset, intake height, brace and hose routing. Existing lower bell flange and rib overlaps remain. The 0.495 mm rear oil wall, rod tool paths and mount limits are still open.
+
+Next, inspect the rear main journal insert using ME-04340 and 104-H6 photos 219–221. Trace the existing bell flange and rear ribs before separating the two halves. Check thrust identity, feed wall and rear seal together. Keep crank support and bearing identities explicit. Continue Phase 06 only.
+
+[Geometry, references and checks](documentation/phase06-upper.md)
+
 ## Phase 06 · Fourteen case bolts and firing order · 20 December 2026
 
 [RH bores](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=seats#engine-crank) · [Bolts fitted](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=fastened#engine-crank) · [All 14](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts#engine-crank) · [Sealed M1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts&seat=M1.high#engine-crank) · [Plain M7](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=bolts&seat=M7.low#engine-crank) · [Fit results](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-joint.json)

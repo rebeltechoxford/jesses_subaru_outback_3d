@@ -320,12 +320,10 @@ else:
             n=2*j+(2 if k>0 else 1)
             installed('liner.'+str(n),'Cylinder liner '+str(j+1),'liner')['boreMM']=92.
         for j,y in enumerate([stations[0]-42,offset-49.2,offset+49.2,stations[2]+42]):
-            box('Valley web '+str(j),point(92,y,98),(76,7,12),'Alloy',2)
-            bridge('Shoulder rib '+str(j),point(131,y,96),point(175,y,65),4)
-        box('Crankcase joint',point(6,0,108),(12,347,6),'Alloy',1.8)
-        for j,y in enumerate([-151,-59,40,136]):
-            cyl('Main boss '+str(j),point(30,y,105),Z,13,9,'Alloy')
-            bolt('Main cap '+str(j),point(30,y,109),Z,7)
+            # Shallow RH lands clear the socket at U2–U4.
+            relief=k<0 and j in (1,2,3)
+            box('Valley web '+str(j),point(92,y,94.5 if relief else 98),(76,7,5 if relief else 12),'Alloy',2)
+            bridge('Shoulder rib '+str(j),point(131,y,94.5 if relief else 96),point(175,y,65),4)
         group,drawing,shift,kind=setgroup('gasket','ME-03338',u*127)
         gasket=outline('Head gasket',point(202.6,0,0),Y,Z,deck,1.2,'gasket',0)
         for j,y in enumerate(stations):
@@ -795,8 +793,25 @@ else:
         box('Grip rib '+str(j),D+G*150+V((-j*.7,j*3.2,5)),(21,1.2,.95),'GoldPoly',.3,angle=12,axis='Z')
 
     group,drawing,shift,kind=setgroup('intake','FU-04653',Z*155)
-    box('Intake plenum',(0,36,196),(164,274,97),'Plenum',30)
-    box('Resonator',(0,37,245),(137,184,21),'Plenum',9)
+    # FU-05047 and a rear EZ36 photograph. The branch interfaces remain
+    # fixed. The raised throttle neck passes over the rear joint tower.
+    def plenum_section(y,w,low,high,r):
+        ring=[]
+        for i,(sx,sz) in enumerate([(1,1),(-1,1),(-1,-1),(1,-1)]):
+            for j in range(7):
+                t=tau*(i+j/6)/4
+                ring.append((sx*(w-r)+r*cos(t),y,(high-r if sz>0 else low+r)+r*sin(t)))
+        return ring
+    plenum=loft('Intake plenum',[plenum_section(*p) for p in [
+        (-101,56,174,218,14),(-96,69,160,232,17),(-83,79,150,242,20),
+        (-71,82,147.5,244.5,20),(90,82,147.5,244.5,20),
+        (106,82,147.5,244.5,20),(119,81,149,260,20),
+        (133,76,158,280,19),(148,66,184,282,17),(156,57,193,285,14),
+        (162,52,197,286,11)]],'Plenum')
+    throttleZ=242
+    drill(plenum,V((0,154,throttleZ)),Y,34,40)
+    plenum['basis']='FU-05047. Elevated rear neck estimated from EZ36 photo. Internal distribution incomplete.'
+    box('Resonator',(0,24,245),(137,158,21),'Plenum',9)
     for j,y in enumerate([-54,115]):box('Plenum seam '+str(j),(0,y,198),(166,4,91),'Plenum',1.4)
     for k,channel in [(1,'LH'),(-1,'RH')]:
         for j,y in enumerate([-98.4+halfStagger*k,halfStagger*k,98.4+halfStagger*k]):
@@ -816,16 +831,16 @@ else:
             box('Rail bracket '+str(j),point(282,y,108),(31,12,21),'plate',2)
             bolt('Rail '+str(j),point(292,y,118),Z,5)
     channel='centre'
-    throttle=box('Throttle flange',(0,171,196),(106,18,95),'Cut',6)
-    drill(throttle,V((0,171,196)),Y,34,51)
-    cyl('Throttle body',(0,205,196),Y,43,52,'Alloy',bore=34)
-    cyl('Intake bell',(0,235,196),Y,39,11,'Cut',bore=34)
-    cyl('Butterfly',(0,207,196),Y,33.7,2,'zinc')
-    bridge('Butterfly shaft',V((-44,210,196)),V((44,210,196)),4,'ferrule')
-    box('Throttle actuator',(-60,208,196),(43,46,56),'socket',9)
+    throttle=box('Throttle flange',(0,171,throttleZ),(106,18,95),'Cut',6)
+    drill(throttle,V((0,171,throttleZ)),Y,34,51)
+    cyl('Throttle body',(0,205.5,throttleZ),Y,43,51,'Alloy',bore=34)
+    cyl('Intake bell',(0,235.75,throttleZ),Y,39,9.5,'Cut',bore=34)
+    cyl('Butterfly',(0,207,throttleZ),Y,33.7,2,'zinc')
+    bridge('Butterfly shaft',V((-44,210,throttleZ)),V((44,210,throttleZ)),4,'ferrule')
+    box('Throttle actuator',(-60,208,throttleZ),(43,46,56),'socket',9)
     for j in range(4):
         a=tau*j/4+tau/8
-        bolt('Throttle '+str(j),V((54*cos(a),180,196+54*sin(a))),Y)
+        bolt('Throttle '+str(j),V((54*cos(a),180,throttleZ+54*sin(a))),Y)
 
     # FU(H6DO)-8/9/10. Upper clips attach to the rail stays, with a separate
     # return across each coil bank. Stations inferred from injector pitch and
@@ -855,14 +870,17 @@ else:
                 cyl('Sleeve rib '+str(j)+' '+str(t),point(388,min(y,84)+3*t-18,56),Y,5.8,1.6,'socket',bore=5,n=20)
     channel='centre'
     group,drawing,shift,kind=setgroup('intake','FU-04653',Z*155)
-    box('Resonator lip',(0,36,249),(140,188,5),'Plenum',2)
+    box('Resonator lip',(0,23,249),(140,162,5),'Plenum',2)
     for k,channel in [(1,'LH'),(-1,'RH')]:
         for j,y in enumerate([-98.4+halfStagger*k,halfStagger*k,98.4+halfStagger*k]):
             top=(j-1)*98.4+9*k
-            tube('Runner mould seam '+str(j),[point(260,y,131),point(244,top,188),point(191,top,232),point(138,top+7,243),point(81,top+9,240)],1.55,'Plenum')
+            tube('Runner mould seam '+str(j),[point(260,y,131),point(244,top,188),point(191,top,232),point(138,top+7,243),point([68,74,78][j],top+9,240)],1.55,'Plenum')
             cyl('Runner collar '+str(j),point(234,y,138),Z,30.5,4,'Plenum',bore=28)
     channel='centre'
-    box('Throttle stay',(0,174,249),(272,17,8),'Cam',3)
+    # Arched stay spans the new throttle flange and keeps both fasteners.
+    loft('Throttle stay',[[(x,174+a,z+b) for a,b in [(-8,-4),(8,-4),(8,4),(-8,4)]]
+         for x,z in [(-136,249),(-88,249),(-79,258),(-67,288),(-59,294),
+                     (59,294),(67,288),(79,258),(88,249),(136,249)]],'Cam',1.2)
     for j,x in enumerate([-125,125]):
         bolt('Stay fastener '+str(j),V((x,174,253)),Z,6)
         bridge('Plenum tab '+str(j),V((x,174,247)),V((x,118 if x>0 else 100,230)),7,'Cam')
@@ -886,7 +904,7 @@ else:
     # ME-03430–32. The two rear washers lack the inlay (104-H6 p.73).
     # Geometry is estimated. Recess and receiver are cut by case_joint.py.
     sys.path.insert(0,R+'scripts')
-    from case_joint import sites, SEAT
+    from case_joint import sites, SEAT, UPPER, UPPER_SEAT
     channel='RH'
     group,drawing,shift,kind=setgroup('case','ME-03432',-X*64)
     for index,(site,y,z) in enumerate(sites(halfStagger*2)):
@@ -934,6 +952,31 @@ else:
             item['basis']='ME-03430–32 and 104-H6 p.73. Position and hardware profile estimated.'
             item['part']=site+' · '+('Cross bolt' if item==fastener else
                 'Rubber inlay' if item!=seat else 'Sealing washer' if sealed else 'Plain washer')
+    # Upper joint. ME-03433 and 104-H6 photo 221. A70862 is tentative.
+    group,drawing,shift,kind=setgroup('case','ME-03433',-X*64)
+    for j,(y,z,_) in enumerate(UPPER):
+        rows=[row(-UPPER_SEAT+t,r,h) for t,r,h in [
+              (-7.9,5.4,True),(-7.35,6,True),(-1.9,6,True),
+              (-1.55,7.45,False),(-1.3,7.95,False),(-.22,7.95,False),
+              (0,7.7,False),(0,4.15,False),(.35,3.92,False),
+              (2,3.92,False),(3,3.8,False)]]
+        rows.append(row(6.6,3.8))
+        for step in range(129):
+            x=7+1.25*step/8
+            ring=[]
+            for i in range(24):
+                a=tau*i/24
+                phase=abs((step/8-i/24)%1-.5)
+                rad=3.27+min(.67,max(0,(.43-phase)*1.95))
+                rad=min(rad,3.27+(x-7)*.84,3.15+(27-x)*.85)
+                ring.append((x,y+rad*cos(a),z+rad*sin(a)))
+            rows.append(ring)
+        boltID='U'+str(j+1)
+        fastener=loft('Upper joint '+boltID+' bolt',rows,'zinc')
+        fastener['upperSeat']=boltID
+        fastener['feature']='Upper joint'
+        fastener['basis']='ME-03433. A70862 candidate. Locations, head and thread profile estimated.'
+        fastener['part']=boltID+' · '+('Raised rear bolt' if j==4 else 'Upper case bolt')
     export_parts('ez36')
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':

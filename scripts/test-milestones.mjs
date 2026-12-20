@@ -1153,7 +1153,7 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-const engine = await load("ez36", 1224);
+const engine = await load("ez36", 1203);
 const finishes = new Set();
 for (const [id, mesh] of engine) {
   const data = mesh.userData;
@@ -1252,7 +1252,7 @@ for (const name of [
 ])
   assert.ok(engine.has("ez.centre." + name), name);
 console.log(
-  "Phase 05 · 1224 exterior parts, six 92 mm bores, 17 mapped finishes.",
+  "Phase 05 · 1203 exterior parts, six 92 mm bores, 17 mapped finishes.",
 );
 
 const contacts = fs
@@ -1261,7 +1261,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2255);
+assert.equal(contacts.length, 2230);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1308,7 +1308,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
 assert.equal(coverRows.length, 28);
-assert.equal(engineFit.installedMeshes, 2787);
+assert.equal(engineFit.installedMeshes, 2766);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1580,7 +1580,7 @@ import { valvePose } from "../valvetrain.mjs";
   const cavities = await load("ez36-passages", 3);
   const audit = JSON.parse(fs.readFileSync("dist/passage-report.json"));
   assert.equal(Object.keys(audit.castings).length, 8);
-  assert.equal(audit.installed.otherMeshes, 2779);
+  assert.equal(audit.installed.otherMeshes, 2758);
   assert.equal(audit.installed.otherSurfaceContacts, 0);
   for (const [name, info] of Object.entries(audit.castings)) {
     assert.ok(engine.has(name) && info.removedMM3 > 0);
@@ -1659,9 +1659,31 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1777);
+assert.equal(checkedGeometries.size, 1756);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1487908);
+assert.equal(texturedTriangles, 1525884);
+{
+  const upper = JSON.parse(fs.readFileSync("dist/upper-joint.json"));
+  assert.equal(upper.bolts.length, 5);
+  assert.equal(upper.intakeInterfaces, 11);
+  assert.ok(upper.clearanceMM["intake.plenum"] > 9);
+  assert.ok(upper.clearanceMM["towerTo.bellhousing.flange"] > 4);
+  for (const [i, seat] of upper.bolts.entries()) {
+    const id = "U" + (i + 1);
+    assert.equal(seat.id, id);
+    const bolt = engine.get("ez.RH.upper.joint." + id.toLowerCase() + ".bolt");
+    assert.equal(bolt.userData.upperSeat, id);
+    assert.equal(bolt.userData.drawing, "ME-03433");
+    assert.ok(seat.bareGapMM > 0.5);
+    assert.equal(seat.installedBlockers.length > 0, i < 4);
+  }
+  assert.equal(
+    [...engine.keys()].filter((k) =>
+      /\.main\.(boss|cap)\.|\.crankcase\.joint$/.test(k),
+    ).length,
+    0,
+  );
+}
 {
   const seats = JSON.parse(fs.readFileSync("dist/case-joint.json")).seats;
   assert.equal(new Set(seats.map((s) => s.site)).size, 14);
@@ -1845,7 +1867,7 @@ console.log(
   "Mount survey · 10 spans, 3,640 coupled states and two flagged crank-axis angles confirmed.",
 );
 
-// Phase 06 · crank, rods and pistons. Separate asset, never part of the 1,224 exterior.
+// Phase 06 · crank, rods and pistons. Separate asset, never part of the 1,203 exterior.
 const { crankKinematics } = await import("../crank.mjs");
 const crankRef = JSON.parse(fs.readFileSync("crank-reference.json", "utf8"));
 const kin = crankKinematics(crankRef);
@@ -1967,7 +1989,7 @@ console.log(
   "Phase 06 · 167 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
-assert.equal(caseFit.installedMeshes, 1258);
+assert.equal(caseFit.installedMeshes, 1237);
 assert.deepEqual(caseFit.installedContacts, []);
 assert.deepEqual(
   caseFit.shaftJoints.map((j) => j.planeMM),

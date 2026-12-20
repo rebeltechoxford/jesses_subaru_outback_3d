@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Upper case bolts and rear intake clearance · 20 December 2026
+
+Replaced the eight vertical placeholders with five transverse upper fasteners, bored bosses, a split web and the raised rear support. The former throttle and intake neck occupied the support. Rebuilt that interface and matched the existing intake boot, clamp and hose ends to it in the Full model. The new rear ear clears the plenum by 9.90 mm and the bell flange by 5.00 mm in the reconstruction.
+
+The stripped-case tool check clears at all five locations. Four modeled approaches hit adjacent components when installed. All eleven tested intake connections seat. Checks include the 14 main bolts, 42 ports, 213 oil pairs, crank, timing, valves, material maps, Full model and two 3,640-position wheel sweeps. No wheel contacts. Minimum wheel gaps stayed at 94.355 and 84.7503 mm.
+
+The front upper axis was fitted to the existing timing-cover plane. The fitted boss is 0.71 mm from an alternator band. The throttle center moved up 46 mm based on photographs and fit. Verify all five axes, bolt variant, thread depth, rear gusset, intake height, brace and hose routing. Existing lower bell flange and rib overlaps remain. The 0.495 mm rear oil wall, rod tool paths and mount limits are still open.
+
+[Geometry, references and checks](documentation/phase06-upper.md)
+
 ## Phase 06 · Fourteen case bolts and firing order · 20 December 2026
 
 Opened all fourteen RH case bolt paths and replaced the mirrored LH recesses with blind receiver holes. Added fourteen bolts, fourteen washers and twelve rubber inlays to the installed engine and Full model. The rear two positions use plain washers and the closer spacing shown by both Subaru drawings. The crank viewer can isolate any of the fourteen stacks.

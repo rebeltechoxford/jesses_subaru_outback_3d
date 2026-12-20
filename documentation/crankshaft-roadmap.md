@@ -11,7 +11,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [ ] Verify the actual seam, marking orientation, fastener dimensions, lower face height and extension path on a real block.
 - [x] [Trace the main and upper case hardware and map dependencies](phase06-case-bolts.md) through ME-96–104.
 - [x] [Open the RH entries, revise the rear spacing and inspect all fourteen transverse bolt stacks](phase06-case-joint.md). Check the firing sequence through 720°.
-- [ ] Complete the upper group and rear reinforcement, verify measured dimensions, sealing, case separation and support.
+- [x] [Fit the five upper positions and the raised rear ear](phase06-upper.md). Check tool paths, the intake and the bell flange.
+- [ ] Inspect the rear insert, resolve lower flange and rib overlap and verify measured dimensions, sealing, case separation and support.
 - [ ] Resolve the thrust discrepancy and obtain verified measurements and current service data before implementing fit decisions.
 - [ ] Validate independent reassembly, recovery, synchronization, touch and headset use, and obtain expert review before service use.
 
