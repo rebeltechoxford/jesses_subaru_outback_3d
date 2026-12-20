@@ -10,12 +10,22 @@ import {
 } from "three";
 import { boreSection } from "./bore-section.js";
 import audit from "./dist/insertion.json";
+import caps from "./dist/cap-travel.json";
 import detail from "./dist/pistons.json";
 import cuts from "./dist/extraction-sections.json";
 import { extractionPose, leavesWithCap } from "./extraction.mjs";
 import { neutralGap, openRing } from "./insertion.mjs";
 
 const end = audit.path.length - 1;
+const capEnd = caps.path.length - 1;
+const capSteps = [
+  [0, "Below pan"],
+  [221, "At case"],
+  [caps.turn, "Align"],
+  [379, "At web"],
+  [460, "Seat shell"],
+  [capEnd, "On pin"],
+];
 const steps = [
   [0, "Start"],
   [308, "Guide"],
@@ -34,7 +44,7 @@ export function insertionStudy(panel, root, kin, refresh) {
   el.innerHTML = `<div class="ref-row frame-actions">
  <select aria-label="Install cylinder" style="min-width:0;flex:1">${audit.stations.map((s) => `<option value="${s.cylinder}">#${s.cylinder} · ${s.bank}</option>`).join("")}</select>
  <select aria-label="Install view" style="min-width:0;flex:1.25">
- <option value="bore">Bore section</option><option value="rings">Ring pack</option><option value="gap">Top gap</option><option value="guide">Piston guide</option><option value="pin">Crankpin</option><option value="block">Whole block</option></select>
+ <option value="bore">Bore section</option><option value="rings">Ring pack</option><option value="gap">Top gap</option><option value="guide">Piston guide</option><option value="pin">Crankpin</option><option value="cap">Cap travel</option><option value="seat">Follow cap</option><option value="block">Whole block</option></select>
  <button type="button" data-play-install style="flex:0 0 60px">Play</button></div>
  <div class="ref-row">
  <select aria-label="Install stage" style="min-width:0;width:110px">${steps.map(([i, name]) => `<option value="${i}">${name}</option>`).join("")}</select>
@@ -47,7 +57,23 @@ export function insertionStudy(panel, root, kin, refresh) {
     range = el.querySelector("input"),
     [play, next] = el.querySelectorAll("button");
   const current = () => audit.stations[cylinder.selectedIndex];
-  const index = () => Math.min(end, range.valueAsNumber);
+  const capMode = () => ["cap", "seat"].includes(view.value);
+  const index = () => (capMode() ? end : Math.min(end, range.valueAsNumber));
+  function configure() {
+    const cap = capMode();
+    range.max = cap ? capEnd : end + 1;
+    stage.innerHTML = (cap ? capSteps : steps)
+      .map(([i, name]) => `<option value="${i}">${name}</option>`)
+      .join("");
+  }
+  function offset() {
+    const [along, drop] = caps.path[range.valueAsNumber];
+    const delta = caps.stations[cylinder.selectedIndex].axis.map(
+      (x) => x * along,
+    );
+    delta[2] -= drop;
+    return delta;
+  }
   const point = () => extractionPose(audit, kin, current(), index());
   const bank = () => (current().bank === "LH" ? 1 : -1);
   const { sections, near, axis, cutFaces, sliced, contrast, marker, toWorld } =
@@ -103,7 +129,7 @@ export function insertionStudy(panel, root, kin, refresh) {
     frame = 0;
     play.textContent = range.value === range.max ? "Replay" : "Play";
   }
-  const follows = () => ["rings", "gap"].includes(view.value);
+  const follows = () => ["rings", "gap", "seat"].includes(view.value);
   cylinder.onchange = () => {
     range.value = 0;
     pause();
@@ -116,6 +142,10 @@ export function insertionStudy(panel, root, kin, refresh) {
     }
   };
   view.onchange = () => {
+    if (capMode() !== (+range.max === capEnd)) {
+      configure();
+      range.value = capMode() ? 0 : end;
+    }
     pause();
     refresh(true);
   };
@@ -134,8 +164,11 @@ export function insertionStudy(panel, root, kin, refresh) {
       prev = performance.now();
     play.textContent = "Pause";
     function advance(time) {
-      const speed =
-        cursor < 308
+      const speed = capMode()
+        ? cursor < caps.turn
+          ? 89
+          : 37
+        : cursor < 308
           ? 117
           : cursor < 395
             ? 67
@@ -176,15 +209,20 @@ export function insertionStudy(panel, root, kin, refresh) {
         : "1";
       view.value = params.get("scope") || "bore";
       if (!view.value) view.value = "bore";
+      configure();
       const sample = params.get("sample");
       range.value =
-        /^\d+$/.test(sample) && +sample <= end + 1
+        /^\d+$/.test(sample) && +sample <= +range.max
           ? sample
-          : follows()
-            ? 420
-            : view.value === "pin"
-              ? 650
-              : 0;
+          : capMode()
+            ? view.value === "seat"
+              ? caps.turn
+              : 0
+            : follows()
+              ? 420
+              : view.value === "pin"
+                ? 650
+                : 0;
       pause();
     },
     controls(open) {
@@ -203,6 +241,8 @@ export function insertionStudy(panel, root, kin, refresh) {
           rings: [b * 0.045, 0.12, 1],
           gap: [0, 0, 1],
           guide: [b, 0.65, 0.85],
+          cap: [b * 0.12, -0.12, 1],
+          seat: [-b * 0.23, -0.19, 1],
           pin: [b * 0.15, 0.22, 1],
           block: [b * 0.32, 0.94, 0.55],
         }[view.value] || [b * 0.23, 0.35, 1]
@@ -212,7 +252,13 @@ export function insertionStudy(panel, root, kin, refresh) {
       const b = bank(),
         y = kin.cylinders[cylinder.selectedIndex].y,
         p = point();
+      const delta = capMode() ? offset() : [0, 0, 0];
       const [center, size] = {
+        cap: [
+          [0, y, -123],
+          [263, 325, 54],
+        ],
+        seat: [p.big.map((x, j) => x + delta[j]), [140, 119, 42]],
         rings: [
           [b * (p.wristOut + 23), y, 44],
           [64, 46, 16],
@@ -249,13 +295,16 @@ export function insertionStudy(panel, root, kin, refresh) {
         i = index(),
         p = point(),
         mode = view.value;
-      const capped = range.valueAsNumber > end,
+      const cap = capMode(),
+        travel = range.valueAsNumber,
+        delta = cap ? toWorld(offset()) : null;
+      const capped = cap ? travel === capEnd : range.valueAsNumber > end,
         block = mode === "block",
         gap = mode === "gap",
         rings = mode === "rings",
         solo = mode === "guide";
       const openings = audit.openingMM[i];
-      sections.visible = ["bore", "rings", "pin"].includes(mode);
+      sections.visible = ["bore", "rings", "pin", "cap", "seat"].includes(mode);
       if (sections.visible || gap) cutFaces(n, rings);
       // Expose the split without seeing the far side through it.
       if (gap) frontOnly.copy(near).negate();
@@ -295,8 +344,10 @@ export function insertionStudy(panel, root, kin, refresh) {
         } else if (kind === "mains") {
           if (!block) continue;
         } else if (j === n) {
-          if (!capped && leavesWithCap(id)) continue;
+          if (cap ? id.includes(".rod.bolt.") : !capped && leavesWithCap(id))
+            continue;
           o.position.copy(toWorld(kind === "piston" ? p.wrist : p.big));
+          if (cap && leavesWithCap(id)) o.position.add(delta);
           if (kind === "rod")
             o.quaternion.setFromAxisAngle(axis, (p.rodDeg * Math.PI) / 180);
           const k = id.split(".ring.")[1],
@@ -321,7 +372,9 @@ export function insertionStudy(panel, root, kin, refresh) {
               ? marker
               : finish;
       }
-      const step = steps.findLast(([k]) => k <= range.valueAsNumber);
+      const step = (cap ? capSteps : steps).findLast(
+        ([k]) => k <= range.valueAsNumber,
+      );
       stage.value = step[0];
       next.hidden = !capped || n === 6;
       next.textContent = "Next #" + (n + 1);
@@ -342,6 +395,30 @@ export function insertionStudy(panel, root, kin, refresh) {
         installTop: top,
         installWrist: p.wristOut,
       });
+      if (cap) {
+        const station = caps.stations[n - 1],
+          [land, web, journal] = station.gaps[travel];
+        Object.assign(panel.dataset, {
+          capPin: journal,
+          capWeb: web,
+          capLand: land,
+          capOffset: JSON.stringify(offset()),
+        });
+        $(".frame-info strong").textContent = selected
+          ? selected.userData.feature || selected.userData.part
+          : `#${n} · ${step[1]} · bolts off`;
+        $(".frame-info span").textContent =
+          `Est. mm · Case ${land.toFixed(1)} · Web ${web.toFixed(2)} · Pin ${journal.toFixed(3)}`;
+        $("[data-ref]").href = manual + "#page=214";
+        photo.href =
+          "https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=72";
+        photo.textContent = "Photos";
+        review.href = "./cap-travel.json";
+        review.textContent = "Path checks";
+        download.href = "./assets/ez36-internals.glb";
+        download.download = "ez36-internals.glb";
+        return;
+      }
       $(".frame-info strong").textContent = selected
         ? selected.userData.feature || selected.userData.part
         : solo

@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Timing case closure and rod cap travel · 20 December 2026
+
+Phase 16 needs measured casting profiles, internal seal routes, filter relief and independent oil containment review. The support test measures projected area only. Nominal mating faces have small mesh residuals below 0.02 mm³ per pair. The cap path assumes a stripped, supported engine. Bolt and hand access remain unverified. Six E12 paths remain blocked at the paired removal poses. Keep M7 thrust, fixed mount contacts and the Phase 03 watchlist open.
+
+See [timing case and rod cap checks](phase06-chain-lands.md).
+
 ## Phase 06 · Piston installation, guide and ring compression · 20 December 2026
 
 Phase 16 needs actual guide and ring dimensions, spring behavior, liner and journal measurements, support and tool paths. Six straight E12 approaches remain blocked in the paired inspection poses. The preview assumes support and a stripped block. It cannot establish bearing oil clearance, safe installation, torque or hand access. Keep the fixed mount contacts, M7 thrust location and Phase 03 watchlist open.

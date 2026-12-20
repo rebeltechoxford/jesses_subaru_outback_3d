@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Timing case closure and rod cap travel · 20 December 2026
+
+[Original underside angle](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?return=LH#engine) · [Opposite bank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?return=RH#engine) · [Chain case inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=seal#anatomy) · [Cap travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=cap#engine-crank) · [Follow cap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=seat&sample=360#engine-crank)
+
+The assembled engine showed the chains from behind because the gasket overhung the front castings. Five new cast aluminum regions support the joint at the heads, case halves and upper pan. The RH side has a relief for the filter and cup. The separate cap study shows the matched rod cap and bearing shell entering through the sump opening with both bolts absent.
+
+Phase 16 needs measured casting profiles, internal seal routes, filter relief and independent oil containment review. The support test measures projected area only. Nominal mating faces have small mesh residuals below 0.02 mm³ per pair. The cap path assumes a stripped, supported engine. Bolt and hand access remain unverified. Six E12 paths remain blocked at the paired removal poses. Keep M7 thrust, fixed mount contacts and the Phase 03 watchlist open.
+
+[Geometry, references and checks](documentation/phase06-chain-lands.md)
+
 ## Phase 06 · Piston installation, guide and ring compression · 20 December 2026
 
 [Start #1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=1#engine-crank) · [Ring compression](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=rings&sample=420#engine-crank) · [Top gap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=gap&sample=460#engine-crank) · [Piston guide](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=guide#engine-crank) · [Crankpin](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=pin&sample=716#engine-crank) · [All six](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=block&cylinder=6&sample=717#engine-crank) · [Path data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/insertion.json)

@@ -21,11 +21,11 @@
       ]
     ],
     "flex": 129.7742,
-    "spin": 40.074,
+    "spin": 40.072,
     "contacts": []
   },
   "flex": 128.4305,
-  "spin": 40.074,
+  "spin": 40.072,
   "contactPoses": 0,
   "pinMM": [
     0.0,
@@ -62,11 +62,11 @@
           ]
         ],
         "flex": 133.8213,
-        "spin": 40.179,
+        "spin": 40.176,
         "contacts": []
       },
       "flex": 133.1396,
-      "spin": 40.179,
+      "spin": 40.176,
       "contactPoses": 0
     },
     {
@@ -93,11 +93,11 @@
           ]
         ],
         "flex": 139.3793,
-        "spin": 44.357,
+        "spin": 44.355,
         "contacts": []
       },
       "flex": 138.7401,
-      "spin": 44.357,
+      "spin": 44.355,
       "contactPoses": 0
     },
     {
@@ -124,11 +124,11 @@
           ]
         ],
         "flex": 144.9561,
-        "spin": 48.66,
+        "spin": 48.659,
         "contacts": []
       },
       "flex": 136.6695,
-      "spin": 48.66,
+      "spin": 48.659,
       "contactPoses": 0
     },
     {
@@ -186,11 +186,11 @@
           ]
         ],
         "flex": 133.0195,
-        "spin": 48.625,
+        "spin": 48.624,
         "contacts": []
       },
       "flex": 131.8916,
-      "spin": 48.625,
+      "spin": 48.624,
       "contactPoses": 0
     },
     {
@@ -217,11 +217,11 @@
           ]
         ],
         "flex": 131.1176,
-        "spin": 44.287,
+        "spin": 44.286,
         "contacts": []
       },
       "flex": 129.8805,
-      "spin": 44.287,
+      "spin": 44.286,
       "contactPoses": 0
     },
     {
@@ -248,11 +248,11 @@
           ]
         ],
         "flex": 129.7742,
-        "spin": 40.074,
+        "spin": 40.072,
         "contacts": []
       },
       "flex": 128.4305,
-      "spin": 40.074,
+      "spin": 40.072,
       "contactPoses": 0
     }
   ]

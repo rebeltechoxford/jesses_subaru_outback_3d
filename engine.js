@@ -955,6 +955,8 @@ export function engineStudy({ scene, side, frame, draw }) {
   }
   const directions = {
     firing: [0.08, 1, .25],
+    returnLH: [0.73, -0.68, -1],
+    returnRH: [-0.73, -0.68, -1],
     bays: [0, -1, 0.095],
     rodRH: [0.53, 0.23, 1],
     rodLH: [-0.53, 0.23, 1],
@@ -2194,6 +2196,8 @@ export function engineStudy({ scene, side, frame, draw }) {
           ? "Slice"
           : "Separate";
     const params = new URLSearchParams(location.search);
+    if (sel.value === "all" && ["LH", "RH"].includes(params.get("return")))
+      angle = "return" + params.get("return");
     if (crankView) {
       cylinder.value = /^[1-6]$/.test(params.get("cylinder"))
         ? params.get("cylinder")

@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Timing case closure and rod cap travel · 20 December 2026
+
+[Original underside angle](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?return=LH#engine) · [Opposite bank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?return=RH#engine) · [Chain case inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=seal#anatomy) · [Cap travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=cap#engine-crank) · [Follow cap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=seat&sample=360#engine-crank)
+
+Private preview published and verified. The assembled engine showed the chains from behind because the gasket overhung the front castings. Five new cast aluminum regions support the joint at the heads, case halves and upper pan. The RH side has a relief for the filter and cup. The separate cap study shows the matched rod cap and bearing shell entering through the sump opening with both bolts absent.
+
+The projected unsupported gasket area fell from 7,866 mm² to under 0.001 mm². The openings for four cams, the crank and the pump remain. The filter cup clears by 2.55 mm in 601 samples. The timing check covered 721 angles and both 3,640-pose sweeps returned zero wheel-group contacts. All six straight cap paths hit the case. The estimated two-stage path passed 3,006 poses. Both underside angles and cap controls were checked at 390, 1024 and 1350 px.
+
+Phase 16 needs measured casting profiles, internal seal routes, filter relief and independent oil containment review. The support test measures projected area only. Nominal mating faces have small mesh residuals below 0.02 mm³ per pair. The cap path assumes a stripped, supported engine. Bolt and hand access remain unverified. Six E12 paths remain blocked at the paired removal poses. Keep M7 thrust, fixed mount contacts and the Phase 03 watchlist open.
+
+Next in Phase 06, check the twelve rod bolts separately at the six installation endpoints against the cap recesses, crank webs and case. Distinguish actual shank travel from socket clearance at the earlier paired removal angles. Keep the cap and bearing identity tied to the rod tray. Do not claim service readiness or advance to Phase 07.
+
+[Geometry, references and checks](documentation/phase06-chain-lands.md)
+
 ## Phase 06 · Piston installation, guide and ring compression · 20 December 2026
 
 [Start #1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=1#engine-crank) · [Ring compression](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=rings&sample=420#engine-crank) · [Top gap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=gap&sample=460#engine-crank) · [Piston guide](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=guide#engine-crank) · [Crankpin](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=pin&sample=716#engine-crank) · [All six](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=block&cylinder=6&sample=717#engine-crank) · [Path data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/insertion.json)

@@ -1,0 +1,101 @@
+{
+  "scope": "Projected support in mm\u00b2, measured 0.02 mm behind joint. No pressure or leak certification.",
+  "filmMM2": 9245.068668050459,
+  "landChecks": [
+    {
+      "part": "ez.LH.crankcase.chain.land",
+      "volumeMM3": 10464.710431572867,
+      "nearbyOverlapMM3": {
+        "ez.LH.crankcase": 2.8e-05,
+        "ez.LH.deck": 0.0,
+        "ez.LH.head.gasket": 0.0,
+        "ez.RH.crankcase": 0.0,
+        "ez.centre.upper.pan.flange": 0.0,
+        "ez.centre.chain.case.seal": 0.0,
+        "ez.LH.cylinder.head.chain.land": 0.0,
+        "ez.RH.crankcase.chain.land": 0.0,
+        "ez.centre.upper.oil.pan.chain.land": 0.0
+      }
+    },
+    {
+      "part": "ez.LH.cylinder.head.chain.land",
+      "volumeMM3": 95874.85105843948,
+      "nearbyOverlapMM3": {
+        "ez.LH.deck": 0.0,
+        "ez.LH.head.gasket": 0.0,
+        "ez.LH.cylinder.head": 0.001136,
+        "ez.LH.cover.seal": 0.000133,
+        "ez.LH.cover.flange": 0.000387,
+        "ez.LH.valve.cover": 0.003751,
+        "ez.centre.chain.case.seal": 0.0,
+        "ez.centre.lower.water.neck": 7.6e-05,
+        "ez.LH.crankcase.chain.land": 0.0,
+        "ez.centre.upper.oil.pan.chain.land": 0.0
+      }
+    },
+    {
+      "part": "ez.RH.crankcase.chain.land",
+      "volumeMM3": 15140.114741198378,
+      "nearbyOverlapMM3": {
+        "ez.LH.crankcase": 0.0,
+        "ez.RH.crankcase": 0.000108,
+        "ez.RH.deck": 0.0,
+        "ez.RH.head.gasket": 0.0,
+        "ez.centre.upper.pan.flange": 0.0,
+        "ez.centre.chain.case.seal": 0.0,
+        "ez.RH.cylinder.head.chain.land": 0.0,
+        "ez.LH.crankcase.chain.land": 0.0,
+        "ez.centre.upper.oil.pan.chain.land": 0.0
+      }
+    },
+    {
+      "part": "ez.RH.cylinder.head.chain.land",
+      "volumeMM3": 82681.44902922063,
+      "nearbyOverlapMM3": {
+        "ez.RH.deck": 0.0,
+        "ez.RH.head.gasket": 0.0,
+        "ez.RH.cylinder.head": 0.000594,
+        "ez.RH.cover.seal": 0.000131,
+        "ez.RH.cover.flange": 0.000387,
+        "ez.RH.valve.cover": 0.00375,
+        "ez.centre.chain.case.seal": 0.0,
+        "ez.RH.crankcase.chain.land": 0.0,
+        "ez.centre.upper.oil.pan.chain.land": 0.0
+      }
+    },
+    {
+      "part": "ez.centre.upper.oil.pan.chain.land",
+      "volumeMM3": 95935.33185502092,
+      "nearbyOverlapMM3": {
+        "ez.LH.crankcase": 0.0,
+        "ez.RH.crankcase": 0.0,
+        "ez.centre.upper.pan.flange": 0.000281,
+        "ez.centre.upper.oil.pan": 0.014897,
+        "ez.centre.lower.pan.land": 6.5e-05,
+        "ez.centre.sump.seal": 0.000151,
+        "ez.centre.stamped.lip": 0.000564,
+        "ez.centre.lower.oil.pan": 0.0,
+        "ez.centre.cooler.mount": 0.00043,
+        "ez.centre.pressure.port": 0.0,
+        "ez.centre.chain.case.seal": 0.0,
+        "ez.centre.thermostat.seat": 0.000453,
+        "ez.centre.thermostat.housing": 0.00012,
+        "ez.centre.lower.water.neck": 0.000293,
+        "ez.RH.cylinder.head.chain.land": 0.0,
+        "ez.LH.cylinder.head.chain.land": 0.0,
+        "ez.RH.crankcase.chain.land": 0.0,
+        "ez.LH.crankcase.chain.land": 0.0
+      }
+    }
+  ],
+  "baselineMissingMM2": 7866.381188529232,
+  "missingMM2": 0.00011409827613381822,
+  "openings": [
+    "crank",
+    "pump",
+    "RH intake",
+    "RH exhaust",
+    "LH intake",
+    "LH exhaust"
+  ]
+}
