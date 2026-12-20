@@ -18,25 +18,25 @@ pressure,Cam feed,RH,-287.797,24.6,-61.899
 pressure,Cam feed,RH,-287.797,24.6,61.899
 pressure,Cam feed,RH,-287.797,167.0,-61.899
 pressure,Cam feed,RH,-287.797,167.0,61.899
-pressure,Main bearing saddle,RH,-13.087,-147.165,-30.314
-pressure,Main bearing saddle,RH,-13.087,-97.965,-30.314
-pressure,Main bearing saddle,RH,-13.087,-48.765,-30.314
-pressure,Main bearing saddle,RH,-13.087,0.435,-30.314
-pressure,Main bearing saddle,RH,-13.087,49.635,-30.314
-pressure,Main bearing saddle,RH,-13.087,98.835,-30.314
-pressure,Main bearing saddle,RH,-13.084,147.976,-30.351
+pressure,Main bearing saddle,LH,13.084,147.976,-30.351
+pressure,Main bearing saddle,LH,13.087,-147.165,-30.314
+pressure,Main bearing saddle,LH,13.087,-97.965,-30.314
+pressure,Main bearing saddle,LH,13.087,-48.765,-30.314
+pressure,Main bearing saddle,LH,13.087,0.435,-30.314
+pressure,Main bearing saddle,LH,13.087,49.635,-30.314
+pressure,Main bearing saddle,LH,13.087,98.835,-30.314
 pressure,Oil control feed,LH,287.609,-173.086,-41.0
 pressure,Oil control feed,LH,287.609,-173.086,41.0
 pressure,Oil control feed,RH,-287.609,-173.086,-41.0
 pressure,Oil control feed,RH,-287.609,-173.086,41.0
+pressure,Pan oil supply,LH,44.0,-98.4,-107.0
+pressure,Pan oil supply,LH,44.0,-49.2,-107.0
+pressure,Pan oil supply,LH,44.0,0.0,-107.0
+pressure,Pan oil supply,LH,44.0,49.2,-107.0
+pressure,Pan oil supply,LH,44.0,98.4,-107.0
+pressure,Pan oil supply,LH,44.0,147.6,-107.0
 pressure,Pan oil supply,LH,94.0,-164.0,-107.0
 pressure,Pan oil supply,RH,-94.0,-164.0,-107.0
-pressure,Pan oil supply,RH,-32.0,-98.4,-107.0
-pressure,Pan oil supply,RH,-32.0,-49.2,-107.0
-pressure,Pan oil supply,RH,-32.0,0.0,-107.0
-pressure,Pan oil supply,RH,-32.0,49.2,-107.0
-pressure,Pan oil supply,RH,-32.0,98.4,-107.0
-pressure,Pan oil supply,RH,-32.0,147.6,-107.0
 return,Lower cam recess,LH,287.5,150.0,-78.0
 return,Lower cam recess,RH,-287.5,150.0,-78.0
 return,Pan drain,LH,102.0,167.0,-107.0

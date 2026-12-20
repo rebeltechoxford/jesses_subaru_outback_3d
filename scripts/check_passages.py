@@ -68,7 +68,7 @@ for kind,m in cores.items():
         for vertical in [-1,1]:
             view=view-M.cube([60,350,62],True).translate([sign*316,1,vertical*56])
     if kind=='pressure':
-        view=view-bore((0,-184,0),(0,184,0),34.04,128)
+        view=(view-bore((0,-184,0),(0,184,0),34.04,128)).simplify(.0001)
     assert len(view.decompose())==pieces
     wet[kind]=serialize(view)
     print(kind,len(openings),pieces,expected,actual,flush=True)

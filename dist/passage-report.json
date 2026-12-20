@@ -11,9 +11,9 @@
     "pressure": {
       "outletsAndInlets": 35,
       "connectedVolumes": 7,
-      "expectedCutMM3": 39907.881,
-      "numericalResidualMM3": 0.20556,
-      "fillVolumeMM3": 39907.838
+      "expectedCutMM3": 39972.199,
+      "numericalResidualMM3": 0.20098,
+      "fillVolumeMM3": 39972.156
     },
     "return": {
       "outletsAndInlets": 4,
@@ -25,7 +25,7 @@
   },
   "castings": {
     "ez.RH.crankcase": {
-      "removedMM3": 208035.399,
+      "removedMM3": 204982.224,
       "caseMatched": true
     },
     "ez.RH.deck": {
@@ -39,7 +39,7 @@
       "removedMM3": 44043.084
     },
     "ez.LH.crankcase": {
-      "removedMM3": 205909.088,
+      "removedMM3": 209026.688,
       "caseMatched": true
     },
     "ez.LH.deck": {
@@ -59,9 +59,9 @@
     "pressure-return": 0.0
   },
   "units": "mm",
-  "netCutDiscrepancyMM3": -3.091,
+  "netCutDiscrepancyMM3": -2.984,
   "installed": {
-    "otherMeshes": 2741,
+    "otherMeshes": 2739,
     "otherSurfaceContacts": 0,
     "crankDegrees": 0,
     "note": "Triangle contacts at installed zero. The eight ported solids are compared by volume in the casting check."

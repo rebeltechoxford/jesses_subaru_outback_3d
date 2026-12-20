@@ -13,7 +13,7 @@ report=layout['checks']
 parts=load(assets,['ez36','ez36-timing','ez36-internals','ez36-valves','ez36-oil'])
 cores=load(assets,['ez36-galleries'])
 oil={k for k in parts if k.startswith('oil.')}
-assert len(parts)==2749 and len(cores)==28 and len(oil)==36
+assert len(parts)==2747 and len(cores)==28 and len(oil)==34
 def volume(obj):
     v,f=obj[:2]
     return trimesh.Trimesh(v,f,process=False).volume
@@ -105,6 +105,8 @@ report['relief']=dict(poses=len(sweep),travelMM=7,windowXMM=[round(float(x),4) f
 transfer=sorted(k for k in oil if k.startswith('oil.ring.'))
 assert len(transfer)==10
 ports=load(assets,['ez36-passages'])
+from check_access import access
+report['filterAccess']=access(parts)
 from check_switch import verify_switch
 report['switch'].update(verify_switch(parts,cores,ports))
 mouths=[]

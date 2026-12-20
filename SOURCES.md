@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Open return and filter clearance preview
+
+[Inspection and evidence](documentation/phase06-open-pan.md) · [Open returns](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=drains#engine-oil). Corrected six bearing feed locations, rebuilt the case and switch, replaced enclosed rear drain tubes with open slopes and tested 310 rotating filter positions. The estimated tool envelope cleared by 2.4242 mm. Preserve 06-L and the other open physical checks. Jesse authorized staged progress through Phase 12.
+
 ## 2026-12-19 · Phase 06 pressure switch and upper pan preview
 
 [2010 LU-14](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=285) and [ME-29](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=137) place the switch in the upper pan. [Catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/oil_pan.html) and [25240KA040 photographs](https://www.subarupartsdeal.com/parts/subaru-switch-assembly-oil-pressure~25240ka040.html) identify the 36D part and terminal shape. [104-H6 photos 209 and 210](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=70) show the casting and interfaces. See [the evidence table](documentation/phase06-switch.md) for the switch revision, thread proxy and limitations.

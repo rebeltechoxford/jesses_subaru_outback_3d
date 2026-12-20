@@ -129,11 +129,96 @@
     ],
     "freeExits": 2,
     "bladeHoleProbeMM": 1.88,
-    "panPassages": 7,
-    "portProbeMM": 2.4,
+    "panPassages": 5,
+    "openReturns": 2,
+    "portProbeMM": 1.12,
     "commonBlockCrossover": true,
     "method": "Geometric probes on the reconstructed assembly. The proposed LH feed and contact stroke are not factory measurements."
   },
+  "RHReturnMM": [
+    [
+      -102,
+      167,
+      -106.06
+    ],
+    [
+      -102,
+      167,
+      -118
+    ],
+    [
+      -92,
+      151,
+      -131
+    ],
+    [
+      -68,
+      123,
+      -148
+    ],
+    [
+      -48,
+      94,
+      -164
+    ],
+    [
+      -26,
+      59,
+      -182
+    ],
+    [
+      -24,
+      48,
+      -196
+    ],
+    [
+      -24,
+      40,
+      -217
+    ]
+  ],
+  "LHReturnMM": [
+    [
+      102,
+      167,
+      -106.06
+    ],
+    [
+      102,
+      167,
+      -118
+    ],
+    [
+      92,
+      151,
+      -131
+    ],
+    [
+      68,
+      123,
+      -148
+    ],
+    [
+      48,
+      94,
+      -164
+    ],
+    [
+      26,
+      59,
+      -182
+    ],
+    [
+      24,
+      48,
+      -196
+    ],
+    [
+      24,
+      40,
+      -217
+    ]
+  ],
   "sealSchedule": {
     "oil.ring.1": [
       "806911040",
@@ -567,9 +652,28 @@
       ]
     ]
   },
+  "filterAccess": {
+    "filter": {
+      "mm": 3.1873,
+      "atMM": 8.0,
+      "part": "ez.centre.chain.case.seal"
+    },
+    "cup": {
+      "mm": 2.4242,
+      "atMM": 0.0,
+      "part": "ez.centre.chain.case.seal"
+    },
+    "switch": {
+      "mm": 17.0342,
+      "atMM": 0.0,
+      "part": "pressure switch assembly"
+    },
+    "samples": 310,
+    "method": "M20 \u00d7 1.5 lead, 10 illustrative turns in 15\u00b0 steps then straight to 84 mm. 86 mm OD \u00d7 31 mm cup proxy. Engine and headers only. Filter gap excludes the mating adapter and exchanger, checked separately during disengagement."
+  },
   "transferRings": 10,
-  "installedParts": 2749,
-  "hardware": 36,
+  "installedParts": 2747,
+  "hardware": 34,
   "recut": 59,
   "inspectionVolumes": 28,
   "maxObstructionMM3": {
@@ -584,15 +688,15 @@
     "Pickup bore": 0.004192,
     "Sensing chamber": 0.0,
     "Switch port": 9.4e-05,
-    "Bearing supply": 0.000131,
-    "Pump to cooler": 5.7e-05,
-    "Front sensing rail": 3.1e-05,
-    "Jacket bridge": 0.000162,
     "RH drain": 0.0,
-    "Pickup to pump": 3.2e-05,
-    "LH drain": 0.0
+    "LH drain": 0.0,
+    "Bearing supply": 0.000161,
+    "Pump to cooler": 5.7e-05,
+    "Front sensing rail": 8e-06,
+    "Jacket bridge": 0.000162,
+    "Pickup to pump": 3.2e-05
   },
   "hardOverlaps": 0,
-  "boundsCandidates": 210,
+  "boundsCandidates": 223,
   "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Physical pairs exclude display volumes. maxObstructionMM3 independently checks each non-crank passage against physical parts. No hydraulic seal or pressure test."
 }

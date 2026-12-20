@@ -92,8 +92,8 @@ def crank():
         y=(n-4)*pitch
         r,dy=(.43,5.925) if n==7 else (.81,6.39)
         groove=bore(Y*(y-1.7),Y*(y+1.7),32.68,96)
-        end=np.array([-12.65,y,-29.53])
-        feed=bore((-20,y+dy,-44),end+.15*(end-[-20,y+dy,-44]),r)
+        end=np.array([12.65,y,-29.53])
+        feed=bore((20,y+dy,-44),end+.15*(end-[20,y+dy,-44]),r)
         for half in ['LH','RH']:
             name=f'ezi.main.{n}.{half}'
             record(name,(original(name)-groove if n%2 else original(name))-feed)
@@ -293,15 +293,17 @@ def pressure_switch():
     stem=solid(thread.vertices,thread.faces)
     # A cylindrical seat and diaphragm chamber behind the wrench flats.
     case=cyl(-179,-177.5,12.6)+cyl(-177.5,-167.5,13/cos(tau/12),6)+cyl(-167.5,-166,12.6)+stem
-    sensing=cyl(-171.5,-168,7.35)+cyl(-168,-155,1.3)
-    case=case-cyl(-181,-172,9.2)-cyl(-172,-168,7.4)-cyl(-169,-154,1.3)
+    # The 041 successor drawing shows a reduced pressure orifice.
+    sensing=cyl(-171.5,-168,7.35)+cyl(-168,-163,.62)+cyl(-163,-155,2.15)
+    case=case-cyl(-181,-172,9.2)-cyl(-172,-168,7.4)-cyl(-169,-162,.62)-cyl(-163,-154,2.15)
     record(C+'oil.pressure.switch',case)
     boot=cyl(-188,-179,8.25)+cyl(-180,-179,11.9)+cyl(-179,-177.35,9.2)
     record(C+'pressure.connector',boot-cyl(-189,-177,2))
     # Pierced tab, shank and internal terminal pad.
-    tab=M.cube([14,6.3,.8],True).translate(pt(-195))
-    tab=tab-bore(pt(-198.6)-[0,0,1],pt(-198.6)+[0,0,1],1.03,32)
-    record(C+'pressure.terminal',tab+cyl(-188,-177.35,2)+cyl(-177.35,-176.95,4.1))
+    tab=M.cube([14,6.3,.8],True).translate(pt(-196)+[0,0,-3.1])
+    tab=tab-bore(pt(-199.6)-[0,0,4.1],pt(-199.6)-[0,0,2.1],1.03,32)
+    heel=M.cube([.85,5.6,4.3],True).translate(pt(-189.3)+[0,0,-1.35])
+    record(C+'pressure.terminal',tab+heel+cyl(-189.35,-188,2.8)+cyl(-188,-177.35,2)+cyl(-177.35,-176.95,4.1))
     # The tapped boss belongs to the pan, not the timing cover.
     # Use the shank as the female thread cutter at the engagement.
     boss=cyl(-164,-139,11)-stem-cyl(-155,-138,2.05)
@@ -383,26 +385,56 @@ def pan():
     path('Pickup bore','pump',neck)
     add('strainerSeal','Strainer liquid gasket','seals','Sealant',
         ring(tip,(0,-73,z-68),11.95,10),'LU-02588')
-    suction=[inlet,(x1,-97,-117),(43,-97,-117),(58,-103,-160),(58,-111,-193),(37,-120,z-68),stem]
+    suction=[inlet,(x1,-97,-117),(20,-97,-117),(44,-97,-138),(58,-103,-160),(58,-111,-193),(37,-120,z-68),stem]
     pressure=[outlet,(x0,-109,-117),(-65,-130,-117),(-76,-144,-140),(-111,-152,-150),(-129,-152,-150)]
     clean=[(-129,-152,-171),(-115,-152,-171),(-94,-164,-151),(-94,-164,-116),
-           (-94,-122,-116),(-67,-102,-116),(-57,-87,-116),(-32,-87,-116),(-32,-98.4,-116)]
+           (-94,-122,-116),(-62,-85,-116),(-62,-51,-116),(44,-51,-116)]
     jacket=[(-87,-73,-106.06),(-87,-73,-142),(87,-73,-142),(87,-73,-106.06)]
-    stations=[(-32,(j-3)*pitch,2.35) for j in range(1,7)]+[(-94,-164,3),(94,-164,3)]
+    stations=[(44,(j-3)*pitch,2.35) for j in range(1,7)]+[(-94,-164,3),(94,-164,3)]
     # Proposed sensing branch. The block crossover pressurizes the LH
     # return port. Keep the front rail separate from the RH main feed.
     switch_cut,branch_end=pressure_switch()
     front=[(94,-164,-116),(83,-173,-115),branch_end]
-    holes=[pipe(3.55,*pressure),pipe(4,*clean),pipe(4,(-32,-98.4,-116),(-32,148,-116)),pipe(7.4,*jacket),pipe(4.5,*suction)]
-    stock=[pipe(7,*pressure),pipe(7.6,*clean),pipe(7.6,(-32,-98.4,-116),(-32,148,-116)),pipe(10.6,*jacket),pipe(7.2,*suction)]
+    holes=[pipe(3.55,*pressure),pipe(4,*clean),pipe(4,(44,-98.4,-116),(44,148,-116)),pipe(7.4,*jacket),pipe(4.5,*suction)]
+    stock=[pipe(7,*pressure),pipe(7.6,*clean),pipe(7.6,(44,-98.4,-116),(44,148,-116)),pipe(10.6,*jacket),pipe(7.2,*suction)]
     holes.append(pipe(2.05,*front))
     stock.append(pipe(5.6,*front))
-    # Catch the two cam returns at the block rail. Both outlets open
-    # into the upper crankcase cavity, above the level of the sump.
-    for sign in (-1,1):
-        points=[(sign*102,167,-106.06),(sign*102,167,-114),(sign*85,152,-135)]
-        holes.append(pipe(3.05,*points))
-        stock.append(pipe(6.25,*points))
+    # Block outlets above an open sloping bed. No tubes in the mating-face
+    # photograph of 11120AA080. The red paths are clearance gauges only.
+    for sign,side in [(-1,'RH'),(1,'LH')]:
+        trace=[(sign*102,167,-106.06),(sign*102,167,-118),
+               (sign*92,151,-131),(sign*68,123,-148),
+               (sign*48,94,-164),(sign*26,59,-182),
+               (sign*24,48,-196),(sign*24,40,-217)]
+        path(side+' drain','pan',pipe(3.05,*trace))
+        checks[side+'ReturnMM']=trace
+        # Top of the bed falls forward toward the existing sump cutout.
+        # The four lips increase crossfall at the walls of the casting.
+        verts=[]
+        faces=[]
+        rows=[(59,89),(70,90),(85,91),(103,94),(125,99),(151,108),(168,115)]
+        fractions=[0,.22,.45,.64,.78,.87,.94,1]
+        for y,width in rows:
+            for q in fractions:
+                z=-189.1+.337*(y-59)+(.1+.9*(y-59)/109)*19*q**3
+                verts.append([q*width,y,z])
+        n=len(verts)
+        verts.extend([[x,y,-190] for x,y,z in verts[:n]])
+        N=len(fractions)
+        for j in range(len(rows)-1):
+            for i in range(N-1):
+                a=j*N+i
+                for k in (a,a+n):
+                    faces.extend([[k,k+1,k+N+1],[k,k+N+1,k+N]])
+        for edge in [range(N),range(n-N,n),range(0,n,N),range(N-1,n,N)]:
+            for a,b in zip(edge,edge[1:]):
+                faces.extend([[a,b,b+n],[a,b+n,a+n]])
+        bed=trimesh.Trimesh(verts,faces)
+        bed.fix_normals()
+        ramp=solid(bed.vertices,bed.faces).scale([sign,1,1])
+        for k in [C+'upper.oil.pan',C+'lower.pan.land']+[C+'pan.rib.'+str(sign)+'.'+str(i) for i in range(5)]:
+            ramp=ramp-original(k)
+        add('bed.'+side,side+' open return slope','pan','Aluminum',ramp,'104-H6 photo 209 · 11120AA080 comparison')
     seatsCut=[]
     for x,y,h in (inlet,outlet):
         stock.append(bore((x,y,h),(x,y,h+12),12,48))
@@ -434,14 +466,13 @@ def pan():
         record(C+name,original(C+name)-bead)
     add('panSeal','Upper pan liquid gasket','seals','Sealant',bead,'ME-03438')
     channels=merge(holes)
-    if len(channels.decompose())!=7:
+    if len(channels.decompose())!=5:
         from itertools import combinations
         print([(i,j,round((holes[i]^holes[j]).volume(),3)) for i,j in combinations(range(len(holes)),2) if (holes[i]^holes[j]).volume()>.01])
-    assert len(channels.decompose())==7
+    assert len(channels.decompose())==5
     for component in channels.decompose():
         x,y,h,X,Y,H=component.bounding_box()
         label=('Jacket bridge' if X>80 and x<0 and y>-100 else 'Pickup to pump' if h<-200 else
-               ('RH drain' if X<0 else 'LH drain') if y>130 else
                'Front sensing rail' if X>80 else 'Bearing supply' if Y>0 else 'Pump to cooler')
         path(label,'pan',component^M.cube([300,400,150]).translate([-150,-200,-256.06]))
     cuts=merge(holes+recess+seatsCut)

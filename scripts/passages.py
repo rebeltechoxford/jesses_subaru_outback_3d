@@ -40,15 +40,16 @@ def layout():
            pipe(4.1,(-100,147.6,72),(100,147.6,72)),
            pipe(4,(99,104,72),(99,104,98))])
     # ME-03422. Twin front transfer ports plus a gallery in the pan
-    # serving the other six web stations. Positions remain provisional.
+    # serving the other six web stations. 104-H6 photo 210 and the pan
+    # mating face place these on the LH side. Offset remains provisional.
     oil=[pipe(3,(-94,-164,-108),(-94,-164,-89),(-94,-177,-89),(94,-177,-89),(94,-164,-89),(94,-164,-108)),
-         pipe(3.1,(-32,-177,-89),(-32,-177,-98.4),(-32,-145,-98.4))]
+         pipe(3.1,(44,-177,-89),(44,-177,-98.4),(44,-145,-98.4))]
     drains=[]
     for j in range(7):
         y=(j-3)*pitch
-        if j:oil.append(pipe(2.35,(-32,y,-108),(-32,y,-96)))
+        if j:oil.append(pipe(2.35,(44,y,-108),(44,y,-96)))
         offset,r=(5.925,.43) if j==6 else (6.39,.81)
-        oil.append(pipe(r,(-32,y,-98.4),(-26,y+offset,-76),(-20,y+offset,-44),(-12.65,y,-29.53)))
+        oil.append(pipe(r,(44,y,-98.4),(26,y+offset,-76),(20,y+offset,-44),(12.65,y,-29.53)))
     for bank,k in [('RH',-1),('LH',1)]:
         stations=[(n-3.5)*pitch for n in range(1 if k<0 else 2,7,2)]
         def route(group,r,*ps):

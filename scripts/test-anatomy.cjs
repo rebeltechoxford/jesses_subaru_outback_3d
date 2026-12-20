@@ -32,7 +32,7 @@ server.listen(8341, "127.0.0.1");
       await panel.waitFor();
       const click = (key) => panel.locator("[data-" + key + "]").click();
       const part = panel.locator("strong");
-      assert.match(await panel.innerText(), /6,600/);
+      assert.match(await panel.innerText(), /6,598/);
       await snap("whole");
       await click("slice");
       await panel.locator("select").selectOption("z");
@@ -59,7 +59,7 @@ server.listen(8341, "127.0.0.1");
         .locator(".at-layers")
         .getByRole("button", { name: "Engine", exact: true })
         .click();
-      assert.match(await panel.innerText(), /2,749/);
+      assert.match(await panel.innerText(), /2,747/);
       await snap("engine");
       assert.equal(
         await panel.locator("[data-crank-link]").getAttribute("href"),
@@ -77,7 +77,7 @@ server.listen(8341, "127.0.0.1");
       await click("only");
       await snap("part");
       await click("reset");
-      assert.match(await panel.innerText(), /6,600/);
+      assert.match(await panel.innerText(), /6,598/);
       if (width < 800) await p.locator("#parts").click();
       await p
         .locator(".at-layers")

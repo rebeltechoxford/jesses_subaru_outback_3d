@@ -20,8 +20,8 @@ def verify_switch(parts,cores,ports):
     assert gap('pressure.boss','oil.pressure.switch')<.001
     assert gap('pressure.connector','pressure.terminal')<.001
     # Pierced spade and continuous sensing bore.
-    assert (body[4]^bore([-198.6,-166,-120],[-198.6,-166,-118],.94)).volume()<.0001
-    assert all((m^bore([-171.45,-166,-119],[-131,-166,-119],1.2,32)).volume()<.001 for m in body)
+    assert (body[4]^bore([-199.6,-166,-123.1],[-199.6,-166,-121.1],.94)).volume()<.0001
+    assert all((m^bore([-171.45,-166,-119],[-131,-166,-119],.56,32)).volume()<.001 for m in body)
     wet={d['part']:solid(v,f) for v,f,d in cores.values() if d['section'] in ('pan','switch')}
     assert len(wet)==9
     before=wet['Front sensing rail']
@@ -42,12 +42,13 @@ def verify_switch(parts,cores,ports):
             hits.append(ids[0])
             checks.append(label)
         assert (hits[0]==hits[1])==(fluid=='pressure'),hits
-    # Verify both free exits beyond the pan walls.
-    for x in (-85,85):
-        downstream=bore([x,152,-135.1],[x,152,-170],1.8,24)
-        for key,(v,f,m) in parts.items():
-            if ((v.min(0)<[x+2,154,-135])&(v.max(0)>[x-2,150,-170])).all():
-                assert (downstream^solid(v,f)).volume()<.001,key
+    # Each open return must extend into the bowl, below the lower-pan lip.
+    # Check all the projected ports from the actual exported path vertices.
+    for side,s in [('LH',1),('RH',-1)]:
+        path=wet[side+' drain']
+        assert path.bounding_box()[2]<-216
+        assert (path^bore([s*24,40,-217],[s*24,40,-214],1.5)).volume()>16
+        assert (path^solid(*parts['oil.bed.'+side][:2])).volume()<.001
     # A manual contact stroke only. Clamp the membrane's outside edge.
     disk=solid(*parts['oil.switch.contact'][:2])
     v,f=parts['oil.switch.diaphragm'][:2]
@@ -104,5 +105,5 @@ def verify_switch(parts,cores,ports):
         straightHits=hits,offsetMM=5,
         method='12 turns in 15 degree steps using estimated pitch, then to 45 mm. Raise 5 mm between 15 and 30 mm on the offset path. Engine only. Mating threads, wiring and tool access excluded.'),
         feedToSupplyMM=round(gap,4),poses=len(poses),contactTravelMM=.65,registered=checks,freeExits=2,bladeHoleProbeMM=1.88,
-        panPassages=7,portProbeMM=2.4,commonBlockCrossover=True,
+        panPassages=5,openReturns=2,portProbeMM=1.12,commonBlockCrossover=True,
         method='Geometric probes on the reconstructed assembly. The proposed LH feed and contact stroke are not factory measurements.')

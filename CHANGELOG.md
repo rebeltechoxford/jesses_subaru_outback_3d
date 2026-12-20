@@ -1,5 +1,9 @@
 # Change log
 
+## Phase 06 · Open return and filter clearance preview
+
+[Inspection and evidence](documentation/phase06-open-pan.md) · [Open returns](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=drains#engine-oil). Corrected six bearing feed locations, rebuilt the case and switch, replaced enclosed rear drain tubes with open slopes and tested 310 rotating filter positions. The estimated tool envelope cleared by 2.4242 mm. Preserve 06-L and the other open physical checks. Jesse authorized staged progress through Phase 12.
+
 ## 2026-12-19 · Phase 06 pressure switch and upper pan preview
 
 [Switch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=switch#engine-oil) · [Trace feed](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=sense#engine-oil) · [Rear returns](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=drains#engine-oil) · [Inspection and rebuild](documentation/phase06-switch.md)

@@ -1222,7 +1222,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
 assert.equal(coverRows.length, 28);
-assert.equal(engineFit.installedMeshes, 2749);
+assert.equal(engineFit.installedMeshes, 2747);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1425,7 +1425,7 @@ import { valvePose } from "../valvetrain.mjs";
   const cavities = await load("ez36-passages", 3);
   const audit = JSON.parse(fs.readFileSync("dist/passage-report.json"));
   assert.equal(Object.keys(audit.castings).length, 8);
-  assert.equal(audit.installed.otherMeshes, 2741);
+  assert.equal(audit.installed.otherMeshes, 2739);
   assert.equal(audit.installed.otherSurfaceContacts, 0);
   for (const [name, info] of Object.entries(audit.castings)) {
     assert.ok(engine.has(name) && info.removedMM3 > 0);
@@ -1457,7 +1457,7 @@ import { valvePose } from "../valvetrain.mjs";
   );
 }
 {
-  const oil = await load("ez36-oil", 36);
+  const oil = await load("ez36-oil", 34);
   const cores = await load("ez36-galleries", 28);
   const audit = JSON.parse(fs.readFileSync("dist/oil-report.json"));
   assert.equal(audit.transferRings, 10);
@@ -1494,7 +1494,10 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.switch.registered.length, 4);
   assert.equal(audit.switch.freeExits, 2);
   assert.ok(audit.switch.commonBlockCrossover);
-  assert.equal(audit.switch.panPassages, 7);
+  assert.equal(audit.switch.panPassages, 5);
+  assert.equal(audit.switch.openReturns, 2);
+  assert.equal(audit.filterAccess.samples, 310);
+  assert.ok(audit.filterAccess.cup.mm > 0 && audit.filterAccess.filter.mm > 0);
   assert.equal(audit.filter.poses, 31);
   assert.equal(audit.filter.areaCM2, 1300);
   assert.equal(audit.filter.inletsChecked, 8);
@@ -1504,8 +1507,8 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1739);
-assert.equal(texturedTriangles, 1269728);
+assert.equal(checkedGeometries.size, 1737);
+assert.equal(texturedTriangles, 1269254);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
@@ -1683,7 +1686,7 @@ console.log(
   "Phase 06 · 167 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
-assert.equal(caseFit.installedMeshes, 1220);
+assert.equal(caseFit.installedMeshes, 1218);
 assert.deepEqual(caseFit.installedContacts, []);
 assert.deepEqual(
   caseFit.shaftJoints.map((j) => j.planeMM),

@@ -438,9 +438,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       if (rail.value === "sense")
         return sensor || m.part === "Front sensing rail" || id === "oil.ring.8";
       if (rail.value === "drains")
-        return (
-          /^(LH|RH) drain$/.test(m.part) || /^oil\.gallery\.[34]$/.test(id)
-        );
+        return /^(LH|RH) drain$/.test(m.part) || /^oil\.bed\.(LH|RH)$/.test(id);
       if (sensor) return true;
     }
     if (section === "system" && switchMetal) return true;
@@ -791,7 +789,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         root.add(o);
       }
       for (const [asset, key, count] of [
-        [hardware, "oilDetail", 36],
+        [hardware, "oilDetail", 34],
         [cores, "oilCore", 28],
       ]) {
         if (asset.scene.children.length !== count)
@@ -929,6 +927,20 @@ export function engineStudy({ scene, side, frame, draw }) {
       }[mode] || "sprocket"
     );
   }
+  // Local positive X points inboard on this side of the car.
+  const filterAxis = new Vector3(1, 0, 0),
+    filterCenter = new Vector3(0, -0.171, 0.152);
+  function releaseFilter(p, amount) {
+    const angle = -2 * Math.PI * Math.min(10, (84 * amount) / 1.5);
+    const o = p.o;
+    o.position
+      .copy(p.base)
+      .sub(filterCenter)
+      .applyAxisAngle(filterAxis, angle)
+      .add(filterCenter);
+    o.position.x -= 0.084 * amount;
+    o.quaternion.setFromAxisAngle(filterAxis, angle).multiply(p.orientation);
+  }
   function update(reframe = true) {
     const [title, list, page, desc] = views[sel.value],
       crankView = sel.value === "crank",
@@ -1022,6 +1034,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const p of parts) {
       const { o, base, move, key, orientation } = p;
       p.material ??= o.material;
+      if (key === "filter") o.quaternion.copy(orientation);
       if (
         key === "oilDetail" &&
         o.userData.section === "switch" &&
@@ -1044,6 +1057,11 @@ export function engineStudy({ scene, side, frame, draw }) {
         const dim =
           reveal &&
           !core &&
+          !(
+            section === "pan" &&
+            rail.value === "drains" &&
+            o.userData.occurrence?.startsWith("oil.bed.")
+          ) &&
           !(
             surface &&
             [
@@ -1114,8 +1132,11 @@ export function engineStudy({ scene, side, frame, draw }) {
           (cartridge && ["filter", "can", "underside"].includes(sel.value)) ||
           sel.value === "oil";
         o.position.copy(base);
-        if (cartridge && ["filter", "underside"].includes(sel.value))
-          o.position.x -= amount * 0.084;
+        if (cartridge)
+          releaseFilter(
+            p,
+            ["filter", "underside"].includes(sel.value) ? amount : 0,
+          );
         o.material = selected === o ? tint(p.material) : p.material;
         continue;
       }
@@ -1306,14 +1327,11 @@ export function engineStudy({ scene, side, frame, draw }) {
       } else if (sel.value === "apron") {
         if (key === "apron") o.position.addScaledVector(move, amount);
       } else if (["filter", "can", "underside"].includes(sel.value)) {
-        if (key === "filter")
-          o.position.x -=
-            amount *
-            (sel.value === "can"
-              ? o.userData.part === "Filter gasket"
-                ? 0.032
-                : 0
-              : 0.084);
+        if (key === "filter") {
+          if (sel.value !== "can") releaseFilter(p, amount);
+          else if (o.userData.part === "Filter gasket")
+            o.position.x -= 0.032 * amount;
+        }
       } else o.position.addScaledVector(move, amount);
     }
     if (sel.value === "all") pose(0);
@@ -1698,7 +1716,7 @@ export function engineStudy({ scene, side, frame, draw }) {
             : section === "pan" && !data && rail.value === "sense"
               ? "LH front transfer to E11 · Route estimated"
               : section === "pan" && !data && rail.value === "drains"
-                ? "Two outlets into the pan · Routes estimated"
+                ? "Open slopes · Red paths are estimated"
                 : section === "drill" && !data && oilView.value !== "slice"
                   ? "Amber main · Blue pin feed · Estimated 66.36°"
                   : section === "bypass" && !data
