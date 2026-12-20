@@ -1,4 +1,6 @@
-# Phase 06 · Front mount roll and first contact
+# Phase 06 · Front mount roll and first contact (previous geometry)
+
+[The rebuilt joint](../documentation/phase06-joint.md) supersedes these shell and sleeve dimensions and the original crank roll limits.
 
 Engineering preview for the February 2010 US Outback 3.6R Limited. The moving and stationary meshes intersect in both hypothetical roll studies. The location of first contact changes with the axis. These are model results from an unloaded rigid rotation. They cannot establish actual travel limits or diagnose the car.
 

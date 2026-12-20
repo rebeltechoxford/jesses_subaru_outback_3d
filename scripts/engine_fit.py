@@ -1,4 +1,5 @@
 """Check the fixed engine fit and reuse the wheel travel solver from the exhaust study."""
+from installed_structure import current_structure
 from check_abs import *
 import upstream_sweep as sweep
 out=Path('.work/ez')
@@ -6,7 +7,7 @@ out.mkdir(exist_ok=True,parents=True)
 summary={'crankMM':[0,-267,590]}
 from collections import Counter
 d=load('dist/assets',['ez36'])
-u=load('dist/assets')
+u=current_structure('dist/assets')
 a=load('dist/assets',['abs'])
 masterParts=load('dist/assets',['brake-control'])
 exterior=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})

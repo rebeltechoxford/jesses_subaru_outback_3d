@@ -6,11 +6,69 @@ body{background:#11171c;color:#dce4ea;max-width:830px;padding:5vh 5vw;margin:aut
 nav{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}a{color:#ffba80;text-underline-offset:3px}h1,h2,h3{line-height:1.15;color:white;letter-spacing:-.025em}h1{font-size:clamp(28px,4vw,44px);margin-top:1.2em}h2{margin-top:2em;font-size:23px}table{width:100%;font-size:14px;text-align:left;display:block;overflow:auto;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #34414a;vertical-align:top}th,code{color:#98decf}pre{white-space:pre-wrap}li{margin:.6em 0}img{max-width:100%}
 </style>
 <nav><a href="../?system=Wiring&amp;section=Oil%20pressure%20switch#anatomy">← View assembly</a> · Outback 3.6R / Engineering preview</nav>
-<main><h1>Phase 06 · Exhaust tool access and engine roll</h1>
+<main><h1>Phase 06 · Front mount hardware and movement</h1>
+<p>Engineering preview · 2010 US Outback 3.6R Limited · 20 December 2026</p>
+<p><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy">Front mount hardware</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy">Engine roll</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy">Full model</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html">Test record</a></p>
+<p>Select <strong>Through bolt</strong> and drag the slider to see the bolt move through the sleeve with its nut removed. Orange identifies the moving part. Try <strong>LH long</strong> and <strong>RH long</strong> with the mount installed. The viewer stops at the first sampled crossing, with the moving bolt in red and its obstruction in blue. The last two entries compare the same paths with the front mount unit removed. <strong>Wide</strong> frames the whole joint.</p>
+<h2>Drawing and photo review</h2>
+<p>The <a href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/engine_mounting.html">2010 catalog</a> and <a href="https://www.subarupartsdeal.com/resources/encry/diagram/spd/2020/large/7accc86082141e1c93e78b551440b69b/999df3a9b8d2eae1dde2f5e75011db41.png">A410001281 H6 inset</a> identify M000353 as the transverse bolt. The <a href="https://www.subarupartsdeal.com/parts/subaru-flange-bolt-m10x97~901000353.html">901000353 listing</a> specifies M10 × 97. The old pin was a centered 82 mm cylinder, 11.88 mm across, projecting through its head. The revised 97 mm length is measured under the head, from X +40 to −57 mm. The axis goes through the center of the sleeve. Using the new shaft midpoint as a pivot would shift it by 8.5 mm.</p>
+<p>The two long M000354 bolts use the catalog M10 × 70 envelope. The 0101S<em>B and 0101S</em>C callouts identify 010110200 and 010110307. Their 20 and 30 mm shanks, the head profiles and the seating dimensions are inferred. The modeled 902370047 flange nut has a smooth bore. Mating threads, locking features and manufacturing tolerances are omitted.</p>
+<p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=152">ME(H6DO)-44 and -45</a> distinguish the engine-side unit from its bracket. The <a href="https://www.subarupartsdeal.com/parts/subaru-cushion-rubber-center~41022aj01a.html">41022AJ01A photo</a> shows the two fixing eyes and relieved rubber around the sleeve. <a href="https://www.subarupartsdeal.com/parts/subaru-bracket-complete-engine-mount-front~41032aj010.html">41032AJ010</a> and <a href="https://e-subaru.pl/pl/poduszki-mocowania-silnika/3202-41032aj010-subaru-wspornik-mocowanie-lapa-poduszki-silnika-36-h6-legacy-outback-bracket-complete-engine-mount-front.html">the reverse angle</a> show the ears and stepped bolt seats. The revised arm meets both fasteners. The earlier arm ended between the heads. Its three ribs now terminate on the casting and the shell instead of filling the same volume.</p>
+<h2>Fit in the exported model</h2>
+<p>The estimated ear span is 80 mm outside, 64 mm inside. The outer body is 48 mm wide and the stationary sleeve is 64 mm long. These dimensions leave an estimated 8 mm on each side of the shell and 7.56 mm of exposed shank past the nut. A first fit brought the RH bolt into the back of an ear even with the unit removed. The rear outline was tapered to match the narrower upper ear visible in the photos. The resulting outline is a fitted assumption. The pin center, crank, engine and six exhaust ports retain their original registration.</p>
+<p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010-2014%20Legacy%20Outback%20BM%20BR%20Body%20Repair%20Manual%20%28L2460BE%29.pdf#page=86">BS-86 and BS-87</a> constrain point 93. The two long shanks originally crossed the uncut upper bow and one reinforcing rib. Each now passes through an estimated 11.2 mm aperture, leaving 0.601 mm sampled clearance to those sheets. Both remain open sheet models. The contact between the formed cradle flange and bow is still provisional. The detailed retaining plate and captive threads need separate inspection.</p>
+<p>The <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/dist/mount-joint.json">joint audit</a> covers all 528 pairs within the 28 mount components and five engine-side pieces. Every part belongs to the same connected group. The audit found 38 touching pairs within 0.001 mm. The largest residual shared volume at the exported seating planes was 0.00828 mm³, below the 0.01 mm³ numerical threshold. The separate sheet test measures surface separation.</p>
+<table>
+<thead>
+<tr>
+<th>Hardware</th>
+<th>Sampled straight movement after release</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transverse bolt, nut absent</td>
+<td>107 mm clear, 0.147 mm minimum sampled gap</td>
+</tr>
+<tr>
+<td>Nut</td>
+<td>24 mm clear on the smooth shaft</td>
+</tr>
+<tr>
+<td>Two cover bolts</td>
+<td>36 mm clear each</td>
+</tr>
+<tr>
+<td>Two short saddle bolts</td>
+<td>25 mm clear each</td>
+</tr>
+<tr>
+<td>LH long bolt</td>
+<td>First hits the transverse head at 12.5 mm</td>
+</tr>
+<tr>
+<td>RH long bolt</td>
+<td>First hits the transverse nut at 7 mm</td>
+</tr>
+<tr>
+<td>Long pair with engine-side unit and transverse hardware absent</td>
+<td>75 mm clear each</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/dist/mount-paths.json">Path data</a> cover 1,106 positions after seating at half-millimeter spacing, including samples beyond the displayed stops. These are unloaded comparisons. They cannot establish tool access, thread disengagement or a safe engine support and removal procedure.</p>
+<h2>Coupled movement</h2>
+<p>The 33-part joint passed 528 pair checks and the viewer covers ten sampled paths. Across 7,280 coupled steering, suspension and engine states the nearest wheel gaps were 94.355 mm for crank roll and 84.7503 mm for support-line roll. The refitted shell first crosses the ears near ±2.25° of assumed crank roll. The other assumed axis still brings the LH coil into the bridge near +1.45° and RH runners into the brake pipe near −2.90°.</p>
+<p>All three installed engine checks now follow the anatomy viewer and drop the 18 superseded pitch-guide parts. Superimposing the legacy guide would produce 42 mount contacts and false bolt-to-eye strikes. The current bracket is tested independently against the engine, moving support and adjacent parts. The <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/dist/engine-motion.csv">crank sweep</a> and <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/dist/support-sweep.csv">support-line sweep</a> each cover 260 states per side at seven roll angles. Both cross-check all 520 neutral-roll samples. The latter includes the moving arm and shell. Each minimum above concerns the wheel and suspension groups only. The <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/dist/mount-limits.json">first-contact study</a> tests the fixed surroundings separately.</p>
+<p>The 64 mm sleeve, 48 mm shell, ear profiles and cover seats are fitted estimates. Measure the loaded supports and actual engine movement, resolve the LH 15.14 mm diagonal discrepancy and check the coil and brake line registration. Smooth fastener paths omit torque, tools and loads. Keep the earlier vehicle and Phase 03 checks open.</p>
+<h2>Reproduction</h2>
+<p>Rebuild the exterior and front study from blender/scripts/ez36.py. Package the engine with package_engine.py and run node scripts/pack-engine.cjs before checking installed assets. The structure generator applies bow06.py before exporting the frames. The reviewed build applied that same function to the prior unmodified frames-source snapshot and ran package_frames.py with --frames-only. Only two of 906 structural meshes and five of 1,184 exterior engine meshes changed vertex positions.</p>
+<p>Run check_systems.py, check_engine.py, engine_fit.py, engine_roll.py, engine_motion.py, check_mount_joint.py, engine_mounts.py, check_mount_limits.py, check_support_sweep.py, check_mount_paths.py and audit_materials.py from scripts in the project Python environment. Regenerate system_pages.py, build, run npm test and check the desktop and mobile access and anatomy views. The earlier mount-limit report below documents the previous geometry.</p>
+<h1>Phase 06 · Exhaust tool access and engine roll</h1>
 <p>Engineering preview · February 2010 US Outback 3.6R Limited · 20 December 2026</p>
 <p><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=drive#anatomy">Exhaust tool fit</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy">Roll contacts</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy">Thread motion</a></p>
 <p>Select <strong>Straight entry</strong> to see the first blocked position measured from the seat. The red tool and amber neighbor show one detected contact. Select <strong>Offset entry</strong> where available to see the bare socket move around the collector. Use <strong>Ratchet swing</strong> to rotate the handle independently and <strong>Wide</strong> to see its surroundings. The number follows the factory drawing. The last location in the list temporarily hides the filter to test its effect at position 8. This comparison does not change the installed model.</p>
-<p>In <strong>Engine roll</strong>, select one of the four locations. <strong>Contact</strong> returns to the first detected crossing. The orange part moves relative to the blue surface. The red dot marks the location of the last clear sample immediately before contact. Neither assumed roll axis represents measured vehicle motion.</p>
+<p><a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/documentation/phase06-joint.md">The new front mount</a> supersedes the original roll results. In <strong>Engine roll</strong>, select one of the four locations. <strong>Contact</strong> returns to the first detected crossing. The orange part moves relative to the blue surface. The red dot marks the location of the last clear sample immediately before contact. Neither assumed roll axis represents measured vehicle motion.</p>
 <h2>What changed on the car model</h2>
 <p>The ten previous modeled nuts measured 15.59 mm across the flats. The <a href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/exhaust.html">2010 Subaru exhaust catalog</a> lists ten 902370009 nuts for the 36D with 902370010 as replacement. <a href="https://www.ak24parts.com/en/spareparts/fa1-988-109210">FA1 988-1092.10</a> and the <a href="https://www.autodoc.parts/car-parts/oem/902370009">902370009 interchange</a> support a 14 mm hex. The modeled 19 mm lip diameter also follows the FA1 equivalent. The 9 mm hex height, 1.44 mm lip height, chamfers and plated finish remain estimates. The plated finish now extends over the lip. The original nut dimensions and coating need inspection on the car.</p>
 <p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=239">Subaru EX(H6DO)-4 to -6</a> identifies the front under cover and exhaust assembly. The comparison uses EX-02573 numbering, omits the front under cover and retains the installed header and its shields. Both bank castings, the cooler axis, filter and vehicle structure keep their prior positions.</p>
@@ -58,7 +116,8 @@ nav{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}a{color
 <h2>Verification and reproduction</h2>
 <p>The drive report covers 33 configurations, including the three filter comparisons. It records 7,953 axial positions and 11,880 independent handle orientations. The offset study retains the filter, uses 16 mm of initial axial withdrawal, tests a wider cylindrical envelope around each candidate offset and samples the remaining path at intervals up to 0.5 mm. Six paths passed. The minimum reported in the viewer applies to that offset segment only. Unlisted alternatives were either outside this search or did not pass it. The viewer displays the first detected interfering part per sample. Clear samples cannot exclude contacts between samples.</p>
 <p>After regenerating and packaging the upstream asset, run the upstream materials and 520-pose sweep. Stage all installed packs with <code>scripts/check_systems.py</code>. Run <code>check_rh_seat.py</code>, <code>check_exhaust_threads.py</code>, <code>check_exhaust_drive.py</code> and <code>check_drive_offsets.py</code> in order. Run <code>check_mount_limits.py</code> against the completed mount report. Regenerate <code>system_pages.py</code>, build, and run the milestone, access and anatomy tests. The new nut geometry retained the 16,200 clear thread samples and the six exhaust seal contacts. The 3,640 wheel and engine states retained a 94.355 mm minimum to the wheel group. The separate mount findings below remain open.</p>
-<h1>Phase 06 · Front mount roll and first contact</h1>
+<h1>Phase 06 · Front mount roll and first contact (previous geometry)</h1>
+<p><a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/documentation/phase06-joint.md">The rebuilt joint</a> supersedes these shell and sleeve dimensions and the original crank roll limits.</p>
 <p>Engineering preview for the February 2010 US Outback 3.6R Limited. The moving and stationary meshes intersect in both hypothetical roll studies. The location of first contact changes with the axis. These are model results from an unloaded rigid rotation. They cannot establish actual travel limits or diagnose the car.</p>
 <h2>Read the results</h2>
 <p>Angles follow the right-hand rule toward the rear of the car. Coordinates are vehicle millimeters with X left, Y aft and Z up. The gap column refers to the named pair in the neutral pose. It can be larger than the nearest gap anywhere in that system.</p>

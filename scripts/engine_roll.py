@@ -1,4 +1,5 @@
 """Clearance sensitivity, not a specification for installed engine roll."""
+from installed_structure import current_structure
 from check_abs import *
 from math import radians
 d=load('dist/assets',['ez36','ez36-internals','ez36-timing','ez36-valves','ez36-oil'])
@@ -6,7 +7,7 @@ r=json.loads(Path("engine-report.json").read_text())
 origin=np.asarray(r['crankMM'])
 mesh=build({n:(v,f) for n,(v,f,m) in d.items()})
 out={}
-for label,parts in [('structure',load('dist/assets')),('abs',load('dist/assets',['abs']))]:
+for label,parts in [('structure',current_structure('dist/assets')),('abs',load('dist/assets',['abs']))]:
     fixed=build({n:(v-origin,f) for n,(v,f,m) in parts.items() if v[:,1].min()<=400})
     results=[]
     for angle in range(-3,4):

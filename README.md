@@ -1,5 +1,14 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
+
+[Front mount hardware](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Engine roll](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Test record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+Phase 06 engineering preview. Rebuilt the two-hole front support arm and drilled cover pad. The transverse bolt now follows the catalog M10 × 97 envelope. The assembly has a fitted sleeve, relieved rubber web, cast ribs and four saddle shanks. Openings in the cradle and its rib now clear the long bolts. Both long bolts hit transverse hardware with the unit fitted and clear in the bracket-only comparison.
+
+[Geometry, factory evidence and reproduction](documentation/phase06-joint.md)
+
+
 ## Phase 06 · Tool access and first roll contacts · 20 December 2026
 
 [Exhaust tool fit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=drive#anatomy) · [Roll contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Thread motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)

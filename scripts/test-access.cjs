@@ -41,7 +41,7 @@ server.listen(8395, "127.0.0.1");
           ),
         );
       };
-      const key = width > 500 ? "drive" : "mounts";
+      const key = width > 500 ? "joint" : "mounts";
       await page.goto(base + "?access=" + key + "#anatomy");
       await slider.waitFor();
       assert.equal(await select.inputValue(), key);
@@ -59,6 +59,22 @@ server.listen(8395, "127.0.0.1");
       }
       await click("view");
       await snap("mounts-wide");
+      await select.selectOption("joint");
+      await snap("joint");
+      for (let i = 0; i < 10; i++) {
+        await locations.selectOption(String(i));
+        await click("next");
+        if (i === 0) await snap("joint-half");
+        await click("next");
+        const blocked = i === 3 || i === 6;
+        assert.match(
+          await panel.innerText(),
+          blocked ? /Blocked by transverse/ : /Path clear/,
+        );
+        if ([2, 3, 6, 8, 9].includes(i)) await snap("joint-" + i);
+      }
+      await click("view");
+      await snap("joint-wide");
       await select.selectOption("drive");
       const mode = panel.getByLabel("Tool motion"),
         setup = panel.getByLabel("Socket setup");

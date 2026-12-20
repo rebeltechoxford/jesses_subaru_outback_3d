@@ -1331,6 +1331,41 @@ assert.equal(
   20,
 );
 const mountFit = await load("front-mount", 28);
+{
+  const joint = JSON.parse(fs.readFileSync("dist/mount-joint.json"));
+  assert.equal(joint.parts, 33);
+  assert.equal(joint.pairs, 528);
+  assert.equal(joint.touches.length, 38);
+  assert.ok(
+    joint.maxSharedMM3 < 0.01 && joint.cradleGaps.every((r) => r[2] > 0.59),
+  );
+  const pin = mountFit.get("fit.centre.through.pin");
+  assert.equal(pin.userData.catalogue, "901000353");
+  close(bounds(pin).getSize(new Vector3()).x, 0.097);
+  const paths = JSON.parse(fs.readFileSync("dist/mount-paths.json"));
+  assert.equal(paths.length, 10);
+  assert.deepEqual(
+    paths.filter((p) => p.firstBlock).map((p) => p.label),
+    ["LH long", "RH long"],
+  );
+  for (const path of paths) {
+    assert.ok(path.ids.every((n) => mountFit.has(n) || engine.has(n)));
+    const first = path.gaps.findIndex((r) => r[0] === 0);
+    assert.equal(first < 0 ? null : (first + 1) / 2, path.firstBlock);
+  }
+  const coupled = JSON.parse(fs.readFileSync("dist/support-sweep.json"));
+  const rows = fs
+    .readFileSync("dist/support-sweep.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map((r) => r.split(","));
+  assert.equal(coupled.poses, 3640);
+  assert.equal(new Set(rows.map((r) => r.slice(0, 4).join())).size, 3640);
+  assert.equal(coupled.contactPoses, 0);
+  assert.equal(coupled.closest.mm, Math.min(...rows.map((r) => +r[4])));
+  assert.ok(rows.every((r) => +r[4] > 0 && +r[7] > 0 && +r[8] > 0 && !r[9]));
+}
 const section = await load("ez36-case", 10);
 import { timingPose } from "../timing.mjs";
 const timingParts = await load("ez36-timing", 940);
@@ -1591,8 +1626,8 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
 assert.equal(checkedGeometries.size, 1737);
-// Cover FIPG perimeter, stepped screw heads and recessed drives.
-assert.equal(texturedTriangles, 1352764);
+// Includes the bored front flange, cushion windows and fitted mount hardware.
+assert.equal(texturedTriangles, 1359976);
 const switchTrial = JSON.parse(
   fs.readFileSync("dist/switch-grid.json", "utf8"),
 );
@@ -1694,7 +1729,7 @@ assert.deepEqual(
   supports.motion
     .filter((x) => x.armEars.contacts.length)
     .map((x) => x.degrees),
-  [-3, -2, 2, 3],
+  [-3, 3],
 );
 for (const sample of samples) {
   assert.ok(
@@ -1725,7 +1760,7 @@ for (const [i, r] of moving.rolls.entries()) {
 assert.equal(supports.checks.length, 10);
 assert.ok(Math.abs(supports.checks.at(-1).differenceMM + 15.1385) < 0.01);
 console.log(
-  "Mount survey · 10 spans, 3,640 coupled states and four flagged crank-axis angles confirmed.",
+  "Mount survey · 10 spans, 3,640 coupled states and two flagged crank-axis angles confirmed.",
 );
 
 // Phase 06 · crank, rods and pistons. Separate asset, never part of the 1,184 exterior.

@@ -1,5 +1,12 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
+
+The 64 mm sleeve, 48 mm shell, ear profiles and cover seats are fitted estimates. Measure the loaded supports and actual engine movement, resolve the LH 15.14 mm diagonal discrepancy and check the coil and brake line registration. Smooth fastener paths omit torque, tools and loads. Keep the earlier vehicle and Phase 03 checks open.
+
+The earlier ±1.54° result is superseded by the [rebuilt joint](phase06-joint.md). Record the actual saddle locations, fastener lengths, loaded sleeve offset, rear support and transverse ear dimensions.
+
+
 ## Phase 06 · Tool access and first roll contacts · 20 December 2026
 
 Crank-axis roll brings the isolator shell into the clevis ears at about ±1.54°. Rotation around the assumed support line instead brings the LH coil into the bridge near +1.45° and the RH intake into the front left brake pipe near −2.90°. Measure loaded mount geometry and motion, check the bridge and pipe routing and verify the original nuts, filter and tool envelopes. A continuous path with the handle connected and room for a hand remains unverified. Keep the Phase 03 watchlist and the remaining Phase 05 registration checks open.

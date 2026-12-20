@@ -1,5 +1,20 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
+
+[Front mount hardware](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Engine roll](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Test record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+Phase 06 engineering preview. Rebuilt the two-hole front support arm and drilled cover pad. The transverse bolt now follows the catalog M10 × 97 envelope. The assembly has a fitted sleeve, relieved rubber web, cast ribs and four saddle shanks. Openings in the cradle and its rib now clear the long bolts. Both long bolts hit transverse hardware with the unit fitted and clear in the bracket-only comparison.
+
+The 33-part joint passed 528 pair checks and the viewer covers ten sampled paths. Across 7,280 coupled steering, suspension and engine states the nearest wheel gaps were 94.355 mm for crank roll and 84.7503 mm for support-line roll. The refitted shell first crosses the ears near ±2.25° of assumed crank roll. The other assumed axis still brings the LH coil into the bridge near +1.45° and RH runners into the brake pipe near −2.90°.
+
+The 64 mm sleeve, 48 mm shell, ear profiles and cover seats are fitted estimates. Measure the loaded supports and actual engine movement, resolve the LH 15.14 mm diagonal discrepancy and check the coil and brake line registration. Smooth fastener paths omit torque, tools and loads. Keep the earlier vehicle and Phase 03 checks open.
+
+Recheck point 93 against BS-63 and BS-86/87 before moving the supports. Finish the captive plate and test connected tool access. Existing checks retained the six exhaust seats, 16,200 thread samples and 794 switch poses with a 0.50 mm minimum. Chrome passed at 390 and 1350 px. The separate cross-system screen still lists 15 interfaces for classification.
+
+[Geometry, factory evidence and reproduction](documentation/phase06-joint.md)
+
+
 ## Phase 06 · Tool access and first roll contacts · 20 December 2026
 
 [Exhaust tool fit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=drive#anatomy) · [Roll contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Thread motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)

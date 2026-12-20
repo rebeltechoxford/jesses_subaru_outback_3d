@@ -1,0 +1,259 @@
+{
+  "poses": 3640,
+  "closest": {
+    "side": "LH",
+    "z": 50,
+    "angle": -576,
+    "degrees": 3,
+    "mm": 84.7503,
+    "source": "ez.LH.ignition.coil.1",
+    "target": "ref.front.LH.sipes",
+    "points": [
+      [
+        403.4051,
+        -222.7913,
+        549.0912
+      ],
+      [
+        486.0401,
+        -222.8694,
+        530.2744
+      ]
+    ],
+    "flex": 129.7742,
+    "spin": 40.074,
+    "contacts": []
+  },
+  "flex": 128.4305,
+  "spin": 40.074,
+  "contactPoses": 0,
+  "pinMM": [
+    0.0,
+    -621.0,
+    410.0
+  ],
+  "tailMM": [
+    0.0,
+    750.0,
+    385.3988
+  ],
+  "angles": [
+    {
+      "degrees": -3,
+      "poses": 520,
+      "closest": {
+        "side": "RH",
+        "z": 50,
+        "angle": 576,
+        "degrees": -3,
+        "mm": 85.166,
+        "source": "ez.RH.ignition.coil.2",
+        "target": "ref.front.RH.sipes",
+        "points": [
+          [
+            -403.4133,
+            -214.0752,
+            549.0909
+          ],
+          [
+            -486.4807,
+            -222.2049,
+            532.1511
+          ]
+        ],
+        "flex": 133.8213,
+        "spin": 40.179,
+        "contacts": []
+      },
+      "flex": 133.1396,
+      "spin": 40.179,
+      "contactPoses": 0
+    },
+    {
+      "degrees": -2,
+      "poses": 520,
+      "closest": {
+        "side": "RH",
+        "z": 50,
+        "angle": 576,
+        "degrees": -2,
+        "mm": 89.1866,
+        "source": "ez.RH.ignition.coil.2",
+        "target": "ref.front.RH.sipes",
+        "points": [
+          [
+            -400.7973,
+            -213.9493,
+            556.108
+          ],
+          [
+            -487.2666,
+            -221.021,
+            535.4368
+          ]
+        ],
+        "flex": 139.3793,
+        "spin": 44.357,
+        "contacts": []
+      },
+      "flex": 138.7401,
+      "spin": 44.357,
+      "contactPoses": 0
+    },
+    {
+      "degrees": -1,
+      "poses": 520,
+      "closest": {
+        "side": "RH",
+        "z": 50,
+        "angle": 576,
+        "degrees": -1,
+        "mm": 93.6686,
+        "source": "ez.RH.ignition.coil.2",
+        "target": "ref.front.RH.sipes",
+        "points": [
+          [
+            -398.0593,
+            -213.8242,
+            563.0784
+          ],
+          [
+            -487.2666,
+            -221.021,
+            535.4368
+          ]
+        ],
+        "flex": 144.9561,
+        "spin": 48.66,
+        "contacts": []
+      },
+      "flex": 136.6695,
+      "spin": 48.66,
+      "contactPoses": 0
+    },
+    {
+      "degrees": 0,
+      "poses": 520,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": 0,
+        "mm": 97.0212,
+        "source": "ez.LH.cover.bolt.2.-1.hex",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            384.3,
+            -218.9032,
+            509.0968
+          ],
+          [
+            480.0296,
+            -232.0128,
+            500.3171
+          ]
+        ],
+        "flex": 135.1674,
+        "spin": 53.085,
+        "contacts": []
+      },
+      "flex": 134.3583,
+      "spin": 53.085,
+      "contactPoses": 0
+    },
+    {
+      "degrees": 1,
+      "poses": 520,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": 1,
+        "mm": 93.537,
+        "source": "ez.LH.ignition.coil.1",
+        "target": "ref.front.LH.tire",
+        "points": [
+          [
+            398.0568,
+            -222.0242,
+            563.0785
+          ],
+          [
+            488.7391,
+            -220.573,
+            540.1925
+          ]
+        ],
+        "flex": 133.0195,
+        "spin": 48.625,
+        "contacts": []
+      },
+      "flex": 131.8916,
+      "spin": 48.625,
+      "contactPoses": 0
+    },
+    {
+      "degrees": 2,
+      "poses": 520,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": 2,
+        "mm": 89.0767,
+        "source": "ez.LH.ignition.coil.1",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            400.7918,
+            -222.8157,
+            556.1081
+          ],
+          [
+            486.0401,
+            -222.8694,
+            530.2744
+          ]
+        ],
+        "flex": 131.1176,
+        "spin": 44.287,
+        "contacts": []
+      },
+      "flex": 129.8805,
+      "spin": 44.287,
+      "contactPoses": 0
+    },
+    {
+      "degrees": 3,
+      "poses": 520,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": 3,
+        "mm": 84.7503,
+        "source": "ez.LH.ignition.coil.1",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            403.4051,
+            -222.7913,
+            549.0912
+          ],
+          [
+            486.0401,
+            -222.8694,
+            530.2744
+          ]
+        ],
+        "flex": 129.7742,
+        "spin": 40.074,
+        "contacts": []
+      },
+      "flex": 128.4305,
+      "spin": 40.074,
+      "contactPoses": 0
+    }
+  ]
+}

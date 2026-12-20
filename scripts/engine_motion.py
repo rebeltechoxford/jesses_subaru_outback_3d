@@ -5,6 +5,7 @@ Positive engine angles use the right-hand rule about +Y (aft). Each engine state
 holds the body fixed and has one fixed-geometry result shared across all corners.
 Distances use triangle surfaces in mm. No load, stiffness or tolerance model.
 """
+from installed_structure import current_structure
 import csv
 import json
 from math import radians
@@ -87,7 +88,7 @@ def fixed_sweep(engine, parts, body, hydraulic, crank):
     return states
 
 
-def corner_sweep(side, engine, parts, body, hydraulic, crank):
+def corner_sweep(side, engine, parts, body, hydraulic, crank, pivot=None, axis=Y):
     sign = 1 if side == 'LH' else -1
     corner = groups(body, 'front', side)
     del corner['structure']
@@ -107,9 +108,10 @@ def corner_sweep(side, engine, parts, body, hydraulic, crank):
     cloud = np.concatenate([v for v, _, _ in parts.values()])
     transforms = {}
     for degree in ANGLES:
-        rotation = rot(Y, radians(degree))
-        edge = (sign * (cloud @ rotation[0] + crank[0])).max()
-        transforms[degree] = fcl.Transform(rotation, crank), edge
+        rotation = rot(axis, radians(degree))
+        offset = crank if pivot is None else pivot + rotation @ (crank-pivot)
+        edge = (sign * (cloud @ rotation[0] + offset[0])).max()
+        transforms[degree] = fcl.Transform(rotation, offset), edge
 
     rows = []
     for sample in report[side]['front']['samples']:
@@ -152,7 +154,7 @@ def run():
     baseline = json.loads(Path('engine-report.json').read_text())
     crank = np.array(baseline['crankMM'], float)
     parts = load(ASSETS, ['ez36','ez36-internals','ez36-timing','ez36-valves','ez36-oil'])
-    body = load(ASSETS)
+    body = current_structure(ASSETS)
     hydraulic = load(ASSETS, ['abs'])
     engine = build({k: v[:2] for k, v in parts.items()})
     states = fixed_sweep(engine, parts, body, hydraulic, crank)

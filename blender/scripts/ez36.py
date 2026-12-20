@@ -201,40 +201,86 @@ def build_mount():
     xR=-(462.5-math.sqrt(422**2-49**2-58**2))
     xL=462.5-math.sqrt(420**2-49**2-58**2)
     pin=V((0,-621,410))
-    # Estimated extension of the cradle lip from the existing bow to BS-93.
-    foot=outline('Cradle flange',(1,0,0),Y,Z,[(-657,347),(-618,333),(-560,333),(-560,340),(-596,355),(-657,355)],121,'plate',1.6)
-    base=box('Cradle saddle',(1,-624,361),(117,57,12),'Alloy',5)
+    # A410001281 H6. Four base locations, a taller pair of rear bosses
+    # and a separate through bolt. Only rear shank length and transverse
+    # shank length are catalog values. Other proportions are fitted.
+    foot=outline('Cradle flange',(1,0,0),Y,Z,[(-657,347),(-618,333),(-560,333),(-560,340),(-596,355),(-657,355)],126,'plate',1.6)
+    base=box('Cradle saddle',(1,-624,358),(125,61,6),'Alloy',2)
+    hexR=14/(2*cos(tau/12))
     for x,side in [(xL,'LH'),(xR,'RH')]:
         channel=side
-        for j,(u,y,h) in enumerate([(x,-605,13),(x*.9,-642,4)]):
+        for j,(u,y,h,length,code) in enumerate([(x,-605,32,70,'901000354'),(x,-642,3,20,'010110200')]):
             c=V((u,y,355))
             drill(foot,c,Z,5.6,80)
             drill(base,c,Z,5.6,42)
-            boss=cyl('Saddle boss '+str(j),c+(12+h/2)*Z,Z,11,h,'Cut',bore=5.6)
+            boss=cyl('Saddle boss '+str(j),c+(6+h/2)*Z,Z,10.5,h,'Cut',bore=5.6)
             if j==0:
                 boss['bsPoint']=93
                 boss['anchorMM']=list(c)
-            bolt('Saddle bolt '+str(j),c+(12+h)*Z,Z,8)
-        ear=outline('Clevis ear',(24*math.copysign(1,x),-621,410),Y,Z,
-             [(-24,-44),(21,-44),(13,2),(10,9),(6,12),(-6,12),(-12,7)],7,'Alloy',1.5)
-        drill(ear,pin,X,6.3,80)
+            p=c+(6+h)*Z
+            seat=spin('Saddle bolt '+str(j)+' seat',p,Z,[(-length,4.45),(-length+.6,5),
+                      (0,5),(0,9.1),(.35,9.6),(1.36,9.6),(1.65,9.2)],'zinc',n=48)
+            head=cyl('Saddle bolt '+str(j)+' hex',p+4.75*Z,Z,hexR,6.2,'zinc',n=6)
+            for item in (head,seat):
+                item['catalogue']=code
+                item['basis']='A410001281 H6. Smooth shank, estimated head and seat.'
+        ear=outline('Clevis ear',(36*math.copysign(1,x),-621,410),Y,Z,
+             [(-12,-49),(7,-49),(8,-18),(9,-3),(9,3),(8,8),(5,12),
+              (0,13),(-6,12),(-10,8),(-12,3),(-12,-9)],8,'Alloy',1.15)
+        drill(ear,pin,X,5.55,100)
     channel='centre'
-    cyl('Through pin',pin,X,5.94,82,'zinc')
-    bolt('Clevis',pin+27.5*X,X,9)
-    nut('Clevis nut',pin-33*X,-X,10,8,5.4)
-    cyl('Inner sleeve',pin,X,9,41,'Cut',bore=5.96)
+    shaft=cyl('Through pin',pin-8.5*X,X,5,97,'zinc',n=72)
+    shaft['lengthMM']=97.
+    shaft['nominalDiameterMM']=10.
+    seat=cyl('Clevis seat',pin+40.85*X,X,10.3,1.7,'zinc')
+    head=cyl('Clevis hex',pin+44.85*X,X,hexR,6.3,'zinc',n=6)
+    for item in (shaft,head,seat):
+        item['catalogue']='901000353'
+        item['basis']='A410001281 M000353, M10 x 97. Smooth shank, head dimensions estimated.'
+    nut('Clevis nut',pin-45.44*X,-X,9,8,5.1)
+    for item in parts[-2:]:item['catalogue']='902370047'
+    cyl('Inner sleeve',pin,X,8.6,64,'Cut',bore=5.15,n=96)
     group,drawing,shift,kind=setgroup('isolator','ME-04443',-Y*60)
-    cyl('Bonded cushion',pin,X,21.1,29,'rubber',bore=8.98)
-    cyl('Isolator shell',pin,X,25,30,'Alloy',bore=21)
-    # Estimated link between pin and existing pad. Its length is a result
-    # of the proposed engine registration, not independent confirmation.
-    outline('Tapered arm',pin,Y,Z,[(19,-9),(78,23),(114.2,40),(114.2,69),(70,48),(16,15)],27,'Alloy',2.4)
+    cushion=cyl('Bonded cushion',pin,X,21,47,'rubber',bore=8.6,n=96)
+    # Relieved web, estimated from the front cushion photo. Keep the
+    # inner collar and outer bond continuous through both windows.
+    for sign in [-1,1]:
+        arc=[(r*cos(radians(a+.52)),sign*r*sin(radians(a+.52))) for r,seq in
+             [(18,range(35,146,10)),(11,range(145,34,-10))] for a in seq]
+        cut_by(cushion,outline('Window',pin,Y,Z,arc,55,'rubber',0))
+    shell=cyl('Isolator shell',pin,X,25,48,'Alloy',bore=21,n=96)
+    def trim(obj,tool):
+        cutter=tool.copy()
+        S.collection.objects.link(cutter)
+        parts.append(cutter)
+        cut_by(obj,cutter)
+    # Integral flared casting with two separate landing holes at the cover.
+    arm=outline('Tapered arm',pin,Y,Z,[(23,-7),(73,27),(91,41),(91,65),
+              (65,47),(17,16)],36,'Alloy',2)
+    flange=outline('Flare',(0,-525.25,464),X,Z,[(-46,-6),(-41,-13),(-27,-14),
+        (-18,-12),(18,-12),(27,-14),(41,-13),(46,-6),(46,6),(40,13),
+        (30,14),(17,12),(-17,12),(-30,14),(-40,13),(-46,6)],20.5,'Alloy',1.8)
+    bpy.context.view_layer.update()
+    mod=arm.modifiers.new('Cast flange','BOOLEAN')
+    mod.operation='UNION'
+    mod.object=flange
+    bpy.context.view_layer.objects.active=arm
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    parts.remove(flange)
+    bpy.data.objects.remove(flange,do_unlink=True)
+    for x in (-32.5,32.5):drill(arm,V((x,-525,464)),Y,5.6,40)
     for x in (-11,0,11):
-        outline('Cast rib '+str(x),pin+X*x,Y,Z,[(10,20),(22,12),(76,45),(110,62),(110,69),(68,52)],4,'Cam',.65)
-    # Use the existing pad and fasteners of the chain case at y=-507.
+        rib=outline('Cast rib '+str(x),pin+X*x,Y,Z,[(11,21),(22,12),(89,60),
+                (88,66),(72,60),(40,43)],4,'Cam',.65)
+        trim(rib,arm)
+        trim(rib,shell)
+    cut_by(arm,cyl('Shell envelope',pin,X,25,48,'Alloy',n=96))
     for o in parts:
         o['occurrence']=o['occurrence'].replace('ez.','fit.',1)
-        o['catalogue']='41032AJ010' if o['groupID']=='bracket' else '41022AJ01A'
+        if 'catalogue' not in o:
+            o['catalogue']='41032AJ010' if o['groupID']=='bracket' else '41022AJ01A'
+        if o['part']=='Inner sleeve':o['catalogue']='41022AJ01A'
+        if 'basis' not in o:o['basis']='ME-04441 to 443 and part photos. Dimensions estimated.'
     export_parts('front-mount')
     print('Mount registration',len(parts),xR,xL)
 
@@ -570,8 +616,22 @@ else:
 
     # Shared six-pulley reference path, coordinates from model.js shifted to crank origin.
     group,drawing,shift,kind=setgroup('hardware','ME-04411',V((0,-137,0)))
-    box('Front mount',(0,-238,-126),(116,4,35),'Alloy',1.5)
-    for x in [-32.5,32.5]:bolt('Front mount '+str(x),V((x,-240,-126)),-Y,8)
+    # ME-04443. The two bolts bear on the removable arm in front of this
+    # cover pad. Keep fitted blind sockets inside the pad, clear of the idler.
+    pad=box('Front mount',(0,-242.5,-126),(104,11,35),'Alloy',2)
+    pad['drawing']='ME-04443'
+    pad['basis']='Estimated cover landing, pitch and blind socket depth.'
+    for x in [-32.5,32.5]:
+        c=V((x,-268.5,-126))
+        drill(pad,c+19*Y,Y,5.15,22)
+        name='Front mount '+str(x)
+        stem=spin(name+' seat',c,-Y,[(-30,4.45),(-29.55,5),(0,5),
+                  (0,9.2),(.32,9.6),(1.32,9.6),(1.65,9.18)],'zinc',n=48)
+        head=cyl(name+' hex',c-4.75*Y,-Y,14/(2*cos(tau/12)),6.2,'zinc',n=6)
+        for item in (stem,head):
+            item['catalogue']='010110307'
+            item['drawing']='A410001281 / ME-04443'
+            item['basis']='0101S*C. Estimated smooth M10 x 30 envelope, head and flange.'
     for j,(x,z,xx,zz) in enumerate([(-178,60,-164,115),(-133,61,-116,149),(136,43,110,119),(167,59,166,115),(-40,92,-28,125)]):
         cyl('Accessory mount '+str(j),(x,-239,z),Y,12,6,'Cut',bore=4.8)
         bridge('Bracket '+str(j),V((x,-236,z)),V((xx,-236,zz)),4.8)

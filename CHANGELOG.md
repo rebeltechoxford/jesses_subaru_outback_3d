@@ -1,5 +1,16 @@
 # Change log
 
+## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
+
+Phase 06 engineering preview. Rebuilt the two-hole front support arm and drilled cover pad. The transverse bolt now follows the catalog M10 × 97 envelope. The assembly has a fitted sleeve, relieved rubber web, cast ribs and four saddle shanks. Openings in the cradle and its rib now clear the long bolts. Both long bolts hit transverse hardware with the unit fitted and clear in the bracket-only comparison.
+
+The 33-part joint passed 528 pair checks and the viewer covers ten sampled paths. Across 7,280 coupled steering, suspension and engine states the nearest wheel gaps were 94.355 mm for crank roll and 84.7503 mm for support-line roll. The refitted shell first crosses the ears near ±2.25° of assumed crank roll. The other assumed axis still brings the LH coil into the bridge near +1.45° and RH runners into the brake pipe near −2.90°.
+
+The 64 mm sleeve, 48 mm shell, ear profiles and cover seats are fitted estimates. Measure the loaded supports and actual engine movement, resolve the LH 15.14 mm diagonal discrepancy and check the coil and brake line registration. Smooth fastener paths omit torque, tools and loads. Keep the earlier vehicle and Phase 03 checks open.
+
+[Geometry, factory evidence and reproduction](documentation/phase06-joint.md)
+
+
 ## Phase 06 · Tool access and first roll contacts · 20 December 2026
 
 Phase 06 remains an engineering preview. The ten front exhaust nuts now use a 14 mm hex and 19 mm flange based on a replacement part. Five stations clear a straight approach. At 4, 5, 6 and 7 the short socket alone cleared an offset route. The installed oil filter blocks the straight approach to 8. Omitting the filter isolates the obstruction in the simulation.

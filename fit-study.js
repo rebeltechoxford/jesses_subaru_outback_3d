@@ -7,6 +7,7 @@ import {
   SphereGeometry,
   MeshBasicMaterial,
 } from "three";
+import jointPaths from "./dist/mount-paths.json";
 import mounts from "./dist/mount-limits.json";
 import tools from "./dist/exhaust-drive.json";
 import offsets from "./dist/drive-offsets.json";
@@ -38,6 +39,133 @@ const camera = (frame, target, size, dir) =>
     size,
     new Vector3(...dir).normalize().multiplyScalar(78),
   );
+
+// Use actual installed transforms and original PBR finishes. Only the
+// highlighted fastener translates. A red stop prevents driving a bolt
+// through another solid after first sampled contact.
+export function jointStudy({ mm, frame, ui, cleanup }) {
+  const station = picker(
+    ui,
+    jointPaths.map((p) => p.label),
+  );
+  const orange = material(cleanup, 0xff9f32);
+  const red = material(cleanup, 0xe33d26);
+  const blue = material(cleanup, 0x329ada);
+  const objects = [];
+  const includes = (id) =>
+    id.startsWith("fit.") || id.startsWith("ez.centre.front.mount");
+  let path, max, height;
+  function configure() {
+    path = jointPaths[+station.value];
+    max = path.firstBlock ? path.firstBlock * 2 : path.gaps.length;
+  }
+  configure();
+  return {
+    includes,
+    omit: (id) => !includes(id),
+    configure,
+    get height() {
+      return height;
+    },
+    get max() {
+      return max;
+    },
+    get stops() {
+      return [0, Math.floor(max / 2), max];
+    },
+    get initial() {
+      return 0;
+    },
+    register(id, o, shell, finish) {
+      objects.push({ id, o, base: o.position.clone(), finish });
+    },
+    position(i, wide, refit) {
+      const slot = +station.value;
+      const offset = mm(path.direction).multiplyScalar(i / 2);
+      const [gap, other] = path.gaps[i - 1] || [];
+      const blocked = gap === 0;
+      const mid = path.firstBlock || path.gaps.length / 2;
+      for (const { id, o, base, finish } of objects) {
+        o.visible = !path.hide.includes(id);
+        const mobile = path.ids.includes(id);
+        o.position.copy(base);
+        if (mobile) o.position.add(offset);
+        o.material = mobile
+          ? blocked
+            ? red
+            : orange
+          : blocked && id === other
+            ? blue
+            : finish;
+      }
+      const cover = path.label.includes("cover");
+      const long = path.label.includes("long");
+      const side = path.label.startsWith("RH") || slot === 1 ? -1 : 1;
+      const center =
+        slot < 2
+          ? [slot === 0 ? 0 : -44, -621, slot === 0 ? 424 : 410]
+          : cover
+            ? [side * 28, -534, 461]
+            : [side * 45, long ? -605 : -642, long ? 390 : 371];
+      const dir =
+        slot < 2
+          ? [0.52 * side, 0.52, 1]
+          : cover
+            ? [0.65 * side, 0.67, 1]
+            : [1 * side, 0.55, 0.36];
+      height = wide
+        ? 3.55
+        : slot === 0
+          ? 2.34
+          : slot === 1
+            ? 1.28
+            : long
+              ? 1.64
+              : 1.46;
+      if (refit)
+        camera(
+          frame,
+          wide
+            ? mm([0, -588, 414])
+            : mm(center).addScaledVector(
+                mm(path.direction),
+                slot === 0 ? i * 0.21 : mid * 0.34,
+              ),
+          height,
+          dir,
+        );
+      say(
+        ui,
+        "phase",
+        (slot === 0 ? "M10 × 97" : long ? "M10 × 70" : path.label) +
+          " · " +
+          (i / 2).toFixed(1) +
+          " mm out",
+      );
+      say(
+        ui,
+        "gap",
+        blocked
+          ? "Blocked by transverse " +
+              (other.endsWith("hex") ? "bolt head" : "nut")
+          : i
+            ? gap.toFixed(3) +
+              " mm gap · " +
+              (i === max ? "Path clear" : "Sample clear")
+            : "Seated · Orange marks moving hardware",
+      );
+      say(
+        ui,
+        "limit",
+        (slot > 7
+          ? "Mount removed"
+          : slot === 0
+            ? "Nut removed"
+            : "Mount fitted") + " · Axial study only · No threads or load",
+      );
+    },
+  };
+}
 
 export function mountStudy({ mm, frame, ui, stage, cleanup }) {
   const titles = [

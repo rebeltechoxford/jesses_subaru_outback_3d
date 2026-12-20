@@ -16,7 +16,7 @@
   ],
   "padMM": [
     0.0,
-    -507.0,
+    -515.0,
     464.0
   ],
   "checks": [
@@ -86,7 +86,11 @@
     "armEngine": [
       [
         "fit.centre.tapered.arm",
-        "ez.centre.front.mount"
+        "ez.centre.front.mount.-32.5.seat"
+      ],
+      [
+        "fit.centre.tapered.arm",
+        "ez.centre.front.mount.32.5.seat"
       ]
     ],
     "armStructure": [],
@@ -258,7 +262,7 @@
   ],
   "superseded": {
     "meshes": 18,
-    "pairsIfOverlaid": 46
+    "pairsIfOverlaid": 42
   },
   "motion": [
     {
@@ -298,32 +302,32 @@
         ]
       },
       "armStructure": {
-        "mm": 44.8213,
+        "mm": 44.3735,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            -3.8158,
+            -12.8035,
             -347.5296,
-            -204.6283
+            -205.0993
           ],
           [
-            -3.7854,
-            -335.5909,
-            -247.8303
+            -12.7737,
+            -335.6107,
+            -247.8421
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 324.2494,
-        "engine": "fit.centre.cast.rib.-11",
+        "mm": 295.4838,
+        "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -7.1601,
-            -244.6026,
-            -111.7718
+            -39.6566,
+            -266.7,
+            -122.243
           ],
           [
             -317.0,
@@ -352,7 +356,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 256.5144,
+        "mm": 255.5241,
         "engine": "h6.RH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -362,7 +366,7 @@
             -261.329
           ],
           [
-            -59.5,
+            -62.0,
             -293.0,
             -255.4
           ]
@@ -437,56 +441,68 @@
         0.1097
       ],
       "armBracket": {
-        "mm": 0,
+        "mm": 0.877,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
-        "localMM": null,
-        "contacts": [
+        "localMM": [
           [
-            "fit.centre.isolator.shell",
-            "fit.LH.clevis.ear"
+            31.123,
+            -354.0001,
+            -203.5578
+          ],
+          [
+            32.0,
+            -354.0001,
+            -203.5578
           ]
-        ]
+        ],
+        "contacts": []
       },
       "armEars": {
-        "mm": 0,
+        "mm": 0.877,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
-        "localMM": null,
-        "contacts": [
+        "localMM": [
           [
-            "fit.centre.isolator.shell",
-            "fit.LH.clevis.ear"
+            31.123,
+            -354.0001,
+            -203.5578
+          ],
+          [
+            32.0,
+            -354.0001,
+            -203.5578
           ]
-        ]
+        ],
+        "contacts": []
       },
       "armStructure": {
-        "mm": 44.9179,
+        "mm": 44.6213,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            -7.3865,
+            -16.381,
             -347.5296,
-            -204.5305
+            -204.8446
           ],
           [
-            -7.3559,
-            -335.5987,
-            -247.8349
+            -16.3508,
+            -335.6185,
+            -247.8467
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 322.3468,
-        "engine": "fit.centre.cast.rib.-11",
+        "mm": 293.2423,
+        "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -9.1097,
-            -244.6026,
-            -111.6298
+            -41.784,
+            -266.7,
+            -121.5322
           ],
           [
             -317.0,
@@ -515,7 +531,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 258.3133,
+        "mm": 257.2859,
         "engine": "h6.RH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -525,7 +541,7 @@
             -258.4591
           ],
           [
-            -59.5,
+            -62.0,
             -293.0,
             -255.4
           ]
@@ -556,14 +572,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -330.0,
+            -331.04,
             -249.5,
-            38.0624
+            50.7896
           ],
           [
-            -330.0,
+            -331.04,
             -252.5,
-            38.0624
+            50.7896
           ]
         ],
         "contacts": []
@@ -600,68 +616,68 @@
         0.0274
       ],
       "armBracket": {
-        "mm": 1.9329,
+        "mm": 4.4343,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
         "localMM": [
           [
-            18.5671,
+            27.5657,
             -354.0001,
-            -204.227
+            -204.07
           ],
           [
-            20.5,
+            32.0,
             -354.0001,
-            -204.227
+            -204.07
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 1.9329,
+        "mm": 4.4343,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
         "localMM": [
           [
-            18.5671,
+            27.5657,
             -354.0001,
-            -204.227
+            -204.07
           ],
           [
-            20.5,
+            32.0,
             -354.0001,
-            -204.227
+            -204.07
           ]
         ],
         "contacts": []
       },
       "armStructure": {
-        "mm": 45.0747,
+        "mm": 44.9294,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            -10.9549,
+            -19.9535,
             -347.5296,
-            -204.3704
+            -204.5275
           ],
           [
-            -10.9241,
-            -335.6066,
-            -247.8396
+            -19.9229,
+            -335.6264,
+            -247.8514
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 320.4378,
-        "engine": "fit.centre.cast.rib.-11",
+        "mm": 291.0,
+        "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -11.0565,
-            -244.6026,
-            -111.4538
+            -43.8987,
+            -266.7,
+            -120.7845
           ],
           [
             -317.0,
@@ -690,7 +706,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 260.1888,
+        "mm": 259.1255,
         "engine": "h6.RH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -700,7 +716,7 @@
             -255.5104
           ],
           [
-            -59.5,
+            -62.0,
             -293.0,
             -255.4
           ]
@@ -731,14 +747,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -330.9082,
+            -330.9412,
             -249.5,
-            58.61
+            56.6548
           ],
           [
-            -330.9082,
+            -330.9412,
             -252.5,
-            58.61
+            56.6548
           ]
         ],
         "contacts": []
@@ -775,37 +791,37 @@
         0.0
       ],
       "armBracket": {
-        "mm": 5.5,
+        "mm": 8.0,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -15.0,
-            -371.6445,
-            -196.989
+            -24.0,
+            -366.0,
+            -197.2222
           ],
           [
-            -20.5,
-            -371.6445,
-            -196.989
+            -32.0,
+            -366.0,
+            -197.2222
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 5.5,
+        "mm": 8.0,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -15.0,
-            -365.5373,
-            -197.4934
+            -24.0,
+            -346.2805,
+            -199.5207
           ],
           [
-            -20.5,
-            -365.5373,
-            -197.4934
+            -32.0,
+            -346.2805,
+            -199.5207
           ]
         ],
         "contacts": []
@@ -829,14 +845,14 @@
         "contacts": []
       },
       "armABS": {
-        "mm": 318.5168,
+        "mm": 288.7576,
         "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -13.5,
-            -241.9678,
-            -112.0299
+            -46.0,
+            -266.7,
+            -120.0
           ],
           [
             -317.0,
@@ -865,7 +881,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 261.2424,
+        "mm": 260.1601,
         "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -875,7 +891,7 @@
             -252.4839
           ],
           [
-            61.5,
+            64.0,
             -293.0,
             -252.4839
           ]
@@ -906,14 +922,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -330.0,
+            -330.8123,
             -249.5,
-            64.3979
+            64.3009
           ],
           [
-            -330.0,
+            -330.8123,
             -252.5,
-            64.3979
+            64.3009
           ]
         ],
         "contacts": []
@@ -950,68 +966,68 @@
         0.0274
       ],
       "armBracket": {
-        "mm": 1.9329,
+        "mm": 4.4343,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -18.5671,
+            -27.5657,
             -354.0001,
-            -204.227
+            -204.07
           ],
           [
-            -20.5,
+            -32.0,
             -354.0001,
-            -204.227
+            -204.07
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 1.9329,
+        "mm": 4.4343,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -18.5671,
+            -27.5657,
             -354.0001,
-            -204.227
+            -204.07
           ],
           [
-            -20.5,
+            -32.0,
             -354.0001,
-            -204.227
+            -204.07
           ]
         ],
         "contacts": []
       },
       "armStructure": {
-        "mm": 45.0747,
+        "mm": 44.9294,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            10.9549,
+            19.9535,
             -347.5296,
-            -204.3704
+            -204.5275
           ],
           [
-            10.9241,
-            -335.6066,
-            -247.8396
+            19.9229,
+            -335.6264,
+            -247.8514
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 316.5834,
+        "mm": 286.5157,
         "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -15.4531,
-            -241.9678,
-            -111.7772
+            -48.0873,
+            -266.7,
+            -119.1789
           ],
           [
             -317.0,
@@ -1040,7 +1056,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 259.3366,
+        "mm": 258.2892,
         "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -1050,7 +1066,7 @@
             -255.5104
           ],
           [
-            61.5,
+            64.0,
             -293.0,
             -255.4
           ]
@@ -1081,14 +1097,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.7224,
             -249.5,
-            70.0987
+            69.6381
           ],
           [
-            -328.5,
+            -330.7224,
             -252.5,
-            70.0987
+            69.6381
           ]
         ],
         "contacts": []
@@ -1125,56 +1141,68 @@
         0.1097
       ],
       "armBracket": {
-        "mm": 0,
+        "mm": 0.877,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
-        "localMM": null,
-        "contacts": [
+        "localMM": [
           [
-            "fit.centre.isolator.shell",
-            "fit.RH.clevis.ear"
+            -31.123,
+            -354.0001,
+            -203.5578
+          ],
+          [
+            -32.0,
+            -354.0001,
+            -203.5578
           ]
-        ]
+        ],
+        "contacts": []
       },
       "armEars": {
-        "mm": 0,
+        "mm": 0.877,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
-        "localMM": null,
-        "contacts": [
+        "localMM": [
           [
-            "fit.centre.isolator.shell",
-            "fit.RH.clevis.ear"
+            -31.123,
+            -354.0001,
+            -203.5578
+          ],
+          [
+            -32.0,
+            -354.0001,
+            -203.5578
           ]
-        ]
+        ],
+        "contacts": []
       },
       "armStructure": {
-        "mm": 44.9179,
+        "mm": 44.6213,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            7.3865,
+            16.381,
             -347.5296,
-            -204.5305
+            -204.8446
           ],
           [
-            7.3559,
-            -335.5987,
-            -247.8349
+            16.3508,
+            -335.6186,
+            -247.8468
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 314.645,
+        "mm": 284.2752,
         "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -17.4016,
-            -241.9678,
-            -111.4905
+            -50.1599,
+            -266.7,
+            -118.3215
           ],
           [
             -317.0,
@@ -1203,7 +1231,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 257.4898,
+        "mm": 256.4785,
         "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -1213,7 +1241,7 @@
             -258.4591
           ],
           [
-            61.5,
+            64.0,
             -293.0,
             -255.4
           ]
@@ -1244,14 +1272,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.6327,
             -249.5,
-            61.3047
+            74.9597
           ],
           [
-            -328.5,
+            -330.6327,
             -252.5,
-            61.3047
+            74.9597
           ]
         ],
         "contacts": []
@@ -1312,32 +1340,32 @@
         ]
       },
       "armStructure": {
-        "mm": 44.8213,
+        "mm": 44.3735,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            3.8158,
+            12.8035,
             -347.5296,
-            -204.6283
+            -205.0993
           ],
           [
-            3.7854,
-            -335.5909,
-            -247.8303
+            12.7736,
+            -335.6107,
+            -247.8421
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 312.7023,
+        "mm": 282.0366,
         "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -19.3447,
-            -241.9678,
-            -111.1698
+            -52.2173,
+            -266.7,
+            -117.4281
           ],
           [
             -317.0,
@@ -1366,7 +1394,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 255.7205,
+        "mm": 254.7468,
         "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -1376,7 +1404,7 @@
             -261.329
           ],
           [
-            61.5,
+            64.0,
             -293.0,
             -255.4
           ]
@@ -1407,14 +1435,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.0,
             -249.5,
-            68.1307
+            80.4615
           ],
           [
-            -328.5,
+            -330.0,
             -252.5,
-            68.1307
+            80.4615
           ]
         ],
         "contacts": []
@@ -1453,68 +1481,68 @@
         0.0
       ],
       "armBracket": {
-        "mm": 4.2375,
+        "mm": 6.7498,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
         "localMM": [
           [
-            16.2625,
-            -353.9854,
-            -203.7015
+            25.2502,
+            -353.9769,
+            -203.2305
           ],
           [
-            20.5,
-            -353.9854,
-            -203.7015
+            32.0,
+            -353.9769,
+            -203.2305
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 4.2375,
+        "mm": 6.7498,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
         "localMM": [
           [
-            16.2625,
-            -353.9854,
-            -203.7015
+            25.2502,
+            -353.9769,
+            -203.2305
           ],
           [
-            20.5,
-            -353.9854,
-            -203.7015
+            32.0,
+            -353.9769,
+            -203.2305
           ]
         ],
         "contacts": []
       },
       "armStructure": {
-        "mm": 44.5934,
+        "mm": 44.148,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            -13.2426,
-            -347.5426,
-            -204.875
+            -22.2302,
+            -347.551,
+            -205.3459
           ],
           [
-            -13.2125,
-            -335.6116,
-            -247.8426
+            -22.2007,
+            -335.6314,
+            -247.8544
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 315.2335,
-        "engine": "fit.centre.cast.rib.-11",
+        "mm": 286.6712,
+        "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -16.6827,
-            -244.6165,
-            -112.021
+            -49.1586,
+            -266.7448,
+            -122.4914
           ],
           [
             -317.0,
@@ -1543,7 +1571,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 260.4064,
+        "mm": 259.3375,
         "engine": "h6.RH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -1553,7 +1581,7 @@
             -261.5815
           ],
           [
-            -59.5,
+            -62.0,
             -293.0,
             -255.4
           ]
@@ -1626,68 +1654,68 @@
         0.0
       ],
       "armBracket": {
-        "mm": 4.6535,
+        "mm": 7.159,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
         "localMM": [
           [
-            15.8465,
-            -353.9904,
-            -203.9816
+            24.841,
+            -353.9848,
+            -203.6676
           ],
           [
-            20.5,
-            -353.9904,
-            -203.9816
+            32.0,
+            -353.9848,
+            -203.6676
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 4.6535,
+        "mm": 7.159,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
         "localMM": [
           [
-            15.8465,
-            -353.9904,
-            -203.9816
+            24.841,
+            -353.9848,
+            -203.6676
           ],
           [
-            20.5,
-            -353.9904,
-            -203.9816
+            32.0,
+            -353.9848,
+            -203.6676
           ]
         ],
         "contacts": []
       },
       "armStructure": {
-        "mm": 44.8189,
+        "mm": 44.5238,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            -13.6726,
-            -347.5384,
-            -204.6401
+            -22.6671,
+            -347.544,
+            -204.9542
           ],
           [
-            -13.6422,
-            -335.6126,
-            -247.8432
+            -22.6371,
+            -335.6324,
+            -247.855
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 316.3183,
-        "engine": "fit.centre.cast.rib.-11",
+        "mm": 287.342,
+        "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -15.4597,
-            -244.6115,
-            -111.7405
+            -48.1203,
+            -266.7295,
+            -121.6426
           ],
           [
             -317.0,
@@ -1716,7 +1744,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 260.9667,
+        "mm": 259.8876,
         "engine": "h6.RH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -1726,7 +1754,7 @@
             -258.571
           ],
           [
-            -59.5,
+            -62.0,
             -293.0,
             -255.4
           ]
@@ -1801,68 +1829,68 @@
         0.0
       ],
       "armBracket": {
-        "mm": 5.0744,
+        "mm": 7.5758,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
         "localMM": [
           [
-            15.4256,
-            -353.9953,
-            -204.2545
+            24.4242,
+            -353.9925,
+            -204.0975
           ],
           [
-            20.5,
-            -353.9953,
-            -204.2545
+            32.0,
+            -353.9925,
+            -204.0975
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 5.0744,
+        "mm": 7.5758,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.LH.clevis.ear",
         "localMM": [
           [
-            15.4256,
-            -353.9953,
-            -204.2545
+            24.4242,
+            -353.9925,
+            -204.0975
           ],
           [
-            20.5,
-            -353.9953,
-            -204.2545
+            32.0,
+            -353.9925,
+            -204.0975
           ]
         ],
         "contacts": []
       },
       "armStructure": {
-        "mm": 45.0516,
+        "mm": 44.9071,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            -14.0984,
-            -347.534,
-            -204.3978
+            -23.0971,
+            -347.5368,
+            -204.5549
           ],
           [
-            -14.0677,
-            -335.6135,
-            -247.8438
+            -23.0665,
+            -335.6333,
+            -247.8556
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 317.4149,
-        "engine": "fit.centre.cast.rib.-11",
+        "mm": 288.0376,
+        "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -14.232,
-            -244.6068,
-            -111.4815
+            -47.0673,
+            -266.7146,
+            -120.812
           ],
           [
             -317.0,
@@ -1891,7 +1919,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 261.5441,
+        "mm": 260.4554,
         "engine": "h6.RH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -1901,7 +1929,7 @@
             -255.5381
           ],
           [
-            -59.5,
+            -62.0,
             -293.0,
             -255.4
           ]
@@ -1976,37 +2004,37 @@
         0.0
       ],
       "armBracket": {
-        "mm": 5.5,
+        "mm": 8.0,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -15.0,
-            -371.6445,
-            -196.989
+            -24.0,
+            -366.0,
+            -197.2222
           ],
           [
-            -20.5,
-            -371.6445,
-            -196.989
+            -32.0,
+            -366.0,
+            -197.2222
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 5.5,
+        "mm": 8.0,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -15.0,
-            -365.5373,
-            -197.4934
+            -24.0,
+            -346.2805,
+            -199.5207
           ],
           [
-            -20.5,
-            -365.5373,
-            -197.4934
+            -32.0,
+            -346.2805,
+            -199.5207
           ]
         ],
         "contacts": []
@@ -2030,14 +2058,14 @@
         "contacts": []
       },
       "armABS": {
-        "mm": 318.5168,
+        "mm": 288.7576,
         "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -13.5,
-            -241.9678,
-            -112.0299
+            -46.0,
+            -266.7,
+            -120.0
           ],
           [
             -317.0,
@@ -2066,7 +2094,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 261.2424,
+        "mm": 260.1601,
         "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -2076,7 +2104,7 @@
             -252.4839
           ],
           [
-            61.5,
+            64.0,
             -293.0,
             -252.4839
           ]
@@ -2107,14 +2135,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -330.0,
+            -330.8123,
             -249.5,
-            64.3979
+            64.3009
           ],
           [
-            -330.0,
+            -330.8123,
             -252.5,
-            64.3979
+            64.3009
           ]
         ],
         "contacts": []
@@ -2151,68 +2179,68 @@
         0.0
       ],
       "armBracket": {
-        "mm": 5.0744,
+        "mm": 7.5758,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -15.4256,
-            -353.9953,
-            -204.2545
+            -24.4242,
+            -353.9925,
+            -204.0975
           ],
           [
-            -20.5,
-            -353.9953,
-            -204.2545
+            -32.0,
+            -353.9925,
+            -204.0975
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 5.0744,
+        "mm": 7.5758,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -15.4256,
-            -353.9953,
-            -204.2545
+            -24.4242,
+            -353.9925,
+            -204.0975
           ],
           [
-            -20.5,
-            -353.9953,
-            -204.2545
+            -32.0,
+            -353.9925,
+            -204.0975
           ]
         ],
         "contacts": []
       },
       "armStructure": {
-        "mm": 45.0516,
+        "mm": 44.9071,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            14.0984,
-            -347.534,
-            -204.3978
+            23.0971,
+            -347.5368,
+            -204.5549
           ],
           [
-            14.0677,
-            -335.6135,
-            -247.8438
+            23.0665,
+            -335.6334,
+            -247.8556
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 319.6186,
+        "mm": 289.5015,
         "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -12.2768,
-            -241.9637,
-            -111.805
+            -44.9187,
+            -266.6858,
+            -119.2067
           ],
           [
             -317.0,
@@ -2241,7 +2269,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 260.6716,
+        "mm": 259.5984,
         "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -2251,7 +2279,7 @@
             -255.5381
           ],
           [
-            61.5,
+            64.0,
             -293.0,
             -255.4
           ]
@@ -2326,68 +2354,68 @@
         0.0
       ],
       "armBracket": {
-        "mm": 4.6535,
+        "mm": 7.159,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -15.8465,
-            -353.9904,
-            -203.9816
+            -24.841,
+            -353.9848,
+            -203.6676
           ],
           [
-            -20.5,
-            -353.9904,
-            -203.9816
+            -32.0,
+            -353.9848,
+            -203.6676
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 4.6535,
+        "mm": 7.159,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -15.8465,
-            -353.9904,
-            -203.9816
+            -24.841,
+            -353.9848,
+            -203.6676
           ],
           [
-            -20.5,
-            -353.9904,
-            -203.9816
+            -32.0,
+            -353.9848,
+            -203.6676
           ]
         ],
         "contacts": []
       },
       "armStructure": {
-        "mm": 44.8189,
+        "mm": 44.5238,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            13.6726,
-            -347.5384,
-            -204.6401
+            22.6671,
+            -347.544,
+            -204.9542
           ],
           [
-            13.6421,
-            -335.6126,
-            -247.8432
+            22.637,
+            -335.6324,
+            -247.855
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 320.7311,
+        "mm": 290.269,
         "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -11.0499,
-            -241.9601,
-            -111.6015
+            -43.8237,
+            -266.6719,
+            -118.4323
           ],
           [
             -317.0,
@@ -2416,7 +2444,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 260.1018,
+        "mm": 259.0384,
         "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -2426,7 +2454,7 @@
             -258.571
           ],
           [
-            61.5,
+            64.0,
             -293.0,
             -255.4
           ]
@@ -2499,68 +2527,68 @@
         0.0
       ],
       "armBracket": {
-        "mm": 4.2375,
+        "mm": 6.7498,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -16.2625,
-            -353.9854,
-            -203.7015
+            -25.2502,
+            -353.9769,
+            -203.2305
           ],
           [
-            -20.5,
-            -353.9854,
-            -203.7015
+            -32.0,
+            -353.9769,
+            -203.2305
           ]
         ],
         "contacts": []
       },
       "armEars": {
-        "mm": 4.2375,
+        "mm": 6.7498,
         "engine": "fit.centre.isolator.shell",
         "fixed": "fit.RH.clevis.ear",
         "localMM": [
           [
-            -16.2625,
-            -353.9854,
-            -203.7015
+            -25.2502,
+            -353.9769,
+            -203.2305
           ],
           [
-            -20.5,
-            -353.9854,
-            -203.7015
+            -32.0,
+            -353.9769,
+            -203.2305
           ]
         ],
         "contacts": []
       },
       "armStructure": {
-        "mm": 44.5934,
+        "mm": 44.1481,
         "engine": "fit.centre.isolator.shell",
         "fixed": "structure.bow.rib0",
         "localMM": [
           [
-            13.2426,
-            -347.5426,
-            -204.875
+            22.2302,
+            -347.551,
+            -205.3459
           ],
           [
-            13.2124,
-            -335.6116,
-            -247.8426
+            22.2007,
+            -335.6315,
+            -247.8544
           ]
         ],
         "contacts": []
       },
       "armABS": {
-        "mm": 321.8537,
+        "mm": 291.0596,
         "engine": "fit.centre.tapered.arm",
         "fixed": "abs.VDC.mount.return",
         "localMM": [
           [
-            -9.8196,
-            -241.9568,
-            -111.4194
+            -42.7153,
+            -266.6584,
+            -117.6773
           ],
           [
             -317.0,
@@ -2589,7 +2617,7 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 259.5497,
+        "mm": 258.4966,
         "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
@@ -2599,7 +2627,7 @@
             -261.5815
           ],
           [
-            61.5,
+            64.0,
             -293.0,
             -255.4
           ]
@@ -2679,6 +2707,6 @@
     "Motion rotates the power unit around the crank axis. Alternate rotates around the assumed front pin to rear cap line at neutral suspension. Neither axis or range is measured.",
     "pinShiftMM tracks the center of the rotating outer shell relative to the stationary through pin. The bonded cushion is omitted from rigid motion checks.",
     "Nearest points localMM are relative to the original crank. Zero with named contacts indicates touching or crossing triangles. Header clearance against the bracket assumes a rigid header.",
-    "The alternate study checks fixed geometry only. Mount compliance, rear transmission fit, loads, heat and tool access remain unverified."
+    "See support-sweep.json for the separate alternate wheel sweep. Mount compliance, rear transmission fit, loads, heat and tool access remain unverified."
   ]
 }

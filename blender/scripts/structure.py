@@ -691,6 +691,10 @@ for side,k in [('LH',1),('RH',-1)]:
     ring(n+'.rearSeat',p+V((.5*k,106,0)),Z,16,4,6,zinc)
     pressing(n+'.rearWeb',[(k*401,2883,621,105,63),(k*422,2883,666,123,45),(k*469,2883,691,112,23)],galv,False)
 
+import sys
+sys.path.insert(0,R+'blender/scripts')
+from bow06 import machine_bow
+machine_bow(c.objects)
 viewport((1,-.2,-2),4,(0,1.41,.49))
 bpy.ops.object.select_all(action='DESELECT')
 for ob in c.objects:ob.select_set(True)

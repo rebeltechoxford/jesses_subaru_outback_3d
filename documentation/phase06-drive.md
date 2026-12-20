@@ -6,7 +6,7 @@ Engineering preview · February 2010 US Outback 3.6R Limited · 20 December 2026
 
 Select **Straight entry** to see the first blocked position measured from the seat. The red tool and amber neighbor show one detected contact. Select **Offset entry** where available to see the bare socket move around the collector. Use **Ratchet swing** to rotate the handle independently and **Wide** to see its surroundings. The number follows the factory drawing. The last location in the list temporarily hides the filter to test its effect at position 8. This comparison does not change the installed model.
 
-In **Engine roll**, select one of the four locations. **Contact** returns to the first detected crossing. The orange part moves relative to the blue surface. The red dot marks the location of the last clear sample immediately before contact. Neither assumed roll axis represents measured vehicle motion.
+[The new front mount](../documentation/phase06-joint.md) supersedes the original roll results. In **Engine roll**, select one of the four locations. **Contact** returns to the first detected crossing. The orange part moves relative to the blue surface. The red dot marks the location of the last clear sample immediately before contact. Neither assumed roll axis represents measured vehicle motion.
 
 ## What changed on the car model
 

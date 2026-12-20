@@ -75,7 +75,7 @@ const views = {
     "Front mount fit",
     "bracket isolator",
     152,
-    "Shell contacts bracket at ±2° and ±3° in the crank roll test. Estimated mount. See Fit.",
+    "First shell contact near ±2.25° of assumed crank roll. Mount dimensions estimated.",
   ],
   clamp: ["RH clamp to RR pipe", "", 7, ""],
   apron: [

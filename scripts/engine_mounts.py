@@ -20,10 +20,11 @@ for n,(v,f,m) in front.items():
     t=trimesh.Trimesh(v,f,process=False)
     t.merge_vertices(merge_norm=True,merge_tex=True,digits_vertex=4)
     assert t.is_volume and t.nondegenerate_faces().all(),n
-pin=center(front,'fit.centre.through.pin')
+# The bolt extends farther on the nut side. Locate rotation at the sleeve.
+pin=center(front,'fit.centre.inner.sleeve')
 pad=center(engine,'ez.centre.front.mount')+origin
 pad[1]=engine['ez.centre.front.mount'][0][:,1].min()+origin[1]
-assert norm(pin-center(front,'fit.centre.inner.sleeve'))<.01
+assert norm((pin-center(front,'fit.centre.through.pin'))[1:])<.01
 assert norm(pin-center(front,'fit.centre.isolator.shell'))<.01
 tail=center(body,'structure.gear.cap')
 tail[0]=0
@@ -63,7 +64,14 @@ static={
     'mountABS':overlap(assembly,surface(pipes)),
     'engineExhaust':overlap(eng,header)
 }
-assert static['armEngine']==[('fit.centre.tapered.arm','ez.centre.front.mount')]
+# GLB coordinates come from two local origins. Allow sub-micron plane
+# roundoff and require all three bearing faces below in the joint audit.
+joint=json.loads(Path('dist/mount-joint.json').read_text())
+for item in ['ez.centre.front.mount','ez.centre.front.mount.-32.5.seat','ez.centre.front.mount.32.5.seat']:
+    assert ['fit.centre.tapered.arm',item] in joint['touches']
+assert all(a=='fit.centre.tapered.arm' and b in {
+    'ez.centre.front.mount','ez.centre.front.mount.-32.5.seat',
+    'ez.centre.front.mount.32.5.seat'} for a,b in static['armEngine'])
 assert static['bracketStructure']==[('fit.centre.cradle.flange','structure.bow'+s) for s in ('','.rib0','.rib1')]
 assert static['armBracket']==[('fit.centre.bonded.cushion','fit.centre.inner.sleeve')]
 for key in ('armStructure','bracketEngine','mountExhaust','mountABS'):
@@ -153,7 +161,7 @@ notes=[
     'Motion rotates the power unit around the crank axis. Alternate rotates around the assumed front pin to rear cap line at neutral suspension. Neither axis or range is measured.',
     'pinShiftMM tracks the center of the rotating outer shell relative to the stationary through pin. The bonded cushion is omitted from rigid motion checks.',
     'Nearest points localMM are relative to the original crank. Zero with named contacts indicates touching or crossing triangles. Header clearance against the bracket assumes a rigid header.',
-    'The alternate study checks fixed geometry only. Mount compliance, rear transmission fit, loads, heat and tool access remain unverified.'
+    'See support-sweep.json for the separate alternate wheel sweep. Mount compliance, rear transmission fit, loads, heat and tool access remain unverified.'
 ]
 result=dict(crankMM=xyz(origin),pinMM=xyz(pin),tailMM=xyz(tail),padMM=xyz(pad),
             checks=checks,parts=len(front),static=static,ports=ports,

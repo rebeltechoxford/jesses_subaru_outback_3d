@@ -1,5 +1,12 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
+
+[2010 mounting catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/engine_mounting.html) and [A410001281 H6 inset](https://www.subarupartsdeal.com/resources/encry/diagram/spd/2020/large/7accc86082141e1c93e78b551440b69b/999df3a9b8d2eae1dde2f5e75011db41.png) identify the [M10 × 97 transverse bolt](https://www.subarupartsdeal.com/parts/subaru-flange-bolt-m10x97~901000353.html) and M10 × 70 long saddle bolts. The bracket and isolator photos constrain the arrangement. The pilot lengths, head dimensions and sleeve and ear widths remain estimates.
+
+[Geometry, factory evidence and reproduction](documentation/phase06-joint.md)
+
+
 ## Phase 06 · Tool access and first roll contacts · 20 December 2026
 
 [2010 Subaru exhaust catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/exhaust.html) lists ten 902370009 nuts. [FA1 equivalent](https://www.ak24parts.com/en/spareparts/fa1-988-109210) supplies approximate hex and flange dimensions. [Front engine mount bracket](https://www.subarupartsdeal.com/parts/subaru-bracket-complete-engine-mount-front~41032aj010.html) provides photo context. Tool dimensions, factory drawings and measurement limits appear in the studies.
