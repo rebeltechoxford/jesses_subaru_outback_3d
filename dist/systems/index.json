@@ -19,6 +19,49 @@
       ]
     }
   },
+  "exhaust09": {
+    "faces": 68340,
+    "groups": {
+      "exhaust": 41
+    },
+    "images": 15,
+    "materials": 6,
+    "parts": 41,
+    "phase": "09",
+    "retire": [
+      "epb.H6.chamber",
+      "epb.H6.centre.pipe",
+      "epb.H6.collector",
+      "epb.H6.left.branch",
+      "epb.H6.left.outlet",
+      "epb.H6.left.muffler",
+      "epb.H6.left.roll.0",
+      "epb.H6.left.roll.1",
+      "epb.H6.left.flange.-1",
+      "epb.H6.left.flange.1",
+      "epb.H6.right.branch",
+      "epb.H6.right.outlet",
+      "epb.H6.right.muffler",
+      "epb.H6.right.roll.0",
+      "epb.H6.right.roll.1",
+      "epb.H6.right.flange.-1",
+      "epb.H6.right.flange.1",
+      "h6.LH.converter.upper",
+      "h6.RH.converter.upper",
+      "h6.joint.hanger.upstand"
+    ],
+    "sections": {
+      "exhaust": [
+        "front protection",
+        "hangers",
+        "joints",
+        "junction",
+        "left muffler",
+        "resonator",
+        "right muffler"
+      ]
+    }
+  },
   "fuel08": {
     "faces": 117328,
     "groups": {
