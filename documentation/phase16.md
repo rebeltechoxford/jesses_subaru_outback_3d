@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Tool access and first roll contacts · 20 December 2026
+
+Crank-axis roll brings the isolator shell into the clevis ears at about ±1.54°. Rotation around the assumed support line instead brings the LH coil into the bridge near +1.45° and the RH intake into the front left brake pipe near −2.90°. Measure loaded mount geometry and motion, check the bridge and pipe routing and verify the original nuts, filter and tool envelopes. A continuous path with the handle connected and room for a hand remains unverified. Keep the Phase 03 watchlist and the remaining Phase 05 registration checks open.
+
+See [the tool study](phase06-drive.md) and [the mount study](phase06-mount-limits.md).
+
 ## Phase 06 · LH flange and ten threaded studs · 20 December 2026
 
 Check the original studs against replacement 800910680, the fitted 13.5 mm engagement and bore depths, gasket compression, port spacing and driver access on the vehicle. The pressure switch location and larger roll contacts at ±2° and ±3° remain open, along with the Phase 03 watchlist.

@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Tool access and first roll contacts · 20 December 2026
+
+[2010 Subaru exhaust catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/exhaust.html) lists ten 902370009 nuts. [FA1 equivalent](https://www.ak24parts.com/en/spareparts/fa1-988-109210) supplies approximate hex and flange dimensions. [Front engine mount bracket](https://www.subarupartsdeal.com/parts/subaru-bracket-complete-engine-mount-front~41032aj010.html) provides photo context. Tool dimensions, factory drawings and measurement limits appear in the studies.
+
+[Tool study](documentation/phase06-drive.md) · [Mount study](documentation/phase06-mount-limits.md)
+
 ## Phase 06 · LH flange and ten threaded studs · 20 December 2026
 
 The [2010 cylinder head catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/cylinder_head.html) identifies the 36D LH casting and ten studs. The [replacement dimensions](https://www.subarupartsdeal.com/parts/subaru-stud-10x42-5~800910680.html), [thread pitch](https://www.rallispec.com/products/exhaust-stud-cylinder-head) and [hardware photograph](https://e-subaru.pl/en/25l-ej255/5169-800910680-subaru-sruba-szpilka-ukladu-wydechowego-wydechu-glowica-kolektor-800910550-stud-10x425.html) informed the 10 × 42.5 mm model.

@@ -6,7 +6,112 @@ body{background:#11171c;color:#dce4ea;max-width:830px;padding:5vh 5vw;margin:aut
 nav{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}a{color:#ffba80;text-underline-offset:3px}h1,h2,h3{line-height:1.15;color:white;letter-spacing:-.025em}h1{font-size:clamp(28px,4vw,44px);margin-top:1.2em}h2{margin-top:2em;font-size:23px}table{width:100%;font-size:14px;text-align:left;display:block;overflow:auto;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #34414a;vertical-align:top}th,code{color:#98decf}pre{white-space:pre-wrap}li{margin:.6em 0}img{max-width:100%}
 </style>
 <nav><a href="../?system=Wiring&amp;section=Oil%20pressure%20switch#anatomy">← View assembly</a> · Outback 3.6R / Engineering preview</nav>
-<main><h1>Phase 06 · Both exhaust flanges and ten threaded studs</h1>
+<main><h1>Phase 06 · Exhaust tool access and engine roll</h1>
+<p>Engineering preview · February 2010 US Outback 3.6R Limited · 20 December 2026</p>
+<p><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=drive#anatomy">Exhaust tool fit</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy">Roll contacts</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy">Thread motion</a></p>
+<p>Select <strong>Straight entry</strong> to see the first blocked position measured from the seat. The red tool and amber neighbor show one detected contact. Select <strong>Offset entry</strong> where available to see the bare socket move around the collector. Use <strong>Ratchet swing</strong> to rotate the handle independently and <strong>Wide</strong> to see its surroundings. The number follows the factory drawing. The last location in the list temporarily hides the filter to test its effect at position 8. This comparison does not change the installed model.</p>
+<p>In <strong>Engine roll</strong>, select one of the four locations. <strong>Contact</strong> returns to the first detected crossing. The orange part moves relative to the blue surface. The red dot marks the location of the last clear sample immediately before contact. Neither assumed roll axis represents measured vehicle motion.</p>
+<h2>What changed on the car model</h2>
+<p>The ten previous modeled nuts measured 15.59 mm across the flats. The <a href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/exhaust.html">2010 Subaru exhaust catalog</a> lists ten 902370009 nuts for the 36D with 902370010 as replacement. <a href="https://www.ak24parts.com/en/spareparts/fa1-988-109210">FA1 988-1092.10</a> and the <a href="https://www.autodoc.parts/car-parts/oem/902370009">902370009 interchange</a> support a 14 mm hex. The modeled 19 mm lip diameter also follows the FA1 equivalent. The 9 mm hex height, 1.44 mm lip height, chamfers and plated finish remain estimates. The plated finish now extends over the lip. The original nut dimensions and coating need inspection on the car.</p>
+<p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=239">Subaru EX(H6DO)-4 to -6</a> identifies the front under cover and exhaust assembly. The comparison uses EX-02573 numbering, omits the front under cover and retains the installed header and its shields. Both bank castings, the cooler axis, filter and vehicle structure keep their prior positions.</p>
+<h2>Results by fastener</h2>
+<table>
+<thead>
+<tr>
+<th>EX-02573</th>
+<th>Straight approach</th>
+<th>Offset study</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2, 3, 9, 10</td>
+<td>Both sockets and the extended deep setup clear all 241 positions</td>
+<td>No offset needed for the tested straight line</td>
+</tr>
+<tr>
+<td>4 and 6</td>
+<td>Runner, collector or shield blocks all three setups</td>
+<td>Short socket alone clears a 30 mm lateral shift with at least 1.704 mm sampled separation after the initial axial segment</td>
+</tr>
+<tr>
+<td>5 and 7</td>
+<td>Collector or shield blocks all three setups</td>
+<td>25 mm lateral shift gives 0.986 mm with the short socket and 0.736 mm with the deep socket on the offset segment</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The spin-on filter blocks all three approaches. The short socket first touches at 14 mm out.</td>
+<td>With the filter omitted all three straight paths clear. The short ratchet configuration still has no free handle angle.</td>
+</tr>
+</tbody>
+</table>
+<p>The handle can clear even when the socket cannot get there. For example, a long extension at position 4 allows a full simulated handle rotation while its shaft intersects the runner. The short socket at position 4 has only 14 consecutive clear handle samples from 92° through 105°. At position 6 it has 12 from 77° through 88°. The model does not establish a usable ratcheting stroke or a connected insertion path with the handle attached.</p>
+<h2>Tool geometry and limits</h2>
+<ul>
+<li><a href="https://www.worldimporttools.co.jp/c/maker/koken/koken17/1202762">Ko-ken 3400M-14</a> is modeled with a 27 mm length, 19.5 and 18.5 mm outside diameters and 11 mm hex depth.</li>
+<li><a href="https://www.yen-g.com/Product/3300m-14mm-koken/">Ko-ken 3300M-14</a> uses a 55 mm length, 20 and 18 mm diameters and 16 mm hex depth.</li>
+<li><a href="https://www.kokentool.jp/SHOP/KK3760-150.html">3760-150 extension</a> uses a 150 mm length and 18 mm head. The model inserts 10 mm into the deep socket for 195 mm overall reach.</li>
+<li><a href="https://www.hermestools.eu/katalogi/1477_HERMES_KOKEN%20katalog%20EN.pdf#page=92">3753N catalog drawing</a> constrains the 200 mm ratchet length, 30.5 mm head width and 15.7 mm head thickness. The square drive stays keyed while the head and handle rotate. Internal mechanisms and release hardware are omitted.</li>
+</ul>
+<p>The tapers, internal relief, 0.12 mm allowance per flat, extension shaft and grip contours are approximations. The socket mouth sits 0.40 mm away from the flange. This is a sampled rigid geometry study. It omits hands, torque, deflection and simultaneous socket rotation with a moving nut. It cannot tell a mechanic whether to remove the filter or establish a safe repair procedure. Position 8 warrants a scaled photograph of the filter, cooler and front outboard nut together.</p>
+<h2>Verification and reproduction</h2>
+<p>The drive report covers 33 configurations, including the three filter comparisons. It records 7,953 axial positions and 11,880 independent handle orientations. The offset study retains the filter, uses 16 mm of initial axial withdrawal, tests a wider cylindrical envelope around each candidate offset and samples the remaining path at intervals up to 0.5 mm. Six paths passed. The minimum reported in the viewer applies to that offset segment only. Unlisted alternatives were either outside this search or did not pass it. The viewer displays the first detected interfering part per sample. Clear samples cannot exclude contacts between samples.</p>
+<p>After regenerating and packaging the upstream asset, run the upstream materials and 520-pose sweep. Stage all installed packs with <code>scripts/check_systems.py</code>. Run <code>check_rh_seat.py</code>, <code>check_exhaust_threads.py</code>, <code>check_exhaust_drive.py</code> and <code>check_drive_offsets.py</code> in order. Run <code>check_mount_limits.py</code> against the completed mount report. Regenerate <code>system_pages.py</code>, build, and run the milestone, access and anatomy tests. The new nut geometry retained the 16,200 clear thread samples and the six exhaust seal contacts. The 3,640 wheel and engine states retained a 94.355 mm minimum to the wheel group. The separate mount findings below remain open.</p>
+<h1>Phase 06 · Front mount roll and first contact</h1>
+<p>Engineering preview for the February 2010 US Outback 3.6R Limited. The moving and stationary meshes intersect in both hypothetical roll studies. The location of first contact changes with the axis. These are model results from an unloaded rigid rotation. They cannot establish actual travel limits or diagnose the car.</p>
+<h2>Read the results</h2>
+<p>Angles follow the right-hand rule toward the rear of the car. Coordinates are vehicle millimeters with X left, Y aft and Z up. The gap column refers to the named pair in the neutral pose. It can be larger than the nearest gap anywhere in that system.</p>
+<table>
+<thead>
+<tr>
+<th>Axis and direction</th>
+<th>First sampled pair after refinement</th>
+<th style="text-align: right;">Neutral gap</th>
+<th>Contact bracket in degrees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crank, negative</td>
+<td>Isolator shell and LH clevis ear</td>
+<td style="text-align: right;">5.50 mm</td>
+<td>−1.5425 to −1.5426</td>
+</tr>
+<tr>
+<td>Crank, positive</td>
+<td>Isolator shell and RH clevis ear</td>
+<td style="text-align: right;">5.50 mm</td>
+<td>+1.5425 to +1.5426</td>
+</tr>
+<tr>
+<td>Front pin to rear support, negative</td>
+<td>RH intake runner 0 and FL brake pipe</td>
+<td style="text-align: right;">8.16 mm</td>
+<td>−2.9038 to −2.9039</td>
+</tr>
+<tr>
+<td>Front pin to rear support, positive</td>
+<td>LH ignition coil 2 and LH motor bridge</td>
+<td style="text-align: right;">9.09 mm</td>
+<td>+1.4509 to +1.4510</td>
+</tr>
+</tbody>
+</table>
+<p>The first number in each bracket is the last refined clear pose. The second is the next sampled crossing. Four decimals indicate numerical resolution alone. The point in the viewer represents the midpoint of the closest surface points just before the crossing. The neutral-to-extreme samples follow each named pair, even if other parts are closer at some intermediate angles.</p>
+<ul>
+<li><strong>Crank axis.</strong> Rotation about Y through (0, −267, 590) displaces the outer shell center relative to the stationary transverse pin. Its displacement is 4.846 mm at first contact. Tilting the shell also shifts its lower rim toward the ear. At ±3° the corresponding closed solids share about 732 mm³. These are real overlaps of the modeled hard parts.</li>
+<li><strong>Front pin to rear support.</strong> The second axis runs from (0, −621, 410) to (0, 750, 385.3988). It holds the pin midpoint fixed and swings the upper engine farther laterally. At −3° RH runners 0 and 1 overlap the same FL pipe by approximately 0.637 and 0.040 mm³ respectively. At +3° the LH coil and its fastener cross the bridge and longeron, with an additional coil crossing at the bridge end. Those structural elements are open sheets, so there is no reliable shared volume for those five pairs.</li>
+</ul>
+<h2>What the references support</h2>
+<p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=152">Subaru ME(H6DO)-44 and -45, ME-04441 to ME-04443</a> show a separate bracket on the cradle, a transverse bolt and an engine-side support. The <a href="https://www.subarupartsdeal.com/parts/subaru-bracket-complete-engine-mount-front~41032aj010.html">41032AJ010 front bracket photo</a> and <a href="https://e-subaru.pl/pl/poduszki-mocowania-silnika/3202-41032aj010-subaru-wspornik-mocowanie-lapa-poduszki-silnika-36-h6-legacy-outback-bracket-complete-engine-mount-front.html">opposite view of the two ears</a> support the two-ear arrangement. The <a href="https://www.subarupartsdeal.com/parts/subaru-cushion-rubber-center~41022aj01a.html">41022AJ01A photo</a> shows the central sleeve, rubber and outer body. The <a href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/engine_mounting.html">2010 mounting catalog</a> identifies other supports that also influence the actual roll axis.</p>
+<p>The photos do not determine the ear spacing, bushing stiffness, static deflection, loaded roll axis or displacement. The <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/documentation/phase05-handoff.md">earlier mount registration</a> also retains an unresolved 15.14 mm difference at the LH diagonal. Keep the dimensions provisional. Moving the engine to eliminate one conflict can bring the opposite bank or a brake line closer.</p>
+<p>Prioritize the installed ear separation, shell width and pin-to-crank height. Record the RH runner-to-pipe and LH coil-to-bridge gaps at rest. A measured loaded transform referenced to the body would allow testing both translation and rotation together. Keep the Phase 03 watchlist and Phase 16 verification items open.</p>
+<h2>Scope and reproduction</h2>
+<p>After packaging current assets, run <code>scripts/engine_motion.py</code>, <code>scripts/engine_mounts.py</code> and <code>scripts/check_mount_limits.py</code> in order with the project Python environment. The <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/dist/mount-limits.json">contact data</a> include the signed axis, moving and stationary IDs, sampled gaps, all encountered pairs and extreme-pose shared volumes. An absent volume indicates an open-sheet crossing.</p>
+<p>The refinement checks the same groups as the existing mount survey. The rigid arm and shell move against the fixed bracket, body and fixed ABS parts. The engine moves against the bracket, non-running structure and fixed ABS parts. The rigid front exhaust moves against the bracket. The inner sleeve and pin stay fixed. The compliant rubber is excluded from rigid collision tests. This study uses neutral suspension and the mount survey asset set. It does not replace the separate coupled wheel sweep or cover every additional system in the viewer.</p>
+<p>Each of the four directions uses 31 samples at 0.1° spacing, including neutral. Integer positions must match the original contact lists. The first clear-to-contact interval is bisected to 0.0001°. A brief contact entirely between sampled positions can be missed. Zero gap reports a triangle crossing. Neither the clearance calculation nor the solid volume check estimates a physical contact force.</p>
+<h1>Phase 06 · Both exhaust flanges and ten threaded studs</h1>
 <p>Engineering preview · 2010 US Outback 3.6R Limited · December 20, 2026</p>
 <p><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy">Follow a stud and nut</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flangeLH#anatomy">LH head</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy">RH head</a></p>
 <p>Select a number from Subaru drawing EX-02573. <strong>Wide</strong> shows the selected location from below. <strong>Close-up</strong> shows the thread through a translucent mounting face. Slide to withdraw the orange flange nut, then the stud. <strong>Next</strong> advances four turns at a time. Only one fastener is studied at a time. The model omits the tool and the loads on the joint.</p>

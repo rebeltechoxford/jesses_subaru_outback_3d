@@ -1008,6 +1008,54 @@ console.log(
   const threaded = JSON.parse(fs.readFileSync("dist/exhaust-threads.json"));
   assert.equal(threaded.rows.length, 10);
   assert.equal(threaded.total, 16200);
+  const drives = JSON.parse(fs.readFileSync("dist/exhaust-drive.json")).cases;
+  const offsets = JSON.parse(fs.readFileSync("dist/drive-offsets.json"));
+  const mounts = JSON.parse(fs.readFileSync("dist/mount-limits.json")).cases;
+  assert.equal(drives.length, 33);
+  assert.deepEqual(
+    offsets.map((o) => [o.number, o.tool]),
+    [
+      [4, "short"],
+      [5, "short"],
+      [6, "short"],
+      [7, "short"],
+      [5, "deep"],
+      [7, "deep"],
+    ],
+  );
+  assert.ok(
+    offsets.every(
+      (o) => o.minimum[0] > 0.7 && o.checks === o.lateralSteps + 449,
+    ),
+  );
+  for (const d of drives) {
+    assert.equal(
+      d.entryBlocks > 0,
+      !d.filterOff && [4, 5, 6, 7, 8].includes(d.number),
+    );
+    for (const [mode, len] of [
+      ["entry", 241],
+      ["swing", 360],
+    ]) {
+      let end = -1,
+        blocked = 0;
+      for (const [a, b, id] of d[mode]) {
+        assert.ok(a > end && b >= a && b < len && id);
+        blocked += b - a + 1;
+        end = b;
+      }
+      assert.equal(blocked, d[mode + "Blocks"]);
+    }
+    if (d.filterOff) assert.equal(d.number, 8);
+  }
+  assert.equal(mounts.length, 4);
+  for (const [i, c] of mounts.entries()) {
+    assert.equal(c.samples.length, 31);
+    assert.ok(c.samples[0][1] > 0 && c.samples[30][1] === 0);
+    assert.equal(Math.sign(c.degrees), i % 2 ? 1 : -1);
+    assert.ok(Math.abs(c.degrees - c.clearDegrees) < 0.000101);
+    assert.deepEqual(c.onsetPairs[0], [c.moving, c.fixed]);
+  }
   assert.equal(threaded.stepDegrees, 7.5);
   assert.equal(new Set(threaded.rows.map((r) => r.stud)).size, 10);
   for (const [i, r] of threaded.rows.entries()) {
@@ -1016,6 +1064,9 @@ console.log(
     assert.ok(
       front.has(r.stud) && front.has(r.nut) && front.has(r.nut + ".flange"),
     );
+    const nut = front.get(r.nut).userData;
+    assert.equal(nut.catalogue, "902370009");
+    assert.equal(nut.widthAcrossFlatsMM, 14);
     assert.equal(r.nutSteps, 768);
     assert.equal(r.studSteps, 768);
     assert.equal(r.nutTested, 810);

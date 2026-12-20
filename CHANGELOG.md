@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Tool access and first roll contacts · 20 December 2026
+
+Phase 06 remains an engineering preview. The ten front exhaust nuts now use a 14 mm hex and 19 mm flange based on a replacement part. Five stations clear a straight approach. At 4, 5, 6 and 7 the short socket alone cleared an offset route. The installed oil filter blocks the straight approach to 8. Omitting the filter isolates the obstruction in the simulation.
+
+Checked 7,953 straight poses, 11,880 independent ratchet angles, six successful offset paths, 16,200 thread samples and 520 exhaust travel poses. The 3,640 combined steering, suspension and engine states retained a 94.355 mm minimum to the wheel group. The build, material, engine, oil, timing and valvetrain checks passed. Chrome access and anatomy views passed at 390 and 1350 px.
+
+Crank-axis roll brings the isolator shell into the clevis ears at about ±1.54°. Rotation around the assumed support line instead brings the LH coil into the bridge near +1.45° and the RH intake into the front left brake pipe near −2.90°. Measure loaded mount geometry and motion, check the bridge and pipe routing and verify the original nuts, filter and tool envelopes. A continuous path with the handle connected and room for a hand remains unverified. Keep the Phase 03 watchlist and the remaining Phase 05 registration checks open.
+
+[Tool study](documentation/phase06-drive.md) · [Mount study](documentation/phase06-mount-limits.md)
+
 ## Phase 06 · LH flange and ten threaded studs · 20 December 2026
 
 Replaced the six-position LH flange, gasket layout and head holes with the EX-02573 five-stud pattern. Both banks now use matching helical studs, tapped pads, nuts and bearing flanges. The installed viewer contains 8,341 selectable parts. Pick a drawing number in the thread view and use Wide to locate it.

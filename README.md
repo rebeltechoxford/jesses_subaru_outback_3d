@@ -1,5 +1,13 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Tool access and first roll contacts · 20 December 2026
+
+[Exhaust tool fit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=drive#anatomy) · [Roll contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Thread motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+Phase 06 remains an engineering preview. The ten front exhaust nuts now use a 14 mm hex and 19 mm flange based on a replacement part. Five stations clear a straight approach. At 4, 5, 6 and 7 the short socket alone cleared an offset route. The installed oil filter blocks the straight approach to 8. Omitting the filter isolates the obstruction in the simulation.
+
+[Tool study](documentation/phase06-drive.md) · [Mount study](documentation/phase06-mount-limits.md)
+
 ## Phase 06 · LH flange and ten threaded studs · 20 December 2026
 
 [Follow a stud and nut](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy) · [LH head](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flangeLH#anatomy) · [RH head](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)

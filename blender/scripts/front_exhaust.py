@@ -211,8 +211,15 @@ for k,channel in [(1,'LH'),(-1,'RH')]:
             # integrated bearing flange and half nut.
             nut_depth=6+1.44+4.5
             label=tag+' nut '+str(side)
-            bearing=cyl(label+' flange',C-Z*6.72,-Z,10,1.44,'plate')
-            hexagon=cyl(label,C-Z*nut_depth,-Z,9,9,'zinc',n=6)
+            # 36D 902370009, replaced by 902370010. FA1 988-1092.10 is a
+            # cross-reference for width and lip OD, not a measured OE nut.
+            bearing=cyl(label+' flange',C-Z*6.72,-Z,9.5,1.44,'zinc')
+            hexagon=cyl(label,C-Z*nut_depth,-Z,7/cos(tau/12),9,'zinc',n=6)
+            for piece in (bearing,hexagon):
+                piece['catalogue']='902370009'
+                piece['replacement']='902370010'
+                piece['widthAcrossFlatsMM']=14
+                piece['basis']='FA1 988-1092.10 equivalent 14 mm AF, 19 mm flange. Heights and finish estimated.'
             cut_by(bearing,thread_mesh(add,'Tool',C.x,C.y,448,82,99,True))
             cut_by(hexagon,thread_mesh(add,'Tool',C.x,C.y,448,25,90,True))
         a=[p(254,y,463),p(254,y,398),p(228,y+21,363),p(193,y+48,357)]

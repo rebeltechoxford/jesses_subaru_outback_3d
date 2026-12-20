@@ -1,0 +1,98 @@
+[
+  {
+    "number": 4,
+    "tool": "short",
+    "offset": [
+      25.9808,
+      15.0,
+      0.0
+    ],
+    "lateralSteps": 61,
+    "checks": 510,
+    "minimum": [
+      1.70434,
+      "h6.LH.port.1.runner",
+      194
+    ]
+  },
+  {
+    "number": 5,
+    "tool": "short",
+    "offset": [
+      24.1481,
+      -6.4705,
+      0.0
+    ],
+    "lateralSteps": 50,
+    "checks": 499,
+    "minimum": [
+      0.98568,
+      "h6.LH.port.2.runner",
+      185
+    ]
+  },
+  {
+    "number": 6,
+    "tool": "short",
+    "offset": [
+      -25.9808,
+      15.0,
+      0.0
+    ],
+    "lateralSteps": 61,
+    "checks": 510,
+    "minimum": [
+      1.70434,
+      "h6.RH.port.1.runner",
+      194
+    ]
+  },
+  {
+    "number": 7,
+    "tool": "short",
+    "offset": [
+      -24.1481,
+      -6.4705,
+      0.0
+    ],
+    "lateralSteps": 50,
+    "checks": 499,
+    "minimum": [
+      0.98568,
+      "h6.RH.port.2.runner",
+      185
+    ]
+  },
+  {
+    "number": 5,
+    "tool": "deep",
+    "offset": [
+      24.1481,
+      -6.4705,
+      0.0
+    ],
+    "lateralSteps": 50,
+    "checks": 499,
+    "minimum": [
+      0.7357,
+      "h6.LH.port.2.runner",
+      175
+    ]
+  },
+  {
+    "number": 7,
+    "tool": "deep",
+    "offset": [
+      -24.1481,
+      -6.4705,
+      0.0
+    ],
+    "lateralSteps": 50,
+    "checks": 499,
+    "minimum": [
+      0.7357,
+      "h6.RH.port.2.runner",
+      175
+    ]
+  }
+]

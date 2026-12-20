@@ -41,10 +41,45 @@ server.listen(8395, "127.0.0.1");
           ),
         );
       };
-      const key = width > 500 ? "threads" : "flangeLH";
+      const key = width > 500 ? "drive" : "mounts";
       await page.goto(base + "?access=" + key + "#anatomy");
       await slider.waitFor();
       assert.equal(await select.inputValue(), key);
+      await select.selectOption("mounts");
+      const locations = panel.getByLabel("Study location");
+      for (let i = 0; i < 4; i++) {
+        await locations.selectOption(String(i));
+        assert.match(await panel.innerText(), /First contact/);
+        await snap("mounts-" + i);
+        await click("prev");
+        assert.match(await panel.innerText(), /modeled gap/);
+        await click("near");
+        await click("next");
+        assert.match(await panel.innerText(), /Surfaces cross/);
+      }
+      await click("view");
+      await snap("mounts-wide");
+      await select.selectOption("drive");
+      const mode = panel.getByLabel("Tool motion"),
+        setup = panel.getByLabel("Socket setup");
+      assert.match(await panel.innerText(), /87\/241 blocked/);
+      await snap("drive");
+      await mode.selectOption("offset");
+      assert.match(await panel.innerText(), /1.70 mm/);
+      await snap("drive-offset");
+      await locations.selectOption("7");
+      assert.equal(await mode.inputValue(), "entry");
+      assert.match(await panel.innerText(), /spin on filter/);
+      await snap("drive-filter");
+      await locations.selectOption("10");
+      assert.match(await panel.innerText(), /Filter omitted/);
+      await setup.selectOption("long");
+      await mode.selectOption("swing");
+      await snap("drive-swing");
+      await locations.selectOption("3");
+      assert.match(await panel.innerText(), /Socket blocked at seat/);
+      await click("view");
+      await snap("drive-bar");
       await select.selectOption("threads");
       const station = panel.getByLabel("Exhaust fastener");
       assert.equal(await station.locator("option").count(), 10);
