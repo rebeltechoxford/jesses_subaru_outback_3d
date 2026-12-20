@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Rear seal travel and crank lift · 20 December 2026
+
+[RH case up](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=lift&stage=case#engine-crank) · [Rear seal](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=lift&stage=seal#engine-crank) · [Crank lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=lift#engine-crank) · [Both banks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=lift&rh=1#engine-crank) · [Lift report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crank-lift.json)
+
+Added three reversible inspection views using the installed engine geometry. The right bank faces up, the seal moves aft and the complete crank lifts with both shaft ends. The fourteen main shells keep their original bank and journal. A wrong-order test found 56.32 mm³ of overlap when the crank moved just 0.5 mm with the seal seated. The viewer keeps that combination unavailable.
+
+This is a stripped-engine inspection. The 240 mm case spacing, 44 mm seal travel and 120 mm lift are display distances. Verify the support fixture, grip and tool access, lip profile, seal deformation, crank support, shell retention and the disputed thrust position before any service use. Keep the 0.495 mm M7 oil wall, rod tool paths and installed motion limits on the Phase 16 list.
+
+[Geometry, references and checks](documentation/phase06-lift.md)
+
 ## Phase 06 · RH seal tracks and crankcase separation · 20 December 2026
 
 [Open the case](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=parting&gap=140#engine-crank) · [Seal tracks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=seam#engine-crank) · [M7 lower ring](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=seam&seat=M7.low#engine-crank) · [Rear web sections](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=web#engine-crank) · [Geometry report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/seam-fit.json)

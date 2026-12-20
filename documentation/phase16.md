@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Rear seal travel and crank lift · 20 December 2026
+
+This is a stripped-engine inspection. The 240 mm case spacing, 44 mm seal travel and 120 mm lift are display distances. Verify the support fixture, grip and tool access, lip profile, seal deformation, crank support, shell retention and the disputed thrust position before any service use. Keep the 0.495 mm M7 oil wall, rod tool paths and installed motion limits on the Phase 16 list.
+
+See [crank lift checks](phase06-lift.md).
+
 ## Phase 06 · RH seal tracks and crankcase separation · 20 December 2026
 
 Inspection only. Confirm the actual land widths, bead route, shell retention, seal lip, end float, case support and rear parting planes. Physical separation, sealing and reassembly remain unverified. Keep the M7 thrust discrepancy, 0.495 mm modeled oil wall, tool paths, intake height, alternator gap and engine movement limits open for Phase 16.

@@ -1401,8 +1401,8 @@ const mountFit = await load("front-mount", 28);
   assert.ok(rows.every((r) => +r[4] > 0 && +r[7] > 0 && +r[8] > 0 && !r[9]));
 }
 const section = await load("ez36-case", 12);
+const seam = await load("ez36-seam", 32);
 {
-  const seam = await load("ez36-seam", 32);
   const fit = JSON.parse(fs.readFileSync("dist/seam-fit.json"));
   const { traces, partitions, owners, translation } = fit;
   assert.equal(Object.keys(fit.padToWeb6AxialMM).length, 4);
@@ -1963,6 +1963,63 @@ const kin = crankKinematics(crankRef);
   }
 }
 const inner = await load("ez36-internals", 167);
+{
+  const { liftGroups, liftPose, placeLift } = await import("../crank-lift.mjs");
+  const report = JSON.parse(fs.readFileSync("dist/crank-lift.json"));
+  const groups = liftGroups(report);
+  assert.equal(groups.size, 84);
+  assert.equal(report.shells.length, 14);
+  const meshes = new Map([...inner, ...engine, ...section, ...seam]);
+  for (const [id, group] of groups) {
+    const part = meshes.get(id);
+    assert.ok(part, id);
+    if (id.startsWith("case06.") || id.startsWith("ezi.main."))
+      assert.equal(group, id.includes(".RH") ? "case" : "fixed");
+    if (part.userData.body === "crank") assert.equal(group, "shaft");
+  }
+  for (const end of ["outlet", "snout"])
+    assert.equal(groups.get("ez.centre.crank." + end), "shaft");
+  for (const s of report.shells) {
+    assert.equal(s.id, "ezi.main." + s.station + "." + s.bank);
+    assert.equal(s.station, inner.get(s.journal).userData.station);
+    assert.equal(groups.get(s.id), s.bank === "LH" ? "fixed" : "case");
+    assert.ok(s.meshGapMM > 0 && s.meshGapMM < 0.1);
+  }
+  const { stages } = report;
+  assert.ok(stages.case.sealOverlapMM3 < 0.001);
+  assert.ok(stages.seal.peakOverlapMM3 < 0.001);
+  assert.equal(stages.shaft.surfaceHits, 0);
+  assert.equal(stages.seal.axialGapMM, 32);
+  assert.equal(stages.shaft.splitPlaneBoundMM, 43.5);
+  assert.ok(report.wrongOrder.sealInPlaceOverlapMM3 > 50);
+  assert.equal(liftPose(report, "shaft", -1).distance, 0);
+  assert.equal(liftPose(report, "seal", 999).distance, 44);
+  assert.equal(liftPose(report, "case", 10.26).distance, 10.25);
+  const bench = new Vector3(0, 0, 1);
+  let samples = 0;
+  for (const stage of ["case", "seal", "shaft"]) {
+    const { endMM, samples: count } = stages[stage];
+    assert.equal((count - 1) * report.stepMM, endMM);
+    for (let i = 0; i < count; i++) {
+      const d = i * report.stepMM;
+      const pose = liftPose(report, stage, d);
+      for (const [group, up, aft] of [
+        ["fixed", 0, 0],
+        ["case", stage === "case" ? d : 240, 0],
+        ["seal", 0, stage === "case" ? 0 : stage === "seal" ? d : 44],
+        ["shaft", stage === "shaft" ? d : 0, 0],
+      ]) {
+        const p = new Vector3();
+        placeLift(p, group, pose);
+        p.applyAxisAngle(bench, -Math.PI / 2).multiplyScalar(1000);
+        assert.ok(p.distanceTo(new Vector3(0, up, -aft)) < 1e-8);
+      }
+      samples++;
+    }
+  }
+  assert.equal(samples, 1619);
+  console.log("Crank lift · 84 parts, 14 shells and 1,619 bench positions.");
+}
 for (const [id, m] of inner) {
   const d = m.userData;
   assert.ok(

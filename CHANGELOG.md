@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Rear seal travel and crank lift · 20 December 2026
+
+Added three reversible inspection views using the installed engine geometry. The right bank faces up, the seal moves aft and the complete crank lifts with both shaft ends. The fourteen main shells keep their original bank and journal. A wrong-order test found 56.32 mm³ of overlap when the crank moved just 0.5 mm with the seal seated. The viewer keeps that combination unavailable.
+
+Checked 961 RH positions, 177 seal positions and 481 crank positions. No shaft collisions occurred in the modeled sequence. Both 3,640-position coupled sweeps found zero wheel contacts with minimum gaps of 94.355 and 84.7503 mm. The mount limits remain open. The 720° cycle and 1,792 mapped geometries passed the regression suite. Chrome passed lift, seam, engine, timing, journal and anatomy checks.
+
+This is a stripped-engine inspection. The 240 mm case spacing, 44 mm seal travel and 120 mm lift are display distances. Verify the support fixture, grip and tool access, lip profile, seal deformation, crank support, shell retention and the disputed thrust position before any service use. Keep the 0.495 mm M7 oil wall, rod tool paths and installed motion limits on the Phase 16 list.
+
+[Geometry, references and checks](documentation/phase06-lift.md)
+
 ## Phase 06 · RH seal tracks and crankcase separation · 20 December 2026
 
 Added a reversible RH case inspection with the crank held on the LH side. The two case halves and upper pan now have separately selectable rear web sections. Revised both castings so that all sixteen estimated seal tracks fit the common face. The narrowest modeled margin is 0.250 mm at nominal width and 0.150 mm at the upper width, both at M7.

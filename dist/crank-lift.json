@@ -1,0 +1,226 @@
+{
+  "scope": "Stripped-case inspection at 0 degrees. RH faces up. Support, tools and retention unverified.",
+  "stepMM": 0.25,
+  "shells": [
+    {
+      "id": "ezi.main.1.LH",
+      "station": 1,
+      "bank": "LH",
+      "journal": "ezi.crank.journal.1",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.1.RH",
+      "station": 1,
+      "bank": "RH",
+      "journal": "ezi.crank.journal.1",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.2.LH",
+      "station": 2,
+      "bank": "LH",
+      "journal": "ezi.crank.journal.2",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.2.RH",
+      "station": 2,
+      "bank": "RH",
+      "journal": "ezi.crank.journal.2",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.3.LH",
+      "station": 3,
+      "bank": "LH",
+      "journal": "ezi.crank.journal.3",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.3.RH",
+      "station": 3,
+      "bank": "RH",
+      "journal": "ezi.crank.journal.3",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.4.LH",
+      "station": 4,
+      "bank": "LH",
+      "journal": "ezi.crank.journal.4",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.4.RH",
+      "station": 4,
+      "bank": "RH",
+      "journal": "ezi.crank.journal.4",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.5.LH",
+      "station": 5,
+      "bank": "LH",
+      "journal": "ezi.crank.journal.5",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.5.RH",
+      "station": 5,
+      "bank": "RH",
+      "journal": "ezi.crank.journal.5",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.6.LH",
+      "station": 6,
+      "bank": "LH",
+      "journal": "ezi.crank.journal.6",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.6.RH",
+      "station": 6,
+      "bank": "RH",
+      "journal": "ezi.crank.journal.6",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.7.LH",
+      "station": 7,
+      "bank": "LH",
+      "journal": "ezi.crank.journal.7",
+      "meshGapMM": 0.027132
+    },
+    {
+      "id": "ezi.main.7.RH",
+      "station": 7,
+      "bank": "RH",
+      "journal": "ezi.crank.journal.7",
+      "meshGapMM": 0.027132
+    }
+  ],
+  "shaft": [
+    "ez.centre.crank.outlet",
+    "ez.centre.crank.snout",
+    "ezi.crank.journal.1",
+    "ezi.crank.journal.2",
+    "ezi.crank.journal.3",
+    "ezi.crank.journal.4",
+    "ezi.crank.journal.5",
+    "ezi.crank.journal.6",
+    "ezi.crank.journal.7",
+    "ezi.crank.nose",
+    "ezi.crank.pin.1",
+    "ezi.crank.pin.2",
+    "ezi.crank.pin.3",
+    "ezi.crank.pin.4",
+    "ezi.crank.pin.5",
+    "ezi.crank.pin.6",
+    "ezi.crank.tail",
+    "ezi.crank.web.1.front",
+    "ezi.crank.web.1.rear",
+    "ezi.crank.web.2.front",
+    "ezi.crank.web.2.rear",
+    "ezi.crank.web.3.front",
+    "ezi.crank.web.3.rear",
+    "ezi.crank.web.4.front",
+    "ezi.crank.web.4.rear",
+    "ezi.crank.web.5.front",
+    "ezi.crank.web.5.rear",
+    "ezi.crank.web.6.front",
+    "ezi.crank.web.6.rear"
+  ],
+  "seal": "ez.centre.rear.crank.seal",
+  "upper": [
+    "case06.RH.casting",
+    "case06.RH.deck",
+    "case06.RH.journal.insert",
+    "case06.RH.liner.1",
+    "case06.RH.liner.3",
+    "case06.RH.liner.5",
+    "ez.centre.bell.seat.3",
+    "ez.centre.bell.seat.4",
+    "ez.centre.bell.seat.5",
+    "ez.centre.bell.seat.6",
+    "ez.centre.rear.rib.10",
+    "ez.centre.rear.rib.11",
+    "ez.centre.rear.rib.7",
+    "ez.centre.rear.rib.8",
+    "ez.centre.rear.rib.9",
+    "ezi.main.1.RH",
+    "ezi.main.2.RH",
+    "ezi.main.3.RH",
+    "ezi.main.4.RH",
+    "ezi.main.5.RH",
+    "ezi.main.6.RH",
+    "ezi.main.7.RH",
+    "seam.RH.bell.seat.7",
+    "seam.RH.bellhousing.flange",
+    "seam.RH.machined.bell.face",
+    "seam.RH.rear.main.housing",
+    "seam.RH.rear.rib.6"
+  ],
+  "lower": [
+    "case06.LH.casting",
+    "case06.LH.deck",
+    "case06.LH.journal.insert",
+    "case06.LH.liner.2",
+    "case06.LH.liner.4",
+    "case06.LH.liner.6",
+    "ez.centre.bell.seat.0",
+    "ez.centre.bell.seat.1",
+    "ez.centre.bell.seat.11",
+    "ez.centre.bell.seat.2",
+    "ez.centre.rear.rib.0",
+    "ez.centre.rear.rib.1",
+    "ez.centre.rear.rib.2",
+    "ez.centre.rear.rib.3",
+    "ez.centre.rear.rib.4",
+    "ezi.main.1.LH",
+    "ezi.main.2.LH",
+    "ezi.main.3.LH",
+    "ezi.main.4.LH",
+    "ezi.main.5.LH",
+    "ezi.main.6.LH",
+    "ezi.main.7.LH",
+    "seam.LH.bell.seat.10",
+    "seam.LH.bellhousing.flange",
+    "seam.LH.machined.bell.face",
+    "seam.LH.rear.main.housing",
+    "seam.LH.rear.rib.5"
+  ],
+  "stages": {
+    "case": {
+      "endMM": 240,
+      "samples": 961,
+      "sealOverlapMM3": 0.0
+    },
+    "seal": {
+      "endMM": 44,
+      "samples": 177,
+      "lastTouchMM": {
+        "case06.LH.casting": 3.5,
+        "ez.centre.crank.outlet": 9.25,
+        "seam.LH.rear.main.housing": 9.5
+      },
+      "clearAtOneMicronMM": {
+        "ez.centre.crank.outlet": 9.3715,
+        "seam.LH.rear.main.housing": 9.5015
+      },
+      "peakOverlapMM3": 2.88e-06,
+      "axialGapMM": 32.0
+    },
+    "shaft": {
+      "endMM": 120,
+      "samples": 481,
+      "surfaceHits": 0,
+      "splitPlaneBoundMM": 43.5
+    }
+  },
+  "wrongOrder": {
+    "liftMM": 0.5,
+    "sealInPlaceOverlapMM3": 56.3225
+  }
+}

@@ -1,4 +1,5 @@
 import { MeshBasicMaterial, Vector3 } from "three";
+import { crankLift } from "./crank-lift.js";
 import fit from "./dist/seam-fit.json";
 
 // The inspection layer replaces crossing solids in this view only.
@@ -40,13 +41,26 @@ export function caseSeam(panel, shell, refresh) {
       <span data-mm></span>
     </div>`,
   );
+  const lift = crankLift(panel, refresh);
   const track = get("[data-track]"),
     owner = get("[data-owner]"),
     slider = get("#rh-travel");
-  const active = () => ["seam", "parting", "web"].includes(shell.value);
+  const active = () => ["seam", "parting", "web", "lift"].includes(shell.value);
   const pigment = new MeshBasicMaterial({ color: 0xff710b });
   const narrow = new MeshBasicMaterial({ color: 0xe21e50 });
   const tone = new Map();
+  // The shells and seal already use the orange group marker. Keep the
+  // selected surface distinct while preserving its mapped finish.
+  const picked = new Map();
+  function focus(material) {
+    if (!picked.has(material)) {
+      const mat = material.clone();
+      mat.emissive.setHex(0x009ed6);
+      mat.emissiveIntensity = 1.3;
+      picked.set(material, mat);
+    }
+    return picked.get(material);
+  }
   function shade(original, tag) {
     if (!tone.has(original)) tone.set(original, {});
     const palette = tone.get(original);
@@ -72,6 +86,7 @@ export function caseSeam(panel, shell, refresh) {
   slider.oninput = () => refresh(false);
   const printed = (b) => b.getAttribute("aria-pressed") === "true";
   function reset(params) {
+    lift.reset(params);
     for (const [control, param] of [
       [track, "seat"],
       [owner, "owner"],
@@ -91,6 +106,11 @@ export function caseSeam(panel, shell, refresh) {
     if (orientation) o.quaternion.copy(orientation);
     o.visible = false;
     o.material = material;
+    if (shell.value === "lift") {
+      lift.place(o, id, tint);
+      if (o === selected) o.material = focus(material);
+      return;
+    }
     const tag = fit.owners[id];
     if (shell.value === "seam") {
       const label = d.sealTrack;
@@ -124,6 +144,7 @@ export function caseSeam(panel, shell, refresh) {
     if (o === selected) o.material = tint(material);
   }
   function bounds(box, parts, root) {
+    if (shell.value === "lift") lift.bounds(box, root);
     if (shell.value === "seam" && track.value) {
       const focus = parts.find((p) => p.o.userData.sealTrack === track.value).o;
       box.setFromObject(focus, true);
@@ -135,6 +156,7 @@ export function caseSeam(panel, shell, refresh) {
     }
   }
   function controls(enabled) {
+    lift.el.hidden = !enabled || shell.value !== "lift";
     get("[data-land]").hidden = !enabled || shell.value !== "seam";
     get("[data-division]").hidden = !enabled || shell.value !== "web";
     get("[data-open-bank]").hidden = !enabled || shell.value !== "parting";
@@ -144,6 +166,8 @@ export function caseSeam(panel, shell, refresh) {
     const id = d?.occurrence;
     const visible = parts.filter((p) => p.o.visible);
     panel.dataset.seamCount = visible.length;
+    if (shell.value === "lift")
+      return lift.describe(selected, manual, review, link);
     let title, caption;
     if (shell.value === "seam") {
       const row = fit.traces.find(
