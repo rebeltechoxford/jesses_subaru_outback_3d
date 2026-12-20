@@ -41,7 +41,7 @@ server.listen(8395, "127.0.0.1");
           ),
         );
       };
-      const key = width > 500 ? "cover" : "axis";
+      const key = width > 500 ? "coupled" : "flange";
       await page.goto(base + "?access=" + key + "#anatomy");
       await slider.waitFor();
       assert.equal(await select.inputValue(), key);
@@ -53,6 +53,7 @@ server.listen(8395, "127.0.0.1");
         const row = data[name].poses[+(await slider.inputValue())];
         assert.equal(row[3], Math.min(...data[name].poses.map((p) => p[3])));
         await click("view");
+        await slider.fill("0");
         await click("next");
         await click("next");
         assert.equal(+(await slider.inputValue()), data[name].stops[2]);
@@ -66,7 +67,7 @@ server.listen(8395, "127.0.0.1");
       }
       await select.selectOption("socket");
       assert.ok(await slider.isHidden());
-      assert.match(await panel.innerText(), /Blocked by the filter/);
+      assert.match(await panel.innerText(), /Seated envelope clear/);
       await snap("socket");
       await select.selectOption("e11");
       await slider.waitFor();
@@ -77,22 +78,38 @@ server.listen(8395, "127.0.0.1");
       await click("next");
       assert.equal(await slider.inputValue(), "80");
       await snap("e11-open");
+      await select.selectOption("coupled");
+      assert.match(await panel.innerText(), /1.66 mm modeled gap/);
+      await snap("coupled");
+      await click("near");
+      assert.match(await panel.innerText(), /0.50 mm modeled gap/);
+      await snap("coupled-near");
+      await slider.fill("793");
+      assert.match(await panel.innerText(), /Lower/);
       for (const [key, match, end] of [
+        ["flange", /Five studs/, 3],
         ["cover", /External hex/, 38],
         ["seal", /0.20 mm film/, 3],
-        ["axis", /Photo 209/, 117],
-        ["loom", /452 mm/, 3],
-        ["special", /5 contacts/, 160],
+        ["axis", /Photo 209/, 118],
+        ["loom", /448 mm/, 3],
+        ["special", /1.66 mm/, 160],
         ["small", /24 mm comparison/, 160],
-        ["deep", /12 contacts/, 160],
+        ["deep", /1.66 mm/, 160],
         ["foot", /1 contact · RH crankcase/, 5],
-        ["tilt", /5 contacts/, 30],
-        ["spacing", /161 of 161/, 8],
+        ["tilt", /No surface contact/, 30],
+        ["spacing", /0 of 161/, 8],
       ]) {
         await select.selectOption(key);
         assert.match(await panel.innerText(), match);
         await snap(key);
         await click("next");
+        if (key === "flange") {
+          await snap("flange-open");
+          await click("next");
+          await snap("flange-gasket");
+          await click("next");
+          await snap("flange-head");
+        }
         if (key === "loom") await snap("terminal");
         if (key === "cover") {
           assert.match(await panel.innerText(), /Recessed hex/);
@@ -131,7 +148,7 @@ server.listen(8395, "127.0.0.1");
           await click("near");
           assert.equal(await slider.inputValue(), "0");
           await click("near");
-          assert.equal(await slider.inputValue(), "16");
+          assert.equal(await slider.inputValue(), "17");
           assert.match(
             await panel.locator("[data-phase]").innerText(),
             /Photo 209/,
@@ -139,14 +156,14 @@ server.listen(8395, "127.0.0.1");
         }
         if (key === "small") {
           await slider.fill("120");
-          assert.match(await panel.innerText(), /No surface contact/);
+          assert.match(await panel.innerText(), /mm modeled gap/);
         }
         await click("view");
         await click("prev");
         await slider.fill(String(end));
         assert.equal(await panel.locator("[data-next]").innerText(), "Reset");
         if (key === "spacing")
-          assert.match(await panel.innerText(), /23 of 161/);
+          assert.match(await panel.innerText(), /47 of 161/);
         await click("next");
         assert.equal(await slider.inputValue(), "0");
         console.log(width, key, "passed");
@@ -156,7 +173,7 @@ server.listen(8395, "127.0.0.1");
       await slider.waitFor();
       await click("exit");
       await click("reset");
-      assert.match(await panel.innerText(), /8,345/);
+      assert.match(await panel.innerText(), /8,343/);
       assert.deepEqual(errors, []);
       await page.close();
     }

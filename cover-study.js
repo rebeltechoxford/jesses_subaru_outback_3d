@@ -208,7 +208,7 @@ export function coverStudy(key, { stage, cleanup, mm, crank, frame, ui }) {
         );
       } else if (axis) {
         const row = grid[i];
-        const delta = mm([-row.outboard, row.aft + 14, row.height - 52]);
+        const delta = mm([-row.outboard, row.aft - 11, row.height - 57]);
         const clash = [...row.switch, ...row.plug];
         for (const [id, { o }] of rows) {
           if (side(id)) {
@@ -222,7 +222,13 @@ export function coverStudy(key, { stage, cleanup, mm, crank, frame, ui }) {
         dir = [-1, -0.12, 0.22];
         say(
           "phase",
-          (i === 0 ? "Installed" : i === photo ? "Photo 209" : "Trial " + i) +
+          (i === 0
+            ? "Installed"
+            : i === 1
+              ? "Previous"
+              : i === photo
+                ? "Photo 209"
+                : "Trial " + i) +
             " · " +
             Math.abs(row.aft) +
             " mm " +

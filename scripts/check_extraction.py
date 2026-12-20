@@ -13,17 +13,17 @@ from passages import bore
 def socket_contacts(neighbors):
     # Envelope of a hypothetical straight deep socket, not an OEM tool.
     # Round cavity clears the 26 mm AF proxy. No ratchet or drive included.
-    socket = bore([-222,-166,-119],[-166,-166,-119],17,96)-bore([-218,-166,-119],[-165,-166,-119],15.05,96)
+    socket = bore([-222,-141,-114],[-166,-141,-114],17,96)-bore([-218,-141,-114],[-165,-141,-114],15.05,96)
     mesh=socket.to_mesh64()
     probe=build({'socket':(mesh.vert_properties,mesh.tri_verts)})[0]
     hits=[]
     for k,(v,f) in neighbors.items():
-        if (v.min(0)>[-166,-149,-102]).any() or (v.max(0)<[-222,-183,-136]).any():
+        if (v.min(0)>[-166,-124,-97]).any() or (v.max(0)<[-222,-158,-131]).any():
             continue
         if fcl.collide(probe,build({k:(v,f)})[0],fcl.CollisionRequest(),fcl.CollisionResult()):
             hits.append(k)
     print('34 mm socket envelope contacts',hits)
-    assert 'ez.centre.cooler.mount' in hits and 'ez.centre.spin.on.filter' in hits
+    assert not hits,hits
     return sorted(hits)
 
 
@@ -43,7 +43,7 @@ def run():
     output={}
     for key,group,pivot,turns,pitch,pull,lift,drop,seat in [
         ('filter',filt,[0,-152,-171],10,1.5,75,0,300,{'ez.centre.heat.exchanger','ez.centre.cooler.connector'}),
-        ('switch',sender,[-164,-166,-119],12,25.4/28,155,5,360,{'ez.centre.pressure.boss'})]:
+        ('switch',sender,[-164,-141,-114],12,25.4/28,155,0,360,{'ez.centre.pressure.boss'})]:
         # Axial rotation preserves radius. Entire swept cylinder, plus search margin.
         bounds=np.vstack([parts[k][0] for k in group])
         r=np.linalg.norm((bounds-pivot)[:,1:],axis=1).max()

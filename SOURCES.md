@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · RH head and switch fit preview · 20 December 2026
+
+[Subaru ME-03445](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=196), [training photo 209](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=70), [EX-02573](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=241), [11039AC042 head](https://www.subarupartsdeal.com/parts/subaru-head-assembly-cylinder~11039ac042.html) and [44011AG040 gasket](https://www.subarupartsdeal.com/parts/subaru-gasket-exhaust-pipe-front~44011ag040.html) constrain the relative placement and five-stud pattern. The fitted switch location and stud coordinates remain provisional.
+
+[Geometry and verification](documentation/phase06-seat.md) · [RH stud pattern](documentation/phase06-exhaust-seat.md)
+
 ## Phase 06 · Chain cover and switch photo preview · 20 December 2026
 
 [ME-03499, ME-03545, ME-04264, ME-04266, Subaru training figures 143, 144 and 209 and ThreeBond 1217G](documentation/phase06-cover.md). Groups, order, drive split and liquid gasket are supported. Installed XYZ, pressed film thickness, thread profile and switch axis still need measurement.

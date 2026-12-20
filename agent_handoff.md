@@ -1,5 +1,17 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · RH head and switch fit preview · 20 December 2026
+
+[Switch + socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=coupled#anatomy) · [RH flange](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+Rebuilt the upper pan, switch boss and internal feed, RH head shoulder, five-stud exhaust interface and E11 route. The installed model has 8,343 selectable parts. Both modeled 26 mm sockets clear 161 straight positions. The switch and 4300H-26 clear 794 samples with 0.50 mm minimum to the RH cover. This supersedes the blocked result below for the prior castings.
+
+Keep the fitted switch position, 26 mm hex, driver access, casting relief and hole coordinates provisional. Re-register the LH six-stud proxy separately. Preserve the ±2° and ±3° mount, pipe and structure findings and the Phase 03 watchlist.
+
+Run check_wet_fit.py after check_passages.py and check_switch_tools.py after check_extraction.py. The RH interface regression is scripts/check_rh_seat.py. Use the current evidence before older snapshots below.
+
+[Geometry and verification](documentation/phase06-seat.md) · [RH stud pattern](documentation/phase06-exhaust-seat.md)
+
 ## Phase 06 · Chain cover and switch photo preview · 20 December 2026
 
 Start with [cover and photo evidence](documentation/phase06-cover.md). Preserve the February 2010 configuration, existing switch coordinates and routing until the photo hypothesis can be reconciled with the pan and RH exhaust geometry. Recheck casting depth, header flange, cooler axis and drilled feed as a set. Model the missing internal cover sleeves and sealing paths before extending the installed screws. Use scripts/chain_rtv.py, blender/scripts/ez36.py, scripts/check_cover06.py and scripts/check_switch_tools.py. The visible Blender review contains the cover and hardware. Keep the Phase 03 watchlist, mount sensitivity and Phase 16 register open.

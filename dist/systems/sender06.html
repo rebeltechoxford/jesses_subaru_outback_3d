@@ -6,7 +6,199 @@ body{background:#11171c;color:#dce4ea;max-width:830px;padding:5vh 5vw;margin:aut
 nav{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}a{color:#ffba80;text-underline-offset:3px}h1,h2,h3{line-height:1.15;color:white;letter-spacing:-.025em}h1{font-size:clamp(28px,4vw,44px);margin-top:1.2em}h2{margin-top:2em;font-size:23px}table{width:100%;font-size:14px;text-align:left;display:block;overflow:auto;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #34414a;vertical-align:top}th,code{color:#98decf}pre{white-space:pre-wrap}li{margin:.6em 0}img{max-width:100%}
 </style>
 <nav><a href="../?system=Wiring&amp;section=Oil%20pressure%20switch#anatomy">← View assembly</a> · Outback 3.6R / Engineering preview</nav>
-<main><h1>Phase 06 · Chain cover and oil pressure switch</h1>
+<main><h1>Phase 06 · RH head, upper pan and pressure switch</h1>
+<p>Engineering preview • February 2010 US Outback 3.6R Limited • 20 December 2026</p>
+<p><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=coupled#anatomy">Move the switch and socket</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy">Separate the RH joint</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=axis#anatomy">Compare switch positions</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=loom#anatomy">Follow E11</a></p>
+<p>Choose <strong>Closest</strong> to stop at the smallest sampled gap. The cyan socket is transparent so the moving switch remains visible. Orange identifies the nearest neighbor. In the RH joint view, <strong>Next</strong> separates the plate and nuts, isolates the gasket and then exposes the switch beside the head.</p>
+<h2>How the casting changed</h2>
+<p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=196">Subaru ME-03445, RH elevation</a> and <a href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=70">104-H6 photo 209</a> put the switch above and aft of the cooler pad. The earlier switch was forward. Scaling the drawing by the 92 mm bore or the modeled 98.4 mm pitch gives about 20 mm aft and 54–55 mm up. The oblique photo suggests roughly 17 and 65 mm. Neither source dimensions the seat. Registering the elevation directly on cylinder 1 also puts the pad at a different height from the current pan. These are independent checks on direction and neighborhood.</p>
+<p>The modeled seat moved 25 mm aft and 5 mm up to crank-local XYZ (−164, −141, −114) mm. This puts it 11 mm aft and 57 mm above the retained cooler axis, with 58.05 mm center spacing. The fore-aft coordinate follows the bore registration. The vertical coordinate, face depth and parallel axes are fit assumptions. The model retains a full-size 26 mm hex proxy. A square-on image with a scale and measured center offsets, installation depth, nearby cover edge, hex and cooler dimensions would let us test this fit independently.</p>
+<p>The rebuilt pan has a cast bridge, a stepped boss below the seal land, a relieved flange and a rerouted feed. The upper wall now terminates against the flange without the former 1 mm lap between two representations of the same casting. <a href="https://www.subarupartsdeal.com/parts/subaru-head-assembly-cylinder~11039ac042.html">RH head photos, 11039AC042</a> informed the shoulder and recessed underside. The connected port geometry, shoulder relief, individual webs and stud coordinates are reconstructions. The exhaust study below explains the fastener count and outline.</p>
+<h2>What clears in the model</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Straight approach, two 26 mm profiles</td>
+<td>Both clear all 161 positions. Seated gap 1.658 mm to cooler mount. Minimum 0.50 mm at RH cover.</td>
+</tr>
+<tr>
+<td>Switch and 4300H-26 together</td>
+<td>794 poses including 12 illustrative turns, withdrawal and descent. First minimum at 139 mm out against the RH cover seal.</td>
+</tr>
+<tr>
+<td>Switch alone</td>
+<td>2.00 mm minimum on the 794 poses. The separate 323-pose engine check gives 2.201 mm excluding the mating boss.</td>
+</tr>
+<tr>
+<td>Filter with cup</td>
+<td>601 poses. Minimum 2.551 mm to timing cover and 11.322 mm to E11.</td>
+</tr>
+<tr>
+<td>Under cover installed</td>
+<td>The filter and switch descent studies encounter the under cover at 129 and 213 mm.</td>
+</tr>
+<tr>
+<td>Pan, switch, RH head and header joint</td>
+<td>28 selected solids, 378 pairs. Ten matching thread regions and three sealing interfaces classified separately. All other shared volumes below 0.01 mm³.</td>
+</tr>
+<tr>
+<td>Oil system and block cavities</td>
+<td>225 oil hardware candidates without hard overlaps. Three fill meshes checked against 2,739 neighboring meshes without surface contact.</td>
+</tr>
+<tr>
+<td>Coupled engine and wheel travel</td>
+<td>3,640 poses with no engine-to-wheel contact. Minimum 94.355 mm at LH coil 1.</td>
+</tr>
+<tr>
+<td>Front exhaust travel</td>
+<td>520 poses. Minimum 20.912 mm to steering rack.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The clearance is conditional.</strong> E11 is disconnected and the front under cover removed for the switch study. No ratchet, drive extension, loaded movement, hands, thread torque, seal deflection or accumulated manufacturing tolerances were modeled. A 0.50 mm margin may disappear on the car. This preview cannot establish a service procedure. The independent mount check still flags clevis, pipe or body contacts at ±2° and ±3°. The LH flange and the Phase 03 watchlist remain open.</p>
+<h2>Reproduce the checks</h2>
+<p>After rebuilding and packaging the engine and exhaust, use <code>scripts/check_systems.py</code> to stage the installed packs. Run <code>check_rh_seat.py</code>, <code>check_passages.py</code> then <code>check_wet_fit.py</code>, <code>check_oil.py</code>, <code>check_gravity.py</code>, <code>check_extraction.py</code> then <code>check_switch_tools.py</code>, <code>check_cover06.py</code> and <code>check_route_e11.py</code> from scripts. The coupled tool path uses the exported switch poses. The two shell transforms stay rigidly linked. The volumetric check separately verifies matching stud and nut axes, sealing planes and the volume threshold on all other candidates. Retain the motion checks, material audits and browser tests in the release record.</p>
+<h1>Phase 06 · RH exhaust mounting interface</h1>
+<p>Engineering preview for the February 2010 US Outback 3.6R Limited. RH means the passenger side on the US car.</p>
+<h2>What the references establish</h2>
+<ul>
+<li><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=237">Subaru EX-02586 and part key, EX(H6DO)-2 to -3</a> show one three-port gasket between the head and each front pipe. <a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=241">EX-02538 and EX-02573, EX(H6DO)-6</a> show five nuts on the RH bank. Locations 6–7 are inboard and 8–10 are outboard. The outer pair at the front sit closer together than the rear two.</li>
+<li>The <a href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/exhaust.html">2010 exhaust catalog</a> lists ten 902370009 flange nuts for the 36D and two 44011AG040 gaskets. The <a href="https://www.subarupartsdeal.com/parts/subaru-gasket-exhaust-pipe-front~44011ag040.html">gasket photographs</a> show the asymmetric mounting ears, narrow webs, five mounting holes and three raised sealing edges. The <a href="https://www.subarupartsdeal.com/parts/subaru-head-assembly-cylinder~11039ac042.html">RH cylinder head photographs</a> show relief around the machined pad, with the front port tucked back from the forward casting.</li>
+<li>These references establish the pattern. None provides a dimensioned drilling template. The exact front pipe revision and gasket thickness on the vehicle remain unconfirmed.</li>
+</ul>
+<h2>Geometry</h2>
+<p>The former RH rectangular blank carried six stud groups. Its modeled forward edge was at Y −126 mm. The common perimeter in <code>blender/scripts/flange06.py</code> now follows the five ears and necks between the three openings. Its forward extreme is Y −115.5 mm at the outer ear, with more relief on the inner side. The nearest intended contact between each port and the head is its raised sealing ring. A continuous gasket carrier bridges all three rings. The previous inboard forward stud, nut and nut flange have been removed. The resulting front exhaust study has 283 selectable objects.</p>
+<p>All coordinates below are provisional engine-local millimeters. X increases toward the vehicle's left. Y increases aft.</p>
+<table>
+<thead>
+<tr>
+<th>Drawing positions</th>
+<th style="text-align: right;">X</th>
+<th>Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RH 6, 7</td>
+<td style="text-align: right;">−223</td>
+<td>−52, +52</td>
+</tr>
+<tr>
+<td>RH 8, 9, 10</td>
+<td style="text-align: right;">−285</td>
+<td>−104, −43, +104</td>
+</tr>
+<tr>
+<td>Three port axes</td>
+<td style="text-align: right;">−254</td>
+<td>−82, 0, +82</td>
+</tr>
+</tbody>
+</table>
+<p>The profile fits the existing 82 mm port pitch. Port diameter 36 mm, mounting holes 11.2 mm, 12 mm exhaust plate thickness and 15 mm head-side pad thickness are estimates. The 1.9 mm gasket carrier sits between 2 mm raised rings with 0.05 mm relief per face. The actual gasket material stack, sealing load and thread form are unverified. The modeled nut and stud engage via simplified concentric surfaces. Each RH nut bearing face now lands on the plate. A 0.14 mm interference in the earlier bearing position was removed.</p>
+<p><strong>Remaining work.</strong> The LH head and flange still use the earlier six-position proxy. The five-fastener evidence applies to both banks. Check the LH casting, underside orientation and converter interfaces when transferring the pattern. Keep the remaining oil pressure switch, tool access and feed checks separate from the exhaust clearance result.</p>
+<h2>Validation</h2>
+<ul>
+<li>The isolated Blender package check passed closed edges, positive volumes and mapped finishes. The material audit reported 283 objects, 12 finishes and 63 mapped meshes with 105,432 textured triangles.</li>
+<li>The exported assembly passed the static body, hydraulic, rear joint and connected mesh checks. The gasket carrier meets exactly three raised rings. Solid intersections between the RH plate and all five bearing faces round to 0.00000 mm³ after correcting the seats. The minimum floor shield separation remains 4.4421 mm.</li>
+<li>The coupled front exhaust sweep covers 260 poses per side. The closest moving pair is the RH front pipe and steering rack at 20.912 mm. The spin envelopes retain at least 155.085 mm. This test does not certify wrench access.</li>
+</ul>
+<p>For reproduction, run <code>blender/scripts/front_exhaust.py</code> in background Blender with the existing FrontExhaust.blend material library, then package the disposable .work/upstream-source.blend with <code>blender/scripts/package_upstream.py</code>. Run <code>python -B scripts/upstream_materials.py</code> and then <code>python -B scripts/upstream_sweep.py</code> with each argument in order — <code>static</code>, <code>LH</code>, <code>RH</code>, <code>merge</code>. The generator requires the original local thermal maps. Verify the paired engine export before treating the joint as integrated.</p>
+<h1>Phase 06 · E11 harness and pressure switch tool fit</h1>
+<p>See the <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/documentation/phase06-cover.md">cover and photo registration study</a> for the revised perimeter, 39 bolt locations and separate two-axis sweep. The counts here reflect the revised geometry.</p>
+<p>Engineering preview for the February 2010 US Outback 3.6R Limited. The installed model has 8,343 selectable parts. Six new E11 parts share one set of meshes between Wiring, Engine and Electrical. The connector, terminal, conductor end, traced wire, tape and clip can be isolated or sliced. <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=loom#anatomy">Inspect the installed branch</a> and use Next to follow the terminal, clip and coil harness.</p>
+<p><strong>The fitted switch and modeled socket clear the sampled path.</strong> The <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=coupled#anatomy">joint motion study</a> includes the socket during thread travel. The driver, lead and under cover are absent. The fitted dimensions need independent measurement.</p>
+<h2>Compare the profiles</h2>
+<p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=285">Subaru LU(H6DO)-14 and LU-02560</a>, the <a href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/oil_pan.html">36D pan catalog</a>, <a href="https://www.subarupartsdeal.com/parts/subaru-switch-assembly-oil-pressure~25240ka040.html">25240KA040 photographs</a> and <a href="https://www.subarupartsdeal.com/parts/subaru-oil-cooler-complete~21311aa140.html">21311AA140 photos</a> establish the parts and their neighborhood. The oblique views do not settle center spacing, axis tilt, seal compression, cooler diameter or hex width. The model retains the previous 26 mm estimate and parallel axes. I found no dimensioned Subaru CAD for this interface.</p>
+<p>Red shows a tool intersecting one or more surfaces. Orange marks affected parts. A blue tool has no detected surface crossing at the selected sample. The slider samples every millimeter for straight approaches and Next jumps between landmarks.</p>
+<table>
+<thead>
+<tr>
+<th>Open a study</th>
+<th>Main dimensions in mm</th>
+<th>Seated result</th>
+<th>Approach or registration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=socket#anatomy">Original straight proxy</a></td>
+<td>Ø34 × 56</td>
+<td>Clear</td>
+<td>One static envelope</td>
+</tr>
+<tr>
+<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=special#anatomy">Ko-ken 4300H-26</a></td>
+<td>Ø35 to 27, 57 long, 19 hex depth</td>
+<td>1.66 mm</td>
+<td>All 161 clear</td>
+</tr>
+<tr>
+<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=deep#anatomy">Ko-ken 4300M-26</a></td>
+<td>Ø35 to 32, 77 long, 27 hex depth</td>
+<td>1.66 mm</td>
+<td>All 161 clear</td>
+</tr>
+<tr>
+<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=foot#anatomy">Stahlwille 540/26</a></td>
+<td>45 wide, 47 long, 8 jaw thickness, 27.6 offset</td>
+<td>RH crankcase at 0°</td>
+<td>Two of six positions clear, seated only</td>
+</tr>
+<tr>
+<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=small#anatomy">4300H-24 comparison</a></td>
+<td>Ø32.5 to 27, 57 long, 17 hex depth</td>
+<td>2.90 mm</td>
+<td>All 161 clear with switch omitted</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://yaretools.com/en/shop/applications/automotive-tools/1-2-socket-for-oil-pressure-switches/">4300H table</a> and <a href="https://yaretools.com/wp-content/uploads/2026/03/4300H-s-768x768.webp">section drawing</a>, <a href="https://koken.in/wp-content/uploads/2024/03/KOKEN_202308ENSP.pdf#page=110">4300M catalog</a> and <a href="https://stahlwille.com/en_us/products/detail/886718">540/26 product drawing and photos</a> constrain these reconstructions. Internal radii, bevels, taper stations, the crowfoot jaw outline, neck and 0.12 mm allowance per flat are estimates. <a href="https://www.sparepartstore24.co.uk/oen-25240ka040">Aftermarket listings</a> include a 24 mm wrench size. That comparison omits the installed switch because its modeled hex would not fit. No substitute part or tool is recommended.</p>
+<h2>Sensitivity to the tool axis</h2>
+<p><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=tilt#anatomy">Pitch</a> varies the seated socket alone. At −15° through −5° the tool intersects surrounding geometry. From −4° through +15° the seated envelope clears. No angled engagement is implied.</p>
+<p><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=spacing#anatomy">Spacing</a> varies the distance from the cooler on the fitted radial line. The test removes the switch, boss and feed, leaving the newly cut pan and surrounding castings fixed.</p>
+<table>
+<thead>
+<tr>
+<th>Spacing in mm</th>
+<th>55</th>
+<th>56</th>
+<th>57</th>
+<th>57.5</th>
+<th>58.05 fitted</th>
+<th>58.5</th>
+<th>59</th>
+<th>60</th>
+<th>61</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocked out of 161</td>
+<td>118</td>
+<td>92</td>
+<td>87</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>23</td>
+<td>46</td>
+<td>47</td>
+</tr>
+</tbody>
+</table>
+<p>Moving closer to the cooler or farther toward the head can block the straight approach. The 4300H reaches the smallest sampled gap at 139 mm out and the deeper 4300M at 131 mm.</p>
+<h2>Reproduction and limits</h2>
+<p>Run <code>scripts/check_systems.py</code> to stage packaged assets. Then run <code>check_route_e11.py</code>, <code>check_installed_access.py</code>, <code>check_extraction.py</code>, <code>check_e11.py</code>, <code>check_switch_tools.py</code> and <code>check_steering06.py</code> from the scripts directory by path with the repository as working directory. Rebuild the evidence pages with <code>scripts/system_pages.py</code> before the web build. Run the access, anatomy and systems browser tests. See <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/documentation/phase06-access.md">the earlier filter and switch study</a> for the access curve.</p>
+<p>The tool check uses FCL triangle contacts against the installed assembly with the under cover and E11 branch removed. It tests the modeled 26 mm tool cavities against the six switch pieces separately. It samples discrete positions. It does not measure service clearance under load, establish torque access, account for deforming seals or model a continuous angled insertion. Neighboring tool contact counts are intersected meshes, not distinct faults.</p>
+<p>The engine-to-wheel sweep covers 3,640 states with zero contacts in that test. The independent mount sensitivity check retains the existing clevis, pipe and structural warnings at larger roll angles. The earlier Phase 03 watchlist and Phase 16 measurement register remain open.</p>
+<h1>Phase 06 · Chain cover and oil pressure switch</h1>
 <p>Engineering preview for the February 2010 US Outback 3.6R Limited. <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=cover#anatomy">Inspect 39 bolts</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=seal#anatomy">Separate the perimeter seal</a> · <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=axis#anatomy">Compare the switch with photograph 209</a></p>
 <h2>Cover hardware</h2>
 <p>Use <strong>Next</strong> to advance in the order printed in ME-04266. <strong>Wide</strong> shows the installed positions with an orange ring around the selected bolt. <strong>Close-up</strong> displays a loose bolt with its nominal under-head length. Drag to rotate the view. The main assembly still contains one copy of each head, seat and lug.</p>
@@ -45,109 +237,14 @@ nav{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}a{color
 <p>The exported head and seat checks cover all 39 locations and reject unplanned neighboring contacts. Eleven old contact pairs disappeared. They involved cam bosses, diagonal webs, a bracket and the coolant return hose. The exterior now has 2,191 contact candidates including intended interfaces, zero detached objects and no volume or face failures.</p>
 <h2>Seal and filter clearance</h2>
 <p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=161">ME-03499 and ME-03545</a> show joint applications and a liquid gasket on the cover. The specified 3.5 ± 0.5 mm is bead diameter before compression. <a href="https://www.threebond.co.jp/en/product/threebond_1217g/">ThreeBond 1217G</a> is gray RTV silicone. The former 3 mm composite ring has been replaced by a thin rounded perimeter film with its own color, roughness and normal maps. The aluminum wall reaches the new joint face. The 0.20 mm compressed thickness, 4.4 mm spread and surface grain are visual estimates. The model still needs separate internal bolt seals, local joint applications and verified mating lands.</p>
-<p>The filter cup now passes closest to the cover at 2.5505 mm. The 601-sample filter path clears E11 by at least 8.121 mm. The 794-position offset switch path retains 0.6937 mm minimum clearance with the lead and tool omitted. These are digital clearances. The 3,640-state coupled engine and wheel screen produced no contacts. Larger mount sensitivity cases still flag clevis, pipe and structural interfaces. The Phase 03 watchlist remains open.</p>
+<p>The filter cup now passes closest to the cover at 2.5505 mm. The 601-sample filter path clears E11 by at least 11.322 mm. The 794-position offset switch path retains 2.00 mm minimum clearance with the lead and tool omitted. These are digital clearances. The 3,640-state coupled engine and wheel screen produced no contacts. Larger mount sensitivity cases still flag clevis, pipe and structural interfaces. The Phase 03 watchlist remains open.</p>
 <h2>Photo 209 and the proposed switch position</h2>
 <p><a href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=70">Subaru 104-H6 photograph 209</a> shows the inverted 3.6 L block with its cooler removed. On the 488 × 325 source frame the pad center is near (114, 155) and the apparent switch near (126, 201). Visible cylinder centers span about 70 pixels per pitch. The 65-pixel bore compared with 92 mm gives a similar scale. The uncorrected estimate is about 17 mm aft and 65 mm up. Perspective, differing face depths, the unlabeled fitting and the revision of the training engine prevent millimeter identification.</p>
 <p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=285">LU-02560</a> supports a roughly parallel axis. <a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=215">ME-03440</a> and <a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=287">LU-02384</a> show the general pan arrangement. An isolated projection on the underside drawing could be another port. The <a href="https://www.jdmofohio.com/wp-content/uploads/2022/03/DSCN4038.jpeg">RH engine photograph</a> shows the nearby head and harness with the filter installed. It does not expose the switch axis clearly.</p>
-<p><strong>Installed</strong> compares the current 14 mm forward, 52 mm up position to <strong>Photo 209</strong>, a trial 20 mm aft and 62 mm up. The trial implies 65.15 mm axis spacing. The slider includes a broader range plus outward steps of 5, 10 and 15 mm. The amber switch moves with the trial boss and connector. Red indicates neighboring surfaces intersected by the switch or connector. The slider reports the separate socket approach. The full harness and feed are omitted from these temporary trials.</p>
-<ul>
-<li>The photo trial hits the upper pan flange. With 5 mm outward movement the housing and plug clear, but the boss still meets the pan seal. At the original trial depth the seated socket reaches the RH head and exhaust flanges.</li>
-<li>Of 118 locations including the installed reference, 34 cleared the housing and plug test. The socket crossed a surface in 17,953 of 18,998 samples. Even the least obstructed straight approach had 129 of 161 positions blocked.</li>
-<li>The test includes separate boss contacts and no assumed feed drilling. A boss joining the pan is expected. A surface crossing alone cannot establish a valid oil connection. The existing switch, feed, filter, cooler, harness and exhaust remain installed at their prior locations until the actual casting can be reconciled. Nothing here establishes a safe tool or repair sequence.</li>
-</ul>
+<p><strong>Installed</strong> starts from the fitted 11 mm aft and 57 mm up location. <strong>Previous</strong> uses the former 14 mm forward and 52 mm up position against the rebuilt castings. <strong>Photo 209</strong> tests 20 mm aft and 62 mm up. The photo trial intersects the pan flange and blocks 83 of 161 socket poses. Moving the trial outward 5 mm clears the switch and plug but intersects the seal with the trial boss. Boss intersections with the pan itself can represent intended casting interfaces.</p>
+<p>Of 119 positions, 62 cleared the housing and plug. The socket crossed a surface in 15,087 of 19,159 samples. Only the fitted position in this discrete grid cleared the entire approach. This does not prove a unique location or establish production tolerances. A separate fine radial sweep also found nearby clear offsets. The trial slider omits the full harness and feed.</p>
 <h2>Reproduce this preview</h2>
 <p>Generate the silicone maps with <code>python scripts/chain_rtv.py</code>. The Blender generator <code>blender/scripts/ez36.py</code> reads <code>dist/chain-bolts.json</code>. Run the isolated Blender package check and repack the GLB. Use <code>scripts/check_systems.py</code> then <code>scripts/check_cover06.py</code> to verify registration and produce the switch grid. Run the engine fit, roll, motion and mounts checks, steering, E11, switch tools, oil, extraction, timing fit, valve and material audits. Rebuild the evidence pages, web bundle and browser checks. Geometry, scale and browser results are distinct from testing on a physical car or headset.</p>
-<h1>Phase 06 · E11 harness and pressure switch tool fit</h1>
-<p>See the <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/documentation/phase06-cover.md">cover and photo registration study</a> for the revised perimeter, 39 bolt locations and separate two-axis sweep. The counts here reflect the revised geometry.</p>
-<p>Engineering preview for the February 2010 US Outback 3.6R Limited. The installed model has 8,345 selectable parts. Six new E11 parts share one set of meshes between Wiring, Engine and Electrical. The connector, terminal, conductor end, traced wire, tape and clip can be isolated or sliced. <a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=loom#anatomy">Inspect the installed branch</a> and use Next to follow the terminal, clip and coil harness.</p>
-<p><strong>The switch tool path remains blocked in the model.</strong> A bare switch follows the earlier offset path with 0.694 mm minimum clearance. That simulation omits the tool and disconnected lead. A technician would need to reach the hex before any withdrawal. These studies cannot establish a repair procedure.</p>
-<h2>Compare the profiles</h2>
-<p><a href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=285">Subaru LU(H6DO)-14 and LU-02560</a>, the <a href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/oil_pan.html">36D pan catalog</a>, <a href="https://www.subarupartsdeal.com/parts/subaru-switch-assembly-oil-pressure~25240ka040.html">25240KA040 photographs</a> and <a href="https://www.subarupartsdeal.com/parts/subaru-oil-cooler-complete~21311aa140.html">21311AA140 photos</a> establish the parts and their neighborhood. The oblique views do not settle center spacing, axis tilt, seal compression, cooler diameter or hex width. The model retains the previous 26 mm estimate and parallel axes. I found no dimensioned Subaru CAD for this interface.</p>
-<p>Red shows a tool intersecting one or more surfaces. Orange marks affected parts. A blue tool has no detected surface crossing at the selected sample. The slider samples every millimeter for straight approaches and Next jumps between landmarks.</p>
-<table>
-<thead>
-<tr>
-<th>Open a study</th>
-<th>Main dimensions in mm</th>
-<th>Seated result</th>
-<th>Approach or registration</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=socket#anatomy">Original straight proxy</a></td>
-<td>Ø34 × 56</td>
-<td>12 contacts</td>
-<td>One static envelope</td>
-</tr>
-<tr>
-<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=special#anatomy">Ko-ken 4300H-26</a></td>
-<td>Ø35 to 27, 57 long, 19 hex depth</td>
-<td>Mount and first four cooler plates</td>
-<td>All 161 positions blocked</td>
-</tr>
-<tr>
-<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=deep#anatomy">Ko-ken 4300M-26</a></td>
-<td>Ø35 to 32, 77 long, 27 hex depth</td>
-<td>Nine cooler and three filter surfaces</td>
-<td>All 161 blocked</td>
-</tr>
-<tr>
-<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=foot#anatomy">Stahlwille 540/26</a></td>
-<td>45 wide, 47 long, 8 jaw thickness, 27.6 offset</td>
-<td>RH crankcase at 0°</td>
-<td>All six hex positions blocked</td>
-</tr>
-<tr>
-<td><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=small#anatomy">4300H-24 comparison</a></td>
-<td>Ø32.5 to 27, 57 long, 17 hex depth</td>
-<td>Five cooler surfaces</td>
-<td>140 blocked. Only 118–138 mm clear</td>
-</tr>
-</tbody>
-</table>
-<p>The <a href="https://yaretools.com/en/shop/applications/automotive-tools/1-2-socket-for-oil-pressure-switches/">4300H table</a> and <a href="https://yaretools.com/wp-content/uploads/2026/03/4300H-s-768x768.webp">section drawing</a>, <a href="https://koken.in/wp-content/uploads/2024/03/KOKEN_202308ENSP.pdf#page=110">4300M catalog</a> and <a href="https://stahlwille.com/en_us/products/detail/886718">540/26 product drawing and photos</a> constrain these reconstructions. Internal radii, bevels, taper stations, the crowfoot jaw outline, neck and 0.12 mm allowance per flat are estimates. <a href="https://www.sparepartstore24.co.uk/oen-25240ka040">Aftermarket listings</a> include a 24 mm wrench size. That comparison omits the installed switch because its modeled hex would not fit. No substitute part or tool is recommended.</p>
-<h2>Where contact occurs</h2>
-<p>The tool mouth sits 2 mm outboard of the seat at crank-local (−164, −166, −119) mm. Both 26 mm sockets overlap the cooler at 0–46 mm out. The switch socket touches the filter from 23–118 mm and the chain-case seal and aluminum cover from 108–160 mm. The deep socket reaches the filter at 0–118 mm and the seal at 94–160 mm plus the casting from 96–160 mm. Removing the filter geometry alone cannot resolve the seated interference. The crowfoot results by 60° step are 1, 3, 5, 7, 5 and 2 contacts. No extension or ratchet was tested.</p>
-<ul>
-<li><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=tilt#anatomy">Axis pitch</a> rotates the seated 4300H-26 around the local Y axis at the seat. All 31 steps from −15° through +15° retain at least one contact. The switch is omitted. This is a sensitivity check with a fixed opening.</li>
-<li><a href="https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=spacing#anatomy">Axis spacing</a> tests a hypothetical seat farther along the radial line from the filter axis. At each setting the viewer shows the earliest pose with the largest number of simultaneous contacts. The original switch, boss and port are excluded here. The installed model stays unchanged.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Spacing in mm</th>
-<th>53.85 installed</th>
-<th>55</th>
-<th>56</th>
-<th>57</th>
-<th>58</th>
-<th>59</th>
-<th>60</th>
-<th>61</th>
-<th>62</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Blocked out of 161</td>
-<td>161</td>
-<td>161</td>
-<td>134</td>
-<td>122</td>
-<td>28</td>
-<td>21</td>
-<td>13</td>
-<td>9</td>
-<td>23</td>
-</tr>
-</tbody>
-</table>
-<p>At 57 mm the seated socket clears but the approach is still blocked. At 61 mm the chain-case seal and aluminum cover still interfere. At 62 mm the RH cover area also intrudes. A radial shift would require new evidence for oil feed alignment, thread position and surrounding castings. The measurements most likely to distinguish these cases are a square-on photograph with a scale, the installed hex across flats, the two center coordinates, face depths, cooler profile and the seal edge relative to the mounting face.</p>
-<h2>Reproduction and limits</h2>
-<p>Run <code>scripts/check_systems.py</code> to stage packaged assets. Then run <code>check_route_e11.py</code>, <code>check_installed_access.py</code>, <code>check_extraction.py</code>, <code>check_e11.py</code>, <code>check_switch_tools.py</code> and <code>check_steering06.py</code> from the scripts directory by path with the repository as working directory. Rebuild the evidence pages with <code>scripts/system_pages.py</code> before the web build. Run the access, anatomy and systems browser tests. See <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/documentation/phase06-access.md">the earlier filter and switch study</a> for the access curve.</p>
-<p>The tool check uses FCL triangle contacts against the installed assembly with the under cover and E11 branch removed. It tests the modeled 26 mm tool cavities against the six switch pieces separately. It samples discrete positions. It does not measure service clearance under load, establish torque access, account for deforming seals or model a continuous angled insertion. Neighboring tool contact counts are intersected meshes, not distinct faults.</p>
-<p>The engine-to-wheel sweep covers 3,640 states with zero contacts in that test. The independent mount sensitivity check retains the existing clevis, pipe and structural warnings at larger roll angles. The earlier Phase 03 watchlist and Phase 16 measurement register remain open.</p>
 <h1>Phase 06 · E11 installed pressure-switch lead</h1>
 <p>The six installed objects connect the oil-pressure switch blade to the existing RH harness. The short removable <a href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/phase06-access.md">E11 sample</a> remains a separate study for terminal inspection. The installed branch is fixed at both ends. Never translate the full lead with the switch during a removal study.</p>
 <h2>Evidence</h2>
@@ -157,8 +254,8 @@ nav{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}a{color
 <li><a href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=70">Subaru training photograph 206</a> shows dark wrapping and branch transitions across the heads. It does not establish a length for the exposed E11 wire. The <a href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_auxiliaries/intake_manifold.html">2010 catalog</a> lists multiple harness assemblies. No installed harness revision or connector vendor has been inferred.</li>
 </ul>
 <h2>Geometry and assumptions</h2>
-<p>The wire exits the tin crimp at (−209, −166, −122.1) mm in crank-local XYZ. It continues beneath the RH bank, turns toward the rear and rises to meet the underside of <code>ez.RH.coil.feed</code> at (−388, 29, 50.906) mm. This existing bundled feed meets <code>ez.RH.harness.trunk</code>. The shared segment appears once. The model does not trace an individual conductor inside the existing harness to the instrument cluster.</p>
-<p>The new section measures 451.91 mm along 227 stations at approximately 2 mm spacing. The smallest centerline bend radius is about 12.34 mm. The 2.06 mm insulation OD, 5.6 mm wrapped OD, color shades, 0.92 mm core stub, sleeve, stripe width and 8 mm clip are reconstructed. Wire gauge, strain relief, slack, branch and tie locations, clip retention, actual pickup height and harness stay shape still need direct observations. The wire represents the insulation envelope. The exposed copper stub is limited to the end inside the terminal. The simplified clip uses a collar and a foot against the cover surface. No screw or new hole was assumed. This branch represents the estimated neutral pose only.</p>
+<p>The wire exits the tin crimp at (−209, −141, −117.1) mm in crank-local XYZ. It continues beneath the RH bank, turns toward the rear and rises to meet the underside of <code>ez.RH.coil.feed</code> at (−388, 29, 50.906) mm. This existing bundled feed meets <code>ez.RH.harness.trunk</code>. The shared segment appears once. The model does not trace an individual conductor inside the existing harness to the instrument cluster.</p>
+<p>The new section measures 448.37 mm along 225 stations at approximately 2 mm spacing. The smallest centerline bend radius is about 12.34 mm. The 2.06 mm insulation OD, 5.6 mm wrapped OD, color shades, 0.92 mm core stub, sleeve, stripe width and 8 mm clip are reconstructed. Wire gauge, strain relief, slack, branch and tie locations, clip retention, actual pickup height and harness stay shape still need direct observations. The wire represents the insulation envelope. The exposed copper stub is limited to the end inside the terminal. The simplified clip uses a collar and a foot against the cover surface. No screw or new hole was assumed. This branch represents the estimated neutral pose only.</p>
 <h2>Validation</h2>
 <p>Use the project Python environment with scripts and the motion libraries on PYTHONPATH. Stage packed assets with <code>scripts/check_systems.py</code>. Run <code>scripts/check_e11.py</code>, <code>scripts/check_extraction.py</code> and <code>scripts/route_e11.py</code> before exporting the installed pack. The route check ignores any earlier p06.e11 occurrences. Regenerate the sender pack using <code>blender/scripts/sender06.py</code>, register it, then run <code>scripts/check_route_e11.py</code> against the actual packed GLB.</p>
 <table>
@@ -171,7 +268,7 @@ nav{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}a{color
 <tbody>
 <tr>
 <td>15 internal volume pairs</td>
-<td>Maximum 0.00000044 mm³ shared, below 0.01 mm³ threshold</td>
+<td>Maximum 0.00000 mm³ shared, below 0.01 mm³ threshold</td>
 </tr>
 <tr>
 <td>Clip foot to rocker cover and wrap to RH coil feed</td>
@@ -183,15 +280,15 @@ nav{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}a{color
 </tr>
 <tr>
 <td>Wrapped branch to RH cam gallery</td>
-<td>4.500 mm minimum stationary gap</td>
+<td>4.504 mm minimum stationary gap</td>
 </tr>
 <tr>
 <td>Prescribed filter and cup path</td>
-<td>601 poses, minimum 8.121 mm to wire</td>
+<td>601 poses, minimum 11.322 mm to wire</td>
 </tr>
 <tr>
 <td>Engine roll and independent shifts</td>
-<td>49 poses, minimum 27.669 mm to RH inner panel</td>
+<td>49 poses, minimum 27.664 mm to RH inner panel</td>
 </tr>
 </tbody>
 </table>

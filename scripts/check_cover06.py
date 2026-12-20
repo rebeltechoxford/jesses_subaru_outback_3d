@@ -75,11 +75,11 @@ def positions():
     tool=build({'socket':(v,f)})[0]
     results=[]
     for outboard in (0.,5.,10.,15.):
-        for aft,height in ([(-14,52)] if not outboard else [])+[
+        for aft,height in ([(11,57),(-14,52)] if not outboard else [])+[
             (a,h) for a in ([15,20,25] if outboard else [15,20,25,30,35,40,45,50])
             for h in ([56,60,62,65,70] if outboard else [40,45,50,52,55,60,62,65,70])
         ]:
-            shift=np.array([-outboard,aft+14.,height-52.])
+            shift=np.array([-outboard,aft-11.,height-57.])
             center=ORIGIN+shift
             checks={}
             for key,obj in bodies.items():
@@ -93,8 +93,8 @@ def positions():
             result=dict(aft=aft,height=height,outboard=outboard,**checks,seated=trace[0],blocked=sum(map(bool,trace)),hits=sorted(set(k for row in trace for k in row)))
             results.append(result)
             if aft==20 and height==62:print(result,flush=True)
-    assert len(results)==118 and not results[0]['switch'] and not results[0]['plug']
-    assert all(r['blocked'] for r in results)
+    assert len(results)==119 and not results[0]['switch'] and not results[0]['plug']
+    assert not results[0]['blocked'] and results[1]['blocked']>0
     print('clear housing and terminal',sum(not r['switch'] and not r['plug'] for r in results),'of',len(results))
     print('blocked',sum(r['blocked'] for r in results),'of',161*len(results))
     (root/'switch-grid.json').write_text(json.dumps(results,separators=(',',':'))+'\n',newline='\n')

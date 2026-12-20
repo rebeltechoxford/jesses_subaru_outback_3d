@@ -546,7 +546,16 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
           : params.get("system");
       if (groups.has(group)) showGroup(group, params.get("section"));
       const key = params.get("access");
-      if (["filter", "switch", "socket", "e11", ...reviewModes].includes(key))
+      if (
+        [
+          "filter",
+          "switch",
+          "socket",
+          "e11",
+          "coupled",
+          ...reviewModes,
+        ].includes(key)
+      )
         inspectAccess(key);
     },
     close() {

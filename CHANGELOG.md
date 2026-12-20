@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · RH head and switch fit preview · 20 December 2026
+
+Rebuilt the upper pan, switch boss and internal feed, RH head shoulder, five-stud exhaust interface and E11 route. The installed model has 8,343 selectable parts. Both modeled 26 mm sockets clear 161 straight positions. The switch and 4300H-26 clear 794 samples with 0.50 mm minimum to the RH cover. This supersedes the blocked result below for the prior castings.
+
+The 378-pair volume test passed with 10 modeled thread regions and three sealing interfaces accounted for. Zero engine-to-wheel contacts in 3,640 coupled poses. Minimum front pipe to rack gap 20.912 mm over 520 exhaust poses. The timing and valve checks cover 721 and 2,163 states. UV audit totals are 1,327,410 mapped main triangles and 723,076 for the system packs.
+
+Keep the fitted switch position, 26 mm hex, driver access, casting relief and hole coordinates provisional. Re-register the LH six-stud proxy separately. Preserve the ±2° and ±3° mount, pipe and structure findings and the Phase 03 watchlist.
+
+[Geometry and verification](documentation/phase06-seat.md) · [RH stud pattern](documentation/phase06-exhaust-seat.md)
+
 ## Phase 06 · Chain cover and switch photo preview · 20 December 2026
 
 Corrected chain-cover fastener types and seating. Replaced a composite ring with gray silicone and extended the cover to the joint face. Added the 39-bolt study, perimeter separation and 118 switch trials, including the photo 209 estimate. [Results and sources](documentation/phase06-cover.md).

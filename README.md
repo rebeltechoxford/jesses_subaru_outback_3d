@@ -1,5 +1,13 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · RH head and switch fit preview · 20 December 2026
+
+[Switch + socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=coupled#anatomy) · [RH flange](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+Rebuilt the upper pan, switch boss and internal feed, RH head shoulder, five-stud exhaust interface and E11 route. The installed model has 8,343 selectable parts. Both modeled 26 mm sockets clear 161 straight positions. The switch and 4300H-26 clear 794 samples with 0.50 mm minimum to the RH cover. This supersedes the blocked result below for the prior castings.
+
+[Geometry and verification](documentation/phase06-seat.md) · [RH stud pattern](documentation/phase06-exhaust-seat.md)
+
 ## Phase 06 · Chain cover and switch photo preview · 20 December 2026
 
 [39 cover bolts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=cover#anatomy) · [Sealant](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=seal#anatomy) · [Photo 209 comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=axis#anatomy) · [Results](documentation/phase06-cover.md)

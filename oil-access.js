@@ -13,12 +13,13 @@ import {
 } from "three";
 import { crankMM } from "./engine-report.json";
 import { reviewModes, createReview } from "./tool-review.js";
+import tools from "./dist/switch-tools.json";
 import paths from "./dist/access06.json";
 import lead from "./dist/e11.json";
 const terminalStudy = {
   ids: [],
   stops: [0, 20, 48, 80],
-  pivot: [-199, -166, -122.1],
+  pivot: [-199, -141, -117.1],
   poses: lead.gaps.map(([x, gap, id]) => [x, 0, 0, gap, id]),
 };
 function sampleLead(moving, cleanup) {
@@ -58,7 +59,7 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
   const ui = document.createElement("div");
   ui.hidden = true;
   ui.innerHTML = `<div class="ref-title"><b>Engine fit · Preview</b><a href="./systems/sender06.html" style="font-size:12px;color:#ffb473">Evidence</a><button data-exit>Back to engine</button></div>
-  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="cover">Cover · 39 fasteners</option><option value="seal">Cover · Sealant</option><option value="axis">Switch · Photo fit</option><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
+  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="coupled">Switch + socket · 26 mm</option><option value="flange">RH head · Exhaust flange</option><option value="cover">Cover · 39 fasteners</option><option value="seal">Cover · Sealant</option><option value="axis">Switch · Photo fit</option><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
   <div class="at-note" style="line-height:1.4;height:auto" data-phase></div>
   <div class="ref-row"><button data-prev aria-label="Previous position">‹</button><input style="flex:1;min-width:0;accent-color:#ffaf55" aria-label="Extraction position" type="range" min="0" value="0" step="1"><button data-next>Next ›</button></div>
   <div style="font-size:12px;color:#ffba80" data-gap></div>
@@ -77,9 +78,12 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     hidden,
     cleanup,
     visibility;
+  const nearby = new Map();
+  let nearest;
   function close() {
     if (!stage) return;
     root.remove(stage);
+    nearby.clear();
     objects.forEach((m, i) => (m.visible = visibility[i]));
     for (const item of cleanup) item.dispose();
     for (const [node, value] of hidden) node.hidden = value;
@@ -99,7 +103,11 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
       return;
     }
     const i = +slider.value,
-      [x, z, degrees, gap, id] = data.poses[i];
+      [x, z, degrees, bareGap, bareId] = data.poses[i];
+    const [gap, id] =
+      select.value === "coupled" && tools.coupled[i][0] <= bareGap
+        ? tools.coupled[i]
+        : [bareGap, bareId];
     const [_, release, corner, end] = data.stops;
     const q = new Quaternion().setFromAxisAngle(
       axis,
@@ -111,6 +119,10 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
       .sub(center.clone().applyQuaternion(q))
       .add(mm([-x, 0, z]));
     const leadView = data === terminalStudy;
+    if (select.value === "coupled") {
+      for (const [o, original] of nearby)
+        o.material = o.userData.occurrence === id ? nearest : original;
+    }
     const phase =
       i === 0
         ? "Seated"
@@ -148,9 +160,9 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
         .add(
           mm(
             leadView
-              ? [-211, -166, -122.1]
+              ? [-211, -141, -117.1]
               : isSwitch
-                ? [-180, -166, -119]
+                ? [-180, -141, -114]
                 : [-255, -152, -171],
           ),
         );
@@ -195,19 +207,19 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
       .map((n) => [n, n.hidden]);
     hidden.forEach(([n]) => (n.hidden = true));
     ui.hidden = false;
-    const blocked = key === "socket";
+    const staticCup = key === "socket";
     const reviewing = reviewModes.includes(key);
     data =
       key === "e11"
         ? terminalStudy
-        : blocked || reviewing
+        : staticCup || reviewing || key === "coupled"
           ? paths.switch
           : paths[key];
-    slider.parentNode.hidden = blocked;
+    slider.parentNode.hidden = staticCup;
     $("[data-near]").textContent = "Closest";
     $("[data-near]").hidden =
-      (reviewing && key !== "axis") || blocked || data === terminalStudy;
-    $("[data-view]").hidden = blocked;
+      (reviewing && key !== "axis") || staticCup || data === terminalStudy;
+    $("[data-view]").hidden = staticCup;
     select.value = key;
     center = crank.clone().add(mm(data.pivot));
     slider.max = data.poses.length - 1;
@@ -246,6 +258,15 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
       side: DoubleSide,
     });
     cleanup = [shell, highlight, tool];
+    if (key === "coupled") {
+      nearest = new MeshStandardMaterial({
+        color: 0xe96b3f,
+        metalness: 0.32,
+        roughness: 0.44,
+        emissive: 0x471305,
+      });
+      cleanup.push(nearest);
+    }
     if (reviewing) {
       review = createReview(key, {
         stage,
@@ -264,7 +285,22 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     const context = new Set([
       ...paths.filter.ids,
       ...paths.switch.ids,
-      ...(blocked ? data.socketContacts : []),
+      ...(staticCup ? data.socketContacts : []),
+      ...(key === "coupled" || staticCup
+        ? tools.coupled.map((row) => row[1])
+        : []),
+      ...(key === "coupled" || staticCup || key === "switch"
+        ? [
+            "ez.RH.cover.flange",
+            "ez.RH.cover.seal",
+            "ez.RH.valve.cover",
+            "ez.RH.cam.carrier.0.-1.hex",
+            "ez.RH.cylinder.head",
+            "ez.RH.exhaust.mounting.face",
+            "h6.RH.head.flange",
+            "h6.RH.manifold.gasket",
+          ]
+        : []),
       ...data.poses.map((p) => p[4]),
       "ez.centre.cooler.connector",
       "ez.centre.cooler.mount",
@@ -302,6 +338,7 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
         )
           o.material = shell;
         review?.register(id, o, shell, src.material);
+        if (key === "coupled") nearby.set(o, o.material);
         stage.add(o);
       }
     }
@@ -312,10 +349,23 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     if (moving.children.length !== data.ids.length)
       throw Error("Access selection incomplete");
     if (data === terminalStudy) sampleLead(moving, cleanup);
-    if (filter || blocked) {
-      if (blocked) tool.color.setHex(0xe53d35);
+    if (key === "coupled") {
+      const [v, f] = tools.special.mesh;
+      const geo = new BufferGeometry().setFromPoints(v.map(mm));
+      geo.setIndex(f.flat());
+      geo.computeVertexNormals();
+      tool.flatShading = true;
+      const cup = new Mesh(geo, tool);
+      cup.position.copy(center);
+      moving.add(cup);
+      cleanup.push(geo);
+      $("[data-limit]").textContent =
+        "Orange marks nearest part · 4300H-26 · E11 and under cover off · Driver omitted";
+    }
+    if (filter || staticCup) {
+      if (staticCup && data.socketContacts.length) tool.color.setHex(0xe53d35);
       const profile = (
-        blocked
+        staticCup
           ? [
               [0, -58],
               [17, -58],
@@ -349,8 +399,8 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
             .add(
               mm([
                 -(filter ? 255 : 180) - x,
-                filter ? -152 : -166,
-                (filter ? -171 : -119) + z,
+                filter ? -152 : -141,
+                (filter ? -171 : -114) + z,
               ]),
             );
         }),
@@ -366,12 +416,13 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     cleanup.push(trace, mat);
     if (data === terminalStudy) line.visible = false;
     position(true, true);
-    if (blocked) {
+    if (staticCup) {
       line.visible = false;
       $("[data-phase]").textContent = "Straight socket · Estimated 34 × 56 mm";
-      $("[data-gap]").textContent = "Blocked by the filter and oil cooler";
+      $("[data-gap]").textContent = data.socketContacts.length
+        ? "Seated envelope blocked"
+        : "Seated envelope clear";
       $("[data-limit]").textContent =
-        "Red envelope · " +
         data.socketContacts.length +
         " modeled contacts · Verify tool and port position";
       draw();
@@ -398,6 +449,15 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
   $("[data-near]").onclick = () => {
     if (select.value === "axis") {
       slider.value = +slider.value === 0 ? review.initial : 0;
+      position();
+      return;
+    }
+    if (select.value === "coupled") {
+      const gap = (i) => Math.min(tools.coupled[i][0], data.poses[i][3]);
+      slider.value = tools.coupled.reduce(
+        (best, _, i) => (gap(i) < gap(best) ? i : best),
+        0,
+      );
       position();
       return;
     }

@@ -11,7 +11,7 @@ from passages import M, serialize
 from check_installed_access import assembly, closest
 from linked_sweep import build, rot
 
-ORIGIN=np.array([-164.,-166.,-119.])
+ORIGIN=np.array([-164.,-141.,-114.])
 X,Y,Z=np.eye(3)
 SWITCH={'ez.centre.'+s for s in ['oil.pressure.switch','pressure.terminal','pressure.connector']}
 
@@ -70,6 +70,7 @@ def inspect():
     def target(k):
         if k not in cache:cache[k]=build({k:static[k]})[0]
         return cache[k]
+    surroundings=build(static)
     results={}
     for name,m in tools.items():
         v,f=describe(m)
@@ -93,7 +94,11 @@ def inspect():
             if name!='small':
                 gap,part=closest(obj,fasteners)
                 assert gap>0,(name,value,gap,part)
-            samples.append(dict(value=value,hits=hits))
+            clearance,neighbor=closest(obj,surroundings)
+            samples.append(dict(value=value,hits=hits,gap=clearance,neighbor=neighbor))
+        if name in ('deep','special'):
+            assert all(not row['hits'] and row['gap']>0 for row in samples)
+            print('tightest',name,min(samples,key=lambda d:d['gap']),flush=True)
         print(name,'nominal',samples[0],'counts',[len(s['hits']) for s in samples[::1 if name=='foot' else 10]],flush=True)
         results[name]=dict(mesh=[v.round(6).tolist(),f.tolist()],samples=samples)
     # Sensitivity only. A hypothetical axis pivots through the same point.
@@ -105,18 +110,16 @@ def inspect():
         hits=pose(rot(Y,np.deg2rad(tilt)),ORIGIN)
         study.append(dict(value=tilt,hits=hits))
     results['tilt']=study
-    assert [len(results[k]['samples'][0]['hits']) for k in ('special','deep','foot')]==[5,12,1]
-    assert study[15]==results['special']['samples'][0]
-    assert all(r['hits'] for r in results['foot']['samples'])
-    for key in ['special','deep']:
-        assert sum(bool(p['hits']) for p in results[key]['samples'])==161
-    assert all(r['hits'] for r in study)
+    assert [len(results[k]['samples'][0]['hits']) for k in ('special','deep','foot')]==[0,0,1]
+    assert study[15]['hits']==results['special']['samples'][0]['hits']
+    assert [len(r['hits']) for r in results['foot']['samples']]==[1,0,5,5,2,0]
+    assert not study[15]['hits']
     # Vary only the tool's radial offset from the cooler. Omit the original
     # switch seat, which would have to move too. Test the entire approach.
-    away=np.array([0.,-14.,52.])
+    away=np.array([0.,11.,57.])
     nominal=np.linalg.norm(away)
     results['spacing']=[]
-    for spacing in (nominal,55.,56.,57.,58.,59.,60.,61.,62.):
+    for spacing in (55.,56.,57.,57.5,nominal,58.5,59.,60.,61.):
         center=ORIGIN+(spacing/nominal-1)*away
         tests=[set(pose(np.eye(3),center-dx*X))-{'ez.centre.pressure.boss','ez.centre.pressure.port'}
                for dx in range(161)]
@@ -124,7 +127,22 @@ def inspect():
         results['spacing'].append(dict(value=round(spacing,2),hits=sorted(tests[worst]),offset=(center-ORIGIN-X*worst).tolist(),dx=worst,blocked=sum(map(bool,tests))))
         print('spacing',round(spacing,2),'blocked',sum(map(bool,tests)), 'seated',len(tests[0]),
               'other',sorted(k for k in set.union(*tests) if 'cooler' not in k and 'filter' not in k),flush=True)
-    assert [s['blocked'] for s in results['spacing']]==[161,161,134,122,28,21,13,9,23]
+    assert not results['spacing'][4]['blocked'] and results['spacing'][0]['blocked']>0
+    # Approach plus rotation and withdrawal with the sleeve parked.
+    access=json.loads(Path('dist/access06.json').read_text())['switch']
+    assert np.array_equal(access['pivot'],ORIGIN)
+    assert set(access['ids'])==set(sender)
+    rest=build({k:(v,f) for k,(v,f,d) in parts.items() if k not in sender
+                and not k.startswith(('p06.e11.','structure.ub.apron'))
+                and (v.min(0)<[-128,-76,-55]).all() and (v.max(0)>[-450,-210,-535]).all()})
+    coupled=[]
+    for x,z,degrees,_,_ in access['poses']:
+        obj.setTransform(fcl.Transform(rot(X,np.deg2rad(degrees)),ORIGIN-X*x+Z*z))
+        gap,key=closest(obj,rest)
+        assert gap>0,(x,z,degrees,gap,key)
+        coupled.append([gap,key])
+    print('coupled tool',len(coupled),min(coupled),flush=True)
+    results['coupled']=coupled
     print('tilt',[(r['value'],len(r['hits'])) for r in study[::3]])
     Path('dist/switch-tools.json').write_text(json.dumps(results,separators=(',',':'))+'\n',newline='\n')
 

@@ -13,10 +13,10 @@ from check_installed_access import assembly, closest
 
 def box(a,b,w,h,r):
     section=CrossSection.square([w-2*r,h-2*r],True).offset(r,quality=24)
-    return section.extrude(b-a).transform([[0,0,1,a],[1,0,0,-166],[0,1,0,-122.1]])
+    return section.extrude(b-a).transform([[0,0,1,a],[1,0,0,-141],[0,1,0,-117.1]])
 
 def rod(a,b,r):
-    return bore([a,-166,-122.1],[b,-166,-122.1],r,48)
+    return bore([a,-141,-117.1],[b,-141,-117.1],r,48)
 
 def make():
     # A natural-colored hollow molded sleeve, a tin female blade and a cut
@@ -30,7 +30,7 @@ def make():
     copper=rod(-244,-205,.46)
     sleeve=rod(-242,-209,1.03)-rod(-243,-208,.46)
     # Match the diagram's color code. No stripe width implied.
-    strip=M.cube([40,2,.52],True).translate([-225,-167.2,-121.92])
+    strip=M.cube([40,2,.52],True).translate([-225,-142.2,-116.92])
     parts={'Natural sleeve':shell,'Tin receptacle':terminal,'Copper':copper,
            'Green insulation':sleeve-strip,'Orange stripe':sleeve^strip}
     result={}
@@ -48,7 +48,7 @@ if __name__=='__main__':
     obj=build({k:tuple(np.array(a) for a in vf) for k,vf in pieces.items()})[0]
     terminal=build({tip:parts[tip][:2]})
     fixed=build({k:(v,f) for k,(v,f,_) in parts.items() if k!=tip and not k.startswith('p06.e11.') and
-                (v.max(0)>[-290,-190,-145]).all() and (v.min(0)<[-165,-145,-95]).all()})
+                (v.max(0)>[-290,-190,-145]).all() and (v.min(0)<[-165,-99,-85]).all()})
     gaps=[]
     for x in np.linspace(0,20,81):
         obj.setTransform(fcl.Transform(np.eye(3),np.asarray([-x,0,0.])))

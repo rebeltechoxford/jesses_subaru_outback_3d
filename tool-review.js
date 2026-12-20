@@ -1,5 +1,6 @@
 import { BufferGeometry, Mesh, MeshStandardMaterial, Vector3 } from "three";
 import { coverStudy } from "./cover-study.js";
+import { flangeStudy } from "./flange-study.js";
 import tools from "./dist/switch-tools.json";
 
 const stations = [
@@ -7,11 +8,11 @@ const stations = [
     "Installed branch",
     [-290, -68, -43],
     3.6,
-    "452 mm to the right-hand loom · 8.12 mm minimum gap to filter and cup",
+    "448 mm to the right-hand loom · 11.32 mm minimum gap to filter and cup",
   ],
   [
     "E11 terminal",
-    [-206, -166, -122],
+    [-206, -141, -117],
     0.73,
     "Natural sleeve · Green wire with orange stripe · Estimated Ø 2.06 mm",
   ],
@@ -37,11 +38,18 @@ const presets = {
   tilt: [0, 5, 10, 15, 20, 25, 30],
   spacing: [0, 1, 2, 3, 4, 5, 6, 7, 8],
 };
-export const reviewModes = [...Object.keys(presets), "cover", "seal", "axis"];
+export const reviewModes = [
+  ...Object.keys(presets),
+  "flange",
+  "cover",
+  "seal",
+  "axis",
+];
 export function createReview(
   key,
   { stage, cleanup, tool, mm, center, crank, frame, cam, ui },
 ) {
+  if (key === "flange") return flangeStudy({ mm, crank, frame, ui });
   if (["cover", "seal", "axis"].includes(key))
     return coverStudy(key, { stage, cleanup, mm, crank, frame, ui });
   const loom = key === "loom",
@@ -80,10 +88,14 @@ export function createReview(
     },
     stops: presets[key],
     max: samples.length - 1,
-    initial: pitch ? 15 : 0,
+    initial: pitch ? 15 : offset ? 4 : 0,
     includes(id) {
       return (
         contacts.has(id) ||
+        (!loom &&
+          /^ez\.RH\.(cover\.|valve\.cover|cylinder\.head|exhaust\.mounting\.face|cam\.carrier\.0\.-1\.hex)/.test(
+            id,
+          )) ||
         (loom &&
           (id.startsWith("p06.e11.") ||
             [
@@ -173,7 +185,13 @@ export function createReview(
                 " · " +
                 labels.slice(0, 3).join(", ") +
                 (labels.length > 3 ? " + more" : "")
-              : "No surface contact at this position",
+              : samples[i].gap != null
+                ? samples[i].gap.toFixed(2) +
+                  " mm modeled gap · " +
+                  samples[i].neighbor
+                    .replace(/^ez\.(centre\.)?/, "")
+                    .replaceAll(".", " ")
+                : "No surface contact at this position",
         );
         say(
           "limit",

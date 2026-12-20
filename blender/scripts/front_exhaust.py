@@ -3,6 +3,9 @@ import bpy,bmesh,math
 from math import cos,sin,tau,radians
 from mathutils import Matrix,Vector as V
 R='D:/3D/jesses_subaru_outback_3d/'
+import sys
+sys.path.insert(0,R+'blender/scripts')
+from flange06 import rh_flange, RH_STUD_Y
 title='BR | H6 front exhaust'
 S=bpy.data.scenes.get(title) or bpy.data.scenes.new(title)
 bpy.context.window.scene=S
@@ -187,17 +190,30 @@ for k,channel in [(1,'LH'),(-1,'RH')]:
     def p(x,y,z):return V((k*x,y,z))
     group='header'
     kind='manifold'
-    # EX-02538 / EX-02573. Three ports and six seats per bank.
-    head=box('Head flange',p(254,-267,469),(86,252,12),'plate',5)
+    # EX-02573: #6 and #7 inboard, #8 through #10 outboard on the RH bank.
+    # The LH flange retains the previous study pending its own head registration.
+    if k<0:
+        head=rh_flange(loft,'Head flange',469,12,'plate',-267)
+        shim=rh_flange(loft,'Manifold gasket',476,1.9,'gasket',-267)
+        shim['catalogue']='44011AG040'
+    else:
+        head=box('Head flange',p(254,-267,469),(86,252,12),'plate',5)
     for j,y in enumerate([-349,-267,-185]):
         tag='Port '+str(j+1)
         drill(head,p(254,y,469),Z,18,29)
         cyl(tag+' fire ring',p(254,y,476),Z,23,2,'gasket',bore=18)
+        if k<0:drill(shim,p(254,y,476),Z,23,12)
         for side in [-1,1]:
-            C=p(254+31*side,y+side*22,469)
+            if k<0 and (j,side) not in RH_STUD_Y:continue
+            stud_y=-267+RH_STUD_Y[j,side] if k<0 else y+side*22
+            C=p(254+31*side,stud_y,469)
             drill(head,C,Z,5.6,32)
+            if k<0:drill(shim,C,Z,5.6,32)
             cyl(tag+' stud '+str(side),C,Z,4.8,42,'plate')
-            nut(tag+' nut '+str(side),C-Z*11.8,-Z,9,9,4.6)
+            # RH nut center below the head flange midplane by half plate,
+            # integrated bearing flange and half nut. Retain the LH proxy.
+            nut_depth=6+1.44+4.5 if k<0 else 11.8
+            nut(tag+' nut '+str(side),C-Z*nut_depth,-Z,9,9,4.6)
         a=[p(254,y,463),p(254,y,398),p(228,y+21,363),p(193,y+48,357)]
         tube(tag+' runner',a,20.5,'tube',2.5)
     # Tapered common plenum and neck. Separate two-piece collector cover.
@@ -308,7 +324,7 @@ for ob in parts:
     bm.free()
     mesh.update()
     ob['confidence']='E'
-    ob['drawing']='EX-02586'
+    ob['drawing']='EX-02573 / EX-02586' if ob['groupID']=='header' and ob['channel']=='RH' else 'EX-02586'
     mat=ob.active_material
     ob['finish']=mat.name
     if not mat.get('h6Surface'):continue

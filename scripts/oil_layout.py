@@ -32,6 +32,25 @@ def record(key,obj,**attrs):
     if len(chunks)!=1:print(key,'bodies',[round(m.volume(),4) for m in chunks])
     assert len(chunks)==1,key
     data=serialize(chunks[0])
+    if key=='ez.centre.upper.oil.pan':
+        # At the ends of the bores, the boolean can triangulate nearly
+        # collinear boundary samples together. Reconnect each middle point
+        # to the opposite corner of the same flat patch before UV mapping.
+        v,f=map(np.array,data)
+        a,b,c=v[f].transpose(1,0,2)
+        for i in np.flatnonzero(np.linalg.norm(np.cross(b-a,c-a),axis=1)<1e-5):
+            face=f[i]
+            k=np.argmax(np.linalg.norm(v[face]-v[np.roll(face,-1)],axis=1))
+            x,y,z=np.roll(face,-k)
+            j,=np.flatnonzero((f==x).any(1)&(f==y).any(1)&(np.arange(len(f))!=i))
+            w,=set(f[j])-{x,y}
+            assert np.ptp(v[[x,y,z,w],0])<.00001
+            ref=np.cross(v[x]-v[y],v[w]-v[y])
+            f[i],f[j]=[x,w,z],[w,y,z]
+            for p,q,r in f[[i,j]]:
+                assert np.dot(np.cross(v[q]-v[p],v[r]-v[p]),ref)>0
+        assert abs(solid(v,f).volume()-chunks[0].volume())<.1
+        data=[v.tolist(),f.tolist()]
     if attrs:added['oil.'+key]=dict(mesh=data,**attrs)
     else:changes[key]=data
 def add(key,label,category,finish,obj,source='LU-02384'):
@@ -265,7 +284,7 @@ def relief(out,delivery):
 def pressure_switch():
     # LU-02560 and LU-00129, 25240KA040. Keep the single blade and
     # mounting axis separate from the electrical oil level switch.
-    def pt(x): return np.array([x,-166.,-119.])
+    def pt(x): return np.array([x,-141.,-114.])
     def cyl(a,b,r,n=64): return bore(pt(a),pt(b),r,n)
     def item(name,label,finish,m):
         add('switch.'+name,label,'switch',finish,m,'LU-00129 · estimated section')
@@ -306,9 +325,13 @@ def pressure_switch():
     record(C+'pressure.terminal',tab+heel+cyl(-189.35,-188,2.8)+cyl(-188,-177.35,2)+cyl(-177.35,-176.95,4.1))
     # The tapped boss belongs to the pan, not the timing cover.
     # Use the shank as the female thread cutter at the engagement.
-    boss=cyl(-164,-139,11)-stem-cyl(-155,-138,2.05)
+    # ME-03445, LU-02560 and photograph 209. Shoulder above and aft of
+    # the exchanger. Keep the boss on the pan side of the open seal land.
+    roof=M.cube([100,100,40],True).translate([-150,-141,-86.90])
+    collar=(cyl(-164,-139,8.8)+cyl(-158,-139,10))-roof
+    boss=collar-stem-cyl(-155,-138,2.05)
     record(C+'pressure.boss',boss)
-    port=[pt(-139),pt(-130),(-120,-173,-115),(-108.5,-173,-115)]
+    port=[pt(-139),pt(-130),(-121,-173,-115),(-108.5,-173,-115)]
     rib=pipe(7,*port)
     lumen=pipe(2.05,*port)
     record(C+'pressure.port',rib-lumen)
@@ -345,7 +368,7 @@ def pressure_switch():
     path('Switch port','switch',lumen+cyl(-155,-139,2.05))
     checks['switch']=dict(oe='25240KA040',terminal='E11 / 1',warningKPa=14.7,proofMinimumKPa=980,
        source='LU(H6DO)-2, -8, -14. Thread proxy 1/8-28. Diaphragm, dry contacts and route from LH front transfer estimated.')
-    return cyl(-164,-139,11)+rib,port[-1]
+    return collar+rib,port[-1]
 
 def pan():
     z=json.loads(Path('dist/timing-layout.json').read_text())['idlerZ']
@@ -492,7 +515,13 @@ def pan():
         name=C+item
         part=original(name)
         if item=='upper.oil.pan':
-            part=part-bore(at(-169),at(-128.98),39,96)
+            # Cast saddle and web down to the cooler pad. Join to the
+            # RH upper wall before cutting the pressure drilling and socket.
+            bridge=M.cube([16,19,17],True).translate([-148,-141,-125.5])
+            part=(part+bridge)-bore(at(-169),at(-128.98),39,96)
+            # These selectable skins share a casting. Remove the original
+            # 1 mm modeling lap while preserving the exterior and the land.
+            part=part-original(C+'upper.pan.flange')
         trimmed=sorted((part-merge(stock)-bead-merge(recess)-switch_cut).decompose(),key=lambda m:-m.volume())
         assert sum(abs(m.volume()) for m in trimmed[1:])<2
         record(name,trimmed[0])

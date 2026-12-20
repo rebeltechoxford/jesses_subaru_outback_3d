@@ -4,6 +4,8 @@ from math import cos,sin,tau,radians
 from mathutils import Matrix,Vector as V
 R='D:/3D/jesses_subaru_outback_3d/'
 import sys
+sys.path.insert(0,R+'blender/scripts')
+from flange06 import RH_STUD_Y,rh_flange
 mountStudy='--front-mount' in sys.argv
 title='BR | EZ36 front mount' if mountStudy else 'BR | EZ36 exterior'
 S=bpy.data.scenes.get(title) or bpy.data.scenes.new(title)
@@ -290,11 +292,13 @@ else:
             points,faces=json.load(stream)[channel]
         head=add('Cylinder head',[(k*x,y,z) for x,y,z in points],faces,'Alloy')
         head['basis']='ME-03338 and ME-04445. Port and chamber contours estimated.'
-        seat=box('Exhaust mounting face',point(254,0,-105.5),(86,252,15),'Cut',2)
+        seat=rh_flange(loft,'Exhaust mounting face',-105.5,15,'Cut') if k<0 else box('Exhaust mounting face',point(254,0,-105.5),(86,252,15),'Cut',2)
         for j,y in enumerate([-82,0,82]):
             drill(seat,point(254,y,-105),Z,18,33)
             for sign in [-1,1]:
-                drill(seat,point(254+31*sign,y+22*sign,-106),Z,5.6,40)
+                if k<0 and (j,sign) not in RH_STUD_Y:continue
+                ys=RH_STUD_Y[j,sign] if k<0 else y+22*sign
+                drill(seat,point(254+31*sign,ys,-106),Z,5.6,40)
         for j,y in enumerate(stations):
             flange=box('Intake seat '+str(j),point(234,y,104),(61,88,12),'Cut',4)
             drill(flange,point(234,y,101),Z,24,40)
@@ -817,7 +821,7 @@ else:
                 ob['basis']='ME-03338, 104-H6 fig 232. Reconstructed coolant and lubrication cavities.'
                 if name in changes:ob['basis']='LU-02384 / ME-03422. Internal shape and routing estimated.'
                 if 'pressure.' in name and name in changes:
-                    ob['basis']='LU-02560 / LU-00129. Upper pan location. Estimated thread, feed and internal dimensions.'
+                    ob['basis']='ME-03445, LU-02560 and photo 209. Registered pan location. Thread, feed and depth estimated.'
     export_parts('ez36')
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':

@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · RH head and switch fit preview · 20 December 2026
+
+Verify the [revised seat](phase06-seat.md) and [RH flange](phase06-exhaust-seat.md) on the vehicle. Capture the measured switch-to-pad offset in both axes, face depth, hex size, cover edge and cooler diameter. The current 11 mm aft and 57 mm up gives only 0.50 mm minimum socket clearance. Check the full driver and swing separately.
+
+Keep the fitted switch position, 26 mm hex, driver access, casting relief and hole coordinates provisional. Re-register the LH six-stud proxy separately. Preserve the ±2° and ±3° mount, pipe and structure findings and the Phase 03 watchlist.
+
 ## Phase 06 · Chain cover and switch photo preview · 20 December 2026
 
 See [the 118-position test](phase06-cover.md). Measure the relative switch and cooler pad centers and face depths against the upper pan and RH exhaust. Retain the actual flange, feed and loom interfaces in the next combined check. The original axis spacing trial at 61 mm now has nine blocked poses. The cover still needs actual bolt seats, tapped holes, center sleeves, interior sealant and measured joint thickness.

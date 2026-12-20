@@ -86,37 +86,12 @@
     "source": "LU(H6DO)-2, -8, -14. Thread proxy 1/8-28. Diaphragm, dry contacts and route from LH front transfer estimated.",
     "removal": {
       "poses": 323,
-      "minimumMM": 0.6937,
-      "atMM": 0.1134,
-      "neighbor": "ez.centre.cooler.mount",
-      "straightHits": [
-        [
-          "ez.centre.filter.rolled.edge",
-          40.0
-        ],
-        [
-          "ez.centre.filter.rolled.edge",
-          41.0
-        ],
-        [
-          "ez.centre.filter.rolled.edge",
-          42.0
-        ],
-        [
-          "ez.centre.filter.rolled.edge",
-          43.0
-        ],
-        [
-          "ez.centre.spin.on.filter",
-          44.0
-        ],
-        [
-          "ez.centre.spin.on.filter",
-          45.0
-        ]
-      ],
-      "offsetMM": 5,
-      "method": "12 turns in 15 degree steps using estimated pitch, then to 45 mm. Raise 5 mm between 15 and 30 mm on the offset path. Engine only. Mating threads, wiring and tool access excluded."
+      "minimumMM": 2.2006,
+      "atMM": 0.756,
+      "neighbor": "ez.centre.upper.pan.flange",
+      "straightHits": [],
+      "offsetMM": 0,
+      "method": "12 turns in 15 degree steps using estimated pitch, then to 45 mm. Straight withdrawal on revised pan axis. Engine only. Mating threads, wiring and tool access excluded."
     },
     "guideMM": [
       [
@@ -725,7 +700,7 @@
       "part": "ez.centre.timing.cover"
     },
     "switch": {
-      "mm": 17.0342,
+      "mm": 19.8524,
       "atMM": 0.0,
       "part": "pressure switch assembly"
     },
@@ -748,7 +723,7 @@
     "Inlet pocket": 0.003069,
     "Pickup bore": 0.004192,
     "Sensing chamber": 0.0,
-    "Switch port": 9.4e-05,
+    "Switch port": 0.000101,
     "RH drain": 0.0,
     "LH drain": 0.0,
     "Bearing supply": 0.000161,
@@ -758,6 +733,6 @@
     "Pickup to pump": 3.2e-05
   },
   "hardOverlaps": 0,
-  "boundsCandidates": 224,
+  "boundsCandidates": 225,
   "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Physical pairs exclude display volumes. maxObstructionMM3 independently checks each non-crank passage against physical parts. No hydraulic seal or pressure test."
 }

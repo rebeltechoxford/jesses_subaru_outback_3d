@@ -10,9 +10,9 @@ The six installed objects connect the oil-pressure switch blade to the existing 
 
 ## Geometry and assumptions
 
-The wire exits the tin crimp at (−209, −166, −122.1) mm in crank-local XYZ. It continues beneath the RH bank, turns toward the rear and rises to meet the underside of `ez.RH.coil.feed` at (−388, 29, 50.906) mm. This existing bundled feed meets `ez.RH.harness.trunk`. The shared segment appears once. The model does not trace an individual conductor inside the existing harness to the instrument cluster.
+The wire exits the tin crimp at (−209, −141, −117.1) mm in crank-local XYZ. It continues beneath the RH bank, turns toward the rear and rises to meet the underside of `ez.RH.coil.feed` at (−388, 29, 50.906) mm. This existing bundled feed meets `ez.RH.harness.trunk`. The shared segment appears once. The model does not trace an individual conductor inside the existing harness to the instrument cluster.
 
-The new section measures 451.91 mm along 227 stations at approximately 2 mm spacing. The smallest centerline bend radius is about 12.34 mm. The 2.06 mm insulation OD, 5.6 mm wrapped OD, color shades, 0.92 mm core stub, sleeve, stripe width and 8 mm clip are reconstructed. Wire gauge, strain relief, slack, branch and tie locations, clip retention, actual pickup height and harness stay shape still need direct observations. The wire represents the insulation envelope. The exposed copper stub is limited to the end inside the terminal. The simplified clip uses a collar and a foot against the cover surface. No screw or new hole was assumed. This branch represents the estimated neutral pose only.
+The new section measures 448.37 mm along 225 stations at approximately 2 mm spacing. The smallest centerline bend radius is about 12.34 mm. The 2.06 mm insulation OD, 5.6 mm wrapped OD, color shades, 0.92 mm core stub, sleeve, stripe width and 8 mm clip are reconstructed. Wire gauge, strain relief, slack, branch and tie locations, clip retention, actual pickup height and harness stay shape still need direct observations. The wire represents the insulation envelope. The exposed copper stub is limited to the end inside the terminal. The simplified clip uses a collar and a foot against the cover surface. No screw or new hole was assumed. This branch represents the estimated neutral pose only.
 
 ## Validation
 
@@ -20,11 +20,11 @@ Use the project Python environment with scripts and the motion libraries on PYTH
 
 | Export check | Model result |
 | --- | --- |
-| 15 internal volume pairs | Maximum 0.00000044 mm³ shared, below 0.01 mm³ threshold |
+| 15 internal volume pairs | Maximum 0.00000 mm³ shared, below 0.01 mm³ threshold |
 | Clip foot to rocker cover and wrap to RH coil feed | Both gaps below 0.0001 mm |
 | Terminal to blade | 0.055 mm nominal gap, no contact-pressure simulation |
-| Wrapped branch to RH cam gallery | 4.500 mm minimum stationary gap |
-| Prescribed filter and cup path | 601 poses, minimum 8.121 mm to wire |
-| Engine roll and independent shifts | 49 poses, minimum 27.669 mm to RH inner panel |
+| Wrapped branch to RH cam gallery | 4.504 mm minimum stationary gap |
+| Prescribed filter and cup path | 601 poses, minimum 11.322 mm to wire |
+| Engine roll and independent shifts | 49 poses, minimum 27.664 mm to RH inner panel |
 
 The motion test rotates the complete E11 pack about the crank axis from −3° to +3° in 1° steps with zero shift or one ±2 mm shift in each axis. It holds non-engine surroundings fixed and tests the E11 pack alone. This does not establish harness tension, switch tool fit, electrical continuity, heat durability or a safe removal procedure.

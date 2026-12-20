@@ -130,7 +130,7 @@ def tube(points,normals,r,inner=0):
 sample=json.loads((ROOT/'dist/e11.json').read_text())['meshes']
 add('sleeve','E11 connector',sample['Natural sleeve'],'Natural nylon',(.74,.69,.56),0,.47)
 add('terminal','E11 female terminal',sample['Tin receptacle'],'Tin plated brass',(.56,.61,.65),.85,.3)
-add('copper','E11 conductor at crimp',tube(np.array([[-209.,-166,-122.1],[-205.,-166,-122.1]]),np.array([[0,-1,0],[0,-1,0]]),.46),'Copper',(.75,.26,.08),.9,.3)
+add('copper','E11 conductor at crimp',tube(np.array([[-209.,-141,-117.1],[-205.,-141,-117.1]]),np.array([[0,-1,0],[0,-1,0]]),.46),'Copper',(.75,.26,.08),.9,.3)
 add('clip','Rocker cover loom clip',route['clipMesh'],'Black nylon',(.019,.021,.023),0,.6)
 p=np.array(route['pointsMM'])
 normals=np.array(route['normals'])

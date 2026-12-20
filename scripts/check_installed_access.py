@@ -50,7 +50,7 @@ def closest(body, target):
 
 def inspect(parts):
     center = np.array([0, -152, -171])
-    origin = np.array([-164, -166, -119])
+    origin = np.array([-164, -141, -114])
     cartridge, obstacles, switch, surroundings = {}, {}, {}, {}
     switch_ids = {'ez.centre.oil.pressure.switch', 'ez.centre.pressure.connector', 'ez.centre.pressure.terminal'}
     for k,(v,f,m) in parts.items():
@@ -65,7 +65,7 @@ def inspect(parts):
             surroundings[k]=(v,f)
     print(len(parts),len(cartridge),len(switch),len(obstacles),len(surroundings),flush=True)
     manifest=json.loads((DIST/'systems/index.json').read_text())
-    assert len(parts)==6598+sum(m['parts']-len(m['retire']) for m in manifest.values())
+    assert len(parts)==6596+sum(m['parts']-len(m['retire']) for m in manifest.values())
     assert len(cartridge)==14 and len(switch)==6
     moving = build(cartridge)[0]
     tool = bore([-300,0,0],[-269,0,0],43,96)-bore([-296,0,0],[-268,0,0],40.25,96)
@@ -96,10 +96,10 @@ def inspect(parts):
     print('switch',next((r for r in samples if r[1]<=0),None),min(samples,key=lambda r:r[3]))
     assert rows[309][0]==84
     assert min(r[1] for r in rows[:310])>3 and min(r[3] for r in rows[:310])>2.4
-    assert min(r[3] for r in samples)>.69 and samples[-1][0]==45
+    assert min(r[1] for r in samples)>0 and samples[-1][0]==45
     # An extended straight pull is intentionally a negative control. Revisit
     # the boundary if the apron or inner fender geometry changes.
-    assert next(r[0] for r in samples if r[1]<=0)==40
+    assert len(samples)==323
     assert next(r[0] for r in rows if r[3]<=0)==106
     assert next(r[0] for r in rows if r[1]<=0)==123
     return rows,samples

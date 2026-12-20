@@ -293,8 +293,8 @@ export function engineStudy({ scene, side, frame, draw }) {
     if (!p.flex) {
       p.rest = a.array.slice();
       p.flex = Array.from({ length: a.count }, (_, i) => {
-        const y = 0.166 - a.getZ(i),
-          z = a.getY(i) + 0.119;
+        const y = 0.141 - a.getZ(i),
+          z = a.getY(i) + 0.114;
         if (id === "oil.switch.diaphragm")
           return Math.max(0, Math.min(1, (0.0074 - Math.hypot(y, z)) / 0.0034));
         const phase = Math.atan2(z, y) / (2 * Math.PI);

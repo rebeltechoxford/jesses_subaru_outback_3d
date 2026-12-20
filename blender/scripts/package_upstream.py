@@ -14,7 +14,7 @@ if path==src:
     for m in bpy.data.materials:
         if m.get('surface_sample') and m.asset_data:m.asset_clear()
     bpy.ops.outliner.orphans_purge(do_recursive=True)
-assert len(bpy.data.scenes)==1 and len(s.objects)==len({o['occurrence'] for o in s.objects})==285
+assert len(bpy.data.scenes)==1 and len(s.objects)==len({o['occurrence'] for o in s.objects})==283
 for o in s.objects:
     assert o['frontExhaust'] and o['confidence']=='E'
     bm=bmesh.new()

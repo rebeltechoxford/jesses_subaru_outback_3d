@@ -20,8 +20,8 @@ def verify_switch(parts,cores,ports):
     assert gap('pressure.boss','oil.pressure.switch')<.001
     assert gap('pressure.connector','pressure.terminal')<.001
     # Pierced spade and continuous sensing bore.
-    assert (body[4]^bore([-199.6,-166,-123.1],[-199.6,-166,-121.1],.94)).volume()<.0001
-    assert all((m^bore([-171.45,-166,-119],[-131,-166,-119],.56,32)).volume()<.001 for m in body)
+    assert (body[4]^bore([-199.6,-141,-118.1],[-199.6,-141,-116.1],.94)).volume()<.0001
+    assert all((m^bore([-171.45,-141,-114],[-131,-141,-114],.56,32)).volume()<.001 for m in body)
     wet={d['part']:solid(v,f) for v,f,d in cores.values() if d['section'] in ('pan','switch')}
     assert len(wet)==9
     before=wet['Front sensing rail']
@@ -50,8 +50,8 @@ def verify_switch(parts,cores,ports):
     # Round the inside corner of the intersecting drillings. A centered
     # 1.8 mm radius ball at the square end would enter the casting.
     sense=guide[-1:]+[[93,-164.81818,-114.5],[91,-166.45455,-115.72727],[83,-173,-115],[-108.5,-173,-115]]
-    port=sense[-1:]+[[-120,-173,-115],[-130,-166,-119],[-139,-166,-119],[-155,-166,-119]]
-    chamber=[port[-1],[-171.4,-166,-119]]
+    port=sense[-1:]+[[-121,-173,-115],[-130,-141,-114],[-139,-141,-114],[-155,-141,-114]]
+    chamber=[port[-1],[-171.4,-141,-114]]
     segments=[
         (wet['Bearing supply'],1.8,guide[:4]+[[-94,-164,-106.06]]),
         (solid(*ports['flow.pressure'][:2]),1.8,[[-94,-164,-106],*guide[4:8],[94,-164,-106]]),
@@ -81,11 +81,11 @@ def verify_switch(parts,cores,ports):
     # A manual contact stroke only. Clamp the membrane's outside edge.
     disk=solid(*parts['oil.switch.contact'][:2])
     v,f=parts['oil.switch.diaphragm'][:2]
-    rad=np.linalg.norm(v[:,1:]+[166,119],axis=1)
+    rad=np.linalg.norm(v[:,1:]+[141,114],axis=1)
     flex=np.clip((7.4-rad)/3.4,0,1)
     assert min(flex)<.001 and max(flex)>.999
     sv,sf=parts['oil.switch.spring'][:2]
-    phase=np.arctan2(sv[:,2]+119,sv[:,1]+166)/(2*np.pi)
+    phase=np.arctan2(sv[:,2]+114,sv[:,1]+141)/(2*np.pi)
     turn=(phase+np.rint((sv[:,0]+176.68)/1.32-phase))/3
     assert min(turn)>-.0001 and max(turn)<1.0001
     assert abs(disk.bounding_box()[3]+171.95)<.001
@@ -106,7 +106,7 @@ def verify_switch(parts,cores,ports):
     # Sweep the cartridge out along the provisional thread, then
     # straight outboard. Exclude the mating tap and the absent harness.
     moving=set(exterior[2:])|{k for k in parts if k.startswith('oil.switch.')}
-    origin=np.array([-164,-166,-119])
+    origin=np.array([-164,-141,-114])
     assy=build({k:(parts[k][0]-origin,parts[k][1]) for k in sorted(moving)})[0]
     nearby=build({k:(v,f) for k,(v,f,_) in parts.items()
                   if k not in moving and k!=exterior[0] and
@@ -123,7 +123,7 @@ def verify_switch(parts,cores,ports):
             clearance=fcl.distance(assy,nearby[0],fcl.DistanceRequest(),res)
             yield clearance,nearby[2][np.searchsorted(nearby[1],res.b2,side='right')],x
     hits=[(key,float(x)) for clearance,key,x in sweep(0) if clearance<=0]
-    gaps=list(sweep(5))
+    gaps=list(sweep(0))
     least,key,at=min(gaps)
     print('Switch sweep',hits[:1],least,key,at)
     assert least>0,(key,at,least)
@@ -131,8 +131,8 @@ def verify_switch(parts,cores,ports):
                        for label in [d['part']] if label in ('Front sensing rail','Bearing supply')])
     assert gap>0
     return dict(removal=dict(poses=len(gaps),minimumMM=round(least,4),atMM=round(float(at),4),neighbor=key,
-        straightHits=hits,offsetMM=5,
-        method='12 turns in 15 degree steps using estimated pitch, then to 45 mm. Raise 5 mm between 15 and 30 mm on the offset path. Engine only. Mating threads, wiring and tool access excluded.'),
+        straightHits=hits,offsetMM=0,
+        method='12 turns in 15 degree steps using estimated pitch, then to 45 mm. Straight withdrawal on revised pan axis. Engine only. Mating threads, wiring and tool access excluded.'),
         guideMM=guide,probeRadiiMM=[row[1] for row in segments],probeDeficitsMM3=missing,feedToSupplyMM=round(gap,4),poses=len(poses),contactTravelMM=.65,registered=checks,freeExits=2,bladeHoleProbeMM=1.88,
         panPassages=5,openReturns=2,portProbeMM=1.12,commonBlockCrossover=True,
         method='Geometric probes on the reconstructed assembly. The proposed LH feed and contact stroke are not factory measurements.')

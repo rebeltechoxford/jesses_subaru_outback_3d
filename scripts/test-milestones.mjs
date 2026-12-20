@@ -1002,9 +1002,15 @@ console.log(
   );
 }
 {
-  const front = await load("upstream", 285);
+  const front = await load("upstream", 283);
   const study = JSON.parse(fs.readFileSync("upstream-report.json"));
   assert.equal(study.connected, front.size);
+  assert.equal(
+    [...front.keys()].filter((id) => /^h6\.RH\.port\.\d\.stud\./.test(id))
+      .length,
+    5,
+  );
+  assert.ok(front.has("h6.RH.manifold.gasket"));
   for (const side of ["LH", "RH"]) {
     for (const [id, material] of [
       ["front.converter", "Converter"],
@@ -1029,7 +1035,12 @@ console.log(
   for (const m of front.values()) {
     assert.equal(m.userData.confidence, "E");
     assert.equal(m.userData.finish, m.material.name);
-    assert.equal(m.userData.drawing, "EX-02586");
+    assert.equal(
+      m.userData.drawing,
+      m.userData.groupID === "header" && m.userData.channel === "RH"
+        ? "EX-02573 / EX-02586"
+        : "EX-02586",
+    );
     assert.ok(!m.material.userData.surface_sample);
   }
   const entries = fs
@@ -1055,7 +1066,7 @@ console.log(
   );
   assert.equal(study.joint.length, 4);
   console.log(
-    "Upstream H6 · 285 connected solids, two banks, four converter cases and 520 front poses passed.",
+    "Upstream H6 · 283 connected solids, two banks, four converter cases and 520 front poses passed.",
   );
 }
 for (const key of ["thermal", "pulley"]) {
@@ -1483,10 +1494,7 @@ import { valvePose } from "../valvetrain.mjs";
   assert.ok(Object.values(audit.maxObstructionMM3).every((v) => v < 0.01));
   assert.equal(audit.switch.removal.poses, 323);
   assert.ok(audit.switch.removal.minimumMM > 0);
-  assert.deepEqual(audit.switch.removal.straightHits[0], [
-    "ez.centre.filter.rolled.edge",
-    40,
-  ]);
+  assert.deepEqual(audit.switch.removal.straightHits, []);
   assert.equal(audit.switch.poses, 27);
   assert.equal(
     audit.switch.oe,
@@ -1510,25 +1518,28 @@ import { valvePose } from "../valvetrain.mjs";
 }
 assert.equal(checkedGeometries.size, 1737);
 // Cover FIPG perimeter, stepped screw heads and recessed drives.
-assert.equal(texturedTriangles, 1323994);
+assert.equal(texturedTriangles, 1327410);
 const switchTrial = JSON.parse(
   fs.readFileSync("dist/switch-grid.json", "utf8"),
 );
-assert.equal(switchTrial.length, 118);
+assert.equal(switchTrial.length, 119);
 assert.equal(
   new Set(switchTrial.map((p) => [p.aft, p.height, p.outboard].join("/"))).size,
-  118,
+  119,
 );
-assert.ok(switchTrial.every((p) => p.blocked > 0 && p.blocked <= 161));
+assert.equal(switchTrial[0].blocked, 0);
+assert.deepEqual([...switchTrial[0].switch, ...switchTrial[0].plug], []);
+assert.equal(switchTrial[1].blocked, 161);
+assert.ok(switchTrial.slice(1).every((p) => p.blocked > 0 && p.blocked <= 161));
 assert.equal(
   switchTrial.reduce((sum, p) => sum + p.blocked, 0),
-  17953,
+  15087,
 );
 const photograph = switchTrial.find(
   (p) => p.aft === 20 && p.height === 62 && p.outboard === 0,
 );
 assert.deepEqual(photograph.switch, ["ez.centre.upper.pan.flange"]);
-assert.equal(photograph.blocked, 161);
+assert.equal(photograph.blocked, 83);
 const chainBolts = JSON.parse(fs.readFileSync("dist/chain-bolts.json", "utf8"));
 assert.equal(chainBolts.length, 39);
 for (const [i, row] of chainBolts.entries()) {
@@ -1544,7 +1555,7 @@ assert.equal(
 const access = JSON.parse(fs.readFileSync("dist/access06.json", "utf8"));
 for (const [name, count, minimum, cover] of [
   ["filter", 601, 2.55, 129],
-  ["switch", 794, 0.69, 214],
+  ["switch", 794, 2, 213],
 ]) {
   const run = access[name];
   assert.equal(run.poses.length, count);
@@ -1554,6 +1565,14 @@ for (const [name, count, minimum, cover] of [
   assert.ok(run.poses.at(-1)[1] <= -300);
 }
 
+const fitTools = JSON.parse(fs.readFileSync("dist/switch-tools.json", "utf8"));
+for (const key of ["special", "deep"]) {
+  const samples = fitTools[key].samples;
+  assert.equal(samples.length, 161);
+  assert.ok(samples.every((p) => !p.hits.length && p.gap >= 0.5));
+}
+assert.equal(fitTools.coupled.length, access.switch.poses.length);
+assert.equal(Math.min(...fitTools.coupled.map((p) => p[0])), 0.5);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
