@@ -19,6 +19,71 @@
       ]
     }
   },
+  "drive10": {
+    "faces": 208952,
+    "groups": {
+      "Brakes": 4,
+      "Structure": 8,
+      "Suspension": 4,
+      "differential": 85,
+      "drivetrain": 148,
+      "transmission": 521
+    },
+    "images": 30,
+    "materials": 10,
+    "parts": 770,
+    "phase": "10",
+    "retire": [
+      "structure.LH.rail",
+      "structure.LH.rail.rib0",
+      "structure.LH.rail.rib1",
+      "structure.LH.web",
+      "running.front.LH.upright",
+      "running.front.LH.damper.body",
+      "abs.FL.lead.lower",
+      "abs.RL.brake.pipe",
+      "structure.RH.rail",
+      "structure.RH.rail.rib0",
+      "structure.RH.rail.rib1",
+      "structure.RH.web",
+      "running.front.RH.upright",
+      "running.front.RH.damper.body",
+      "abs.FR.lead.lower",
+      "abs.RR.brake.pipe",
+      "structure.LH.web.end0",
+      "structure.RH.web.end0"
+    ],
+    "sections": {
+      "Brakes": [
+        "Fit"
+      ],
+      "Structure": [
+        "Fit"
+      ],
+      "Suspension": [
+        "Fit"
+      ],
+      "differential": [
+        "Front final",
+        "Rear final"
+      ],
+      "drivetrain": [
+        "Front axles",
+        "Propeller",
+        "Rear axles"
+      ],
+      "transmission": [
+        "ATF",
+        "Case",
+        "Clutches",
+        "Control",
+        "Converter",
+        "Gear train",
+        "Pump",
+        "VTD"
+      ]
+    }
+  },
   "exhaust09": {
     "faces": 68340,
     "groups": {
