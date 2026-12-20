@@ -4,7 +4,7 @@
     "coolant": {
       "outletsAndInlets": 3,
       "connectedVolumes": 1,
-      "expectedCutMM3": 448838.115,
+      "expectedCutMM3": 448838.117,
       "numericalResidualMM3": 0.53709,
       "fillVolumeMM3": 448838.23
     },
@@ -12,14 +12,14 @@
       "outletsAndInlets": 35,
       "connectedVolumes": 7,
       "expectedCutMM3": 39972.198,
-      "numericalResidualMM3": 0.2015,
+      "numericalResidualMM3": 0.20202,
       "fillVolumeMM3": 39972.156
     },
     "return": {
       "outletsAndInlets": 4,
       "connectedVolumes": 2,
       "expectedCutMM3": 12244.786,
-      "numericalResidualMM3": 0.05844,
+      "numericalResidualMM3": 0.05847,
       "fillVolumeMM3": 12244.789
     }
   },
@@ -50,7 +50,7 @@
       "removedMM3": 207.432
     },
     "ez.LH.cylinder.head": {
-      "removedMM3": 42841.626
+      "removedMM3": 42841.035
     }
   },
   "sharedMM3": {
@@ -59,7 +59,7 @@
     "pressure-return": 0.0
   },
   "units": "mm",
-  "netCutDiscrepancyMM3": -3.545,
+  "netCutDiscrepancyMM3": -4.138,
   "installed": {
     "otherMeshes": 2739,
     "otherSurfaceContacts": 0,

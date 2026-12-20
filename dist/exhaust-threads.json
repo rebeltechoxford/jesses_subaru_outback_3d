@@ -1,0 +1,157 @@
+{
+  "pitchMM": 1.25,
+  "stepDegrees": 7.5,
+  "total": 16200,
+  "rows": [
+    {
+      "bank": "LH",
+      "number": 1,
+      "stud": "h6.LH.port.1.stud.1",
+      "nut": "h6.LH.port.1.nut.1",
+      "center": [
+        285.0,
+        -104.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "LH",
+      "number": 2,
+      "stud": "h6.LH.port.2.stud.1",
+      "nut": "h6.LH.port.2.nut.1",
+      "center": [
+        285.0,
+        -43.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "LH",
+      "number": 3,
+      "stud": "h6.LH.port.3.stud.1",
+      "nut": "h6.LH.port.3.nut.1",
+      "center": [
+        285.0,
+        104.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "LH",
+      "number": 4,
+      "stud": "h6.LH.port.2.stud.-1",
+      "nut": "h6.LH.port.2.nut.-1",
+      "center": [
+        223.0,
+        -52.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "LH",
+      "number": 5,
+      "stud": "h6.LH.port.3.stud.-1",
+      "nut": "h6.LH.port.3.nut.-1",
+      "center": [
+        223.0,
+        52.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "RH",
+      "number": 6,
+      "stud": "h6.RH.port.2.stud.-1",
+      "nut": "h6.RH.port.2.nut.-1",
+      "center": [
+        -223.0,
+        -52.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "RH",
+      "number": 7,
+      "stud": "h6.RH.port.3.stud.-1",
+      "nut": "h6.RH.port.3.nut.-1",
+      "center": [
+        -223.0,
+        52.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "RH",
+      "number": 8,
+      "stud": "h6.RH.port.1.stud.1",
+      "nut": "h6.RH.port.1.nut.1",
+      "center": [
+        -285.0,
+        -104.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "RH",
+      "number": 9,
+      "stud": "h6.RH.port.2.stud.1",
+      "nut": "h6.RH.port.2.nut.1",
+      "center": [
+        -285.0,
+        -43.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    },
+    {
+      "bank": "RH",
+      "number": 10,
+      "stud": "h6.RH.port.3.stud.1",
+      "nut": "h6.RH.port.3.nut.1",
+      "center": [
+        -285.0,
+        104.0,
+        -120.75
+      ],
+      "nutSteps": 768,
+      "nutTested": 810,
+      "studSteps": 768,
+      "studTested": 810
+    }
+  ]
+}

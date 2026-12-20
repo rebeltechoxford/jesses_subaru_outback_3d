@@ -168,16 +168,16 @@
         477.0
       ],
       "portMM": [
-        253.999,
-        -266.999,
+        254.0,
+        -267.0,
         477.0
       ],
       "inferredCrankMM": [
-        0.001,
-        -267.001,
+        -0.0,
+        -267.0,
         590.0
       ],
-      "errorMM": 0.0014
+      "errorMM": 0.0
     },
     {
       "ring": "h6.LH.port.3.fire.ring",
@@ -244,16 +244,16 @@
         477.0
       ],
       "portMM": [
-        -254.001,
-        -184.9997,
+        -254.0004,
+        -184.9987,
         477.0
       ],
       "inferredCrankMM": [
-        0.001,
-        -267.0003,
+        0.0004,
+        -267.0013,
         590.0
       ],
-      "errorMM": 0.001
+      "errorMM": 0.0013
     }
   ],
   "superseded": {
@@ -395,12 +395,12 @@
           [
             -330.0,
             -249.5,
-            32.6869
+            34.0313
           ],
           [
             -330.0,
             -252.5,
-            32.6869
+            34.0313
           ]
         ],
         "contacts": []
@@ -558,12 +558,12 @@
           [
             -330.0,
             -249.5,
-            38.0533
+            38.0624
           ],
           [
             -330.0,
             -252.5,
-            38.0533
+            38.0624
           ]
         ],
         "contacts": []
@@ -731,14 +731,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.9082,
             -249.5,
-            44.2788
+            58.61
           ],
           [
-            -328.5,
+            -330.9082,
             -252.5,
-            44.2788
+            58.61
           ]
         ],
         "contacts": []
@@ -865,19 +865,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 258.7693,
-        "engine": "h6.LH.head.flange",
+        "mm": 261.2424,
+        "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            211.0,
-            -126.0,
-            -122.0
+            175.6166,
+            -58.0,
+            -252.4839
           ],
           [
             61.5,
-            -294.4769,
-            -249.3846
+            -293.0,
+            -252.4839
           ]
         ],
         "contacts": []
@@ -906,14 +906,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.0,
             -249.5,
-            64.2005
+            64.3979
           ],
           [
-            -328.5,
+            -330.0,
             -252.5,
-            64.2005
+            64.3979
           ]
         ],
         "contacts": []
@@ -1040,19 +1040,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 255.7342,
-        "engine": "h6.LH.head.flange",
+        "mm": 259.3366,
+        "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            208.8387,
-            -126.0,
-            -125.6639
+            171.1834,
+            -58.0,
+            -255.5104
           ],
           [
             61.5,
-            -294.4769,
-            -249.3846
+            -293.0,
+            -255.4
           ]
         ],
         "contacts": []
@@ -1203,19 +1203,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 252.7159,
-        "engine": "h6.LH.head.flange",
+        "mm": 257.4898,
+        "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            206.6137,
-            -126.0,
-            -129.2895
+            166.6981,
+            -58.0,
+            -258.4591
           ],
           [
             61.5,
-            -294.4769,
-            -249.3846
+            -293.0,
+            -255.4
           ]
         ],
         "contacts": []
@@ -1246,12 +1246,12 @@
           [
             -328.5,
             -249.5,
-            75.757
+            61.3047
           ],
           [
             -328.5,
             -252.5,
-            75.757
+            61.3047
           ]
         ],
         "contacts": []
@@ -1366,19 +1366,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 249.7159,
-        "engine": "h6.LH.head.flange",
+        "mm": 255.7205,
+        "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            204.3259,
-            -126.0,
-            -132.8757
+            162.1619,
+            -58.0,
+            -261.329
           ],
           [
             61.5,
-            -294.4769,
-            -249.3846
+            -293.0,
+            -255.4
           ]
         ],
         "contacts": []
@@ -1409,12 +1409,12 @@
           [
             -328.5,
             -249.5,
-            71.131
+            68.1307
           ],
           [
             -328.5,
             -252.5,
-            71.131
+            68.1307
           ]
         ],
         "contacts": []
@@ -1891,19 +1891,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 260.0011,
-        "engine": "h6.LH.head.flange",
+        "mm": 261.5441,
+        "engine": "h6.RH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            209.8844,
-            -125.9341,
-            -118.3276
+            -174.4177,
+            -58.0548,
+            -255.5381
           ],
           [
-            61.5,
-            -294.4769,
-            -249.3846
+            -59.5,
+            -293.0,
+            -255.4
           ]
         ],
         "contacts": []
@@ -2066,19 +2066,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 258.7693,
-        "engine": "h6.LH.head.flange",
+        "mm": 261.2424,
+        "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            211.0,
-            -126.0,
-            -122.0
+            175.6166,
+            -58.0,
+            -252.4839
           ],
           [
             61.5,
-            -294.4769,
-            -249.3846
+            -293.0,
+            -252.4839
           ]
         ],
         "contacts": []
@@ -2107,14 +2107,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.0,
             -249.5,
-            64.2005
+            64.3979
           ],
           [
-            -328.5,
+            -330.0,
             -252.5,
-            64.2005
+            64.3979
           ]
         ],
         "contacts": []
@@ -2241,19 +2241,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 257.542,
-        "engine": "h6.LH.head.flange",
+        "mm": 260.6716,
+        "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            212.0513,
-            -126.0662,
-            -125.6913
+            174.4177,
+            -58.0548,
+            -255.5381
           ],
           [
             61.5,
-            -294.4769,
-            -249.3846
+            -293.0,
+            -255.4
           ]
         ],
         "contacts": []
@@ -2416,19 +2416,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 256.3196,
-        "engine": "h6.LH.head.flange",
+        "mm": 260.1018,
+        "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            213.0381,
-            -126.1328,
-            -129.4004
+            173.1657,
+            -58.1092,
+            -258.571
           ],
           [
             61.5,
-            -294.4769,
-            -249.3846
+            -293.0,
+            -255.4
           ]
         ],
         "contacts": []
@@ -2589,19 +2589,19 @@
         "contacts": []
       },
       "exhaustBracket": {
-        "mm": 255.1025,
-        "engine": "h6.LH.head.flange",
+        "mm": 259.5497,
+        "engine": "h6.LH.collector.lower",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            213.9599,
-            -126.1997,
-            -133.1262
+            171.861,
+            -58.1633,
+            -261.5815
           ],
           [
             61.5,
-            -294.4769,
-            -249.3846
+            -293.0,
+            -255.4
           ]
         ],
         "contacts": []

@@ -4,13 +4,13 @@ from itertools import combinations
 import json
 from pathlib import Path
 import numpy as np
-from passages import rh_head_blank, M, bore, load, root, serialize, solid
+from passages import head_blank, M, bore, load, root, serialize, solid
 data=json.loads((root/'passages.json').read_text())
 base=load(root,['unported'])
 current=load('dist/assets',['ez36'])
 section=load('dist/assets',['ez36-case'])
 original={k:solid(*base[k][:2]) for k in data['solids']}
-original['ez.RH.cylinder.head']=rh_head_blank()
+for bank in ('LH','RH'):original[f'ez.{bank}.cylinder.head']=head_blank(bank)
 carved={k:solid(*current[k][:2]) for k in original}
 cores={k:solid(*obj) for k,obj in data['cores'].items()}
 report={'method':'Compare uncut solids with the installed GLB. Ports are classified where each cutter exits the eight original solids. Dimensions are estimated. No hydraulic or thermal solver.',

@@ -19,19 +19,20 @@ def distance(b):
     assert gap>0,row
     return row
 def static_check():
-    assert len(u)==283
-    prefix='h6.RH.port.'
-    studs={(1,1):-104, (2,1):-43, (3,1):104, (2,-1):-52, (3,-1):52}
-    assert {k for k in u if k.startswith(prefix) and '.stud.' in k}=={
-        f'{prefix}{n}.stud.{sign}' for n,sign in studs}
-    for (n,sign),y in studs.items():
-        vertices=u[f'{prefix}{n}.stud.{sign}'][0]
-        assert np.allclose((vertices.min(0)+vertices.max(0))/2,
-                           [-254-31*sign,y-267,469],atol=.001,rtol=0)
-        washer=u[f'{prefix}{n}.nut.{sign}.flange'][0]
-        assert abs(washer[:,2].max()-463)<.001
-    assert u['h6.RH.manifold.gasket'][2]['catalogue']=='44011AG040'
-    assert abs(u['h6.RH.head.flange'][0][:,1].min()+382.5)<.001
+    assert len(u)==281
+    for bank,mirror in [('RH',-1),('LH',1)]:
+        prefix=f'h6.{bank}.port.'
+        studs={(1,1):-104, (2,1):-43, (3,1):104, (2,-1):-52, (3,-1):52}
+        assert {k for k in u if k.startswith(prefix) and '.stud.' in k}=={
+            f'{prefix}{n}.stud.{sign}' for n,sign in studs}
+        for (n,sign),y in studs.items():
+            vertices=u[f'{prefix}{n}.stud.{sign}'][0]
+            assert np.allclose((vertices.min(0)+vertices.max(0))/2,
+                               [mirror*(254+31*sign),y-267,469.25],atol=.001,rtol=0)
+            washer=u[f'{prefix}{n}.nut.{sign}.flange'][0]
+            assert abs(washer[:,2].max()-463)<.001
+        assert u[f'h6.{bank}.manifold.gasket'][2]['catalogue']=='44011AG040'
+        assert abs(u[f'h6.{bank}.head.flange'][0][:,1].min()+382.5)<.001
     for n,(v,f,m) in u.items():
         t=trimesh.Trimesh(v,f,process=False)
         t.merge_vertices(merge_norm=True,merge_tex=True,digits_vertex=4)
@@ -50,7 +51,17 @@ def static_check():
     for x,y in combinations(obj,2):
         if fcl.collide(obj[x],obj[y],fcl.CollisionRequest(),fcl.CollisionResult()):
             adj[x].add(y);adj[y].add(x)
-    assert adj['h6.RH.manifold.gasket']=={f'h6.RH.port.{i}.fire.ring' for i in (1,2,3)}
+    for bank in ('LH','RH'):
+        assert adj[f'h6.{bank}.manifold.gasket']=={f'h6.{bank}.port.{i}.fire.ring' for i in (1,2,3)}
+    # A running clearance separates the helical thread surfaces.
+    for stud in (k for k in u if '.port.' in k and '.stud.' in k):
+        assert not adj[stud],(stud,adj[stud])
+        for suffix in ('','.flange'):
+            nut=stud.replace('.stud.','.nut.')+suffix
+            gap=fcl.distance(obj[stud],obj[nut])
+            assert 0 < gap < .07,(stud,nut,gap)
+            adj[stud].add(nut)
+            adj[nut].add(stud)
     st=[next(iter(obj))];seen=set()
     while st:
         z=st.pop()

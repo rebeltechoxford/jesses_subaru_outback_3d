@@ -1,5 +1,13 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · LH flange and ten threaded studs · 20 December 2026
+
+[Follow a stud and nut](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy) · [LH head](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flangeLH#anatomy) · [RH head](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+Replaced the six-position LH flange, gasket layout and head holes with the EX-02573 five-stud pattern. Both banks now use matching helical studs, tapped pads, nuts and bearing flanges. The installed viewer contains 8,341 selectable parts. Pick a drawing number in the thread view and use Wide to locate it.
+
+[Geometry, sources and verification](documentation/phase06-threads.md)
+
 ## Phase 06 · RH head and switch fit preview · 20 December 2026
 
 [Switch + socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=coupled#anatomy) · [RH flange](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)

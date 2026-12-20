@@ -1002,16 +1002,41 @@ console.log(
   );
 }
 {
-  const front = await load("upstream", 283);
+  const front = await load("upstream", 281);
   const study = JSON.parse(fs.readFileSync("upstream-report.json"));
   assert.equal(study.connected, front.size);
-  assert.equal(
-    [...front.keys()].filter((id) => /^h6\.RH\.port\.\d\.stud\./.test(id))
-      .length,
-    5,
-  );
-  assert.ok(front.has("h6.RH.manifold.gasket"));
+  const threaded = JSON.parse(fs.readFileSync("dist/exhaust-threads.json"));
+  assert.equal(threaded.rows.length, 10);
+  assert.equal(threaded.total, 16200);
+  assert.equal(threaded.stepDegrees, 7.5);
+  assert.equal(new Set(threaded.rows.map((r) => r.stud)).size, 10);
+  for (const [i, r] of threaded.rows.entries()) {
+    assert.equal(r.number, i + 1);
+    assert.equal(r.bank, i < 5 ? "LH" : "RH");
+    assert.ok(
+      front.has(r.stud) && front.has(r.nut) && front.has(r.nut + ".flange"),
+    );
+    assert.equal(r.nutSteps, 768);
+    assert.equal(r.studSteps, 768);
+    assert.equal(r.nutTested, 810);
+    assert.equal(r.studTested, 810);
+  }
   for (const side of ["LH", "RH"]) {
+    const studs = [...front.values()].filter(
+      (o) =>
+        o.userData.occurrence.startsWith("h6." + side + ".port.") &&
+        o.userData.occurrence.includes(".stud."),
+    );
+    assert.equal(studs.length, 5);
+    for (const stud of studs) {
+      assert.equal(stud.userData.catalogue, "800910680");
+      assert.equal(stud.userData.lengthMM, 42.5);
+      assert.equal(stud.userData.threadPitchMM, 1.25);
+    }
+    assert.equal(
+      front.get("h6." + side + ".manifold.gasket").userData.catalogue,
+      "44011AG040",
+    );
     for (const [id, material] of [
       ["front.converter", "Converter"],
       ["rear.converter", "Converter"],
@@ -1037,9 +1062,7 @@ console.log(
     assert.equal(m.userData.finish, m.material.name);
     assert.equal(
       m.userData.drawing,
-      m.userData.groupID === "header" && m.userData.channel === "RH"
-        ? "EX-02573 / EX-02586"
-        : "EX-02586",
+      m.userData.groupID === "header" ? "EX-02573 / EX-02586" : "EX-02586",
     );
     assert.ok(!m.material.userData.surface_sample);
   }
@@ -1066,7 +1089,7 @@ console.log(
   );
   assert.equal(study.joint.length, 4);
   console.log(
-    "Upstream H6 · 283 connected solids, two banks, four converter cases and 520 front poses passed.",
+    "Upstream H6 · 281 connected solids, two banks, four converter cases and 520 front poses passed.",
   );
 }
 for (const key of ["thermal", "pulley"]) {
@@ -1518,7 +1541,7 @@ import { valvePose } from "../valvetrain.mjs";
 }
 assert.equal(checkedGeometries.size, 1737);
 // Cover FIPG perimeter, stepped screw heads and recessed drives.
-assert.equal(texturedTriangles, 1327410);
+assert.equal(texturedTriangles, 1352764);
 const switchTrial = JSON.parse(
   fs.readFileSync("dist/switch-grid.json", "utf8"),
 );

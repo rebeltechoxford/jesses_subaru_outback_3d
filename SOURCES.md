@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · LH flange and ten threaded studs · 20 December 2026
+
+The [2010 cylinder head catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/cylinder_head.html) identifies the 36D LH casting and ten studs. The [replacement dimensions](https://www.subarupartsdeal.com/parts/subaru-stud-10x42-5~800910680.html), [thread pitch](https://www.rallispec.com/products/exhaust-stud-cylinder-head) and [hardware photograph](https://e-subaru.pl/en/25l-ej255/5169-800910680-subaru-sruba-szpilka-ukladu-wydechowego-wydechu-glowica-kolektor-800910550-stud-10x425.html) informed the 10 × 42.5 mm model.
+
+[Geometry, sources and verification](documentation/phase06-threads.md)
+
 ## Phase 06 · RH head and switch fit preview · 20 December 2026
 
 [Subaru ME-03445](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=196), [training photo 209](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=70), [EX-02573](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=241), [11039AC042 head](https://www.subarupartsdeal.com/parts/subaru-head-assembly-cylinder~11039ac042.html) and [44011AG040 gasket](https://www.subarupartsdeal.com/parts/subaru-gasket-exhaust-pipe-front~44011ag040.html) constrain the relative placement and five-stud pattern. The fitted switch location and stud coordinates remain provisional.

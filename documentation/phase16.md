@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · LH flange and ten threaded studs · 20 December 2026
+
+Check the original studs against replacement 800910680, the fitted 13.5 mm engagement and bore depths, gasket compression, port spacing and driver access on the vehicle. The pressure switch location and larger roll contacts at ±2° and ±3° remain open, along with the Phase 03 watchlist.
+
+See [both-bank fastener evidence](phase06-threads.md). The LH five-stud model replaces the previous six-stud geometry.
+
 ## Phase 06 · RH head and switch fit preview · 20 December 2026
 
 Verify the [revised seat](phase06-seat.md) and [RH flange](phase06-exhaust-seat.md) on the vehicle. Capture the measured switch-to-pad offset in both axes, face depth, hex size, cover edge and cooler diameter. The current 11 mm aft and 57 mm up gives only 0.50 mm minimum socket clearance. Check the full driver and swing separately.

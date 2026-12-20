@@ -23,12 +23,12 @@ The rebuilt pan has a cast bridge, a stepped boss below the seal land, a relieve
 | Switch alone | 2.00 mm minimum on the 794 poses. The separate 323-pose engine check gives 2.201 mm excluding the mating boss. |
 | Filter with cup | 601 poses. Minimum 2.551 mm to timing cover and 11.322 mm to E11. |
 | Under cover installed | The filter and switch descent studies encounter the under cover at 129 and 213 mm. |
-| Pan, switch, RH head and header joint | 28 selected solids, 378 pairs. Ten matching thread regions and three sealing interfaces classified separately. All other shared volumes below 0.01 mm³. |
+| Pan, switch, RH head and header joint | 28 selected solids, 378 pairs. Fifteen matching thread regions and three sealing interfaces classified separately. All other shared volumes below 0.01 mm³. |
 | Oil system and block cavities | 225 oil hardware candidates without hard overlaps. Three fill meshes checked against 2,739 neighboring meshes without surface contact. |
 | Coupled engine and wheel travel | 3,640 poses with no engine-to-wheel contact. Minimum 94.355 mm at LH coil 1. |
 | Front exhaust travel | 520 poses. Minimum 20.912 mm to steering rack. |
 
-**The clearance is conditional.** E11 is disconnected and the front under cover removed for the switch study. No ratchet, drive extension, loaded movement, hands, thread torque, seal deflection or accumulated manufacturing tolerances were modeled. A 0.50 mm margin may disappear on the car. This preview cannot establish a service procedure. The independent mount check still flags clevis, pipe or body contacts at ±2° and ±3°. The LH flange and the Phase 03 watchlist remain open.
+**The clearance is conditional.** E11 is disconnected and the front under cover removed for the switch study. No ratchet, drive extension, loaded movement, hands, thread torque, seal deflection or accumulated manufacturing tolerances were modeled. A 0.50 mm margin may disappear on the car. This preview cannot establish a service procedure. The independent mount check still flags clevis, pipe or body contacts at ±2° and ±3°. The [two-bank update](../documentation/phase06-threads.md) supersedes the earlier LH flange and smooth stud results. The Phase 03 watchlist remains open.
 
 ## Reproduce the checks
 

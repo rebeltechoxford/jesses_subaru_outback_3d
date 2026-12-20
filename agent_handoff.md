@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · LH flange and ten threaded studs · 20 December 2026
+
+[Follow a stud and nut](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=threads#anatomy) · [LH head](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flangeLH#anatomy) · [RH head](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+Replaced the six-position LH flange, gasket layout and head holes with the EX-02573 five-stud pattern. Both banks now use matching helical studs, tapped pads, nuts and bearing flanges. The installed viewer contains 8,341 selectable parts. Pick a drawing number in the thread view and use Wide to locate it.
+
+The earlier 45° sweep missed interference between samples. Rebuilding the mesh along the helix cleared 16,200 moving poses across ten nuts and ten studs, sampled every 7.5° plus whole degrees of the first 45°. Each bank passed 378 seated pair comparisons, including 15 thread interfaces. The 520 exhaust poses retained 20.912 mm to the rack. The pressure switch and socket still clear 794 poses with just 0.50 mm to the RH cover.
+
+Check the original studs against replacement 800910680, the fitted 13.5 mm engagement and bore depths, gasket compression, port spacing and driver access on the vehicle. The pressure switch location and larger roll contacts at ±2° and ±3° remain open, along with the Phase 03 watchlist.
+
+Run check_rh_seat.py for both banks and check_exhaust_threads.py after both GLBs are installed. Wait for check_timing_fit.py to finish after the case check before building and running npm test. The new results supersede the LH and stud notes in the earlier preview.
+
+[Geometry, sources and verification](documentation/phase06-threads.md)
+
 ## Phase 06 · RH head and switch fit preview · 20 December 2026
 
 [Switch + socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=coupled#anatomy) · [RH flange](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=flange#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)

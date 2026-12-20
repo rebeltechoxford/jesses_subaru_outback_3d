@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · LH flange and ten threaded studs · 20 December 2026
+
+Replaced the six-position LH flange, gasket layout and head holes with the EX-02573 five-stud pattern. Both banks now use matching helical studs, tapped pads, nuts and bearing flanges. The installed viewer contains 8,341 selectable parts. Pick a drawing number in the thread view and use Wide to locate it.
+
+The earlier 45° sweep missed interference between samples. Rebuilding the mesh along the helix cleared 16,200 moving poses across ten nuts and ten studs, sampled every 7.5° plus whole degrees of the first 45°. Each bank passed 378 seated pair comparisons, including 15 thread interfaces. The 520 exhaust poses retained 20.912 mm to the rack. The pressure switch and socket still clear 794 poses with just 0.50 mm to the RH cover.
+
+Check the original studs against replacement 800910680, the fitted 13.5 mm engagement and bore depths, gasket compression, port spacing and driver access on the vehicle. The pressure switch location and larger roll contacts at ±2° and ±3° remain open, along with the Phase 03 watchlist.
+
+[Geometry, sources and verification](documentation/phase06-threads.md)
+
 ## Phase 06 · RH head and switch fit preview · 20 December 2026
 
 Rebuilt the upper pan, switch boss and internal feed, RH head shoulder, five-stud exhaust interface and E11 route. The installed model has 8,343 selectable parts. Both modeled 26 mm sockets clear 161 straight positions. The switch and 4300H-26 clear 794 samples with 0.50 mm minimum to the RH cover. This supersedes the blocked result below for the prior castings.

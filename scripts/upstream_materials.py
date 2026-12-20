@@ -47,7 +47,7 @@ for n in doc['nodes']:
     assert 0<=rough<=1 and 0<=metal<=1
     rows.append([e['occurrence'],e['channel'],e['part'],m['name'],maps or 'Uniform',
                  round(metal,4),round(rough,4),tris,'Estimated'])
-assert len(rows)==len(set(r[0] for r in rows))==283
+assert len(rows)==len(set(r[0] for r in rows))==281
 assert sum(r[7]>0 for r in rows)==63
 with open('dist/upstream-materials.csv','w',encoding='utf8',newline='') as file:
     writer=csv.writer(file,lineterminator='\n')

@@ -86,7 +86,7 @@
       ]
     }
   },
-  "connected": 283,
+  "connected": 281,
   "substituted": [
     [
       "h6.LH.converter.lower",
@@ -135,8 +135,8 @@
     "side": "LH",
     "z": -25,
     "angle": -576,
-    "spin": 167.697,
-    "flex": 272.4668,
+    "spin": 168.197,
+    "flex": 276.8455,
     "mm": 20.912,
     "source": "h6.RH.front.pipe",
     "target": "running.front.pair.rack",
@@ -153,6 +153,6 @@
       ]
     ]
   },
-  "spin": 155.085,
-  "flex": 260.637
+  "spin": 155.585,
+  "flex": 268.5059
 }

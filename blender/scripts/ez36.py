@@ -5,7 +5,7 @@ from mathutils import Matrix,Vector as V
 R='D:/3D/jesses_subaru_outback_3d/'
 import sys
 sys.path.insert(0,R+'blender/scripts')
-from flange06 import RH_STUD_Y,rh_flange
+from flange06 import STUD_Y,bank_flange,thread_mesh
 mountStudy='--front-mount' in sys.argv
 title='BR | EZ36 front mount' if mountStudy else 'BR | EZ36 exterior'
 S=bpy.data.scenes.get(title) or bpy.data.scenes.new(title)
@@ -102,7 +102,8 @@ def box(name,c,size,m,edge=1,move=(0,0,0),angle=0,axis='X'):
     rot=Matrix.Rotation(radians(angle),3,axis)
     return loft(name,[[V(c)+rot@V((x*size[0]/2,y*size[1]/2,z*size[2]/2)) for x,y in [(-1,-1),(-1,1),(1,1),(1,-1)]] for z in (-1,1)],m,move,edge)
 def drill(o,c,a,r,h):
-    tool=cyl('Tool',c,a,r,h,'plate',n=72 if r>20 else 24)
+    cut_by(o,cyl('Tool',c,a,r,h,'plate',n=72 if r>20 else 24))
+def cut_by(o,tool):
     bpy.context.view_layer.update()
     mod=o.modifiers.new('Bore','BOOLEAN')
     mod.operation='DIFFERENCE'
@@ -292,13 +293,13 @@ else:
             points,faces=json.load(stream)[channel]
         head=add('Cylinder head',[(k*x,y,z) for x,y,z in points],faces,'Alloy')
         head['basis']='ME-03338 and ME-04445. Port and chamber contours estimated.'
-        seat=rh_flange(loft,'Exhaust mounting face',-105.5,15,'Cut') if k<0 else box('Exhaust mounting face',point(254,0,-105.5),(86,252,15),'Cut',2)
+        seat=bank_flange(loft,channel,'Exhaust mounting face',-105.5,15,'Cut')
         for j,y in enumerate([-82,0,82]):
             drill(seat,point(254,y,-105),Z,18,33)
             for sign in [-1,1]:
-                if k<0 and (j,sign) not in RH_STUD_Y:continue
-                ys=RH_STUD_Y[j,sign] if k<0 else y+22*sign
-                drill(seat,point(254+31*sign,ys,-106),Z,5.6,40)
+                if (j,sign) not in STUD_Y:continue
+                ys=STUD_Y[j,sign]
+                cut_by(seat,thread_mesh(add,'Tool',k*(254+31*sign),ys,-142,180,290,True))
         for j,y in enumerate(stations):
             flange=box('Intake seat '+str(j),point(234,y,104),(61,88,12),'Cut',4)
             drill(flange,point(234,y,101),Z,24,40)

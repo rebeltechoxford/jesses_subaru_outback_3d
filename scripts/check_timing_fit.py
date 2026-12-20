@@ -25,7 +25,7 @@ for fname in ['ez36','ez36-case','ez36-internals']:
         hits(build(items),target,pairs,0)
     print(fname,len(pairs),Counter(y for x,y in pairs).most_common(5),flush=True)
     report[fname]=dict(count=len(pairs),byPart=dict(sorted(Counter(y for x,y in pairs).items())),pairs=sorted(pairs))
-(root/'timing-fit.json').write_text(json.dumps(report,indent=2)+'\n',newline='\n')
+# Keep the last complete report available while the 721-state check runs.
 assert report['ez36-internals']['count']==0
 # A surface crossing test misses a small part enclosed in solid material.
 # For each connected shell whose bounds fit inside the other mesh, evaluate
@@ -174,4 +174,8 @@ for degree in range(721):
     if degree%180==0: print(degree,len(collision),list(collision)[:3],flush=True)
 assert not collision
 report['movingFit']={'states':721,'crankMechanismToRigidDrivePairs':len(collision),'method':'Integer-degree triangle sweep against rotating gears, pump and fixtures. Chains bounded by link reach, nose radius and axial planes. Installed exterior checked against rigid rotation and all repeating alternating plate positions. Alternate case static only.'}
-(root/'timing-fit.json').write_text(json.dumps(report,indent=2)+'\n',newline='\n')
+# Never publish a partial sweep to a parallel browser or build check.
+from tempfile import NamedTemporaryFile
+with NamedTemporaryFile('w',dir=root,delete=False,encoding='utf8',newline='\n') as pending:
+    pending.write(json.dumps(report,indent=2)+'\n')
+Path(pending.name).replace(root/'timing-fit.json')

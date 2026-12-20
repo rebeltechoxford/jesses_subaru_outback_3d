@@ -59,7 +59,8 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
   const ui = document.createElement("div");
   ui.hidden = true;
   ui.innerHTML = `<div class="ref-title"><b>Engine fit · Preview</b><a href="./systems/sender06.html" style="font-size:12px;color:#ffb473">Evidence</a><button data-exit>Back to engine</button></div>
-  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="coupled">Switch + socket · 26 mm</option><option value="flange">RH head · Exhaust flange</option><option value="cover">Cover · 39 fasteners</option><option value="seal">Cover · Sealant</option><option value="axis">Switch · Photo fit</option><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
+  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="coupled">Switch + socket · 26 mm</option><option value="threads">Exhaust · Stud threads</option><option value="flangeLH">LH head · Exhaust flange</option><option value="flange">RH head · Exhaust flange</option><option value="cover">Cover · 39 fasteners</option><option value="seal">Cover · Sealant</option><option value="axis">Switch · Photo fit</option><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
+  <div data-station hidden><select style="width:100%;font-size:14px" aria-label="Exhaust fastener"></select></div>
   <div class="at-note" style="line-height:1.4;height:auto" data-phase></div>
   <div class="ref-row"><button data-prev aria-label="Previous position">‹</button><input style="flex:1;min-width:0;accent-color:#ffaf55" aria-label="Extraction position" type="range" min="0" value="0" step="1"><button data-next>Next ›</button></div>
   <div style="font-size:12px;color:#ffba80" data-gap></div>
@@ -221,6 +222,11 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
       (reviewing && key !== "axis") || staticCup || data === terminalStudy;
     $("[data-view]").hidden = staticCup;
     select.value = key;
+    $("[data-station]").hidden = key !== "threads";
+    $("[data-station] select").onchange = () => {
+      slider.value = 0;
+      position(true, true);
+    };
     center = crank.clone().add(mm(data.pivot));
     slider.max = data.poses.length - 1;
     slider.value = 0;

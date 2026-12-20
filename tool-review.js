@@ -1,5 +1,6 @@
 import { BufferGeometry, Mesh, MeshStandardMaterial, Vector3 } from "three";
 import { coverStudy } from "./cover-study.js";
+import { threadStudy } from "./thread-study.js";
 import { flangeStudy } from "./flange-study.js";
 import tools from "./dist/switch-tools.json";
 
@@ -41,6 +42,8 @@ const presets = {
 export const reviewModes = [
   ...Object.keys(presets),
   "flange",
+  "flangeLH",
+  "threads",
   "cover",
   "seal",
   "axis",
@@ -49,7 +52,15 @@ export function createReview(
   key,
   { stage, cleanup, tool, mm, center, crank, frame, cam, ui },
 ) {
-  if (key === "flange") return flangeStudy({ mm, crank, frame, ui });
+  if (key === "threads") return threadStudy({ mm, crank, frame, ui, cleanup });
+  if (key === "flange" || key === "flangeLH")
+    return flangeStudy({
+      mm,
+      crank,
+      frame,
+      ui,
+      bank: key === "flangeLH" ? "LH" : "RH",
+    });
   if (["cover", "seal", "axis"].includes(key))
     return coverStudy(key, { stage, cleanup, mm, crank, frame, ui });
   const loom = key === "loom",

@@ -89,9 +89,10 @@ def layout():
         route(drains,RETURN_RADIUS,*RETURN_ROUTE)
     return {'coolant':merge(water),'pressure':merge(oil),'return':merge(drains)}
 
-def rh_head_blank():
+def head_blank(bank):
     # Same generated pre-passage casting for the cutter and volume audit.
-    vertices,triangles=json.loads((root/'heads.json').read_text())['RH']
+    vertices,triangles=json.loads((root/'heads.json').read_text())[bank]
+    if bank=='LH':return solid(np.asarray(vertices),np.asarray(triangles))
     return solid(np.array(vertices)*[-1,1,1],np.asarray(triangles)[:,::-1])
 
 if __name__=='__main__':
@@ -103,9 +104,9 @@ if __name__=='__main__':
     castings=load(root,['unported'])
     targets=['ez.'+bank+'.'+part for bank in ('RH','LH') for part in ('crankcase','deck','head.gasket','cylinder.head')]
     blanks={k:solid(*castings[k][:2]) for k in targets}
-    # The staged unported file predates the five-stud RH casting.
+    # The staged unported file predates the five-stud castings.
     # Use the newly generated head blank with the same passage negatives.
-    blanks['ez.RH.cylinder.head']=rh_head_blank()
+    for bank in ('LH','RH'):blanks[f'ez.{bank}.cylinder.head']=head_blank(bank)
     # Expose unintended breakthroughs separately from intended ports.
     for k,core in cores.items():
         outside=core

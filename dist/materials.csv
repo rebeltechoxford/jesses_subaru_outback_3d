@@ -210,14 +210,14 @@ suspension,BR | Turned brake track,8,1024,Map,0.8784,0.3388,Estimated
 thermal,BR | Basalt twill · spiral lap,1,1024,Map,0.0235,0.6857,Estimated
 thermal,BR | Embossed alloy · heat shield,2,1024,Map,0.9032,0.3637,Estimated
 upstream,BR | Crimped seam,49,0,Factor,0.82,0.39,Estimated
-upstream,BR | Flange plate,67,0,Factor,0.73,0.49,Estimated
+upstream,BR | Flange plate,55,0,Factor,0.73,0.49,Estimated
 upstream,BR | Heat affected weld,14,0,Factor,0.68,0.52,Estimated
 upstream,BR | Heat tinted tube,13,512,Map,0.8323,0.555,Estimated
 upstream,H6 / Heat tinted converter,4,512,Map,0.8361,0.4802,Estimated
 upstream,H6 / Stamped heat shield,46,512,Map,0.837,0.4507,Estimated
 upstream,H6 / ceramic,4,0,Factor,0.03,0.39,Estimated
-upstream,H6 / gasket,9,0,Factor,0.61,0.56,Estimated
+upstream,H6 / gasket,10,0,Factor,0.61,0.56,Estimated
 upstream,H6 / socket,4,0,Factor,0.21,0.48,Estimated
 upstream,H6 / steel,18,0,Factor,0.83,0.31,Estimated
 upstream,H6 / wire,8,0,Factor,0.09,0.68,Estimated
-upstream,H6 / zinc,47,0,Factor,0.8,0.39,Estimated
+upstream,H6 / zinc,56,0,Factor,0.8,0.39,Estimated

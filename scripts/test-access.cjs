@@ -41,10 +41,28 @@ server.listen(8395, "127.0.0.1");
           ),
         );
       };
-      const key = width > 500 ? "coupled" : "flange";
+      const key = width > 500 ? "threads" : "flangeLH";
       await page.goto(base + "?access=" + key + "#anatomy");
       await slider.waitFor();
       assert.equal(await select.inputValue(), key);
+      await select.selectOption("threads");
+      const station = panel.getByLabel("Exhaust fastener");
+      assert.equal(await station.locator("option").count(), 10);
+      await snap("threads");
+      await slider.fill("768");
+      assert.match(await panel.innerText(), /Flange nut · 16 turns · 20.00 mm/);
+      await snap("threads-nut");
+      await click("next");
+      assert.match(await panel.innerText(), /Stud · 4 turns · 5.00 mm/);
+      await slider.fill("1536");
+      await snap("threads-stud");
+      await click("view");
+      for (let n = 0; n < 10; n++) {
+        await station.selectOption(String(n));
+        assert.equal(await slider.inputValue(), "0");
+        if (n === 2 || n === 5) await snap("threads-" + (n + 1));
+        await click("next");
+      }
       for (const name of ["filter", "switch"]) {
         await select.selectOption(name);
         assert.equal(await slider.inputValue(), "0");
@@ -88,6 +106,7 @@ server.listen(8395, "127.0.0.1");
       assert.match(await panel.innerText(), /Lower/);
       for (const [key, match, end] of [
         ["flange", /Five studs/, 3],
+        ["flangeLH", /Five studs/, 3],
         ["cover", /External hex/, 38],
         ["seal", /0.20 mm film/, 3],
         ["axis", /Photo 209/, 118],
@@ -103,12 +122,12 @@ server.listen(8395, "127.0.0.1");
         assert.match(await panel.innerText(), match);
         await snap(key);
         await click("next");
-        if (key === "flange") {
-          await snap("flange-open");
+        if (key.startsWith("flange")) {
+          await snap(key + "-open");
           await click("next");
-          await snap("flange-gasket");
+          await snap(key + "-gasket");
           await click("next");
-          await snap("flange-head");
+          await snap(key + "-head");
         }
         if (key === "loom") await snap("terminal");
         if (key === "cover") {
@@ -173,7 +192,7 @@ server.listen(8395, "127.0.0.1");
       await slider.waitFor();
       await click("exit");
       await click("reset");
-      assert.match(await panel.innerText(), /8,343/);
+      assert.match(await panel.innerText(), /8,341/);
       assert.deepEqual(errors, []);
       await page.close();
     }

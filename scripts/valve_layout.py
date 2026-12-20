@@ -8,7 +8,7 @@ from manifold3d import Manifold as M, CrossSection as CS, OpType
 
 import sys
 sys.path.insert(0,str(Path('blender/scripts').resolve()))
-from flange06 import RH_STUD_Y
+from flange06 import STUD_Y
 timing=json.loads(Path('dist/timing-layout.json').read_text())
 crank=json.loads(Path('crank-reference.json').read_text())['values']
 W,H=timing['camStation'],timing['camHeight']
@@ -68,9 +68,9 @@ for bank,k in [('RH',-1),('LH',1)]:
           hole([212,y,0],[333,y,0],7.3),hole([241,y,0],[330,y,0],12.65),
           hole([234,y,108],[234,y,65],23.95),hole([254,82*(j-1),-109],[254,82*(j-1),-67],18)])
         for hand in [-1,1]:
-            if bank=='RH' and (j,hand) not in RH_STUD_Y:continue
-            stud=RH_STUD_Y[j,hand] if bank=='RH' else 82*(j-1)+22*hand
-            cuts.append(hole([254+31*hand,stud,-106],[254+31*hand,stud,-74],5.6,24))
+            if (j,hand) not in STUD_Y:continue
+            stud=STUD_Y[j,hand]
+            cuts.append(hole([254+31*hand,stud,-106],[254+31*hand,stud,-95],4.33,24))
         for typ,s in [('intake',1),('exhaust',-1)]:
             g=events[typ]
             A=np.array([math.cos(g['angle']),0,s*math.sin(g['angle'])])

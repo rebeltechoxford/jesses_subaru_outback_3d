@@ -1,11 +1,11 @@
-"""H6 RH exhaust interface, mm. See documentation/phase06-exhaust-seat.md.
+"""H6 exhaust interface, mm. See documentation/phase06-exhaust-seat.md.
 
 Local lateral coordinates increase outboard and longitudinal coordinates aft.
-EX-02573 numbers 8–10 lie outboard and 6–7 inboard. Port index is zero based.
+EX-02573 numbers 1–3 (LH), 8–10 (RH) lie outboard and 4–5 (LH), 6–7 (RH) inboard. Port index is zero based.
 """
 from math import hypot
 
-RH_STUD_Y={(0,1):-104, (1,1):-43, (2,1):104, (1,-1):-52, (2,-1):52}
+STUD_Y={(0,1):-104, (1,1):-43, (2,1):104, (1,-1):-52, (2,-1):52}
 
 def perimeter():
     # Fit the scallops of the photographed 44011AG040 gasket to the model's
@@ -34,8 +34,9 @@ def perimeter():
     curve((11,-111.5),(22,-115.5),(31,-115.5))
     return points[:-1]
 
-def rh_flange(loft,name,z,thickness,finish,y=0):
+def bank_flange(loft,bank,name,z,thickness,finish,y=0):
     """Create a paired unbored casting, flange or gasket with rounded lands."""
+    assert bank in ('RH','LH')
     path=perimeter()
     def unit(dx,dy):
         return dx/hypot(dx,dy),dy/hypot(dx,dy)
@@ -48,10 +49,58 @@ def rh_flange(loft,name,z,thickness,finish,y=0):
             sx,sy=unit(c-u,d-v)
             w=inset/(1+tx*sx+ty*sy)
             row.append((-254-u+w*(ty+sy),y+v+w*(tx+sx),z+height))
-        return row
+        # Reflect across the engine center plane while preserving winding.
+        return row if bank=="RH" else [(-x,y,z) for x,y,z in reversed(row)]
     h=thickness/2
     r=min(thickness*.1,1.25)
     rows=[rim(q,e) for q,e in [(-h,r),(-h+.29*r,.29*r),(-h+r,0),(h-r,0),(h-.29*r,.29*r),(h,r)]]
     obj=loft(name,rows,finish)
     obj['basis']='EX-02573 and EX-02586, gasket 44011AG040. Five stud positions. Fitted port pitch, thickness and contour.'
     return obj
+
+def thread_mesh(add, label, x, y, bottom, first=0, last=272, cutter=False):
+    """800910680. One right-hand M10 x 1.25 lead in both coordinate frames.
+
+    first and last count eighths of a turn from the same end of the stud.
+    Give the cutter 0.065 mm radial relief. The end chamfer, crest/root
+    flats, tap depth and relief are estimates, not a thread gauge.
+    """
+    from math import sin, cos, tau
+    n=24
+    # Run the edges along the actual helix. Fixed-height rings put crests
+    # out of phase during partial turns even when the 45 degree test passes.
+    low,high=first/8,last/8
+    verts,faces=[],[]
+    vertex={}
+    def index(i,k):
+        if i==n:i,k=0,k+4
+        a=tau*i/n
+        t=k//4+i/n+(.09,.43,.57,.91)[k%4]
+        r=5.0 if k%4 in (1,2) else 4.26
+        if t<=low:t,r=low,5.
+        if t>=high:t,r=high,5.
+        key=i,t
+        if key not in vertex:
+            if cutter:r+=.065
+            else:r=min(r,4.0+min(t-low,high-t)*1.25*.83)
+            vertex[key]=len(verts)
+            verts.append((x+r*cos(a),y+r*sin(a),bottom+t*1.25))
+        return vertex[key]
+    start=int(low)*4-12
+    end=int(high)*4+12
+    for i in range(n):
+        for k in range(start,end):
+            p,q=index(i,k),index(i+1,k)
+            u,v=index(i,k+1),index(i+1,k+1)
+            if q!=v:faces.append((p,q,v))
+            if p!=u:faces.append((p,v,u))
+    faces.extend([[index(i,start) for i in reversed(range(n))],
+                  [index(i,end) for i in range(n)]])
+    o=add(label,verts,faces,'plate' if cutter else 'zinc')
+    if not cutter:
+        o['catalogue']='800910680'
+        o['supersedes']='800910390'
+        o['threadPitchMM']=1.25
+        o['lengthMM']=42.5
+        o['basis']='36D parts list, EX-02573. Replacement stud dimensions, estimated engagement and crest profile.'
+    return o

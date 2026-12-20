@@ -1,5 +1,7 @@
 # Phase 06 · RH exhaust mounting interface
 
+**Historical RH geometry record.** The [two-bank update](../documentation/phase06-threads.md) supersedes the six-position LH layout, smooth thread proxies and former part totals below.
+
 Engineering preview for the February 2010 US Outback 3.6R Limited. RH means the passenger side on the US car.
 
 ## What the references establish

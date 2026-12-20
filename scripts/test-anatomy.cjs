@@ -1,6 +1,6 @@
 const inventory = require("../dist/systems/index.json");
 const count =
-  6596 +
+  6594 +
   Object.values(inventory).reduce((t, s) => t + s.parts - s.retire.length, 0);
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
