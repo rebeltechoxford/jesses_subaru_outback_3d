@@ -57,8 +57,16 @@ parts = []
 body = None  # dict describing the current rigid body
 
 
+recut=json.loads((ROOT/'.work/oil06/layout.json').read_text())['changes']
+
 def add(name, pts, faces, mat, **props):
     mesh = bpy.data.meshes.new(name)
+    if props['occurrence'] in recut:
+        points,faces=recut[props['occurrence']]
+        assert not body['rotY']
+        pts=[V(p)-V(body['origin']) for p in points]
+        props['basis']+=' Oil passages, grooves and port placement estimated.'
+        props['confidence']='E'
     mesh.from_pydata([V(p) * .001 for p in pts], [], faces)
     mesh.materials.append(mats[mat])
     o = bpy.data.objects.new(name, mesh)

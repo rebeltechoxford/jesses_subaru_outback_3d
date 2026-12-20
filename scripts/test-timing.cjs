@@ -66,9 +66,9 @@ server.listen(8352, "127.0.0.1");
       ]) {
         await panel.locator("[data-plane]").selectOption(mode);
         const total = +(await panel.getAttribute("data-visible-count"));
-        if (mode === "installed") assert.equal(total, 2713);
+        if (mode === "installed") assert.equal(total, 2737);
         if (mode === "open" || mode === "well")
-          assert.ok(total > 1107 && total < 2713);
+          assert.ok(total > 1107 && total < 2737);
         if (mode === "pan" || mode === "cover")
           assert.equal(total, mode === "pan" ? 34 : 135);
         else assert.ok(+(await panel.getAttribute("data-timing-count")) > 10);

@@ -1175,7 +1175,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2211);
+assert.equal(contacts.length, 2210);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1222,7 +1222,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
 assert.equal(coverRows.length, 28);
-assert.equal(engineFit.installedMeshes, 2713);
+assert.equal(engineFit.installedMeshes, 2737);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1425,7 +1425,7 @@ import { valvePose } from "../valvetrain.mjs";
   const cavities = await load("ez36-passages", 3);
   const audit = JSON.parse(fs.readFileSync("dist/passage-report.json"));
   assert.equal(Object.keys(audit.castings).length, 8);
-  assert.equal(audit.installed.otherMeshes, 2705);
+  assert.equal(audit.installed.otherMeshes, 2729);
   assert.equal(audit.installed.otherSurfaceContacts, 0);
   for (const [name, info] of Object.entries(audit.castings)) {
     assert.ok(engine.has(name) && info.removedMM3 > 0);
@@ -1433,40 +1433,60 @@ import { valvePose } from "../valvetrain.mjs";
       assert.ok(info.caseMatched);
   }
   for (const [channel, count] of [
-    ["coolant", 2],
-    ["pressure", 28],
+    ["coolant", 3],
+    ["pressure", 35],
     ["return", 4],
   ]) {
     const core = cavities.get("flow." + channel);
     const row = audit.cores[channel];
     assert.equal(core.userData.channel, channel);
     assert.equal(row.outletsAndInlets, count);
-    assert.equal(row.connectedVolumes, channel === "return" ? 2 : 1);
+    assert.equal(
+      row.connectedVolumes,
+      channel === "return" ? 2 : channel === "pressure" ? 7 : 1,
+    );
     assert.ok(row.numericalResidualMM3 < row.expectedCutMM3 * 0.0001);
   }
   assert.equal(
     fs.readFileSync("dist/passage-ports.csv", "utf8").trim().split("\n").length,
-    35,
+    43,
   );
   assert.deepEqual(Object.values(audit.sharedMM3), [0, 0, 0]);
   console.log(
-    "Passages · 8 ported solids, 34 openings and 3 isolated circuits.",
+    "Passages · 8 ported solids, 42 openings and 3 isolated circuits.",
   );
 }
-assert.equal(checkedGeometries.size, 1731);
-assert.equal(texturedTriangles, 1195414);
+{
+  const oil = await load("ez36-oil", 24);
+  const cores = await load("ez36-galleries", 18);
+  const audit = JSON.parse(fs.readFileSync("dist/oil-report.json"));
+  assert.equal(audit.transferRings, 10);
+  assert.equal(audit.cooler.sharedMM3, 0);
+  assert.equal(audit.hardOverlaps, 0);
+  assert.equal(
+    [...oil.values()].filter((o) => o.userData.section === "cartridge").length,
+    9,
+  );
+  assert.equal(
+    [...cores.values()].filter((o) => o.userData.section === "drill").length,
+    6,
+  );
+  for (let i = 1; i <= 6; i++) assert.equal(audit["throw" + i].openings, 2);
+}
+assert.equal(checkedGeometries.size, 1734);
+assert.equal(texturedTriangles, 1231010);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
   .split("\n")
   .slice(1);
 // Include the case, drive, crank and valvetrain finishes.
-assert.equal(finishRows.length, 186);
+assert.equal(finishRows.length, 210);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
   7,
 );
-assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 18);
+assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 20);
 console.log(
   "Materials ·",
   checkedGeometries.size,
@@ -1632,7 +1652,7 @@ console.log(
   "Phase 06 · 167 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
-assert.equal(caseFit.installedMeshes, 1184);
+assert.equal(caseFit.installedMeshes, 1208);
 assert.deepEqual(caseFit.installedContacts, []);
 assert.deepEqual(
   caseFit.shaftJoints.map((j) => j.planeMM),

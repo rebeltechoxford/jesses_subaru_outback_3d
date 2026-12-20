@@ -1570,7 +1570,6 @@ ez.centre.coolant.sender,ez.centre.water.gallery,cooling,cooling,plumbing or swi
 ez.centre.cooler.clip.0,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.1,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.1,ez.centre.timing.cover,cooling,timing,plumbing or switch
-ez.centre.cooler.connector,ez.centre.cooler.mount,cooling,cooling,plumbing or switch
 ez.centre.cooler.connector,ez.centre.heat.exchanger,cooling,cooling,plumbing or switch
 ez.centre.cooler.crossover,ez.centre.cooler.return,cooling,cooling,plumbing or switch
 ez.centre.cooler.crossover,ez.centre.pipe.clamp.0,cooling,cooling,plumbing or switch

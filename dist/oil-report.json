@@ -1,0 +1,53 @@
+{
+  "throw1": {
+    "openings": 2,
+    "removedMM3": 376.1107,
+    "remainingMM3": 0.001045
+  },
+  "throw2": {
+    "openings": 2,
+    "removedMM3": 376.1106,
+    "remainingMM3": 0.000919
+  },
+  "throw3": {
+    "openings": 2,
+    "removedMM3": 376.1078,
+    "remainingMM3": 0.001517
+  },
+  "throw4": {
+    "openings": 2,
+    "removedMM3": 376.1078,
+    "remainingMM3": 8.3e-05
+  },
+  "throw5": {
+    "openings": 2,
+    "removedMM3": 376.1144,
+    "remainingMM3": 0.000719
+  },
+  "throw6": {
+    "openings": 2,
+    "removedMM3": 376.1144,
+    "remainingMM3": 0.001474
+  },
+  "cooler": {
+    "oilLayers": 3,
+    "waterLayers": 4,
+    "sharedMM3": 0.0
+  },
+  "interfaceGapsMM": {
+    "Pickup bore / Pickup to pump": 0,
+    "Pickup to pump / Inlet pocket": 0,
+    "Delivery pocket / Pump to cooler": 0,
+    "Pump to cooler / Supply to cooler": 0,
+    "Supply to cooler / Oil stack": 1.5e-05,
+    "Filtered return / Bearing supply": 0
+  },
+  "transferRings": 10,
+  "installedParts": 2737,
+  "hardware": 24,
+  "recut": 49,
+  "inspectionVolumes": 18,
+  "hardOverlaps": 0,
+  "boundsCandidates": 153,
+  "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Negative spaces excluded. No hydraulic seal or pressure test."
+}

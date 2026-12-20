@@ -70,12 +70,12 @@
       "planeMM": 177.0
     }
   ],
-  "installedMeshes": 1184,
+  "installedMeshes": 1208,
   "installedContacts": [],
   "collisions": [],
   "notes": [
     "Case fit experiment in engine-local mm. Crank motion repeats after 360 degrees.",
     "Tests triangle contacts against case, deck and liners. Rings retain nominal bore size.",
-    "Shaft joins checked by axial extents. Estimated webs and inboard liner length. No fluid galleries, load or thermal deformation."
+    "Shaft joins checked by axial extents. Estimated webs and inboard liner length. No fluid flow, load or thermal deformation."
   ]
 }

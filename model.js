@@ -1294,6 +1294,7 @@ function openMilestone() {
       "#engine-timing",
       "#engine-valves",
       "#engine-passages",
+      "#engine-oil",
     ].includes(window.location.hash)
   ) {
     const url = new URL(window.location.href);
@@ -1301,6 +1302,7 @@ function openMilestone() {
       "detail",
       window.location.hash === "#engine-crank" ? "crank" : "chains",
     );
+    if (url.hash === "#engine-oil") url.searchParams.set("detail", "lube");
     if (url.hash === "#engine-passages")
       url.searchParams.set("detail", "passages");
     if (url.hash === "#engine-valves") url.searchParams.set("layer", "valves");

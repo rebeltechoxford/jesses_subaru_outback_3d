@@ -1,5 +1,11 @@
 # Outback digital twin • engineering status
 
+## 2026-12-19 · Phase 06 oil system inspection preview
+
+[Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)
+
+Recut 49 objects, added 24 physical parts and checked all ten transfer ring axes. The 360 crank positions, 721 drive positions, 2,163 valve samples and 3,640 coupled vehicle poses passed the listed tests. Keep the independent mount and roll flags and [06-H](documentation/phase16.md) open.
+
 ## 2026-12-19 · Phase 06 lubrication and cooling preview
 
 [Inspect the passages](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-passages) · [Jackets and liners](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?circuit=coolant&walls=liners#engine-passages) · [Source comparisons and rebuild](documentation/phase06-passages.md)

@@ -414,8 +414,8 @@ else:
     shell['flats']=15
     cyl('Filter rolled edge',center-X*72,X,41.7,4.6,'Enamel',bore=37.8,n=90)
     group,drawing,shift,kind=setgroup('cooling','LU-02384',V((-55,-104,-93)))
-    tube('Cooler supply',[(-192,-182,-164),(-192,-226,-164),(-147,-226,-164),(-147,-163,-164)],7,'rubber')
-    tube('Cooler return',[(-192,-132,-186),(-192,-121,-224),(-192,-168,-238),(-138,-208,-225),(-88,-244,-189)],7,'rubber')
+    tube('Cooler supply',[(-197.25,-182,-164),(-192,-226,-164),(-147,-226,-164),(-147,-163,-164)],7,'rubber',1.75)
+    tube('Cooler return',[(-197.25,-132,-186),(-192,-121,-224),(-192,-168,-238),(-138,-208,-225),(-88,-244,-189)],7,'rubber',1.75)
     tube('Cooler crossover',[(-88,-244,-189),(-76,-244,-160),(-47,-244,-160),(104,-244,-160),(152,-241,-200),(164,-172,-198),(145,-165,-163)],6,'Cam',1.5)
     for j,x in enumerate([-46,65]):
         cyl('Pipe clamp '+str(j),(x,-244,-160),X,8,8,'plate',bore=5.95)
@@ -771,14 +771,18 @@ else:
     if '--uncut' not in sys.argv:
         with open(R+'.work/station06/passages.json') as stream:
             solids=json.load(stream)['solids']
+        with open(R+'.work/oil06/layout.json') as stream:
+            changes=json.load(stream)['changes']
+        solids.update(changes)
         for ob in parts:
             name=ob['occurrence']
-            if name in solids and name.endswith(('.head.gasket','.cylinder.head')):
+            if name in changes or (name in solids and name.endswith(('.head.gasket','.cylinder.head'))):
                 v,f=solids[name]
                 ob.data.clear_geometry()
                 ob.data.from_pydata([V(p)*.001 for p in v],[],f)
                 ob.data.update()
                 ob['basis']='ME-03338, 104-H6 fig 232. Reconstructed coolant and lubrication cavities.'
+                if name in changes:ob['basis']='LU-02384 / ME-03422. Internal shape and routing estimated.'
     export_parts('ez36')
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':

@@ -81,17 +81,26 @@ for name in ['cooler.connector','filter.gasket','filter.base','filter.rolled.edg
 band=v[abs(v[:,0]-v[:,0].min()-9.4)<.1,1:]
 band=np.unique(band,axis=0)  # glTF splits vertices along UV seams
 r=np.linalg.norm(band-axis,axis=1)
-assert len(band)==180 and np.sum(r>r.max()-.002)==15
-assert 79<r.min()*2<80
+# Recut meshes collapse collinear vertices. Check each physical flat
+# against the ideal regular 15-gon, independent of the triangle count.
+corners=band[r>r.max()-.002]-axis
+assert len(corners)==15
+alpha=np.sort(np.arctan2(corners[:,1],corners[:,0]))
+assert np.allclose(np.diff(np.r_[alpha,alpha[0]+2*np.pi]),2*np.pi/15,atol=1e-4)
+normals=np.stack([np.cos(alpha+np.pi/15),np.sin(alpha+np.pi/15)])
+flats=((band-axis)@normals).max(axis=1)
+assert np.allclose(flats,40.7*np.cos(np.pi/15),atol=.001)
+assert 79<flats.min()*2<80
 front,rear=(b[1] for b in bounds[lip])
 assert .10<(axis[0]-front)/(rear-front)<.18
 assert center('drain.plug.hex')[0]<0 and center('drain.plug.hex')[1]>0
 assert sum(n.startswith(key('sump.')) and n.endswith('.hex') for n in d)==13
 assert adj[key('filter.gasket')]=={key('filter.base'),key('heat.exchanger')}
+d.update(load('dist/assets',['ez36-oil']))
 # Check the displayed translation against the installed shell, engine and headers.
-fixed={n:(v,f) for n,(v,f,m) in d.items() if m['groupID']!='filter'}
+fixed={n:(v,f) for n,(v,f,m) in d.items() if m['groupID']!='filter' and m.get('section')!='cartridge'}
 fixed.update({n:(v-[0,-267,590],f) for n,(v,f,m) in h.items()})
-moving={n:(v,f) for n,(v,f,m) in d.items() if m['groupID']=='filter'}
+moving={n:(v,f) for n,(v,f,m) in d.items() if m['groupID']=='filter' or m.get('section')=='cartridge'}
 nearby=build({n:(v,f) for n,(v,f) in fixed.items() if v[:,0].min()<-150 and v[:,1].min()<-80 and v[:,2].min()<-90})
 for mm in range(1,85):
     obj=build({n:(v-[mm,0,0],f) for n,(v,f) in moving.items()})

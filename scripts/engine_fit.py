@@ -48,8 +48,8 @@ faces=np.array([(i,i+j,i+k) for i in range(0,14,2) for j,k in [(1,3),(3,2)]],dty
 old=build({'ref.shield01':(wall,faces)})
 previous={}
 hits(exterior,old,previous,0)
-d.update(load('dist/assets',['ez36-internals','ez36-timing','ez36-valves']))
-assert len(d)==2713
+d.update(load('dist/assets',['ez36-internals','ez36-timing','ez36-valves','ez36-oil']))
+assert len(d)==2737
 summary['installedMeshes']=len(d)
 base=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})
 # Keep the 26 original IDs as a regression fixture. Repositioned thermostat
@@ -80,7 +80,7 @@ for label,mesh in [('structure',u),('abs',a),('controls',{n:(v+master,f,m) for n
                 v,f,_=d[name]
                 row=nearest(build({name:(v+summary['crankMM'],f)}),subset)
                 writer.writerow([name,'ref.shield01',row['target'],row['mm'],0])
-        moving={n:(v+summary['crankMM'],f) for n,(v,f,m) in d.items() if m.get('groupID')=='filter'}
+        moving={n:(v+summary['crankMM'],f) for n,(v,f,m) in d.items() if m.get('groupID')=='filter' or m.get('section')=='cartridge'}
         gaps=[nearest(build({n:(v-[mm,0,0],f) for n,(v,f) in moving.items()}),subset)['mm'] for mm in range(85)]
         summary['filterToCover']={'samples':len(gaps),'minimumMM':min(gaps),'atMM':gaps.index(min(gaps))}
 sweep.solid=base

@@ -1,5 +1,6 @@
 circuit,interface,side,cutter_exit_center_x,cutter_exit_center_y,cutter_exit_center_z
-coolant,Block inlet,LH,99.0,-164.0,-107.0
+coolant,Block inlet,LH,104.0,-93.0,-107.0
+coolant,Block inlet,RH,-104.0,-93.0,-107.0
 coolant,Water outlet,LH,99.0,104.0,96.0
 pressure,Cam feed,LH,287.797,-167.8,-61.899
 pressure,Cam feed,LH,287.797,-167.8,61.899
@@ -28,7 +29,14 @@ pressure,Oil control feed,LH,287.609,-173.086,-41.0
 pressure,Oil control feed,LH,287.609,-173.086,41.0
 pressure,Oil control feed,RH,-287.609,-173.086,-41.0
 pressure,Oil control feed,RH,-287.609,-173.086,41.0
-pressure,Pan oil supply,RH,-94.0,-151.0,-107.0
+pressure,Pan oil supply,LH,94.0,-164.0,-107.0
+pressure,Pan oil supply,RH,-94.0,-164.0,-107.0
+pressure,Pan oil supply,RH,-32.0,-98.4,-107.0
+pressure,Pan oil supply,RH,-32.0,-49.2,-107.0
+pressure,Pan oil supply,RH,-32.0,0.0,-107.0
+pressure,Pan oil supply,RH,-32.0,49.2,-107.0
+pressure,Pan oil supply,RH,-32.0,98.4,-107.0
+pressure,Pan oil supply,RH,-32.0,147.6,-107.0
 return,Lower cam recess,LH,287.5,150.0,-78.0
 return,Lower cam recess,RH,-287.5,150.0,-78.0
 return,Pan drain,LH,102.0,167.0,-107.0

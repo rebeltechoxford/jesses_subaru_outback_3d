@@ -34,17 +34,19 @@ def serialize(m):
     return [np.round(t.vert_properties,6).tolist(),t.tri_verts.tolist()]
 
 def layout():
-    water=[pipe(4.4,(99,-164,-108),(99,-164,-77),(108,-164,-77)),
+    water=[pipe(7.4,(k*104,-93,-108),(k*104,-93,-77),(k*108,-93,-77)) for k in (-1,1)]
+    water.extend([
            pipe(4.3,(-108,-170,-77),(108,-170,-77)),
            pipe(4.1,(-100,147.6,72),(100,147.6,72)),
-           pipe(4,(99,104,72),(99,104,98))]
-    # Pressure oil enters the block at the upper pan. First gallery is
-    # offset from the joint, inside the floor of the RH crankcase.
-    oil=[pipe(3,(-94,-151,-108),(-94,-151,-89),(-94,-177,-89),(94,-177,-89)),
-         pipe(3.1,(-32,-177,-89),(-32,-177,-98.4),(-32,151,-98.4))]
+           pipe(4,(99,104,72),(99,104,98))])
+    # ME-03422. Twin front transfer ports plus a gallery in the pan
+    # serving the other six web stations. Positions remain provisional.
+    oil=[pipe(3,(-94,-164,-108),(-94,-164,-89),(-94,-177,-89),(94,-177,-89),(94,-164,-89),(94,-164,-108)),
+         pipe(3.1,(-32,-177,-89),(-32,-177,-98.4),(-32,-145,-98.4))]
     drains=[]
     for j in range(7):
         y=(j-3)*pitch
+        if j:oil.append(pipe(2.35,(-32,y,-108),(-32,y,-96)))
         offset,r=(5.925,.43) if j==6 else (6.39,.81)
         oil.append(pipe(r,(-32,y,-98.4),(-26,y+offset,-76),(-20,y+offset,-44),(-12.65,y,-29.53)))
     for bank,k in [('RH',-1),('LH',1)]:

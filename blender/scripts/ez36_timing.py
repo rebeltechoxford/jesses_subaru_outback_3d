@@ -33,11 +33,16 @@ with bpy.data.libraries.load(str(ROOT/'blender/systems/EngineExterior.blend')) a
     out.materials=['EZ36 / Cast aluminium']
 M['cast']=out.materials[0]
 parts=[];cache={}
+recut=json.loads((ROOT/'.work/oil06/layout.json').read_text())['changes']
 def build(key,label,mat,pts,faces,c=(0,0),rot=0,shared=None,**props):
     name='tm.'+bank+'.'+key
     mesh=cache.get(shared)
     if mesh is None:
         mesh=bpy.data.meshes.new(name)
+        if name in recut:
+            assert not rot
+            points,faces=recut[name]
+            pts=[(x-c[0],z-c[1],-y) for x,y,z in points]
         mesh.from_pydata([(x*.001,-y*.001,z*.001) for x,z,y in pts],[],faces)
         mesh.materials.append(M[mat])
         bm=bmesh.new();bm.from_mesh(mesh)
@@ -222,7 +227,7 @@ for j in range(6):
     cyl('ear.'+str(j),'Oil pump mounting boss','cast',v,141,7,40,3.4)
     cyl('bolt.'+str(j),'Cover bolt','gear',v,163,5,6,n=6,cover=True)
 for j in [-1,1]:
-    v=(ecc[0]+j*47,z+25)
+    v=(ecc[0]+j*53,z+25)
     cyl('port.'+str(j),'Oil passage seat','cast',v,132,12,22,7)
     cyl('oring.'+str(j),'Upper pan O-ring','seal',v,144,9.5,2,7)
 post('pickup','Strainer neck','cast',(0,z-41,131),(0,z-68,120),12)

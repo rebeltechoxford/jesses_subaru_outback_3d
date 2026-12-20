@@ -151,7 +151,7 @@ def minima(rows):
 def run():
     baseline = json.loads(Path('engine-report.json').read_text())
     crank = np.array(baseline['crankMM'], float)
-    parts = load(ASSETS, ['ez36','ez36-internals','ez36-timing','ez36-valves'])
+    parts = load(ASSETS, ['ez36','ez36-internals','ez36-timing','ez36-valves','ez36-oil'])
     body = load(ASSETS)
     hydraulic = load(ASSETS, ['abs'])
     engine = build({k: v[:2] for k, v in parts.items()})

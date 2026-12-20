@@ -15,7 +15,7 @@ r=val['throwMM']
 length=val['rodLengthMM']
 parts=load(root/'assets',['ez36-internals'])
 case=load(root/'assets',['ez36-case'])
-installed=load(root/'assets',['ez36'])
+installed=load(root/'assets',['ez36','ez36-oil'])
 assert len(case)==10 and len(parts)==167
 report={'stepDeg':1,'states':360,'caseMeshes':len(case),'liners':[]}
 for key,(v,f,m) in case.items():
@@ -90,7 +90,7 @@ report['installedContacts']=[dict(moving=k[0],part=k[1],angles=a) for k,a in sor
 report['collisions']=[dict(moving=k[0],case=k[1],angles=a) for k,a in sorted(now.items())]
 report['notes']=['Case fit experiment in engine-local mm. Crank motion repeats after 360 degrees.',
                  'Tests triangle contacts against case, deck and liners. Rings retain nominal bore size.',
-                 'Shaft joins checked by axial extents. Estimated webs and inboard liner length. No fluid galleries, load or thermal deformation.']
+                 'Shaft joins checked by axial extents. Estimated webs and inboard liner length. No fluid flow, load or thermal deformation.']
 (root/'case-fit.json').write_text(json.dumps(report,indent=2)+'\n',newline='\n')
 print(len(extra),len(now),[(n,len(v)) for n,v in list(extra.items())[:14]])
 assert not now and not extra

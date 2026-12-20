@@ -60,7 +60,7 @@ for file in sorted(Path('dist/assets').glob('*.glb')):
    metal*=float(packed[:,:,2].mean())
   rows.append([file.stem,m['name'],usage[i],width,'Map' if 'baseColorTexture' in q else 'Factor',round(metal,4),round(rough,4),'Estimated'])
 # Ten mapped case meshes augment the uniform internal study.
-assert len(seen)==18 and mapped==1731
+assert len(seen)==20 and mapped==1734
 with open('dist/materials.csv','w',encoding='utf-8',newline='') as out:
  writer=csv.writer(out,lineterminator='\n')
  writer.writerow(['Asset','Finish','Mesh primitives','Normal and packed map width (px)','Base color','Mean metallic','Mean roughness','Appearance'])

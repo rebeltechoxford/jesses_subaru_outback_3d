@@ -2,18 +2,18 @@
   "method": "Compare uncut solids with the installed GLB. Ports are classified where each cutter exits the eight original solids. Dimensions are estimated. No hydraulic or thermal solver.",
   "cores": {
     "coolant": {
-      "outletsAndInlets": 2,
+      "outletsAndInlets": 3,
       "connectedVolumes": 1,
-      "expectedCutMM3": 436219.797,
-      "numericalResidualMM3": 0.54115,
-      "fillVolumeMM3": 436219.918
+      "expectedCutMM3": 444570.928,
+      "numericalResidualMM3": 0.53488,
+      "fillVolumeMM3": 444571.044
     },
     "pressure": {
-      "outletsAndInlets": 28,
-      "connectedVolumes": 1,
-      "expectedCutMM3": 47231.278,
-      "numericalResidualMM3": 0.20736,
-      "fillVolumeMM3": 47231.245
+      "outletsAndInlets": 35,
+      "connectedVolumes": 7,
+      "expectedCutMM3": 39907.881,
+      "numericalResidualMM3": 0.20556,
+      "fillVolumeMM3": 39907.838
     },
     "return": {
       "outletsAndInlets": 4,
@@ -25,7 +25,7 @@
   },
   "castings": {
     "ez.RH.crankcase": {
-      "removedMM3": 208877.702,
+      "removedMM3": 205901.81,
       "caseMatched": true
     },
     "ez.RH.deck": {
@@ -39,7 +39,7 @@
       "removedMM3": 44043.081
     },
     "ez.LH.crankcase": {
-      "removedMM3": 199771.872,
+      "removedMM3": 203775.499,
       "caseMatched": true
     },
     "ez.LH.deck": {
@@ -59,9 +59,9 @@
     "pressure-return": 0.0
   },
   "units": "mm",
-  "netCutDiscrepancyMM3": -3.092,
+  "netCutDiscrepancyMM3": -3.091,
   "installed": {
-    "otherMeshes": 2705,
+    "otherMeshes": 2729,
     "otherSurfaceContacts": 0,
     "crankDegrees": 0,
     "note": "Triangle contacts at installed zero. The eight ported solids are compared by volume in the casting check."

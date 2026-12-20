@@ -1,5 +1,11 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## 2026-12-19 · Phase 06 oil system inspection preview
+
+[Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)
+
+Inspect the pump, cartridge, cooler, pan, crank drillings and seals in Section, See inside and Paths only views. The 6,588-part model includes 2,737 physical engine meshes. The colored passage volumes are inspection aids. Internal routes are estimated.
+
 ## 2026-12-19 · Phase 06 lubrication and cooling preview
 
 [Inspect the passages](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-passages) · [Jackets and liners](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?circuit=coolant&walls=liners#engine-passages) · [Source comparisons and rebuild](documentation/phase06-passages.md)

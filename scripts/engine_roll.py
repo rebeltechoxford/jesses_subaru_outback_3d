@@ -1,7 +1,7 @@
 """Clearance sensitivity, not a specification for installed engine roll."""
 from check_abs import *
 from math import radians
-d=load('dist/assets',['ez36','ez36-internals','ez36-timing','ez36-valves'])
+d=load('dist/assets',['ez36','ez36-internals','ez36-timing','ez36-valves','ez36-oil'])
 r=json.loads(Path("engine-report.json").read_text())
 origin=np.asarray(r['crankMM'])
 mesh=build({n:(v,f) for n,(v,f,m) in d.items()})

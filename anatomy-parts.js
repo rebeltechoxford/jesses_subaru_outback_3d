@@ -19,12 +19,14 @@ const files = [
   "ez36-internals",
   "ez36-timing",
   "ez36-valves",
+  "ez36-oil",
 ];
 const vehicle = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
 const offsets = {
   ez36: vehicle(crankMM),
   "ez36-internals": vehicle(crankMM),
   "ez36-timing": vehicle(crankMM),
+  "ez36-oil": vehicle(crankMM),
   "ez36-valves": vehicle(crankMM),
   "brake-control": vehicle(master),
 };
@@ -70,6 +72,7 @@ function system(file, { occurrence: id, layer, part, groupID }) {
     case "front-mount":
       return "Mounts";
     case "ez36-internals":
+    case "ez36-oil":
     case "ez36-valves":
     case "ez36-timing":
     case "ez36":

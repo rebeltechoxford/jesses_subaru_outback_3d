@@ -56,8 +56,8 @@ for kind,m in cores.items():
         openings.append(port)
         rows.append([kind,port,'LH' if x>0 else 'RH',round(x,3),round(y,3),round(z,3)])
     pieces=len(m.decompose())
-    assert pieces==(2 if kind=='return' else 1)
-    assert len(openings)==dict(pressure=28,coolant=2,**{'return':4})[kind]
+    assert pieces=={'return':2,'pressure':7,'coolant':1}[kind]
+    assert len(openings)==dict(pressure=35,coolant=3,**{'return':4})[kind]
     if kind=='pressure':
         assert openings.count('Main bearing saddle')==7 and openings.count('Cam feed')==16
         assert openings.count('Oil control feed')==4

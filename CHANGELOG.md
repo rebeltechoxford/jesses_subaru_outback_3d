@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-19 · Phase 06 oil system inspection preview
+
+[Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)
+
+Added a selectable oil cutaway, hollow filter, bypass, cooler layers, pan galleries, pump connections, grooved bearings, six crank drillings, ten transfer rings and two gasket beads. Cleared three pump shoulder contacts. Added checked GLBs, material, passage, case and vehicle reports, browser tests and three inspection captures.
+
 ## 2026-12-19 · Phase 06 lubrication and cooling preview
 
 [Inspect the passages](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-passages) · [Jackets and liners](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?circuit=coolant&walls=liners#engine-passages) · [Source comparisons and rebuild](documentation/phase06-passages.md)

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EZ36D · Oil system</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 780px;
+      background: #101c29;
+      color: #dbe6f0;
+      padding: clamp(18px, 5vw, 52px);
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+    }
+    a {
+      color: #ffb675;
+      text-underline-offset: 4px;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    h1,
+    h2 {
+      color: #f6f9fb;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0;
+    }
+    small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94adbf;
+      margin-top: 2.6rem;
+    }
+    section,
+    footer {
+      border-top: 1px solid #35495d;
+      padding: 22px 0;
+    }
+    p {
+      margin: 10px 0;
+    }
+    figure {
+      margin: 24px 0;
+      background: #192b3d;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    figcaption,
+    footer {
+      font-size: 0.93rem;
+      color: #b6cada;
+    }
+    strong {
+      color: #7fdfef;
+    }
+    a:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 5px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      gap: 10px 14px;
+      margin: 16px 0;
+    }
+    .steps strong {
+      font-size: 1.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps a {
+      font-weight: 600;
+    }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+  </style>
+  <nav>
+    <a href="./#engine-oil">← Oil filter</a
+    ><a href="./?oil=system#engine-oil">Whole circuit</a
+    ><a href="./#engine-passages">Block passages</a>
+  </nav>
+  <small>Phase 06 · Inspection preview</small>
+  <h1>Inside the oil system</h1>
+  <p>
+    Select an assembly, then use <b>Section</b> to slice through the metal.
+    <b>See inside</b> reveals hidden parts. <b>Paths only</b> isolates the
+    modeled passage volumes. Amber marks oil, red marks the pickup side and blue
+    marks coolant.
+  </p>
+  <section>
+    <h2><a href="./?oil=pump#engine-oil">Pickup and pump</a></h2>
+    <p>
+      The strainer feeds the idler-driven pump through a hollow elbow. Compare
+      the two passage seats and pump body with
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=276"
+        >LU-02509</a
+      >, the
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=284"
+        >sealing detail</a
+      >
+      and
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=81"
+        >Subaru’s pump photos</a
+      >. The pocket shapes, connection angles and internal routes are estimates.
+      The relief valve internals are still open for inspection.
+    </p>
+    <h2>
+      <a href="./?oil=cooler#engine-oil">Cooler</a> and
+      <a href="./#engine-oil">filter</a>
+    </h2>
+    <p>
+      Trace the model’s supply through three oil layers toward the filter
+      inlets. Oil passes through the pleated medium into the perforated tube and
+      returns through the hollow union. Four separate water layers surround the
+      oil layers.
+    </p>
+    <p>
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=287"
+        >LU-02384</a
+      >
+      establishes the connector and seal order. The stack count, 60 folds and
+      valve profile illustrate one reconstruction. A
+      <a
+        href="https://bobistheoilguy.com/forums/threads/cut-open-subaru-15208aa031.249717/"
+        >cut-open 15208AA031</a
+      >
+      provides comparison evidence for a bypass, without establishing the
+      cartridge fitted to this vehicle.
+    </p>
+    <h2>
+      <a href="./?oil=pan#engine-oil">Upper pan</a> and
+      <a href="./?oil=seals#engine-oil">seals</a>
+    </h2>
+    <p>
+      Find the six inline feeds, two front transfers and two larger openings.
+      Compare
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=214"
+        >ME-03422 and ME-03438</a
+      >
+      with
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=71"
+        >photo 210</a
+      >. The count and pattern are documented. Individual functions, groove
+      sizes and casting paths are inferred. The opposite front pocket ends in
+      the model until its destination can be verified.
+    </p>
+    <h2><a href="./?oil=drill#engine-oil">Crankshaft</a></h2>
+    <p>
+      Each colored path passes through a journal, a web and a crankpin. The
+      model pairs pins 1–6 with mains 1–6. The seventh main retains its thrust
+      faces and gets a separate feed. The actual pairing, entry angles and plugs
+      need physical verification.
+    </p>
+  </section>
+  <section>
+    <h2>What the checks establish</h2>
+    <p>
+      All ten transfer rings line up with the block mouths. The six drillings
+      each have two openings. The modeled oil and water layers have zero shared
+      volume. None of the 153 candidate pairs involving new hardware exceeded
+      0.01 mm³ of overlap at crank zero.
+    </p>
+    <p>
+      These geometric checks cannot establish oil flow, running pressure, seal
+      compression or bearing clearance. Use the factory procedure for service.
+    </p>
+  </section>
+  <footer>
+    <a href="./oil-report.json" download>Checks</a
+    ><a href="./assets/ez36-oil.glb" download>Added parts</a
+    ><a href="./assets/ez36-galleries.glb" download>Passage volumes</a>
+  </footer>
+</html>

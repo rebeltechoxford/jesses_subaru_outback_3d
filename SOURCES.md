@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-19 · Phase 06 oil system inspection preview
+
+[Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)
+
+[2010 H6DO manual](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=214) covers ME-03422, ME-03438, LU-02508, LU-02509, LU-02380, LU-02588 and LU-02384. [Subaru H6 photos](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=71) show pump and strainer construction and the ten transfer seals. [Cut-open filter comparison](https://bobistheoilguy.com/forums/threads/cut-open-subaru-15208aa031.249717/) informs the bypass study. No internal drilling coordinates, stack counts or seal dimensions were obtained from these images.
+
 ## 2026-12-19 · Phase 06 lubrication and cooling preview
 
 [Inspect the passages](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-passages) · [Jackets and liners](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?circuit=coolant&walls=liners#engine-passages) · [Source comparisons and rebuild](documentation/phase06-passages.md)

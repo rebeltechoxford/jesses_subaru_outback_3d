@@ -1,5 +1,11 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-19 · Phase 06 oil system inspection preview
+
+[Filter cutaway](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Upper pan](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan#engine-oil) · [Evidence, checks and rebuild](documentation/phase06-oil.md)
+
+Start with the oil system guide below. The 42 block openings and seven separate block pressure volumes supersede the earlier 34-opening layout. Preserve the original pre-cut GLBs when rebuilding. Next verify the opposite front transfer pocket, relief valve, drilled crank feeds, shell grooves, cooler vias and seal compression. Stay in Phase 06.
+
 ## 2026-12-19 · Phase 06 lubrication and cooling preview
 
 [Inspect the passages](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#engine-passages) · [Jackets and liners](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?circuit=coolant&walls=liners#engine-passages) · [Source comparisons and rebuild](documentation/phase06-passages.md)
