@@ -1,3 +1,5 @@
+import { remember } from "./resume.mjs";
+import { practiceStore } from "./shell-practice.mjs";
 import windowFit from "./dist/case-windows.json";
 import audit from "./dist/journals.json";
 import rodFit from "./dist/rod-fit.json";
@@ -169,6 +171,8 @@ dialog.ez-sheet{font:14px/1.45 system-ui,sans-serif;box-sizing:border-box;max-wi
 .ez-sheet input,.ez-sheet select{width:100%;min-width:0;font-variant-numeric:tabular-nums;background:#0a1420}
 .ez-sheet input[aria-invalid=true],.ez-sheet select[data-alert=true]{border-color:#ff926e}
 .ez-sheet label{display:grid;align-items:center;grid-template-columns:1fr minmax(130px,42%);gap:8px;margin:5px 0}
+.ez-sheet .ez-footer{flex-wrap:wrap}
+.ez-sheet .ez-footer span{flex:1 1 185px}
 .ez-sheet .ez-footer{border-top:1px solid #334659;margin-top:14px;padding:10px 0;font-size:13px;background:#101a26;position:sticky;bottom:0}
 .ez-sheet input,.ez-sheet select{scroll-margin-block:90px}
 .ez-sheet button{cursor:pointer;white-space:nowrap}
@@ -246,11 +250,11 @@ export function journalStudy({
     },
   });
   kitButton.onclick = () => kit.open(current().key);
-  let draft = {},
-    persisted = true;
+  let draft = {}, store;
   function sheet() {
     const s = current(),
       id = s.key;
+    remember("sheet", id);
     const fields = [...shaftFields, ...fieldsFor(s)];
     const codes = fields.map((f) =>
       shaftFields.includes(f) ? "shaft." + f[0] : id + "." + f[0],
@@ -310,7 +314,7 @@ export function journalStudy({
   <details><summary>Model dimensions and evidence</summary>
   <p>At 0° the modeled center is (${s.installedXYZ.join(", ")}) mm in vehicle coordinates. Estimated width ${s.width} mm. The digital surface spans Ø${s.envelopeOD} mm across corners and ${s.acrossFlats} mm across flats. This difference comes from the polygons.</p>
   <p>${link(228, "Crankshaft · ME-120")} · ${link(204, "Block · ME-96")} · <a target="_blank" rel="noopener" href="${training}">Subaru photos 219–220</a> · <a download href="./journals.json">Mesh audit</a></p></details>
-  <div class="ez-footer"><span aria-live="polite" data-status></span><button data-export>Export JSON</button></div>
+  <div class="ez-footer"><span aria-live="polite" data-status></span><button data-read-saved hidden>Load saved copy</button><button data-export>Export JSON</button></div>
   </div>`;
 
     const q = (selector) => dialog.querySelector(selector);
@@ -349,14 +353,21 @@ export function journalStudy({
         el.setAttribute("aria-invalid", String(bad.includes(el.dataset.field)));
         el.dataset.alert = String(el.value === outcomes[2]);
       }
-      q("[data-export]").disabled = !!bad.length;
+      const state=store.state;
+      q("[data-export]").disabled = !!bad.length || state==="invalid";
+      q("[data-read-saved]").hidden=!["invalid","stale"].includes(state);
+      for(const el of controls)el.disabled=state==="invalid";
+      if(state==="invalid"){
+        q("[data-status]").textContent="Saved record unreadable. Editing paused to preserve it.";
+        return;
+      }
       q("[data-status]").textContent =
         (bad.length
           ? "Check decimal entries · " + bad.join(", ")
           : done + " / " + fields.length + " recorded here") +
-        (persisted
-          ? " · Saved only in this browser"
-          : " · Memory only. Export before closing.");
+        (state==="stale"
+          ? " · Record changed elsewhere. Export your edits before loading the saved copy."
+          :state==="local"?" · Saved only in this browser":" · Memory only. Export before closing.");
     }
     for (const el of controls) {
       const code = el.dataset.field;
@@ -364,16 +375,19 @@ export function journalStudy({
       el.oninput = () => {
         if (el.value) draft[code] = el.value;
         else delete draft[code];
-        try {
-          localStorage.setItem(keyName, JSON.stringify(draft));
-          persisted = true;
-        } catch {
-          persisted = false;
-        }
+        store.save({ ...draft });
         status();
       };
     }
     status();
+    q("[data-read-saved]").onclick = () => {
+      if(store.state==="stale" && !confirm("Replace your unsaved edits with the saved record?"))return;
+      store.read();
+      if(store.state==="local"){
+        draft={...store.data};
+        sheet();
+      }else status();
+    };
     q("[data-export]").onclick = () => {
       const record = {
         schema: keyName,
@@ -417,17 +431,26 @@ export function journalStudy({
     for (const f of fieldsFor(s)) schema.set(s.key + "." + f[0], f);
   row.querySelector("button").onclick = () => {
     stop();
-    try {
-      if (persisted) {
-        const stored = JSON.parse(localStorage.getItem(keyName) || "{}");
-        draft = Object.fromEntries(
-          Object.entries(stored).filter(
-            ([k, v]) => schema.has(k) && typeof v === "string",
-          ),
-        );
+    if(!store)store=practiceStore({
+      empty:()=>({}),
+      validate(value){
+        // Decimal drafts can be incomplete during editing. Keep them
+        // recoverable, but block export until every entry validates.
+        if(!value||typeof value!=="object"||Array.isArray(value))throw Error("Unknown record format");
+        for(const [k,v] of Object.entries(value)){
+          const field=schema.get(k);
+          if(!field||typeof v!=="string"||(field[2]&&!acceptable(v,field)))
+            throw Error("Unknown record entry");
+        }
+        return value;
       }
-    } catch {
-      persisted = false;
+    }, {
+      getItem:(key)=>localStorage.getItem(key),
+      setItem:(key,value)=>localStorage.setItem(key,value)
+    },keyName);
+    if(store.state==="local"){
+      store.read();
+      draft={...store.data};
     }
     sheet();
     dialog.showModal();
@@ -448,6 +471,7 @@ export function journalStudy({
       input.focus({ preventScroll: true });
       input.scrollIntoView({ block: "center" });
     },
+    openRecord: () => row.querySelector("button").click(),
     openRods: kit.open,
     practicing: () => kit.active,
     reset(params) {

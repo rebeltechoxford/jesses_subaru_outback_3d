@@ -9,6 +9,7 @@ import {
   DoubleSide,
 } from "three";
 import { boreSection } from "./bore-section.js";
+import { remember } from "./resume.mjs";
 import audit from "./dist/insertion.json";
 import caps from "./dist/cap-travel.json";
 import bolts from "./dist/rod-bolts.json";
@@ -140,8 +141,17 @@ export function insertionStudy(panel, root, kin, refresh) {
     }
     o.geometry = item.copy;
   }
-  let frame = 0;
+  let frame = 0, pendingPose = null, lastWrite = 0;
+  function savePose() {
+    if (!pendingPose) return;
+    remember("install",pendingPose);
+    pendingPose = null;
+    lastWrite = performance.now();
+  }
+  window.addEventListener("pagehide",savePose);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)savePose()});
   function pause() {
+    savePose();
     cancelAnimationFrame(frame);
     frame = 0;
     play.textContent = range.value === range.max ? "Replay" : "Play";
@@ -332,6 +342,8 @@ export function insertionStudy(panel, root, kin, refresh) {
         p = point(),
         mode = view.value;
       const bolt = boltMode() ? boltStation() : null;
+      pendingPose={cylinder:n,scope:mode,sample:range.valueAsNumber};
+      if(!frame || performance.now()-lastWrite>750)savePose();
       const cap = capMode(),
         travel = range.valueAsNumber,
         delta = cap || bolt ? toWorld(offset()) : null;

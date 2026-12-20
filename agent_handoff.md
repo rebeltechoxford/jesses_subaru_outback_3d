@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Resume crankshaft inspection · 20 December 2026
+
+[Resume inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&resume=1#engine-crank) · [Main shells](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&tray=1#engine-crank) · [Rod tray](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&rods=1#engine-crank) · [Pin 4 record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&sheet=1#engine-crank) · [Cylinder 4 bolt B](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=4&scope=boltB&sample=613#engine-crank)
+
+Private preview published and verified. Resume opens the last main shell and bank, rod pin, journal station or piston installation sample in a new tab. A first visit offers starting positions. Practice tags, journal readings and view positions stay separate. A journal edit now checks for changes saved by another tab and protects unreadable data. Export a conflicting draft before choosing Load saved copy.
+
+The combined Chrome test resumed all four views at 390, 1024 and 1350 px. It recovered M7 RH, pin 4 and cylinder 4 bolt B at sample 613, checked the 131-field export, preserved zero and unknown readings and tested conflicting tabs, damaged storage and offline editing. Build and milestone tests passed locally and the Site checkout passed its regression suite. Geometry and kinematics are unchanged. The suite rechecked saved sweep evidence without regenerating the coupled sweep.
+
+Recovery is local to one browser profile and Site. Editing after a network drop worked in a loaded page. Cold offline launch, cloud sync, conflict merging and physical iPhone, iPad and Quest 2 checks remain open. Phase 16 still needs vehicle measurements, seal and tool access checks, M7 thrust evidence and expert review. The Phase 03 watchlist stays open.
+
+Next in Phase 06, add a reviewed file restore for exported journal readings. Check the version, units, original shaft, bearing halves and rod identities. Compare changes before accepting, preserve unknowns and keep practice tags separate. Test round trips in a fresh browser profile, invalid files and a competing edit during review. Keep repair decisions disabled.
+
+[Resume controls and test results](documentation/phase06-recovery.md)
+
 ## Phase 06 · Rod bolt travel through the fitted caps · 20 December 2026
 
 [Bolt A at cap entry](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=1&scope=boltA&sample=478#engine-crank) · [Bolt B at rod entry](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=2&scope=boltB&sample=613#engine-crank) · [Lift from below](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=2&scope=boltB&sample=0#engine-crank) · [Rod tray](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p1&rods=1#engine-crank) · [Path data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-bolts.json)

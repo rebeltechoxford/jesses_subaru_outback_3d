@@ -1,3 +1,4 @@
+import { resumeMenu } from "./resume.mjs";
 import { insertionStudy } from "./insertion-study.js";
 import { extractionStudy } from "./extraction-study.js";
 import { pistonStudy } from "./piston-study.js";
@@ -596,6 +597,10 @@ export function engineStudy({ scene, side, frame, draw }) {
     selected = null;
     if (reframe) angle = "install";
     update(reframe);
+  });
+  const resume = resumeMenu(crankRow, () => {
+    stopTurn();
+    install.pause();
   });
   const extraction = extractionStudy(panel, root, kin, (reframe) => {
     selected = null;
@@ -1735,6 +1740,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     $("[data-timing]").hidden = !timingView;
     crankRow.hidden = !crankView || journals.practicing();
     const inspecting = crankView && journals.active();
+    resume.trigger.hidden = !(inspecting || (crankView && ["install","shells"].includes(shell.value)));
     journals.show(inspecting);
     $("[data-station]").hidden = !crankView || inspecting || jointStudy;
     ignition.hidden = !crankView || shell.value !== "none";
@@ -2273,7 +2279,11 @@ export function engineStudy({ scene, side, frame, draw }) {
       angle = timingAngle(plane.value);
     }
     update();
-    if (crankView && journals.active() && params.get("rods") === "1")
+    if (crankView && journals.active() && params.get("resume") === "1")
+      resume.open();
+    else if (crankView && journals.active() && params.get("sheet") === "1")
+      journals.openRecord();
+    else if (crankView && journals.active() && params.get("rods") === "1")
       journals.openRods(params.get("journal"));
     if (crankView && shell.value === "shells" && params.get("tray") === "1")
       seam.openTray(params.has("main") && params.has("bank")

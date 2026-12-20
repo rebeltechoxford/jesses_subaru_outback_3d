@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Resume crankshaft inspection · 20 December 2026
+
+The recovery tests use the existing EZ36 station map in dist/journals.json and the rod identities in rod-practice.mjs. The previously documented [Subaru drawing ME-03437](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=214) and [technician photos 213–216](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=72) remain the cap references. The A and B labels are model positions. No tightening order or new service value is inferred.
+
+[Resume controls and test results](documentation/phase06-recovery.md)
+
 ## Phase 06 · Rod bolt travel through the fitted caps · 20 December 2026
 
 [Subaru ME-03437](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=214) identifies the inclined fastener positions at cap installation. [Technician photos 213–216](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=72) show the split, bearing halves and external drive. The [2010 36D parts diagram](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/piston_crankshaft.html) lists the connecting rod bolt 12109AA070. The translation, seat geometry and clearances are inferred from the model.

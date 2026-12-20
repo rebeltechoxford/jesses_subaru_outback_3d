@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Resume crankshaft inspection · 20 December 2026
+
+Recovery is local to one browser profile and Site. Editing after a network drop worked in a loaded page. Cold offline launch, cloud sync, conflict merging and physical iPhone, iPad and Quest 2 checks remain open. Phase 16 still needs vehicle measurements, seal and tool access checks, M7 thrust evidence and expert review. The Phase 03 watchlist stays open.
+
+See [inspection recovery checks](phase06-recovery.md).
+
 ## Phase 06 · Rod bolt travel through the fitted caps · 20 December 2026
 
 Phase 16 needs measured fasteners, tapped profiles, fracture surfaces, true crank positions and physical access checks. The smooth shank preview cannot establish thread fit, tightening, hand clearance or tool access. Six E12 paths at the earlier paired removal poses are still blocked. The M7 thrust discrepancy, fixed mount contacts, sealing and Phase 03 watchlist remain open.

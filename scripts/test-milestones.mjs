@@ -1996,6 +1996,25 @@ const { crankKinematics } = await import("../crank.mjs");
 const crankRef = JSON.parse(fs.readFileSync("crank-reference.json", "utf8"));
 const kin = crankKinematics(crankRef);
 {
+  const { locationFor } = await import("../resume.mjs");
+  const pose = { cylinder: 4, scope: "boltB", sample: 613 };
+  assert.equal(locationFor("install", pose).href,
+    "?case=install&cylinder=4&scope=boltB&sample=613#engine-crank");
+  assert.equal(locationFor("main", "ezi.main.7.RH").href,
+    "?case=shells&tray=1&main=7&bank=RH#engine-crank");
+  assert.equal(locationFor("rod", "p6").href, "?journal=p6&rods=1#engine-crank");
+  assert.equal(locationFor("sheet", "m7").href, "?journal=m7&sheet=1#engine-crank");
+  for (const [kind, value] of [
+    ["main", "ezi.main.0.LH"], ["rod", "m1"], ["sheet", "p7"],
+    ["rod", "p1&case=install"], ["sheet", ["p1"]], ["unknown", "p4"],
+  ]) assert.equal(locationFor(kind, value), null);
+  for (const override of [
+    { sample: -1 }, { sample: 761 }, { sample: 0.5 }, { sample: "3" },
+    { cylinder: 0 }, { cylinder: 7 }, { scope: "constructor" },
+    { scope: "seat", sample: 501 }, { scope: "guide", sample: 718 },
+  ]) assert.equal(locationFor("install", { ...pose, ...override }), null);
+}
+{
   const caps = JSON.parse(fs.readFileSync("dist/cap-travel.json"));
   const bolts = JSON.parse(fs.readFileSync("dist/rod-bolts.json"));
   const { idsFor } = await import("../rod-practice.mjs");

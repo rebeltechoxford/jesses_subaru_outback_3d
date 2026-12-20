@@ -1,3 +1,4 @@
+import { remember } from "./resume.mjs";
 import { features, trayModel, practiceStore } from "./shell-practice.mjs";
 import journals from "./dist/journals.json";
 
@@ -122,6 +123,7 @@ export function shellTray(rows, show, record) {
     if (saved) pose();
   }
   function draw() {
+    remember("main",selected.id);
     const s = selected,
       r = store.data.shells[s.id],
       parts = features(s);

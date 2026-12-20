@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Resume crankshaft inspection · 20 December 2026
+
+Resume opens the last main shell and bank, rod pin, journal station or piston installation sample in a new tab. A first visit offers starting positions. Practice tags, journal readings and view positions stay separate. A journal edit now checks for changes saved by another tab and protects unreadable data. Export a conflicting draft before choosing Load saved copy.
+
+The combined Chrome test resumed all four views at 390, 1024 and 1350 px. It recovered M7 RH, pin 4 and cylinder 4 bolt B at sample 613, checked the 131-field export, preserved zero and unknown readings and tested conflicting tabs, damaged storage and offline editing. Build and milestone tests passed locally and the Site checkout passed its regression suite. Geometry and kinematics are unchanged. The suite rechecked saved sweep evidence without regenerating the coupled sweep.
+
+Recovery is local to one browser profile and Site. Editing after a network drop worked in a loaded page. Cold offline launch, cloud sync, conflict merging and physical iPhone, iPad and Quest 2 checks remain open. Phase 16 still needs vehicle measurements, seal and tool access checks, M7 thrust evidence and expert review. The Phase 03 watchlist stays open.
+
+[Resume controls and test results](documentation/phase06-recovery.md)
+
 ## Phase 06 · Rod bolt travel through the fitted caps · 20 December 2026
 
 The rod tray now opens each matched cap and both bolt studies on its own pin. The camera follows the orange bolt through a section of the cap and rod. The other bolt stays seated for each independent check. Play or scrub from below the open sump to the flange seat. A and B identify existing tray positions and imply no tightening order.

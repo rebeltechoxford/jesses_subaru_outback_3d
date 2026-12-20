@@ -1,3 +1,4 @@
+import { remember } from "./resume.mjs";
 import { rodKey, rodModel, roles, members } from "./rod-practice.mjs";
 import { practiceStore } from "./shell-practice.mjs";
 
@@ -158,6 +159,7 @@ export function rodTray({ audit, fit, row, display, record, stop }) {
     );
   }
   function render() {
+    remember("rod",pin);
     const s = model.index[pin],
       items = current(),
       key = next();
