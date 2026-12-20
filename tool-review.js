@@ -1,6 +1,12 @@
 import { BufferGeometry, Mesh, MeshStandardMaterial, Vector3 } from "three";
 import { coverStudy } from "./cover-study.js";
-import { driveStudy, mountStudy, jointStudy } from "./fit-study.js";
+import {
+  driveStudy,
+  mountStudy,
+  jointStudy,
+  saddleStudy,
+  braceStudy,
+} from "./fit-study.js";
 import { threadStudy } from "./thread-study.js";
 import { flangeStudy } from "./flange-study.js";
 import tools from "./dist/switch-tools.json";
@@ -47,6 +53,8 @@ export const reviewModes = [
   "threads",
   "mounts",
   "joint",
+  "saddle",
+  "brace",
   "drive",
   "cover",
   "seal",
@@ -56,6 +64,9 @@ export function createReview(
   key,
   { stage, cleanup, tool, mm, center, crank, frame, cam, ui },
 ) {
+  if (key === "saddle")
+    return saddleStudy({ mm, crank, frame, ui, stage, cleanup });
+  if (key === "brace") return braceStudy({ mm, frame, ui, stage, cleanup });
   if (key === "joint") return jointStudy({ mm, frame, ui, cleanup });
   if (key === "mounts") return mountStudy({ mm, frame, ui, stage, cleanup });
   if (key === "drive")

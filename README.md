@@ -1,5 +1,14 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Front mount tool access and 41031W trial · 20 December 2026
+
+[Mount tools](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=saddle#anatomy) · [Brace placement](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=brace#anatomy) · [Hardware motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+The front mount tool preview compares three socket setups at eight installed fasteners and two bracket-only locations. Fourteen of 30 socket paths passed. With the ratchet attached, three installed setups and all six bracket-only setups cleared the 180 mm test at one or more fixed handle angles. These are sampled, unloaded comparisons.
+
+[Front mount hardware evidence](documentation/phase06-saddle.md)
+
+
 ## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
 
 [Front mount hardware](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Engine roll](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Test record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)

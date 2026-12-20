@@ -1,5 +1,12 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Front mount tool access and 41031W trial · 20 December 2026
+
+[A410001281](https://www.subarupartsdeal.com/resources/encry/diagram/spd/2020/large/7accc86082141e1c93e78b551440b69b/999df3a9b8d2eae1dde2f5e75011db41.png) shows the four-hole 41031W strip. The [US catalog](https://www.subarupartsdeal.com/parts/subaru-bracket-complete~41032aj070.html) and [BRF catalog](https://www.nengun.com/oem/subaru/legacy-outback-brf-504072/2021/engine/engine-mounting-410-01) both identify 41032AJ070. See the study for tool manufacturer specifications and picture sources. Location and thickness remain provisional.
+
+[Front mount hardware evidence](documentation/phase06-saddle.md)
+
+
 ## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
 
 [2010 mounting catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_mounting_cooling/engine_mounting.html) and [A410001281 H6 inset](https://www.subarupartsdeal.com/resources/encry/diagram/spd/2020/large/7accc86082141e1c93e78b551440b69b/999df3a9b8d2eae1dde2f5e75011db41.png) identify the [M10 × 97 transverse bolt](https://www.subarupartsdeal.com/parts/subaru-flange-bolt-m10x97~901000353.html) and M10 × 70 long saddle bolts. The bracket and isolator photos constrain the arrangement. The pilot lengths, head dimensions and sleeve and ear widths remain estimates.

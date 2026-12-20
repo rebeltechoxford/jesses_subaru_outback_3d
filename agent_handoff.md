@@ -1,5 +1,20 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Front mount tool access and 41031W trial · 20 December 2026
+
+[Mount tools](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=saddle#anatomy) · [Brace placement](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=brace#anatomy) · [Hardware motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Evidence](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+
+The front mount tool preview compares three socket setups at eight installed fasteners and two bracket-only locations. Fourteen of 30 socket paths passed. With the ratchet attached, three installed setups and all six bracket-only setups cleared the 180 mm test at one or more fixed handle angles. These are sampled, unloaded comparisons.
+
+Checked 5,430 socket positions, 10,800 handle orientations and 3,439 connected poses. Nine setups had 303 clear setup and angle combinations. The 33-part joint and both 3,640-state sweeps were checked again. The installed geometry is unchanged. npm test, Chrome access and anatomy checks passed at 390 and 1350 px. Coupled wheel minima remain 94.355 mm and 84.7503 mm.
+
+A410001281 identifies 41031W as 41032AJ070. The estimated slotted plate crosses the bow at the long pair. At the short pair, the shanks end 4.38 mm above its lower face. Neither trial establishes the brace location. Verify plate seating, stud and nut assignment, bolt projections, tool sizes and installed movement before adopting a configuration. Keep the earlier LH datum discrepancy and Phase 03 checks open.
+
+Next, trace the Phase 06 crankshaft inspection checklist from the factory crank and block procedures. Keep any removal study separate from validated repair instructions. Reopen the brace placement with new dimensions or a clear installed underside photo.
+
+[Front mount hardware evidence](documentation/phase06-saddle.md)
+
+
 ## Phase 06 · Front mount datum comparison · 20 December 2026
 
 [Interactive comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/mount-datums.html) · [Front mount in 3D](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy)

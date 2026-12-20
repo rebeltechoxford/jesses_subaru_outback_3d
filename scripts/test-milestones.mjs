@@ -1332,6 +1332,40 @@ assert.equal(
 );
 const mountFit = await load("front-mount", 28);
 {
+  const trials = JSON.parse(fs.readFileSync("dist/saddle-brace.json"));
+  assert.deepEqual(
+    trials.map((t) => t.contacts),
+    [["structure.bow"], []],
+  );
+  assert.deepEqual(
+    trials.map((t) => t.projection),
+    [8, -4.3846],
+  );
+  const { cases } = JSON.parse(fs.readFileSync("dist/saddle-tools.json"));
+  assert.equal(cases.length, 30);
+  assert.equal(new Set(cases.map((c) => c.slot + "/" + c.kind)).size, 30);
+  assert.equal(cases.filter((c) => !c.entry.length).length, 14);
+  assert.equal(cases.filter((c) => c.window).length, 9);
+  assert.equal(cases.filter((c) => c.chosen !== null).length, 19);
+  assert.equal(
+    cases.reduce((n, c) => n + c.fixedAngles.length, 0),
+    303,
+  );
+  for (const c of cases) {
+    assert.ok(mountFit.has(c.head) || engine.has(c.head));
+    const [x, y, z, w] = c.rotation;
+    const out = new Vector3(0, -1, 0).applyQuaternion({ x, y, z, w });
+    const [a, b, d] = c.direction;
+    assert.ok(out.distanceTo(new Vector3(a, d, -b)) < 1e-7);
+    const blocked = (rows, i) => rows.some(([lo, hi]) => lo <= i && i <= hi);
+    if (c.chosen !== null)
+      assert.ok(!blocked(c.swing, c.chosen) && !blocked(c.entry, 0));
+    if (c.window) {
+      assert.equal(c.entry.length + c.connected.length, 0);
+      assert.ok(c.fixedAngles.includes(c.chosen));
+      for (const a of c.fixedAngles) assert.ok(!blocked(c.swing, a));
+    }
+  }
   const joint = JSON.parse(fs.readFileSync("dist/mount-joint.json"));
   assert.equal(joint.parts, 33);
   assert.equal(joint.pairs, 528);

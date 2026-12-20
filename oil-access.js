@@ -59,8 +59,9 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
   const ui = document.createElement("div");
   ui.hidden = true;
   ui.innerHTML = `<div class="ref-title"><b>Engine fit · Preview</b><a href="./systems/sender06.html" style="font-size:12px;color:#ffb473">Evidence</a><button data-exit>Back to engine</button></div>
-  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="drive">Exhaust · Tool fit</option><option value="joint">Front mount · Hardware</option><option value="mounts">Engine roll · First contact</option><option value="coupled">Switch + socket · 26 mm</option><option value="threads">Exhaust · Stud threads</option><option value="flangeLH">LH head · Exhaust flange</option><option value="flange">RH head · Exhaust flange</option><option value="cover">Cover · 39 fasteners</option><option value="seal">Cover · Sealant</option><option value="axis">Switch · Photo fit</option><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
+  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="drive">Exhaust · Tool fit</option><option value="saddle">Front mount · Tool fit</option><option value="brace">Front mount · Brace trial</option><option value="joint">Front mount · Hardware</option><option value="mounts">Engine roll · First contact</option><option value="coupled">Switch + socket · 26 mm</option><option value="threads">Exhaust · Stud threads</option><option value="flangeLH">LH head · Exhaust flange</option><option value="flange">RH head · Exhaust flange</option><option value="cover">Cover · 39 fasteners</option><option value="seal">Cover · Sealant</option><option value="axis">Switch · Photo fit</option><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
   <div data-compare hidden style="margin-bottom:6px"><select aria-label="Study location" style="width:100%;font-size:14px"></select>
+  <div class="ref-row" data-saddle hidden><select aria-label="Mount socket" style="flex:1;min-width:0"><option value="short">27 mm short</option><option value="deep">55 mm deep</option><option value="long">Deep + 150 mm bar</option></select><select aria-label="Mount tool motion" style="flex:1;min-width:0"><option value="entry">Socket entry</option><option value="swing">Handle swing</option><option value="connected">Connected entry</option></select></div>
   <div class="ref-row" data-tools><select aria-label="Socket setup" style="flex:1;min-width:0"><option value="short">27 mm short</option><option value="deep">55 mm deep</option><option value="long">Deep + 150 mm bar</option></select><select aria-label="Tool motion" style="flex:1;min-width:0"><option value="entry">Straight entry</option><option value="offset">Offset entry</option><option value="swing">Ratchet swing</option></select></div></div>
   <div data-station hidden><select style="width:100%;font-size:14px" aria-label="Exhaust fastener"></select></div>
   <div class="at-note" style="line-height:1.4;height:auto;white-space:normal" data-phase></div>
@@ -226,7 +227,14 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
       data === terminalStudy;
     $("[data-view]").hidden = staticCup;
     select.value = key;
-    $("[data-compare]").hidden = !["mounts", "drive", "joint"].includes(key);
+    $("[data-compare]").hidden = ![
+      "mounts",
+      "drive",
+      "joint",
+      "saddle",
+      "brace",
+    ].includes(key);
+    $("[data-saddle]").hidden = key !== "saddle";
     $("[data-tools]").hidden = key !== "drive";
     $("[data-compare]").onchange = () => {
       review.configure();

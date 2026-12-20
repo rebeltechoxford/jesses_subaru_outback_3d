@@ -1,5 +1,12 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Front mount tool access and 41031W trial · 20 December 2026
+
+A410001281 identifies 41031W as 41032AJ070. The estimated slotted plate crosses the bow at the long pair. At the short pair, the shanks end 4.38 mm above its lower face. Neither trial establishes the brace location. Verify plate seating, stud and nut assignment, bolt projections, tool sizes and installed movement before adopting a configuration. Keep the earlier LH datum discrepancy and Phase 03 checks open.
+
+Check the four plate holes, slot, inner fasteners, long bolt endpoints and the 902370047 nut width. Confirm actual socket sizes and approach space near the coolant and ATF returns. See the [two rejected placement trials](phase06-saddle.md).
+
+
 ## Phase 06 · Front mount datum comparison · 20 December 2026
 
 [Interactive comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/mount-datums.html) · [Front mount in 3D](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy)

@@ -6,7 +6,11 @@ import {
   BufferGeometry,
   SphereGeometry,
   MeshBasicMaterial,
+  LineBasicMaterial,
+  LineSegments,
 } from "three";
+import braces from "./dist/saddle-brace.json";
+import saddle from "./dist/saddle-tools.json";
 import jointPaths from "./dist/mount-paths.json";
 import mounts from "./dist/mount-limits.json";
 import tools from "./dist/exhaust-drive.json";
@@ -39,6 +43,282 @@ const camera = (frame, target, size, dir) =>
     size,
     new Vector3(...dir).normalize().multiplyScalar(78),
   );
+
+function studyMesh([vertices, faces], mm, stage, cleanup, finish) {
+  const geometry = new BufferGeometry().setFromPoints(vertices.map(mm));
+  geometry.setIndex(faces.flat());
+  geometry.computeVertexNormals();
+  cleanup.push(geometry);
+  const mesh = new Mesh(geometry, finish);
+  stage.add(mesh);
+  return mesh;
+}
+const jointPart = (id) =>
+  id.startsWith("fit.") || id.startsWith("ez.centre.front.mount");
+
+export function braceStudy({ mm, frame, ui, stage, cleanup }) {
+  const station = picker(
+    ui,
+    braces.map((row) => row.label + " · trial only"),
+  );
+  const bronze = material(cleanup, 0xf2ab4c, { flatShading: true });
+  const red = material(cleanup, 0xf44932);
+  const blue = material(cleanup, 0x56bce7);
+  const geometry = braces.map((row) =>
+    studyMesh(row.mesh, mm, stage, cleanup, bronze),
+  );
+  const traceMaterial = new LineBasicMaterial({
+    color: 0xffed9b,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+  cleanup.push(traceMaterial);
+  const traces = braces.map((row) => {
+    const g = new BufferGeometry().setFromPoints(row.trace.map(mm));
+    cleanup.push(g);
+    const mesh = new LineSegments(g, traceMaterial);
+    mesh.renderOrder = 20;
+    stage.add(mesh);
+    return mesh;
+  });
+  const includes = (id) => jointPart(id) || id === "structure.bow";
+  const objects = [];
+  let height;
+  return {
+    configure() {},
+    includes,
+    omit: (id) => !includes(id),
+    initial: 20,
+    stops: [0, 10, 35, 60],
+    max: 60,
+    get height() {
+      return height;
+    },
+    register(id, o, shell, finish) {
+      objects.push({ id, o, shell, finish });
+    },
+    position(i, wide, refit) {
+      const slot = +station.value,
+        row = braces[slot];
+      geometry.forEach((o, index) => {
+        o.visible = index === slot;
+        traces[index].visible = !i && index === slot && row.trace.length > 0;
+        o.position.copy(mm([0, 0, -i]));
+        o.material = !i && row.contacts.length ? red : bronze;
+      });
+      for (const { id, o, shell, finish } of objects) {
+        const cross = id === "structure.bow";
+        o.visible = cross
+          ? (!i && row.contacts.includes(id)) || wide
+          : wide ||
+            id.includes("saddle.") ||
+            id.includes("cradle.") ||
+            id.includes("clevis.ear");
+        o.material =
+          cross || id.endsWith("cradle.flange")
+            ? shell
+            : row.head.includes(id)
+              ? blue
+              : finish;
+      }
+      height = wide ? 3.2 : 2.16;
+      if (refit)
+        camera(
+          frame,
+          mm(wide ? [0, -598, 378] : [1, row.center[1], 353 - i * 0.52]),
+          height,
+          [0.48, -0.72, 1],
+        );
+      say(ui, "phase", "41031W · " + (i ? i + " mm exploded" : "Trial seated"));
+      say(
+        ui,
+        "gap",
+        slot
+          ? "Shanks stop 4.38 mm above the outer face"
+          : "8 mm projection · Plate crosses bow at seat",
+      );
+      say(ui, "limit", "Estimated plate · Neither placement verified");
+    },
+  };
+}
+
+export function saddleStudy({ mm, crank, frame, ui, stage, cleanup }) {
+  const station = picker(
+    ui,
+    jointPaths.map((p, i) => (i === 0 ? "Through bolt · Nut fitted" : p.label)),
+  );
+  const [setup, motion] = ui.querySelectorAll("[data-saddle] select");
+  station.value = "3";
+  setup.value = "short";
+  motion.value = "entry";
+  const blue = material(cleanup, 0x48bde6, { flatShading: true });
+  const steel = material(cleanup, 0x76a6bd, { flatShading: true });
+  const amber = material(cleanup, 0xffac46);
+  const red = material(cleanup, 0xed5033, { emissive: 0x481300 });
+  const blocker = material(cleanup, 0xff9545, {
+    transparent: true,
+    opacity: 0.72,
+    depthWrite: false,
+  });
+  const shapes = Object.entries({ ...tools.mesh, ...saddle.mesh }).map(
+    ([key, data]) => [key, studyMesh(data, mm, stage, cleanup, blue)],
+  );
+  const contacts = new Set(
+    saddle.cases.flatMap((row) =>
+      [...row.entry, ...row.swing, ...row.connected].map((s) => s[2]),
+    ),
+  );
+  const includes = (id) => jointPart(id) || contacts.has(id);
+  const objects = [];
+  let row, height, max, initial, stops;
+  function configure() {
+    const slot = +station.value;
+    row = saddle.cases.find((c) => c.slot === slot && c.kind === setup.value);
+    setup.options[0].textContent = slot === 1 ? "28 mm short" : "27 mm short";
+    const joined = motion.options[2];
+    joined.disabled = row.chosen === null;
+    if (joined.disabled && motion.value === "connected") motion.value = "entry";
+    const swing = motion.value === "swing",
+      mode = motion.value;
+    max = swing ? 359 : 180;
+    initial = swing
+      ? (row.chosen ?? row.arc?.[0] ?? 0)
+      : (row[mode][0]?.[0] ?? 0);
+    stops = stopList(
+      [
+        initial,
+        ...(swing ? [90, 180, 270] : [45, 90, 135]),
+        ...row[mode].slice(0, 5).flatMap(([a, b]) => [a, b + 1]),
+      ],
+      max,
+    );
+  }
+  configure();
+  return {
+    configure,
+    includes,
+    omit: (id) => !includes(id),
+    get initial() {
+      return initial;
+    },
+    get max() {
+      return max;
+    },
+    get height() {
+      return height;
+    },
+    get stops() {
+      return stops;
+    },
+    register(id, o, shell, finish) {
+      objects.push({ id, o, shell, finish });
+    },
+    position(i, wide, refit) {
+      const slot = row.slot,
+        mode = motion.value,
+        swing = mode === "swing",
+        drive = mode !== "entry";
+      const angle = swing ? i : row.chosen;
+      const contact = (intervals, n) =>
+        intervals.find(([a, b]) => n >= a && n <= b)?.[2];
+      const entryContact = contact(row.entry, swing ? 0 : i);
+      const hit = entryContact || contact(row[mode], i);
+      const seated = crank.clone().add(mm(row.mouth));
+      const out = mm(row.direction);
+      const mouth = seated.clone().addScaledVector(out, swing ? 0 : i);
+      const pivot = mouth.clone().addScaledVector(out, row.length);
+      const rotation = new Quaternion().fromArray(row.rotation);
+      for (const [key, o] of shapes) {
+        const handle = key === "handle" || key === "tang";
+        o.visible = handle ? drive : row.stack.includes(key);
+        if (!o.visible) continue;
+        o.position.copy(handle ? pivot : mouth);
+        o.quaternion.copy(rotation);
+        if (key === "handle") o.rotateY((angle * Math.PI) / 180);
+        o.material =
+          hit && (handle ? !entryContact : entryContact)
+            ? red
+            : handle || key === "bar"
+              ? steel
+              : blue;
+      }
+      for (const { id, o, shell, finish } of objects) {
+        const target = id === row.head;
+        const removed = slot >= 8 && jointPaths[slot].hide.includes(id);
+        const context =
+          jointPart(id) &&
+          !removed &&
+          !(slot >= 8 && id === "ez.centre.front.mount" && !wide);
+        o.visible = context || id === hit;
+        o.material =
+          id === hit
+            ? blocker
+            : target
+              ? amber
+              : wide || id.includes("cradle.")
+                ? shell
+                : finish;
+      }
+      const length = row.length;
+      const extent = length + (swing ? 0 : i);
+      height = wide
+        ? Math.max(4.9, 0.012 * extent + 2.2)
+        : drive
+          ? Math.max(3.9, length * 0.019 + 1.65)
+          : Math.max(1.52, extent * 0.014 + 1.0);
+      const side = slot === 1 || [5, 6, 7, 9].includes(slot) ? -1 : 1;
+      const dir = slot < 2 ? [side * 0.42, 0.62, 1] : [side * 0.88, 0.64, 0.67];
+      if (refit) {
+        const center = wide
+          ? seated.clone().lerp(pivot, 0.55)
+          : drive
+            ? pivot
+                .clone()
+                .add(
+                  new Vector3(0.062, 0, 0)
+                    .applyAxisAngle(
+                      new Vector3(0, 1, 0),
+                      (angle * Math.PI) / 180,
+                    )
+                    .applyQuaternion(rotation),
+                )
+            : seated.clone().lerp(pivot, 0.48);
+        if (drive && !wide && length > 100)
+          center.addScaledVector(out, -length * 0.35);
+        camera(frame, center, height, dir);
+      }
+      const size = slot === 1 ? 16 : 14;
+      say(
+        ui,
+        "phase",
+        size +
+          " mm · " +
+          (swing
+            ? "Handle " + i + "°"
+            : (drive ? "Connected " + angle + "°" : "Socket") +
+              " · " +
+              i +
+              " mm out"),
+      );
+      say(
+        ui,
+        "gap",
+        hit ? "Blocked · " + friendly(hit) : "Clear at this sample",
+      );
+      const band = row.window;
+      say(
+        ui,
+        "limit",
+        band
+          ? "Connected path · " + band[0] + "–" + band[1] + "° clear · No hands"
+          : row.chosen === null
+            ? "No seated drive fit · Estimated hardware"
+            : "No clear 180 mm connected path found",
+      );
+    },
+  };
+}
 
 // Use actual installed transforms and original PBR finishes. Only the
 // highlighted fastener translates. A red stop prevents driving a bolt

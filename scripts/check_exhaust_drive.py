@@ -30,12 +30,16 @@ def extension():
     body+=M.cube([9.5,9.5,11],True).translate([0,0,-50.5])
     return body-M.cube([9.72,9.72,12],True).translate([0,0,-190])
 
-def ratchet():
+def ratchet_parts():
     # 3753N. The 9.5 square stays keyed. The handle and round head
     # rotate around it. No socket, hand or joint articulation here.
     head=barrel(-16,-15,14.25,15.25)+barrel(-15,-1.3,15.25)+barrel(-1.3,-.3,15.25,14.25)
     shaft=bore([10,0,-8.15],[102,0,-8.15],6.6,32)
     grip=bore([95,0,-8.15],[184.75,0,-8.15],9.75,36)
+    return head,shaft,grip
+
+def ratchet():
+    head,shaft,grip=ratchet_parts()
     return head+shaft+grip
 
 def longest(clear):
