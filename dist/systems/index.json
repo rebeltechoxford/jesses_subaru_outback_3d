@@ -1,0 +1,22 @@
+{
+  "cooling07": {
+    "faces": 171404,
+    "groups": {
+      "cooling": 223
+    },
+    "images": 0,
+    "materials": 12,
+    "parts": 223,
+    "phase": "07",
+    "retire": [],
+    "sections": {
+      "cooling": [
+        "fans",
+        "heater",
+        "hoses",
+        "radiator",
+        "reservoir"
+      ]
+    }
+  }
+}

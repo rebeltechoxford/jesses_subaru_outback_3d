@@ -23,6 +23,38 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
  <div class="ref-row"><button data-focus>Focus</button><button data-only>Isolate</button><button data-hide>Hide</button><button data-slice>Slice</button><button data-reset>Reset</button></div>
  <div data-cut hidden><div class="ref-row"><select aria-label="Slice axis"><option value="x">Across</option><option value="z">Length</option><option value="y">Height</option></select>
  <input type="range" aria-label="Slice depth" min="1" max="99" value="50"><button data-flip>Flip</button><button data-clear>Clear</button></div></div>`;
+  const study = document.createElement("div");
+  study.className = "ref-row frame-actions";
+  study.innerHTML =
+    '<select style="flex:1;min-width:0" aria-label="Assembly section" data-section></select><label data-rotors style="font-size:12px">Fan angle <input aria-label="Fan angle" style="width:74px;vertical-align:middle" type="range" min="0" max="360" value="0"></label><a style="color:#ffb473;font-size:12px" data-evidence>Evidence</a>';
+  panel.append(study);
+  study.hidden = true;
+  const section = study.querySelector("select");
+  section.onchange = () => showGroup(activeGroup, section.value);
+  study.querySelector("input").oninput = (e) => {
+    const axis = new Vector3(0, 0, -1),
+      r = (Number(e.target.value) * Math.PI) / 180;
+    const cooling = groups.get("Cooling") || [],
+      pivots = new Map();
+    for (const m of cooling) {
+      if (!m.userData.occurrence.endsWith(".hub")) continue;
+      m.geometry.computeBoundingBox();
+      pivots.set(
+        m.userData.channel,
+        m.geometry.boundingBox.getCenter(new Vector3()),
+      );
+    }
+    for (const m of cooling) {
+      const match = m.userData.occurrence.match(
+        /^p07\.(LH|RH)\.(blade\.|hub$|nut$|rotor$)/,
+      );
+      if (!match) continue;
+      const center = pivots.get(match[1]);
+      m.position.copy(center).negate().applyAxisAngle(axis, r).add(center);
+      m.quaternion.setFromAxisAngle(axis, r);
+    }
+    draw();
+  };
   const $ = (q) => panel.querySelector(q),
     search = menu.querySelector("input"),
     layers = menu.querySelector(".at-layers"),
@@ -124,6 +156,19 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     const shown = parts.length - hidden.size,
       caption = selected?.userData.label || activeGroup || "Full model";
     $("strong").textContent = caption;
+    const group = groups.get(activeGroup) || [];
+    const phase =
+      selected?.userData.phase ||
+      group.find((m) => m.userData.phase)?.userData.phase;
+    study.hidden = !phase;
+    if (phase) {
+      const info = study.querySelector("a");
+      info.href = "./systems/phase" + phase + ".html";
+      info.textContent = "Phase " + phase + " · Evidence";
+      study.querySelector("label").hidden =
+        activeGroup !== "Cooling" || !["", "fans"].includes(section.value);
+      section.hidden = section.options.length < 2 || !activeGroup;
+    }
     $("[data-powertrain]").hidden =
       (selected?.userData.system || activeGroup) !== "Engine";
     $(".at-note").textContent = selected
@@ -171,13 +216,25 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   function mobileClose() {
     side.classList.remove("show");
   }
-  function showGroup(name) {
+  function showGroup(name, sub = "") {
+    const sections = new Set(
+      (groups.get(name) || []).map((m) => m.userData.section).filter(Boolean),
+    );
+    section.replaceChildren(new window.Option("All sections", ""));
+    for (const s of [...sections].sort())
+      section.add(new window.Option(s[0].toUpperCase() + s.slice(1), s));
+    section.value = sections.has(sub) ? sub : "";
     activeGroup = name;
     setSelected(null);
     cut = null;
     hidden.clear();
     if (name)
-      for (const m of parts) if (m.userData.system !== name) hidden.add(m);
+      for (const m of parts)
+        if (
+          m.userData.system !== name ||
+          (section.value && m.userData.section !== section.value)
+        )
+          hidden.add(m);
     search.value = "";
     results();
     mobileClose();
@@ -361,6 +418,9 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       root.visible = true;
       root.updateMatrixWorld(true);
       reset();
+      const params = new URLSearchParams(location.search);
+      const group = params.get("system");
+      if (groups.has(group)) showGroup(group, params.get("section"));
     },
     close() {
       root.visible = false;

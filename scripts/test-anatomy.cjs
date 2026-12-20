@@ -1,3 +1,7 @@
+const inventory = require("../dist/systems/index.json");
+const count =
+  6598 +
+  Object.values(inventory).reduce((t, s) => t + s.parts - s.retire.length, 0);
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
 const server = require("http-server").createServer({ root: "dist", cache: -1 });
@@ -32,10 +36,12 @@ server.listen(8341, "127.0.0.1");
       await panel.waitFor();
       const click = (key) => panel.locator("[data-" + key + "]").click();
       const part = panel.locator("strong");
-      assert.match(await panel.innerText(), /6,598/);
+      assert.ok(
+        (await panel.innerText()).includes(count.toLocaleString("en-US")),
+      );
       await snap("whole");
       await click("slice");
-      await panel.locator("select").selectOption("z");
+      await panel.getByLabel("Slice axis").selectOption("z");
       await snap("section");
       await click("clear");
       const canvas = p.locator("article canvas").first();
@@ -47,7 +53,7 @@ server.listen(8341, "127.0.0.1");
       console.log(width, await part.innerText());
       assert.ok(await panel.locator("[data-hide]").isEnabled());
       await click("slice");
-      await panel.locator("input").fill("35");
+      await panel.getByLabel("Slice depth").fill("35");
       await click("flip");
       await snap("slice");
       await click("clear");
@@ -77,7 +83,9 @@ server.listen(8341, "127.0.0.1");
       await click("only");
       await snap("part");
       await click("reset");
-      assert.match(await panel.innerText(), /6,598/);
+      assert.ok(
+        (await panel.innerText()).includes(count.toLocaleString("en-US")),
+      );
       if (width < 800) await p.locator("#parts").click();
       await p
         .locator(".at-layers")

@@ -3,6 +3,23 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import { crankMM } from "./engine-report.json";
 import { master } from "./abs-index.json";
+import systems from "./dist/systems/index.json";
+
+const retired = new Set(Object.values(systems).flatMap((x) => x.retire));
+const names = {
+  cooling: "Cooling",
+  fuel: "Fuel delivery",
+  intake: "Intake",
+  emissions: "Emissions",
+  exhaust: "Exhaust",
+  transmission: "5-speed automatic",
+  drivetrain: "AWD & axles",
+  differential: "Differentials",
+  hvac: "HVAC",
+  lighting: "Lighting",
+  electrical: "Electrical",
+  wiring: "Wiring",
+};
 
 // Keep motion after suspension. Its refined parts take the original IDs.
 const files = [
@@ -20,6 +37,7 @@ const files = [
   "ez36-timing",
   "ez36-valves",
   "ez36-oil",
+  ...Object.keys(systems),
 ];
 const vehicle = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
 const offsets = {
@@ -32,6 +50,8 @@ const offsets = {
 };
 
 function system(file, { occurrence: id, layer, part, groupID }) {
+  if (retired.has(id)) return;
+  if (systems[file]) return names[groupID] || groupID;
   switch (file) {
     case "structure":
       if (layer === "datum") return;
@@ -100,11 +120,13 @@ async function assemble() {
   const loader = new GLTFLoader();
   const scenes = await Promise.all(
     files.map(async (file) => {
-      if (file !== "ez36")
+      if (file !== "ez36" && !systems[file])
         return (await loader.loadAsync("./assets/" + file + ".glb")).scene;
-      const response = await fetch("./assets/ez36.bin");
+      const response = await fetch(
+        systems[file] ? "./systems/" + file + ".bin" : "./assets/ez36.bin",
+      );
       if (!response.ok)
-        throw Error("Engine file unavailable (" + response.status + ")");
+        throw Error(file + " unavailable (" + response.status + ")");
       const bytes = gunzipSync(new Uint8Array(await response.arrayBuffer()));
       return (await loader.parseAsync(bytes.buffer, "./assets/")).scene;
     }),
@@ -138,6 +160,7 @@ async function assemble() {
           mesh.material = seats.get(mat);
         }
       }
+      if (systems[file]) d.phase = systems[file].phase;
       d.system = category;
       d.label = label(file, d);
       mesh.updateMatrix();
