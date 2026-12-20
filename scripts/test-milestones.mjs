@@ -2007,6 +2007,7 @@ const kin = crankKinematics(crankRef);
     assert.ok(lip.applyAxisAngle(axis, Math.PI / 2).y > 0.999);
   }
   assert.equal(sampleCount, 5054);
+  await import("./test-shell-practice.mjs");
   console.log("Main bearings · 14 indexed shells and 5,054 roll positions.");
 }
 {

@@ -182,6 +182,7 @@ dialog.ez-sheet{font:14px/1.45 system-ui,sans-serif;box-sizing:border-box;max-wi
 `;
 
 export function journalStudy({
+  openTray,
   panel,
   manual,
   refresh,
@@ -278,7 +279,7 @@ export function journalStudy({
       ? `<details><summary>Cap and bolt positions · #${s.n}</summary><p>Cap #${s.n} belongs with this rod. A and B are model labels for the two bolt seats, not factory markings. Select Cap split and tap each bolt to identify it.</p>
   <p>Study pair ${stageFor(s.n).pair.join(" + ")} · ${link(206, "ME-03423")} · ${link(207, "ME-03424–27")} · <a target="_blank" rel="noopener" href="${training.replace("page=73", "page=72")}">Photos 213–216</a>.</p>
   <p>${pathLabel(s.n)} These are simulated paths at the pair study angle. Verify opening dimensions, access and the fracture plane. <a href="./rod-fit.json" download>Tool checks</a></p></details>`
-      : ""
+      : `<div class="ez-tray-links">Practice · M${s.n} <button data-half="0">LH tray</button> <button data-half="1">RH tray</button></div>`
   }
   <h3>Journal and bearing pair</h3>
   ${inputs(fields.slice(shaftFields.length))}
@@ -294,6 +295,12 @@ export function journalStudy({
   </div>`;
 
     const q = (selector) => dialog.querySelector(selector);
+    for (const b of dialog.querySelectorAll("[data-half]"))
+      b.onclick = () => {
+        dialog.close();
+        openTray(s.halves[Number(b.dataset.half)]);
+      };
+    q("#ez-sheet-name").textContent = "Crankshaft · " + s.label;
     const nav = q("nav select");
     nav.value = id;
     function navigate(index) {
@@ -408,6 +415,19 @@ export function journalStudy({
   };
   const centre = new Vector3();
   return {
+    fromTray(station) {
+      shell.value = "inspect";
+      choose("m" + station.main);
+      view.value = "pair";
+      normalize();
+      refresh();
+      row.querySelector("button").click();
+      const index = current().halves.indexOf(station.id);
+      dialog.querySelector("#ez-sheet-name").textContent += " · " + station.bank;
+      const input = dialog.querySelector('[data-field="' + current().key + '.shell' + index + '"]');
+      input.focus({ preventScroll: true });
+      input.scrollIntoView({ block: "center" });
+    },
     reset(params) {
       choose(params.get("journal"));
       view.value = ["split", "pair", "bare", ...rodModes].includes(

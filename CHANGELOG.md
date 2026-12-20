@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Main bearing tray and inspection recovery · 20 December 2026
+
+The new Main bearing tray keeps all 14 halves tied to their original bank, saddle and journal. Take a shell out, use Review in 3D, mark the features you viewed and return it to its own seat. Flip the M7 view to compare both flange faces. Journal record opens the matching bank’s thickness field. The practice checklist and physical observations are separate.
+
+Verified 13 stations and 39 installed shaft and shell IDs. The unchanged main bearing geometry cleared 5,054 sampled roll positions again. All 52 practice checks passed, including reverse transitions, recovery and invalid data tests. Chrome tests at 390, 1024 and 1350 px covered guided views, offline edits after loading, reload, file restore and stale writes. The vehicle geometry did not change. Coupled sweep results carry forward from the shell release.
+
+Practice saves locally in one browser. The JSON backup covers the tray only. Automatic cross-device sync, a cold offline launch, device testing and expert repair sign-off remain open. Verify the thrust location, lip geometry, pressure feeds and real bearing markings on a loose set and the actual case. A returned model shell establishes no fit, torque or service approval.
+
+[Practice, references and checks](documentation/phase06-tray.md)
+
 ## Phase 06 · Main bearing shells and saddle pockets · 20 December 2026
 
 Open Crank and pistons → Main shells to select a bearing half by bank and station. See it in its saddle, inspect both faces, zoom in on the locking lip or trace an oil opening. The installed twin now has fourteen matching pockets and lips, relief at the split and two modeled openings per half. The display sections come from the installed case geometry.

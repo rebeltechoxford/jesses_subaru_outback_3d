@@ -4,7 +4,7 @@ import { crankLift } from "./crank-lift.js";
 import fit from "./dist/seam-fit.json";
 
 // The inspection layer replaces crossing solids in this view only.
-export function caseSeam(panel, shell, refresh) {
+export function caseSeam(panel, shell, refresh, record) {
   const get = (s) => panel.querySelector(s);
   get("[data-crank]").insertAdjacentHTML(
     "afterend",
@@ -43,7 +43,7 @@ export function caseSeam(panel, shell, refresh) {
     </div>`,
   );
   const lift = crankLift(panel, refresh);
-  const bearings = mainShells(panel, refresh);
+  const bearings = mainShells(panel, refresh, record);
   const track = get("[data-track]"),
     owner = get("[data-owner]"),
     slider = get("#rh-travel");
@@ -234,5 +234,5 @@ export function caseSeam(panel, shell, refresh) {
       : shell.value === "lift"
         ? -Math.PI / 2
         : 0;
-  return { active, place, reset, bounds, controls, describe, bench, shellAngle: bearings.direction };
+  return { openTray: bearings.openTray, active, place, reset, bounds, controls, describe, bench, shellAngle: bearings.direction };
 }

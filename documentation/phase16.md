@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Main bearing tray and inspection recovery · 20 December 2026
+
+Practice saves locally in one browser. The JSON backup covers the tray only. Automatic cross-device sync, a cold offline launch, device testing and expert repair sign-off remain open. Verify the thrust location, lip geometry, pressure feeds and real bearing markings on a loose set and the actual case. A returned model shell establishes no fit, torque or service approval.
+
+See [practice checks](phase06-tray.md).
+
 ## Phase 06 · Main bearing shells and saddle pockets · 20 December 2026
 
 Verify a marked, loose set and both bare case halves before relying on lip size, pocket depth, split relief, port diameter or orientation. Seven of 28 openings align with modeled direct pressure feeds. The other 21 have no verified direct feed. Resolve the thrust position and measure the thin M7 wall (0.495 mm in the model). Shell roll assumes a stripped case without bearing crush, preload or tools. This preview cannot determine fit or approve a repair.

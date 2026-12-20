@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Main bearing tray and inspection recovery · 20 December 2026
+
+[Resume the tray](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&tray=1#engine-crank) · [M7 RH practice](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&tray=1&main=7&bank=RH#engine-crank) · [M1 LH practice](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&tray=1&main=1&bank=LH#engine-crank) · [Journal inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&bearing=pair#engine-crank)
+
+The new Main bearing tray keeps all 14 halves tied to their original bank, saddle and journal. Take a shell out, use Review in 3D, mark the features you viewed and return it to its own seat. Flip the M7 view to compare both flange faces. Journal record opens the matching bank’s thickness field. The practice checklist and physical observations are separate.
+
+Practice saves locally in one browser. The JSON backup covers the tray only. Automatic cross-device sync, a cold offline launch, device testing and expert repair sign-off remain open. Verify the thrust location, lip geometry, pressure feeds and real bearing markings on a loose set and the actual case. A returned model shell establishes no fit, torque or service approval.
+
+[Practice, references and checks](documentation/phase06-tray.md)
+
 ## Phase 06 · Main bearing shells and saddle pockets · 20 December 2026
 
 [M7 saddle](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells#engine-crank) · [Plain M2](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&main=2&bank=RH&roll=78.5#engine-crank) · [Locking lip](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&main=7&bank=RH&surface=lip#engine-crank) · [M3 pressure feed](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&main=3&bank=LH&surface=feed#engine-crank) · [Shell checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/main-shells.json)

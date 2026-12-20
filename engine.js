@@ -558,8 +558,13 @@ export function engineStudy({ scene, side, frame, draw }) {
     selected = null;
     if (reframe) angle = shell.value;
     update(reframe);
-  });
+  }, (station) => journals.fromTray(station));
   const journals = journalStudy({
+    openTray: (id) => {
+      stopTurn();
+      shell.value = "shells";
+      seam.openTray(id);
+    },
     root,
     panel,
     manual,
@@ -2166,6 +2171,10 @@ export function engineStudy({ scene, side, frame, draw }) {
       angle = timingAngle(plane.value);
     }
     update();
+    if (crankView && shell.value === "shells" && params.get("tray") === "1")
+      seam.openTray(params.has("main") && params.has("bank")
+        ? panel.querySelector('[aria-label="Main shell"]').value
+        : undefined);
   }
   function setOilView(mode, value) {
     const k = oilStage.value;
