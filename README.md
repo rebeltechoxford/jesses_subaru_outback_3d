@@ -1,5 +1,11 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## 2026-12-19 · Phase 06 filter bypass and rotating crank feed preview
+
+[Filter bypass](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=bypass&lift=3#engine-oil) · [Main 3 to pin 3](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill&pin=3&turn=65#engine-oil) · [Evidence and rebuild](documentation/phase06-feeds.md)
+
+Select Filter bypass to move the disk, or Crank drillings to choose a pin and turn the shaft. The 84 folds, 3 mm lift and internal routes are estimates.
+
 ## 2026-12-19 · Phase 06 pressure relief and oil circuit preview
 
 [Relief valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=relief#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Evidence and rebuild](documentation/phase06-relief.md)

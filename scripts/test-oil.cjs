@@ -38,7 +38,8 @@ server.listen(8357, "127.0.0.1");
         );
         await p.screenshot({
           path:
-            (width === 1350 && ["relief", "relief-open"].includes(key)
+            (width === 1350 &&
+            ["relief", "relief-open", "bypass-open", "feed-3"].includes(key)
               ? "screenshots/"
               : ".work/oil06/") +
             "oil-" +
@@ -63,6 +64,14 @@ server.listen(8357, "127.0.0.1");
       await shot("relief-ghost", 7);
       await mode.selectOption("paths");
       await shot("relief-paths", 2);
+      await stage.selectOption("bypass");
+      assert.equal(await lift.inputValue(), "0");
+      await shot("bypass", 4);
+      await lift.fill("3");
+      assert.match(await label.innerText(), /3.0 mm · Open/);
+      await shot("bypass-open", 4);
+      await mode.selectOption("ghost");
+      await shot("bypass-ghost", 6);
       await stage.selectOption("cartridge");
       assert.ok((await lift.count()) === 0);
       await panel.locator("[data-intact]").click();
@@ -85,6 +94,33 @@ server.listen(8357, "127.0.0.1");
       await stage.waitFor();
       assert.equal(await stage.inputValue(), "drill");
       await shot("direct", 10);
+      const feed = panel.locator("[data-feed]"),
+        turn = panel.locator("[data-feed-angle]");
+      for (let i = 1; i <= 6; i++) {
+        await feed.selectOption(String(i));
+        await turn.fill(String(120 * i));
+        assert.equal(await panel.getAttribute("data-oil-count"), "2");
+      }
+      await feed.selectOption("3");
+      await mode.selectOption("ghost");
+      await turn.fill("65");
+      await shot("feed-3", 7);
+      await stage.selectOption("system");
+      assert.equal(await turn.count(), 0);
+      await stage.selectOption("drill");
+      if (width === 1350) {
+        await p.goto("http://127.0.0.1:8357/?oil=bypass&lift=3#engine-oil");
+        await lift.waitFor();
+        assert.equal(await lift.inputValue(), "3");
+        await shot("direct-bypass", 4);
+        await p.goto(
+          "http://127.0.0.1:8357/?oil=drill&pin=3&turn=65#engine-oil",
+        );
+        await feed.waitFor();
+        assert.equal(await feed.inputValue(), "3");
+        assert.equal(await turn.inputValue(), "65");
+        await shot("direct-pin", 7);
+      }
       await panel.locator("[data-finishes]").click();
       await p.locator("footer").waitFor();
       assert.ok(

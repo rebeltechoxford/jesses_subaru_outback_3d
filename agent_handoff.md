@@ -1,5 +1,13 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-19 · Phase 06 filter bypass and rotating crank feed preview
+
+[Filter bypass](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=bypass&lift=3#engine-oil) · [Main 3 to pin 3](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill&pin=3&turn=65#engine-oil) · [Evidence and rebuild](documentation/phase06-feeds.md)
+
+Published to the existing private Site. The 80 × 75 mm filter measures 1,300 cm² of modeled media. Eight inlet probes and the center return passed. The separate bypass and pump relief studies cleared 31 and 71 positions. All 16 modeled crank mouths remained open to the grooves across 721 angles. The 3,640 coupled corner positions had zero contacts. Existing mount flags remain. Phase 06 stays open.
+
+Keep the 160 kPa filter differential separate from the unknown pump relief threshold. Next inspect the upper-pan switch port, transfer destination and pressure feed against physical evidence. Retain 06-D through 06-J and the Phase 03 watchlist.
+
 ## 2026-12-19 · Phase 06 pressure relief and oil circuit preview
 
 [Relief valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=relief#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Evidence and rebuild](documentation/phase06-relief.md)

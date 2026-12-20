@@ -105,11 +105,42 @@ def sleeve(a,b,R,r):return ring(at(a),at(b),R,r)
 def filter_pack():
     def put(name,label,finish,m):add(name,label,'cartridge',finish,m,'LU-02561 • 15208AA031 cut-open comparison')
     can=C+'spin.on.filter'
-    record(can,original(can)-bore(at(-291),at(-220),36.3,96))
-    # Pleated annulus, a single folded sheet between two stamped caps.
+    # LU(H6DO)-2 nominal envelope. Shallow wrench lands, then a round
+    # shoulder. Return on the inside so the dome supports the washer.
+    profile=[(-290,15,0),(-289.6,23,0),(-288,30,0),(-285,36,0),
+             (-282.5,39,0),(-280.6,40,1),(-268,40,1),(-262,40,0),
+             (-221,40,0),(-221,38,0),(-222,36.5,0),(-280.75,36.3,0),
+             (-284.5,33,0),(-287,27,0),(-288,21,0)]
+    N=180
+    verts=[]
+    faces=[]
+    for x,r,flat in profile:
+        for a in np.arange(N)*tau/N:
+            radius=min(r,39.6/cos(a%(tau/15)-tau/30)) if flat else r
+            verts.append(at(x,radius*cos(a),radius*sin(a)))
+    for row in range(len(profile)-1):
+        for j in range(N):
+            a=row*N+j
+            b=row*N+(j+1)%N
+            faces.extend([[a,b,b+N],[a,b+N,a+N]])
+    for i in (0,len(verts)-N):
+        faces.extend([[i,i+j,i+j+1] for j in range(1,N-1)])
+    shell=trimesh.Trimesh(verts,faces)
+    shell.fix_normals()
+    record(can,solid(shell.vertices,shell.faces))
+    # Match the 90-sided perimeter of the existing stamped plate.
+    record(C+'filter.rolled.edge',bore(at(-221),at(-217),40,N)-bore(at(-222),at(-216),38,90))
+    record(C+'threaded.insert',sleeve(-228.5,-221,14,10))
+    # Solve for developed media area at the sheet midline. The fold
+    # count, radial thickness and active length remain assumptions.
+    count=84
+    angle=tau/(2*count)
+    low=18-.675
+    flank=130000/(2*count*49)
+    high=low*cos(angle)+np.sqrt(flank**2-(low*sin(angle))**2)
     def folded(offset):
-        return [(r*cos(i*tau/120),r*sin(i*tau/120)) for i in range(120)
-                 for r in [(33.5 if i%2 else 18)+offset]]
+        return [(r*cos(i*angle),r*sin(i*angle)) for i in range(2*count)
+                 for r in [(high if i%2 else low)+.675+offset]]
     paper=(CrossSection([folded(0)])-CrossSection([folded(-1.35)]))
     put('media','Pleated filter medium','Cellulose',paper.extrude(49).rotate([0,90,0]).translate(at(-279)))
     put('inletCap','Open end cap','Tinplate',sleeve(-230,-228.5,34.25,10.4))
@@ -124,7 +155,7 @@ def filter_pack():
             holes.append(bore(p-v,p+v,2.2,12))
     put('core','Perforated center tube','Tinplate',tube-merge(holes))
     put('seat','Bypass valve seat','Steel',sleeve(-282,-280.5,10,6.45))
-    put('bypass','Bypass poppet · seated','Rubber',bore(at(-280.5),at(-279.1),7.38,48))
+    put('bypass','Filter bypass poppet','Rubber',bore(at(-280.5),at(-279.1),7.38,48))
     put('retainer','Spring retainer','Steel',sleeve(-264,-262.7,15.49,3.1)-merge([
         bore(at(-265,9.5*cos(a),9.5*sin(a)),at(-262,9.5*cos(a),9.5*sin(a)),3,20)
         for a in np.arange(6)*tau/6]))
@@ -139,8 +170,8 @@ def filter_pack():
     spring.fix_normals()
     put('spring','Bypass spring','Steel',solid(spring.vertices,spring.faces))
     # Stamped wave seat spanning the dome.
-    wave=CrossSection([[(16,0),(19,0),(26,9.6),(30,9.6),(30,10.5),(25.6,10.5),(18.6,.9),(16,.9)]]).revolve(72)
-    put('preload','Cartridge preload washer','Tinplate',wave.rotate([0,90,0]).translate(at(-291)))
+    wave=CrossSection([[(16,0),(19,0),(26,6.6),(30,6.6),(30,7.5),(25.6,7.5),(18.6,.9),(16,.9)]]).revolve(72)
+    put('preload','Cartridge preload washer','Tinplate',wave.rotate([0,90,0]).translate(at(-288)))
 filter_pack()
 def cooler():
     name=C+'heat.exchanger'

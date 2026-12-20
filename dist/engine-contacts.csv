@@ -1710,7 +1710,6 @@ ez.centre.filler.neck,ez.centre.neck.buttress,filler,filler,oil controls
 ez.centre.filler.neck,ez.centre.timing.cover,filler,timing,oil controls
 ez.centre.filter.base,ez.centre.filter.gasket,filter,filter,sealing interface
 ez.centre.filter.base,ez.centre.filter.rolled.edge,filter,filter,casting or fitted detail
-ez.centre.filter.base,ez.centre.spin.on.filter,filter,filter,casting or fitted detail
 ez.centre.filter.base,ez.centre.threaded.insert,filter,filter,casting or fitted detail
 ez.centre.filter.gasket,ez.centre.heat.exchanger,filter,cooling,sealing interface
 ez.centre.filter.rolled.edge,ez.centre.spin.on.filter,filter,filter,casting or fitted detail

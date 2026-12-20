@@ -168,6 +168,52 @@
     "Relief feed / Delivery pocket": 0,
     "Return window / Pickup bore": 0
   },
+  "filter": {
+    "diameterMM": 80.0,
+    "heightMM": 75.0,
+    "areaCM2": 1300.0,
+    "modeledFolds": 84,
+    "inletsChecked": 8,
+    "returnProbeDiameterMM": 12,
+    "bypassDifferentialKPa": 160,
+    "illustrativeTravelMM": 3,
+    "poses": 31,
+    "source": "LU(H6DO)-2. Envelope measured to gasket. Area is one developed face. Fold count and lift are estimates. No pressure-to-lift curve."
+  },
+  "mainFeeds": {
+    "poses": 721,
+    "portSamples": 11536,
+    "modeledDirectionsDeg": {
+      "1": [
+        30.0,
+        150.0,
+        -150.0,
+        -30.0
+      ],
+      "3": [
+        30.0,
+        150.0,
+        -150.0,
+        -30.0
+      ],
+      "5": [
+        30.0,
+        150.0,
+        -150.0,
+        -30.0
+      ],
+      "7": [
+        30.0,
+        150.0,
+        -150.0,
+        -30.0
+      ]
+    },
+    "minimumGrooveSpaceMM": 0.6626,
+    "gaugeDiameterMM": 65.1,
+    "gaugeWidthMM": 3.3,
+    "method": "0\u2013720\u00b0 in 1\u00b0 steps. Radial gap to the shell at groove center, measured from the outermost mouth vertex. A 3.3 mm band of each 3.6 mm opening is screened continuously. Not bearing running clearance or a flow calculation."
+  },
   "relief": {
     "poses": 71,
     "travelMM": 7,
@@ -466,7 +512,7 @@
   "transferRings": 10,
   "installedParts": 2745,
   "hardware": 32,
-  "recut": 52,
+  "recut": 54,
   "inspectionVolumes": 24,
   "maxObstructionMM3": {
     "Water stack": 0.00117,

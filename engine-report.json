@@ -44,8 +44,8 @@
   },
   "filterToCover": {
     "samples": 85,
-    "minimumMM": 130.0546,
-    "atMM": 60
+    "minimumMM": 130.7546,
+    "atMM": 63
   },
   "poses": 520,
   "closest": {

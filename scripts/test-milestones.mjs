@@ -1175,7 +1175,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2201);
+assert.equal(contacts.length, 2200);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1480,12 +1480,17 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(Object.keys(audit.sealSchedule).length, 13);
   assert.equal(Object.keys(audit.maxObstructionMM3).length, 14);
   assert.ok(Object.values(audit.maxObstructionMM3).every((v) => v < 0.01));
+  assert.equal(audit.filter.poses, 31);
+  assert.equal(audit.filter.areaCM2, 1300);
+  assert.equal(audit.filter.inletsChecked, 8);
+  assert.equal(audit.mainFeeds.portSamples, 16 * 721);
+  assert.ok(audit.mainFeeds.minimumGrooveSpaceMM > 0.55);
   assert.equal(audit.relief.poses, 71);
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
 assert.equal(checkedGeometries.size, 1738);
-assert.equal(texturedTriangles, 1243766);
+assert.equal(texturedTriangles, 1244590);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()

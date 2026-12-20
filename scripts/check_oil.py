@@ -55,6 +55,9 @@ for i in range(1,7):
     branch='throw'+str(i)
     main='main'+str(report[branch]['main'])
     assert fcl.distance(paths[branch],paths[main])<.001
+from check_feeds import check_filter,check_main_feeds
+report['filter']=check_filter(parts)
+report['mainFeeds']=check_main_feeds(parts,cores)
 # Nominal (free-state) seal dimensions compared with each exported GLB.
 for name,(pn,id_mm,od_mm,height) in report['sealSchedule'].items():
     v=parts[name][0]

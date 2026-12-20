@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## 2026-12-19 · Phase 06 filter bypass and rotating crank feed preview
+
+[LU-2](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=273) supplies filter envelope, medium area, differential and loaded pump discharge. [ME-29](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=137) gives engine gauge minima at the switch port. [LU-14](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=285) shows the upper-pan switch. [Subaru bulletin 02-162-15](https://static.nhtsa.gov/odi/tsbs/2015/SB-10093067-2280.pdf) distinguishes the later switch revision. See [evidence and limits](documentation/phase06-feeds.md) for the photo comparison and remaining assumptions.
+
 ## 2026-12-19 · Phase 06 pressure relief and oil circuit preview
 
 [Relief valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=relief#engine-oil) · [Crank drillings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill#engine-oil) · [Evidence and rebuild](documentation/phase06-relief.md)

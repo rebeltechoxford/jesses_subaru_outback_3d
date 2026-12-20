@@ -81,15 +81,14 @@ for name in ['cooler.connector','filter.gasket','filter.base','filter.rolled.edg
 band=v[abs(v[:,0]-v[:,0].min()-9.4)<.1,1:]
 band=np.unique(band,axis=0)  # glTF splits vertices along UV seams
 r=np.linalg.norm(band-axis,axis=1)
-# Recut meshes collapse collinear vertices. Check each physical flat
-# against the ideal regular 15-gon, independent of the triangle count.
-corners=band[r>r.max()-.002]-axis
-assert len(corners)==15
-alpha=np.sort(np.arctan2(corners[:,1],corners[:,0]))
-assert np.allclose(np.diff(np.r_[alpha,alpha[0]+2*np.pi]),2*np.pi/15,atol=1e-4)
-normals=np.stack([np.cos(alpha+np.pi/15),np.sin(alpha+np.pi/15)])
-flats=((band-axis)@normals).max(axis=1)
-assert np.allclose(flats,40.7*np.cos(np.pi/15),atol=.001)
+# The tool lands are bounded by rounded corners on the 80 mm shell.
+assert abs(r.max()-40)<.001 and abs(v[:,0].min()+290)<.001
+alpha=(np.arange(15)+.5)*2*np.pi/15
+normals=np.stack([np.cos(alpha),np.sin(alpha)])
+projection=(band-axis)@normals
+flats=projection.max(axis=0)
+assert np.allclose(flats,39.6,atol=.001)
+assert np.all((abs(projection-flats)<.001).sum(axis=0)>=2)
 assert 79<flats.min()*2<80
 front,rear=(b[1] for b in bounds[lip])
 assert .10<(axis[0]-front)/(rear-front)<.18
