@@ -1660,8 +1660,41 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
 assert.equal(checkedGeometries.size, 1737);
-// Includes the bored front flange, cushion windows and fitted mount hardware.
-assert.equal(texturedTriangles, 1359976);
+// Six lower windows and the four pan supports add 3,844 mapped triangles
+// across the paired exterior and cutaway exports (audit_materials.py).
+assert.equal(texturedTriangles, 1363820);
+{
+  const joint = JSON.parse(fs.readFileSync("dist/case-windows.json", "utf8"));
+  assert.deepEqual(
+    joint.bays.map((b) => b.cylinder),
+    [1, 2, 3, 4, 5, 6],
+  );
+  assert.ok(
+    joint.bays.every((b) => b.floorResidualMM3 === 0 && b.areaMM2 > 3300),
+  );
+  assert.equal(joint.seals.length, 10);
+  assert.ok(joint.seals.every((s) => s.windowGapMM > 2 && !s.offBlockMM2));
+  assert.equal(joint.bead.offBlockMM2, 0);
+  assert.equal(joint.bead.offFlangeMM2, 0);
+  assert.ok(Math.min(...Object.values(joint.windowToCoreMM)) > 4);
+  const fit = JSON.parse(fs.readFileSync("dist/rod-fit.json", "utf8"));
+  assert.equal(fit.audit.installedComparisons, 24);
+  assert.equal(fit.audit.overlaps.length, 0);
+  assert.equal(fit.audit.movingContacts, 0);
+  const mid = Object.values(fit.midpoints);
+  assert.equal(mid.length, 12);
+  assert.ok(mid.every((m) => !m.seated.length));
+  for (const stage of fit.stages) {
+    for (const n of stage.pair) {
+      const outcomes = stage.atMid[n];
+      assert.equal(outcomes.filter((a) => a.length === 0).length, 1);
+      assert.equal(
+        outcomes.flat()[0],
+        n % 2 ? "case06.LH.casting" : "case06.RH.casting",
+      );
+    }
+  }
+}
 const switchTrial = JSON.parse(
   fs.readFileSync("dist/switch-grid.json", "utf8"),
 );

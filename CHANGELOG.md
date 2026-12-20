@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Lower crankcase openings and pan support · 20 December 2026
+
+Opened all six crank bays in both the installed engine and the inspection model. Comparing the pan seal to the block exposed 1,244 mm² of unsupported sealant at four corners. Extended the casting there and verified full support in the sampled sections. In Inspect journals, choose a pin and open Underside to see the actual seal meshes and the moving rod.
+
+All twelve E12 envelopes now fit when seated, up from nine. Six straight approaches clear, up from zero. The 360-position crank checks, timing, valves, 213 oil hardware pairs, 42 ports, material audit and desktop and mobile viewer checks passed. Neither 3,640-position coupled wheel sweep found contact. Minimum wheel gaps stayed at 94.355 and 84.7503 mm. The earlier mount, bridge and brake pipe limits remain open.
+
+No rod has two demonstrated straight approaches. The other six tool paths intersect the case walls. Check the actual extension, inclination, cap orientation, opening ends, port and seal locations and lower face height against a measured block. Two drawing estimates give 91.56 and 94.34 mm from the crank axis to the pan face. The model retains 106 mm until the datum is resolved. This preview cannot establish service access or leak tightness.
+
+[Evidence and checks](documentation/phase06-bays.md)
+
 ## Phase 06 · Connecting rods, cap bolts and E12 access · 20 December 2026
 
 Rebuilt the six big ends with inclined cap seams, recessed shanks, bolt seats and bores. The twelve external E12 heads replace round placeholders. Each cap and both bolt positions now have separate observation fields. The installed engine and inspection views share the same asset.

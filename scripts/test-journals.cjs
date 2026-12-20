@@ -107,6 +107,7 @@ const base = "http://127.0.0.1:8372/";
         for (const [v, count] of [
           ["rod", "10"],
           ["cap", "9"],
+          ["bays", "167"],
           ["tools", "10"],
         ]) {
           await mode.selectOption(v);
@@ -115,10 +116,20 @@ const base = "http://127.0.0.1:8372/";
             await panel.locator("#eng-split").isDisabled(),
             v === "tools",
           );
+          if (v === "bays") {
+            assert.equal(await panel.getAttribute("data-seals"), "11");
+            assert.equal(await panel.getAttribute("data-case-count"), "2");
+            assert.match(
+              await panel.locator(".frame-info strong").innerText(),
+              new RegExp("Bay " + n),
+            );
+          }
           if (v === "tools") {
             assert.match(
               await panel.locator(".frame-info").innerText(),
-              /Both paths blocked/,
+              n % 2
+                ? /B clears\. A hits LH case\. Both sockets seat/
+                : /A clears\. B hits RH case\. Both sockets seat/,
             );
             assert.equal(await panel.getAttribute("data-case-count"), "2");
           }
@@ -152,11 +163,19 @@ const base = "http://127.0.0.1:8372/";
       assert.equal(await mode.inputValue(), "tools");
       assert.equal(await panel.getAttribute("data-case-count"), "2");
       await snap("access");
+      await p.goto(base + "?journal=p2&bearing=bays&cycle=80#engine-crank");
+      await mode.waitFor();
+      assert.equal(await mode.inputValue(), "bays");
+      assert.match(
+        await panel.locator(".frame-info").innerText(),
+        /coolant ports/,
+      );
+      await snap("bottom");
       assert.deepEqual(errors, []);
       await p.close();
       console.log(
         width,
-        "passed 13 stations, 7 views, persistence, export and return to case",
+        "passed 13 stations, 8 views, persistence, export and return to case",
       );
     }
   } finally {

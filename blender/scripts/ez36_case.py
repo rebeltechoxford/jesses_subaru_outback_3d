@@ -62,6 +62,11 @@ def finish(o,key,label,mat,source,basis):
     if ported and key in ('casting','deck'):
         name='ez.'+side+('.deck' if key=='deck' else '.crankcase')
         points,faces=ported[name]
+        if key=='casting':
+            # Staged GLB vertices have already been rounded to float metres.
+            # Restore the nominal pan datum before the same single mm-to-m
+            # conversion used by the ten seals and the continuous bead.
+            points=[(x,y,-106.0 if abs(z+106.0)<.00003 else z) for x,y,z in points]
         o.data.clear_geometry()
         o.data.from_pydata([Vector(p)*.001 for p in points],[],faces)
         o.data.update()
@@ -138,7 +143,7 @@ for side,k in [('LH',1),('RH',-1)]:
             remove(face,bore('X',189*k,206*k,y,z,5.55,32))
             remove(block,bore('X',131*k,206*k,y,z,5.55,32))
     finish(block,'casting','Hollow crankcase',alloy,'ME-03431',
-           'Seven saddle stations with rear thrust seat. 104-H6 photo 221. Bay profiles and fastener bores estimated.')
+           'Seven saddles. Six alternating bottom openings per ME-03422 and 104-H6 photos 210, 215 and 221. Window sizes, coolant ledges, ME-03438 pan supports and bolt bores estimated.')
     finish(face,'deck','Deck face',cut,'ME-03430','202 mm from the crank axis. Estimated outline and holes.')
 bpy.ops.object.select_all(action='DESELECT')
 for o in parts:o.select_set(True)

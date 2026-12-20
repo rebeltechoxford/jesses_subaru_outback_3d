@@ -1,3 +1,4 @@
+import windowFit from "./dist/case-windows.json";
 import audit from "./dist/journals.json";
 import rodFit from "./dist/rod-fit.json";
 import {
@@ -10,12 +11,28 @@ import {
   MeshStandardMaterial,
 } from "three";
 
-const rodModes = ["rod", "cap", "tools"];
+const rodModes = ["rod", "cap", "tools", "bays"];
 const idsFor = (n) => {
   const rod = "ezi.cyl." + n + ".rod";
   return { rod, cap: rod + ".cap", A: rod + ".bolt.0", B: rod + ".bolt.1" };
 };
 const stageFor = (n) => rodFit.stages.find((s) => s.pair.includes(String(n)));
+const blockedFor = (n) =>
+  ["A", "B"].filter((key, i) => stageFor(n).atMid[n][i].length);
+const pathLabel = (n) => {
+  const blocked = blockedFor(n);
+  if (blocked.length === 2) return "Both paths blocked.";
+  if (!blocked.length) return "Both straight paths clear in this pose.";
+  const letter = blocked[0],
+    tag = rodFit.midpoints[idsFor(n)[letter]].blocker;
+  return (
+    (letter === "A" ? "B" : "A") +
+    " clears. " +
+    letter +
+    " hits " +
+    (tag ? tag.split(".")[1] + " case." : "the assembly.")
+  );
+};
 const xyz = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
 function socketPaths(root) {
   const layer = new Group();
@@ -40,6 +57,9 @@ function socketPaths(root) {
     opacity: 0.26,
     depthWrite: false,
   });
+  const clear = amber.clone();
+  clear.color.setHex(0x00a68c);
+  clear.opacity = 0.54;
   const cylinder = (od, length) =>
     new CylinderGeometry(od * 0.0005, od * 0.0005, length * 0.001, 48);
   const face = cylinder(t.tipOD, t.transition),
@@ -47,6 +67,8 @@ function socketPaths(root) {
     guide = cylinder(t.backOD, t.stroke);
   const point = new SphereGeometry(0.0046, 20, 14);
   const paths = Object.entries(rodFit.midpoints).map(([id, item]) => {
+    const [, , n, , , index] = id.split(".");
+    const guideMat = stageFor(n).atMid[n][index].length ? amber : clear;
     const g = new Group();
     const start = xyz(item.start),
       dir = xyz(item.tip).sub(start).normalize();
@@ -55,7 +77,7 @@ function socketPaths(root) {
     for (const [geo, material, y] of [
       [face, steel, t.transition / 2],
       [back, steel, (t.length + t.transition) / 2],
-      [guide, amber, t.length + t.stroke / 2],
+      [guide, guideMat, t.length + t.stroke / 2],
     ]) {
       const o = new Mesh(geo, material);
       o.position.y = y * 0.001;
@@ -179,7 +201,7 @@ export function journalStudy({
   row.innerHTML =
     '<select aria-label="Journal station">' +
     opts +
-    '</select><select aria-label="Journal view"><option value="shaft">Shaft</option><option value="bare">Isolate</option><option value="pair">Fitted</option><option value="split">Split</option><option value="rod">Rod</option><option value="cap">Cap split</option><option value="tools">E12 paths</option></select><button>Record</button>';
+    '</select><select aria-label="Journal view"><option value="shaft">Shaft</option><option value="bare">Isolate</option><option value="pair">Fitted</option><option value="split">Split</option><option value="rod">Rod</option><option value="cap">Cap split</option><option value="bays">Underside</option><option value="tools">E12 paths</option></select><button>Record</button>';
   for (const el of row.querySelectorAll("select"))
     el.style.cssText =
       "background:#202d3d;border:1px solid #465769;padding:8px 2px;color:white;border-radius:6px;min-width:0;flex:1.28";
@@ -255,7 +277,7 @@ export function journalStudy({
     s.pin
       ? `<details><summary>Cap and bolt positions · #${s.n}</summary><p>Cap #${s.n} belongs with this rod. A and B are model labels for the two bolt seats, not factory markings. Select Cap split and tap each bolt to identify it.</p>
   <p>Study pair ${stageFor(s.n).pair.join(" + ")} · ${link(206, "ME-03423")} · ${link(207, "ME-03424–27")} · <a target="_blank" rel="noopener" href="${training.replace("page=73", "page=72")}">Photos 213–216</a>.</p>
-  <p>The model blocks both straight socket paths. Actual opening dimensions, tool access and the fracture plane need verification. <a href="./rod-fit.json" download>Tool checks</a></p></details>`
+  <p>${pathLabel(s.n)} These are simulated paths at the pair study angle. Verify opening dimensions, access and the fracture plane. <a href="./rod-fit.json" download>Tool checks</a></p></details>`
       : ""
   }
   <h3>Journal and bearing pair</h3>
@@ -402,11 +424,14 @@ export function journalStudy({
         : rodModes.includes(view.value)
           ? view.value === "tools"
             ? "tool"
-            : current().n % 2
-              ? "rodRH"
-              : "rodLH"
+            : view.value === "bays"
+              ? "bays"
+              : current().n % 2
+                ? "rodRH"
+                : "rodLH"
           : "bearing",
     frameTools: showPaths.frame,
+    bays: () => view.value === "bays" && current().pin,
     toolPose: () =>
       view.value === "tools" && current().pin
         ? stageFor(current().n).midDeg
@@ -418,6 +443,11 @@ export function journalStudy({
     },
     select(o) {
       const id = o?.userData.occurrence;
+      if (view.value === "bays") {
+        const n = o?.userData.cylinder;
+        if (n >= 1 && n <= 6) choose("p" + n);
+        return;
+      }
       const item = stations.find(
         (s) => s.shaft === id || s.halves.includes(id),
       );
@@ -429,7 +459,8 @@ export function journalStudy({
         state = st[s.n - 1],
         hardware = idsFor(s.n),
         rod = rodModes.includes(mode),
-        tools = mode === "tools";
+        tools = mode === "tools",
+        bays = mode === "bays";
       const [x, y, z] = s.pin
         ? state.pin
         : [0, (s.n - 4) * kin.values.pinPitchMM, 0];
@@ -440,19 +471,25 @@ export function journalStudy({
         const { o } = p,
           id = o.userData.occurrence;
         const half = s.halves.indexOf(id);
-        o.visible = rod
-          ? id.startsWith(hardware.rod) || (mode !== "cap" && id === s.shaft)
-          : mode === "shaft"
-            ? id.startsWith("ezi.crank.")
-            : id === s.shaft || (half >= 0 && mode !== "bare");
+        o.visible = bays
+          ? true
+          : rod
+            ? id.startsWith(hardware.rod) || (mode !== "cap" && id === s.shaft)
+            : mode === "shaft"
+              ? id.startsWith("ezi.crank.")
+              : id === s.shaft || (half >= 0 && mode !== "bare");
         o.material = p.material;
         if (!o.visible) continue;
         count++;
         if (o === selected)
           label = half >= 0 ? s.sides[half] + " shell" : o.userData.feature;
-        if ((mode === "shaft" && id === s.shaft) || selected === o)
+        if (
+          (mode === "shaft" && id === s.shaft) ||
+          selected === o ||
+          (bays && id.startsWith(hardware.rod))
+        )
           o.material = tint(p.material);
-        if (mode !== "shaft" && !tools) o.position.sub(centre);
+        if (mode !== "shaft" && !tools && !bays) o.position.sub(centre);
         const slope = ((o.userData.splitDeg || 0) * Math.PI) / 180;
         const move =
           mode === "split" && half >= 0
@@ -474,6 +511,25 @@ export function journalStudy({
       }
       panel.dataset.journalCount = count;
       panel.dataset.journal = s.key;
+      if (bays) {
+        const info = windowFit.bays[s.n - 1],
+          d = selected?.userData;
+        panel.querySelector(".frame-info strong").textContent =
+          d?.occurrence.startsWith("oil.")
+            ? d.part
+            : "Bay " + s.n + " · " + s.label;
+        panel.querySelector(".frame-info span").textContent =
+          "Pan off · " +
+          info.width +
+          " mm estimated opening. " +
+          (s.n === 2 ? "Shorter around the coolant ports. " : "") +
+          "Orange rod · 10 transfer seals and perimeter bead.";
+        panel.querySelector("[data-ref]").href = manual + "#page=206";
+        panel.querySelector(".frame-info a:not([data-ref])").href =
+          training.replace("page=73", "page=71");
+        panel.querySelector("[data-review]").href = "./case-windows.json";
+        return;
+      }
       if (rod) {
         const pair = stageFor(s.n);
         const blocked = ["A", "B"].filter(
@@ -489,10 +545,10 @@ export function journalStudy({
                 ? "Cap split"
                 : "Rod and cap"));
         panel.querySelector(".frame-info span").textContent = tools
-          ? "Red dots mark case crossings. Both paths blocked." +
+          ? pathLabel(s.n) +
             (blocked.length
               ? " Socket " + blocked.join(" + ") + " also overlaps when seated."
-              : " Seated envelopes clear.")
+              : " Both sockets seat. Green shows the clear path.")
           : mode === "cap"
             ? "Tap bolts A and B to identify them. Illustrative spacing."
             : "Pair " +

@@ -6,8 +6,9 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 
 - [x] Identify M1–M7 and P1–P6, preserve side and bearing identity, and verify their positions against the installed export.
 - [x] Provide shaft, isolate, fitted and split views with synchronized rotation. Record condition and measurements, preserve unknowns and export the result.
-- [x] Rebuild and inspect six model cap joints, add twelve original bolt positions, and [test socket access](phase06-rods.md). The current casting obstructs the tools.
-- [ ] Reconstruct the underside openings, recheck the paired access poses, and verify the actual seam, marking orientation and fastener dimensions.
+- [x] Rebuild and inspect six model cap joints, add twelve original bolt positions, and [test socket access](phase06-rods.md).
+- [x] [Open all six bays and test the pan interface](phase06-bays.md). Twelve socket envelopes seat. Only six straight approaches clear the casting in the paired poses.
+- [ ] Verify the actual seam, marking orientation, fastener dimensions, lower face height and extension path on a real block.
 - [ ] Trace case hardware and removal dependencies through ME-96–101.
 - [ ] Resolve the thrust discrepancy and obtain verified measurements and current service data before implementing fit decisions.
 - [ ] Validate independent reassembly, recovery, synchronization, touch and headset use, and obtain expert review before service use.

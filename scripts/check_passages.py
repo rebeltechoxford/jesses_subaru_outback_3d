@@ -4,12 +4,14 @@ from itertools import combinations
 import json
 from pathlib import Path
 import numpy as np
-from passages import head_blank, M, bore, load, root, serialize, solid
+from case_windows import open_bays
+from passages import pitch, head_blank, M, bore, load, root, serialize, solid
 data=json.loads((root/'passages.json').read_text())
 base=load(root,['unported'])
 current=load('dist/assets',['ez36'])
 section=load('dist/assets',['ez36-case'])
 original={k:solid(*base[k][:2]) for k in data['solids']}
+open_bays(original,pitch)
 for bank in ('LH','RH'):original[f'ez.{bank}.cylinder.head']=head_blank(bank)
 carved={k:solid(*current[k][:2]) for k in original}
 cores={k:solid(*obj) for k,obj in data['cores'].items()}

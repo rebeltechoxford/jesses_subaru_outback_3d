@@ -877,6 +877,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     }));
   }
   const directions = {
+    bays: [0, -1, 0.095],
     rodRH: [0.53, 0.23, 1],
     rodLH: [-0.53, 0.23, 1],
     tool: [0.22, -0.23, 1],
@@ -1010,6 +1011,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       crankView = sel.value === "crank",
       timingView = sel.value === "chains",
       amount = crankView || timingView ? 0 : split.valueAsNumber / 100;
+    const bays = crankView && journals.active() && journals.bays();
     const locked = crankView && journals.active() ? journals.toolPose() : null;
     const flow = sel.value === "passages",
       lube = sel.value === "lube";
@@ -1192,6 +1194,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       if (key === "oilDetail") {
         const cartridge = o.userData.section === "cartridge";
         o.visible =
+          (bays && /^oil\.(ring\.\d+|panSeal)$/.test(o.userData.occurrence)) ||
           sel.value === "all" ||
           (timingView && mounted.includes(layer)) ||
           (cartridge && ["filter", "can", "underside"].includes(sel.value)) ||
@@ -1383,7 +1386,8 @@ export function engineStudy({ scene, side, frame, draw }) {
         o.visible =
           crankView &&
           (mode === "ghost" ||
-            (locked !== null && o.userData.occurrence.endsWith(".casting")) ||
+            ((bays || locked !== null) &&
+              o.userData.occurrence.endsWith(".casting")) ||
             mode === "solid" ||
             (mode === "open" && bank === "LH") ||
             (mode === "other" && bank === "RH"));
@@ -1542,6 +1546,9 @@ export function engineStudy({ scene, side, frame, draw }) {
         active = st[n - 1];
       panel.dataset.traced = String(n);
       panel.dataset.travel = active.travelMM.toFixed(3);
+      panel.dataset.seals = parts.filter(
+        (p) => p.key === "oilDetail" && p.o.visible,
+      ).length;
       panel.dataset.caseCount = parts.filter(
         (p) => p.key === "section" && p.o.visible,
       ).length;

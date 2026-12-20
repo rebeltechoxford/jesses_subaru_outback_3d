@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Lower crankcase openings and pan support · 20 December 2026
+
+No rod has two demonstrated straight approaches. The other six tool paths intersect the case walls. Check the actual extension, inclination, cap orientation, opening ends, port and seal locations and lower face height against a measured block. Two drawing estimates give 91.56 and 94.34 mm from the crank axis to the pan face. The model retains 106 mm until the datum is resolved. This preview cannot establish service access or leak tightness.
+
+See [access study](phase06-bays.md).
+
 ## Phase 06 · Connecting rods, cap bolts and E12 access · 20 December 2026
 
 All twelve straight E12 paths cross the estimated case. Nine socket envelopes clear when seated. The other three intersect before any extension is added. Subaru shows access from below, but the current casting closes the underside of the crank bays. The 17.5° inclination, bolt dimensions, opening profiles and loaded clearances remain unverified. Do not use the preview as a repair procedure.

@@ -733,6 +733,6 @@
     "Pickup to pump": 3.2e-05
   },
   "hardOverlaps": 0,
-  "boundsCandidates": 225,
+  "boundsCandidates": 213,
   "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Physical pairs exclude display volumes. maxObstructionMM3 independently checks each non-crank passage against physical parts. No hydraulic seal or pressure test."
 }

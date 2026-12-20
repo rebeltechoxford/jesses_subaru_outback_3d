@@ -7,6 +7,7 @@ from math import sin,cos,tau
 import numpy as np
 import trimesh
 from manifold3d import CrossSection
+from case_windows import PAN_OUTLINE
 from passages import M,bore,pipe,merge,solid,serialize,load,pitch
 
 folder=Path('.work/oil06')
@@ -482,7 +483,7 @@ def pan():
         checks['sealSchedule'][shaft+'oring.'+str(sign)]=['806914120',14.2,18,1.9]
     checks['sealSchedule'][C+'cooler.o.ring']=['21370KA001',60,66,5]
     # Place the liquid bead within the upper flange width.
-    outline=[(-156,-181),(158,-181),(164,-135),(128,-91),(118,93),(135,136),(157,159),(166,181),(-165,181),(-155,151),(-119,95),(-118,-76),(-158,-124)]
+    outline=PAN_OUTLINE
     def line(f):return CrossSection([[(x*(1-.12*f),y*(1-.05*f)) for x,y in outline]])
     # ME-03438 and 104-H6 fig. 226 show an open front, with short
     # outward tails at the timing face. The lower pan has a closed bead.

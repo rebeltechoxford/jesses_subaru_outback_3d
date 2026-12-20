@@ -1,0 +1,152 @@
+{
+  "units": "mm",
+  "scope": "Reconstructed static geometry. Planar support only. No seal compression or leak test.",
+  "banks": {
+    "LH": {
+      "vertexDeviationMM": 0.0
+    },
+    "RH": {
+      "vertexDeviationMM": 0.0
+    }
+  },
+  "bays": [
+    {
+      "cylinder": 1,
+      "centerY": -123.0,
+      "width": 26.0,
+      "xRange": [
+        -81.0,
+        94.0
+      ],
+      "areaMM2": 4528.32,
+      "floorResidualMM3": 0.0
+    },
+    {
+      "cylinder": 2,
+      "centerY": -73.8,
+      "width": 26.0,
+      "xRange": [
+        -67.994,
+        67.994
+      ],
+      "areaMM2": 3368.87,
+      "floorResidualMM3": 0.0
+    },
+    {
+      "cylinder": 3,
+      "centerY": -24.6,
+      "width": 26.0,
+      "xRange": [
+        -81.0,
+        94.0
+      ],
+      "areaMM2": 4528.32,
+      "floorResidualMM3": 0.0
+    },
+    {
+      "cylinder": 4,
+      "centerY": 24.6,
+      "width": 26.0,
+      "xRange": [
+        -94.0,
+        81.0
+      ],
+      "areaMM2": 4528.32,
+      "floorResidualMM3": 0.0
+    },
+    {
+      "cylinder": 5,
+      "centerY": 73.8,
+      "width": 26.0,
+      "xRange": [
+        -81.0,
+        94.0
+      ],
+      "areaMM2": 4528.32,
+      "floorResidualMM3": 0.0
+    },
+    {
+      "cylinder": 6,
+      "centerY": 123.0,
+      "width": 26.0,
+      "xRange": [
+        -94.0,
+        81.0
+      ],
+      "areaMM2": 4528.32,
+      "floorResidualMM3": 0.0
+    }
+  ],
+  "seals": [
+    {
+      "ring": 1,
+      "windowGapMM": 3.7,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 2,
+      "windowGapMM": 3.7,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 3,
+      "windowGapMM": 3.7,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 4,
+      "windowGapMM": 3.7,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 5,
+      "windowGapMM": 3.7,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 6,
+      "windowGapMM": 3.7,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 7,
+      "windowGapMM": 24.6957,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 8,
+      "windowGapMM": 18.082,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 9,
+      "windowGapMM": 2.3487,
+      "offBlockMM2": 0.0
+    },
+    {
+      "ring": 10,
+      "windowGapMM": 2.3487,
+      "offBlockMM2": 0.0
+    }
+  ],
+  "bead": {
+    "areaMM2": 3204.763,
+    "offBlockMM2": 0.0,
+    "offFlangeMM2": 0.0
+  },
+  "windowToCoreMM": {
+    "coolant": 9.7,
+    "pressure": 4.4,
+    "return": 30.2325
+  },
+  "ez.centre.upper.oil.pan": 15.9181,
+  "ez.centre.upper.pan.flange": 10.1569,
+  "drawingEstimates": {
+    "source": "ME-04340 and ME-04343, scaled drawings",
+    "splitDeg": 17.54,
+    "crankToFaceByDeckMM": 94.34,
+    "crankToFaceByPitchMM": 91.56,
+    "rodByThrowMM": 126.26,
+    "modelCrankToFaceMM": 106
+  }
+}

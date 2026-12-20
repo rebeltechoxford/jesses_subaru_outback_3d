@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Lower crankcase openings and pan support · 20 December 2026
+
+[Underside at cylinder 2](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p2&bearing=bays&cycle=80#engine-crank) · [E12 paths at cylinder 4](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&bearing=tools#engine-crank) · [Opening and seal checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-windows.json) · [Socket sweep](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-fit.json)
+
+Opened all six crank bays in both the installed engine and the inspection model. Comparing the pan seal to the block exposed 1,244 mm² of unsupported sealant at four corners. Extended the casting there and verified full support in the sampled sections. In Inspect journals, choose a pin and open Underside to see the actual seal meshes and the moving rod.
+
+No rod has two demonstrated straight approaches. The other six tool paths intersect the case walls. Check the actual extension, inclination, cap orientation, opening ends, port and seal locations and lower face height against a measured block. Two drawing estimates give 91.56 and 94.34 mm from the crank axis to the pan face. The model retains 106 mm until the datum is resolved. This preview cannot establish service access or leak tightness.
+
+[Evidence and checks](documentation/phase06-bays.md)
+
 ## Phase 06 · Connecting rods, cap bolts and E12 access · 20 December 2026
 
 [Fitted rod](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p1&bearing=rod#engine-crank) · [Separate the cap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p1&bearing=cap#engine-crank) · [E12 paths](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&bearing=tools#engine-crank) · [Tool results](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-fit.json)

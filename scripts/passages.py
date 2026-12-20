@@ -8,6 +8,7 @@ import numpy as np
 import trimesh
 from manifold3d import Manifold as M, Mesh64, OpType
 from linked_sweep import load
+from case_windows import open_bays
 
 root=Path('.work/station06')
 config=json.loads(Path('dist/valvetrain.json').read_text())
@@ -104,6 +105,7 @@ if __name__=='__main__':
     castings=load(root,['unported'])
     targets=['ez.'+bank+'.'+part for bank in ('RH','LH') for part in ('crankcase','deck','head.gasket','cylinder.head')]
     blanks={k:solid(*castings[k][:2]) for k in targets}
+    open_bays(blanks,pitch)
     # The staged unported file predates the five-stud castings.
     # Use the newly generated head blank with the same passage negatives.
     for bank in ('LH','RH'):blanks[f'ez.{bank}.cylinder.head']=head_blank(bank)
