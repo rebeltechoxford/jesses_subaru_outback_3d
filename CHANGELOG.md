@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Piston installation, guide and ring compression · 20 December 2026
+
+The installation viewer follows cylinders 1 through 6. Watch the five ring elements contract in a section through guide 398744300, inspect the changing top gap and follow the rod onto the orange crankpin. The matched cap appears in a separate fitted pose. Whole block retains the earlier cylinders. The new tool and temporary ring geometry belong to the installation study only.
+
+The six paths passed 4,302 sampled poses against both block representations, 45 case hardware pieces, the crank, bearings, neighboring assemblies and guide. All 18 deliberate faults triggered contact. Minimum modeled distances were 2.700 mm from rod to liner and 46.810 mm from rod to crankpin before shaft rotation. At seating the shell-to-pin mesh gap fell to about 0.017 mm. Both 3,640-pose vehicle sweeps returned zero wheel-group contacts. Chrome tested six views at 390, 1024 and 1350 px.
+
+Phase 16 needs actual guide and ring dimensions, spring behavior, liner and journal measurements, support and tool paths. Six straight E12 approaches remain blocked in the paired inspection poses. The preview assumes support and a stripped block. It cannot establish bearing oil clearance, safe installation, torque or hand access. Keep the fixed mount contacts, M7 thrust location and Phase 03 watchlist open.
+
+[Geometry, references and checks](documentation/phase06-piston-installation.md)
+
 ## Phase 06 · Paired piston removal and liner clearance · 20 December 2026
 
 The removal viewer follows the modeled pairs 1/4, 2/5 and 3/6. Play a path, drag the slider or jump to a stage. Follow rod shows the changing distance to the liner. Liner gap marks the two nearest surface points. The moving assembly keeps its rod-side bearing, wrist pin and clips. Each study starts with both caps, their bearing halves and bolts already off.

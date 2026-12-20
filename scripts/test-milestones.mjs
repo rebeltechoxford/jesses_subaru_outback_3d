@@ -1985,6 +1985,70 @@ const { crankKinematics } = await import("../crank.mjs");
 const crankRef = JSON.parse(fs.readFileSync("crank-reference.json", "utf8"));
 const kin = crankKinematics(crankRef);
 {
+  const { extractionPose } = await import("../extraction.mjs");
+  const { openRing, neutralGap } = await import("../insertion.mjs");
+  const a = JSON.parse(fs.readFileSync("dist/insertion.json"));
+  const pack = JSON.parse(fs.readFileSync("dist/pistons.json"));
+  assert.deepEqual(a.stations.map(s=>s.cylinder), [1,2,3,4,5,6]);
+  assert.equal(a.samples, 4302);
+  assert.equal(a.contacts, 0);
+  assert.equal(a.hardware, 45);
+  assert.ok(fs.statSync("dist/tools/398744300.glb").size > 100000);
+  const distance = (p,q)=>Math.hypot(...p.map((x,j)=>x-q[j]));
+  for (const s of a.stations) {
+    const n = s.cylinder;
+    assert.deepEqual(s.previous,Array.from({length:n-1},(_,j)=>j+1));
+    assert.equal(s.faultHits.length,3);
+    assert.equal(s.distancesMM.length,717);
+    const min = j=>Math.min(...s.distancesMM.map(v=>v[j]));
+    assert.equal(min(0),s.distancesMM[s.linerMin][0]);
+    assert.ok(min(0)>2.69 && min(0)<2.71 && s.pinBeforeTurnMM>46.8);
+    assert.ok(min(1)>.017 && min(1)<.018 && s.pinMin===716);
+    let last;
+    for (let i=0;i<717;i++) {
+      const p=extractionPose(a,kin,s,i);
+      if (last) {
+        assert.ok(distance(p.wrist,last.wrist)<1 && distance(p.big,last.big)<1);
+        if (i<=a.engage) assert.equal(p.crank,last.crank);
+      }
+      if (i===716) {
+        const k=kin.state(p.crank)[n-1];
+        assert.ok(distance(k.pin,p.big)<1e-5 && distance(k.wrist,p.wrist)<1e-5);
+      }
+      last=p;
+    }
+    for (const [j,key] of a.ringKeys.entries()) {
+      const meta=pack.stations[n-1].rings[key], source=inner.get(meta.id).geometry;
+      const [free,r]=a.ringParams[key], copy=source.clone();
+      let before=free;
+      for (const row of a.openingMM) {
+        assert.ok(row[j]>=0 && row[j]<=before && before-row[j]<.016);
+        before=row[j];
+      }
+      assert.equal(a.openingMM[0][j],free);
+      assert.equal(a.openingMM[504][j],0);
+      const pos=source.attributes.position;
+      const original=pos.array.slice();
+      for (const extra of [free,a.openingMM[420][j],0]) {
+        openRing(source,copy,meta.deg,r,extra);
+        const out=copy.attributes.position;
+        for (let k=0;k<pos.count;k++) {
+          const radius=p=>Math.hypot(p.getY(k),p.getZ(k))*1000;
+          assert.ok(Math.abs(radius(out)-radius(pos)-extra)<1e-5);
+          assert.equal(pos.getX(k),out.getX(k));
+          if (extra===0) continue;
+          const angle=Math.atan2(out.getY(k),-out.getZ(k))-meta.deg*Math.PI/180;
+          assert.ok(Math.cos(angle)<=Math.cos(Math.PI*extra/(r+extra))+1e-6);
+        }
+        const gap=neutralGap(meta.gapMM,r,extra);
+        assert.ok(extra?gap>meta.gapMM:Math.abs(gap-meta.gapMM)<1e-6);
+      }
+      assert.deepEqual(pos.array,original);
+      assert.deepEqual(copy.attributes.position.array,original);
+    }
+  }
+}
+{
   const { extractionPose, leavesWithCap } = await import("../extraction.mjs");
   const audit = JSON.parse(fs.readFileSync("dist/extraction.json"));
   const cuts = JSON.parse(fs.readFileSync("dist/extraction-sections.json"));

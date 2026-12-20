@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Piston installation, guide and ring compression · 20 December 2026
+
+[Start #1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=1#engine-crank) · [Ring compression](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=rings&sample=420#engine-crank) · [Top gap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=gap&sample=460#engine-crank) · [Piston guide](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=guide#engine-crank) · [Crankpin](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=pin&sample=716#engine-crank) · [All six](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=block&cylinder=6&sample=717#engine-crank) · [Path data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/insertion.json)
+
+Private preview published and verified. The installation viewer follows cylinders 1 through 6. Watch the five ring elements contract in a section through guide 398744300, inspect the changing top gap and follow the rod onto the orange crankpin. The matched cap appears in a separate fitted pose. Whole block retains the earlier cylinders. The new tool and temporary ring geometry belong to the installation study only.
+
+The six paths passed 4,302 sampled poses against both block representations, 45 case hardware pieces, the crank, bearings, neighboring assemblies and guide. All 18 deliberate faults triggered contact. Minimum modeled distances were 2.700 mm from rod to liner and 46.810 mm from rod to crankpin before shaft rotation. At seating the shell-to-pin mesh gap fell to about 0.017 mm. Both 3,640-pose vehicle sweeps returned zero wheel-group contacts. Chrome tested six views at 390, 1024 and 1350 px.
+
+Phase 16 needs actual guide and ring dimensions, spring behavior, liner and journal measurements, support and tool paths. Six straight E12 approaches remain blocked in the paired inspection poses. The preview assumes support and a stripped block. It cannot establish bearing oil clearance, safe installation, torque or hand access. Keep the fixed mount contacts, M7 thrust location and Phase 03 watchlist open.
+
+Next in Phase 06, test the approach of each matched rod cap and bearing half against its journal, webs and case at the seated poses in ME-03437. Keep cap travel separate from bolt access and record obstructed approaches without moving the casting to gain clearance.
+
+[Geometry, references and checks](documentation/phase06-piston-installation.md)
+
 ## Phase 06 · Paired piston removal and liner clearance · 20 December 2026
 
 [Start with #1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=1#engine-crank) · [Pin separation](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=1&sample=130#engine-crank) · [Closest liner gap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=1&scope=gap#engine-crank) · [Reposition #4](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=4&scope=pair#engine-crank) · [Pair 2/5](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=2&scope=pair#engine-crank) · [Pair 3/6](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=3&scope=block#engine-crank) · [Path data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/extraction.json)

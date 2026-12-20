@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Piston installation, guide and ring compression · 20 December 2026
+
+Phase 16 needs actual guide and ring dimensions, spring behavior, liner and journal measurements, support and tool paths. Six straight E12 approaches remain blocked in the paired inspection poses. The preview assumes support and a stripped block. It cannot establish bearing oil clearance, safe installation, torque or hand access. Keep the fixed mount contacts, M7 thrust location and Phase 03 watchlist open.
+
+See [piston installation checks](phase06-piston-installation.md).
+
 ## Phase 06 · Paired piston removal and liner clearance · 20 December 2026
 
 Phase 16 needs measured rod and liner profiles, pin release angles, tool paths, ring behavior, gravity and support checks. Six straight E12 approaches remain blocked in the paired poses. The modeled path assumes support and a stripped block. Real removal and reassembly require independent service review. Keep the Phase 03 watchlist, mount travel and M7 thrust location open.

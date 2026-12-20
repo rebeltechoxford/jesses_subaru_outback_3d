@@ -770,7 +770,7 @@ let selected = 0,
 function fit() {
   const a = cam.right / -cam.bottom;
   ctrl.maxZoom = document.querySelector(
-    ".anatomy-panel,.gear-panel [data-review]:not([hidden]),.engine-panel :is([data-shell-inspection],[data-piston-inspection],[data-extraction]):not([hidden])",
+    ".anatomy-panel,.gear-panel [data-review]:not([hidden]),.engine-panel :is([data-shell-inspection],[data-piston-inspection],[data-extraction],[data-install]):not([hidden])",
   )
     ? 300
     : 16;

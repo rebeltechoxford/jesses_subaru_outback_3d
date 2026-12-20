@@ -1,3 +1,4 @@
+import { insertionStudy } from "./insertion-study.js";
 import { extractionStudy } from "./extraction-study.js";
 import { pistonStudy } from "./piston-study.js";
 import crownCheck from "./dist/crown-clearance.json";
@@ -234,7 +235,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions" data-oil hidden><select data-oil-stage aria-label="Oil assembly" style="flex:1.3;min-width:0"><option value="relief">Pump relief</option><option value="bypass">Filter bypass</option><option value="cartridge">Oil filter</option><option value="cooler">Cooler</option><option value="pump">Pump &amp; pickup</option><option value="switch">Pressure switch</option><option value="pan">Upper pan</option><option value="drill">Crank drillings</option><option value="seals">Seals</option><option value="system">Whole circuit</option></select><select data-oil-view aria-label="Oil display" style="flex:1;min-width:0"><option value="slice">Section</option><option value="ghost">See inside</option><option value="paths">Paths only</option></select><button data-intact>Uncut</button></div>
  <div class="ref-row frame-actions" data-fluid hidden><select style="flex:1;min-width:0" data-circuit aria-label="Circuit"><option value="all">All passages</option><option value="coolant">Coolant</option><option value="pressure">Pressure oil</option><option value="return">Oil drains</option></select><select style="flex:1;min-width:0" aria-label="Surrounding parts" data-walls><option value="bare">Passages only</option><option value="ghost">Ghost castings</option><option value="liners">Liners</option><option value="solid">Cut castings</option></select><button data-whole>Uncut</button></div>
  <div data-avcs hidden class="ref-row frame-actions"><select data-bank-cylinder aria-label="Cylinder" title="Cylinder" style="min-width:0;flex:1;padding:5px"><option value="1">#1 RH</option><option value="2">#2 LH</option><option value="3">#3 RH</option><option value="4">#4 LH</option><option value="5">#5 RH</option><option value="6">#6 LH</option></select><select data-advance aria-label="Intake advance in crank degrees" title="Intake advance in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">IN +0°</option><option value="5">IN +5°</option><option value="10">IN +10°</option><option value="15">IN +15°</option><option value="20">IN +20°</option><option value="25">IN +25°</option><option value="30">IN +30°</option><option value="35">IN +35°</option><option value="40">IN +40°</option><option value="45">IN +45°</option><option value="50">IN +50°</option></select><select data-retard aria-label="Exhaust retard in crank degrees" title="Exhaust retard in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">EX −0°</option><option value="5">EX −5°</option><option value="10">EX −10°</option><option value="15">EX −15°</option><option value="20">EX −20°</option><option value="25">EX −25°</option><option value="30">EX −30°</option><option value="35">EX −35°</option><option value="40">EX −40°</option></select></div>
- <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="seats">RH bores</option><option value="fastened">RH fitted</option><option value="bolts">Case bolts</option><option value="upper">Upper joint</option><option value="tower">Rear ear &amp; intake</option><option value="insert">M7 cast-in iron</option><option value="journalfit">M7 with shaft</option><option value="rearface">Rear web</option><option value="rearseal">Rear seal</option><option value="seam">RH seal tracks</option><option value="web">Rear web sections</option><option value="parting">Open the case</option><option value="lift">Seal &amp; crank lift</option><option value="piston">Pistons &amp; rings</option><option value="extract">Piston removal</option><option value="shells">Main shells</option><option value="compare">Compare axes</option><option value="inspect">Inspect journals</option></select></div>
+ <div class="ref-row frame-actions" data-crank hidden><button data-cycle="0">#1 TDC</button><button data-cycle="180">#1 BDC</button><button data-turn>Turn</button><select aria-label="Case display" data-shell><option value="open">RH open</option><option value="other">LH open</option><option value="ghost">Ghost case</option><option value="solid">Both halves</option><option value="none">Mechanism</option><option value="seats">RH bores</option><option value="fastened">RH fitted</option><option value="bolts">Case bolts</option><option value="upper">Upper joint</option><option value="tower">Rear ear &amp; intake</option><option value="insert">M7 cast-in iron</option><option value="journalfit">M7 with shaft</option><option value="rearface">Rear web</option><option value="rearseal">Rear seal</option><option value="seam">RH seal tracks</option><option value="web">Rear web sections</option><option value="parting">Open the case</option><option value="lift">Seal &amp; crank lift</option><option value="piston">Pistons &amp; rings</option><option value="extract">Piston removal</option><option value="install">Piston install</option><option value="shells">Main shells</option><option value="compare">Compare axes</option><option value="inspect">Inspect journals</option></select></div>
  <div class="ref-row" data-upper-row hidden><select aria-label="Upper case bolt" data-upper style="flex:1;min-width:0"><option value="">All five fitted</option>${Array.from({ length: 5 }, (_, i) => '<option value="U' + (i + 1) + '">U' + (i + 1) + (i === 4 ? " · rear tower" : i === 0 ? " · front" : "") + "</option>").join("")}</select><a href="./upper-joint.json" download>Fit checks</a></div>
  <div class="ref-row" data-joint-row hidden><select aria-label="Block fastener" data-joint style="flex:1;min-width:0"><option value="">All 14 positions</option>${Array.from({ length: 7 }, (_, i) => ["high", "low"].map((level) => '<option value="M' + (i + 1) + "." + level + '">M' + (i + 1) + " · " + level + "</option>").join("")).join("")}</select><a href="./case-joint.json" download>Fit checks</a></div>
  <div class="ref-row" data-station hidden><select aria-label="Trace cylinder" data-cylinder>${kin.cylinders.map((c) => '<option value="' + c.n + '">#' + c.n + " · " + c.bank + "</option>").join("")}</select><button data-trace>Trace</button><a href="./case-fit.json" download>Case checks</a><a href="./assets/ez36-case.glb" download>Case GLB</a></div>
@@ -591,6 +592,11 @@ export function engineStudy({ scene, side, frame, draw }) {
   valveLink.textContent = "Valves";
   ignition.append(valveLink);
   $("[data-station]").after(ignition);
+  const install = insertionStudy(panel, root, kin, (reframe) => {
+    selected = null;
+    if (reframe) angle = "install";
+    update(reframe);
+  });
   const extraction = extractionStudy(panel, root, kin, (reframe) => {
     selected = null;
     if (reframe) angle = "extract";
@@ -730,6 +736,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         cavities,
         hardware,
         cores,
+        guideAsset,
       ] = await Promise.all([
         fetch("./assets/ez36.bin").then(async (response) => {
           if (!response.ok)
@@ -750,7 +757,9 @@ export function engineStudy({ scene, side, frame, draw }) {
         l.loadAsync("./assets/ez36-passages.glb"),
         l.loadAsync("./assets/ez36-oil.glb"),
         l.loadAsync("./assets/ez36-galleries.glb"),
+        l.loadAsync("./tools/398744300.glb"),
       ]);
+      install.attach(guideAsset.scene);
       const engine = await l.parseAsync(bytes.buffer, "");
       engineBlob = $("[data-engine-download]").href = URL.createObjectURL(
         new Blob([bytes], { type: "model/gltf-binary" }),
@@ -981,6 +990,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     web: [-0.18, 0.12, -1],
     parting: [-0.39, 1, 0.38],
     lift: [1, 0.38, -0.46],
+    get install() { return install.direction(); },
     get extract() { return extraction.direction(); },
     get piston() { return piston.direction(); },
     get shells() { return seam.shellAngle(); },
@@ -1028,6 +1038,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       if (o.visible && !(toolView && key === "section")) box.expandByObject(o);
     if (toolView) journals.frameTools(box);
     if (jointView() && shell.value === "piston") piston.bounds(box, root);
+    if (jointView() && shell.value === "install") install.bounds(box);
     if (jointView() && shell.value === "extract") extraction.bounds(box);
     if (jointView() && seam.active()) seam.bounds(box, parts, root);
     if (sel.value === "crank" && !journals.active() && !jointView()) {
@@ -1097,9 +1108,9 @@ export function engineStudy({ scene, side, frame, draw }) {
   const rearStudy = () => ["insert", "journalfit", "rearseal", "rearface"].includes(shell.value);
   const jointView = () =>
     sel.value === "crank" &&
-    (["piston", "extract"].includes(shell.value) || seam.active() || rearStudy() || ["seats", "fastened", "bolts", "upper", "tower"].includes(shell.value));
+    (["piston", "extract", "install"].includes(shell.value) || seam.active() || rearStudy() || ["seats", "fastened", "bolts", "upper", "tower"].includes(shell.value));
   const jointAngle = () =>
-    ["piston", "extract"].includes(shell.value) || rearStudy() || seam.active() ? shell.value : shell.value === "upper"
+    ["piston", "extract", "install"].includes(shell.value) || rearStudy() || seam.active() ? shell.value : shell.value === "upper"
       ? upper.value
         ? "fastener"
         : "roof"
@@ -1122,6 +1133,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     }
     seam.controls(seamView);
     piston.el.hidden = !(jointStudy && shell.value === "piston");
+    install.controls(jointStudy && shell.value === "install");
     extraction.controls(jointStudy && shell.value === "extract");
     const [title, list, page, desc] = views[sel.value],
       crankView = sel.value === "crank",
@@ -1217,7 +1229,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const p of parts) {
       const { o, base, move, key, orientation } = p;
       p.material ??= o.material;
-      if (!piston.el.hidden || !extraction.el.hidden) {
+      if (!piston.el.hidden || !extraction.el.hidden || !install.el.hidden) {
         // A previous crank lift can leave a translation on the shaft,
         // and a shell inspection can leave individual main halves rotated.
         // pose() only adjusts shaft rotation and the moving assemblies.
@@ -1743,7 +1755,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     finishes.textContent = crankView ? "Sources" : "Finishes";
     photo.textContent = crankView ? "Evidence" : "Photo";
     if (crankView) {
-      const cycle = !extraction.el.hidden ? extraction.cycle() : seamView ? 0 : locked ?? split.valueAsNumber % 720,
+      const cycle = !install.el.hidden ? install.cycle() : !extraction.el.hidden ? extraction.cycle() : seamView ? 0 : locked ?? split.valueAsNumber % 720,
         st = pose(cycle),
         one = st[0],
         n = +cylinder.value,
@@ -1837,6 +1849,8 @@ export function engineStudy({ scene, side, frame, draw }) {
         seam.describe(parts, selected, manual, review, engineLink);
       } else if (shell.value === "piston") {
         piston.display(internals, selected, manual, review, engineLink, photo, tint);
+      } else if (shell.value === "install") {
+        install.display(parts, selected, manual, review, engineLink, photo, tint, ghost);
       } else if (shell.value === "extract") {
         extraction.display(parts, selected, manual, review, engineLink, photo, tint, ghost);
       } else if (rearStudy()) {
@@ -2192,6 +2206,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         : tracedBank();
       seam.reset(params);
       piston.reset(params);
+      install.reset(params);
       extraction.reset(params);
       upper.value = params.get("seat") || "";
       if (upper.selectedIndex < 0) upper.value = "";
@@ -2462,7 +2477,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       }
       const ghosted =
         sel.value === "crank" &&
-        (shell.value === "extract" ||
+        (shell.value === "install" || shell.value === "extract" ||
           shell.value === "ghost" ||
           (journals.active() && journals.toolPose() !== null));
       selected = ray.intersectObjects(
@@ -2475,6 +2490,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       update(false);
     },
     close() {
+      install.pause();
       extraction.pause();
       stopTurn();
       root.visible = false;
