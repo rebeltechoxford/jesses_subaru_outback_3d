@@ -1939,9 +1939,11 @@ ez.centre.plenum.tab.0,ez.centre.throttle.stay,intake,intake,air or fuel system
 ez.centre.plenum.tab.1,ez.centre.stay.fastener.1.seat,intake,intake,fastener or seat
 ez.centre.plenum.tab.1,ez.centre.throttle.stay,intake,intake,air or fuel system
 ez.centre.pressure.boss,ez.centre.pressure.port,service,service,plumbing or switch
-ez.centre.pressure.boss,ez.centre.timing.cover,service,timing,plumbing or switch
+ez.centre.pressure.boss,ez.centre.upper.oil.pan,service,oil,plumbing or switch
+ez.centre.pressure.boss,ez.centre.upper.pan.flange,service,oil,plumbing or switch
 ez.centre.pressure.connector,ez.centre.pressure.terminal,service,service,plumbing or switch
-ez.centre.pressure.port,ez.centre.timing.cover,service,timing,plumbing or switch
+ez.centre.pressure.port,ez.centre.upper.oil.pan,service,oil,plumbing or switch
+ez.centre.pressure.port,ez.centre.upper.pan.flange,service,oil,plumbing or switch
 ez.centre.pump.bolt.0.hex,ez.centre.pump.bolt.0.seat,accessories,accessories,fastener or seat
 ez.centre.pump.bolt.0.seat,ez.centre.pump.lug.0,accessories,accessories,fastener or seat
 ez.centre.pump.bolt.1.hex,ez.centre.pump.bolt.1.seat,accessories,accessories,fastener or seat

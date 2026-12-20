@@ -1,5 +1,11 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## 2026-12-19 · Phase 06 pressure switch and upper pan preview
+
+[Switch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=switch#engine-oil) · [Trace feed](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=sense#engine-oil) · [Rear returns](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=drains#engine-oil) · [Inspection and rebuild](documentation/phase06-switch.md)
+
+Select Pressure switch, change Low pressure to Pressurized and use Trace feed. The green sensing branch is a proposed route. Rear oil returns isolates both open outlets.
+
 ## 2026-12-19 · Phase 06 filter bypass and rotating crank feed preview
 
 [Filter bypass](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=bypass&lift=3#engine-oil) · [Main 3 to pin 3](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill&pin=3&turn=65#engine-oil) · [Evidence and rebuild](documentation/phase06-feeds.md)

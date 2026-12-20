@@ -39,7 +39,15 @@ server.listen(8357, "127.0.0.1");
         await p.screenshot({
           path:
             (width === 1350 &&
-            ["relief", "relief-open", "bypass-open", "feed-3"].includes(key)
+            [
+              "relief",
+              "relief-open",
+              "bypass-open",
+              "feed-3",
+              "switch-open",
+              "pan-feed",
+              "pan-drains",
+            ].includes(key)
               ? "screenshots/"
               : ".work/oil06/") +
             "oil-" +
@@ -50,6 +58,27 @@ server.listen(8357, "127.0.0.1");
         });
       };
       await shot("cartridge", 15);
+      await stage.selectOption("switch");
+      const contact = panel.locator("[data-contact]"),
+        lamp = panel.locator("[data-lamp]"),
+        rail = panel.locator("[data-rail]");
+      await shot("switch", 7);
+      assert.match(await lamp.innerText(), /Lamp on/);
+      await contact.selectOption("open");
+      assert.match(await lamp.innerText(), /Lamp off/);
+      await shot("switch-open", 7);
+      await panel.locator("[data-switch-feed]").click();
+      assert.equal(await rail.inputValue(), "sense");
+      await shot("pan-feed", 12);
+      await mode.selectOption("paths");
+      await shot("sense-paths", 3);
+      await rail.selectOption("drains");
+      await shot("return-paths", 2);
+      await mode.selectOption("ghost");
+      await shot("pan-drains", 4);
+      await panel.locator("[data-sensor]").click();
+      await mode.selectOption("paths");
+      await shot("switch-paths", 1);
       await stage.selectOption("relief");
       const lift = panel.locator("#eng-relief"),
         label = panel.locator("[data-window]");
@@ -83,7 +112,7 @@ server.listen(8357, "127.0.0.1");
         await mode.selectOption("paths");
         await shot(
           key + "-paths",
-          { cooler: 4, pump: 5, pan: 5, drill: 10, system: 24 }[key],
+          { cooler: 4, pump: 5, pan: 9, drill: 10, system: 28 }[key],
         );
       }
       await mode.selectOption("slice");
@@ -120,6 +149,16 @@ server.listen(8357, "127.0.0.1");
         assert.equal(await feed.inputValue(), "3");
         assert.equal(await turn.inputValue(), "65");
         await shot("direct-pin", 7);
+        await p.goto(
+          "http://127.0.0.1:8357/?oil=switch&contact=open#engine-oil",
+        );
+        await contact.waitFor();
+        assert.equal(await contact.inputValue(), "open");
+        await shot("direct-switch", 7);
+        await p.goto("http://127.0.0.1:8357/?oil=pan&rail=sense#engine-oil");
+        await rail.waitFor();
+        assert.equal(await rail.inputValue(), "sense");
+        await shot("direct-rail", 12);
       }
       await panel.locator("[data-finishes]").click();
       await p.locator("footer").waitFor();

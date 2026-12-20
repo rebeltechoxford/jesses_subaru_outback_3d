@@ -15,7 +15,7 @@ ref=json.loads(Path('crank-reference.json').read_text())
 changes={}
 paths={}
 def path(name,section,obj):
-    paths[name]=dict(section=section,mesh=serialize(obj.simplify(.002)))
+    paths[name]=dict(section=section,mesh=serialize(obj.simplify(.0001 if section in ("pan","switch") else .002)))
 added={}
 checks={}
 def original(name):
@@ -262,6 +262,89 @@ def relief(out,delivery):
     path('Return window','relief',exhaust-slide)
     return casting,exhaust,supply
 
+def pressure_switch():
+    # LU-02560 and LU-00129, 25240KA040. Keep the single blade and
+    # mounting axis separate from the electrical oil level switch.
+    def pt(x): return np.array([x,-166.,-119.])
+    def cyl(a,b,r,n=64): return bore(pt(a),pt(b),r,n)
+    def item(name,label,finish,m):
+        add('switch.'+name,label,'switch',finish,m,'LU-00129 · estimated section')
+    # Provisional 1/8-28 external helix from the ST-07009 interchange.
+    # Use smooth runouts and a smooth tapped-hole envelope.
+    lead=25.4/28
+    rows=133
+    count=48
+    verts=[]
+    faces=[]
+    for j,x in enumerate(np.linspace(-166,-155,rows)):
+        for i in range(count):
+            a=tau*i/count
+            crest=1-abs(2*((x/lead-i/count)%1)-1)
+            r=4.42+.48*crest*min(1,(-155-x)*2,(166+x)*2)
+            verts.append(pt(x)+[0,r*cos(a),r*sin(a)])
+            if j:
+                v=j*count+i
+                w=j*count+(i+1)%count
+                faces.extend([[v,w,w-count],[v,w-count,v-count]])
+    for k in (0,(rows-1)*count):
+        faces.extend([[k,k+i,k+i+1] for i in range(1,count-1)])
+    thread=trimesh.Trimesh(verts,faces)
+    thread.fix_normals()
+    stem=solid(thread.vertices,thread.faces)
+    # A cylindrical seat and diaphragm chamber behind the wrench flats.
+    case=cyl(-179,-177.5,12.6)+cyl(-177.5,-167.5,13/cos(tau/12),6)+cyl(-167.5,-166,12.6)+stem
+    sensing=cyl(-171.5,-168,7.35)+cyl(-168,-155,1.3)
+    case=case-cyl(-181,-172,9.2)-cyl(-172,-168,7.4)-cyl(-169,-154,1.3)
+    record(C+'oil.pressure.switch',case)
+    boot=cyl(-188,-179,8.25)+cyl(-180,-179,11.9)+cyl(-179,-177.35,9.2)
+    record(C+'pressure.connector',boot-cyl(-189,-177,2))
+    # Pierced tab, shank and internal terminal pad.
+    tab=M.cube([14,6.3,.8],True).translate(pt(-195))
+    tab=tab-bore(pt(-198.6)-[0,0,1],pt(-198.6)+[0,0,1],1.03,32)
+    record(C+'pressure.terminal',tab+cyl(-188,-177.35,2)+cyl(-177.35,-176.95,4.1))
+    # The tapped boss belongs to the pan, not the timing cover.
+    # Use the shank as the female thread cutter at the engagement.
+    boss=cyl(-164,-139,11)-stem-cyl(-155,-138,2.05)
+    record(C+'pressure.boss',boss)
+    port=[pt(-139),pt(-130),(-120,-173,-115),(-108.5,-173,-115)]
+    rib=pipe(7,*port)
+    lumen=pipe(2.05,*port)
+    record(C+'pressure.port',rib-lumen)
+    # Disk seated on a grounded shoulder. The spring connects it to E11.
+    # Rings on both faces preserve the clamped rim during flexure.
+    verts=[]
+    faces=[]
+    for x,r in [(-171.95,4),(-171.95,7.4),(-171.5,7.4),(-171.5,4)]:
+        for a in np.arange(64)*tau/64:
+            verts.append(pt(x)+[0,r*cos(a),r*sin(a)])
+    for j in range(3):
+        for i in range(64):
+            u,w=j*64+i,j*64+(i+1)%64
+            faces.extend([[u,w,w+64],[u,w+64,u+64]])
+    for k in (0,192):
+        faces.extend([[k,k+i,k+i+1] for i in range(1,63)])
+    membrane=trimesh.Trimesh(verts,faces)
+    membrane.fix_normals()
+    name='oil.switch.diaphragm'
+    added[name]=dict(part='Pressure diaphragm',section='switch',finish='Rubber',drawing='LU-00129 · estimated section',
+                     mesh=serialize(solid(membrane.vertices,membrane.faces)))
+    item('contact','Ground contact and follower','Tinplate',cyl(-172.45,-172,8.45)+cyl(-172,-171.95,4))
+    rings=[]
+    for a in np.linspace(0,tau*3,91):
+        rings.append([pt(-176.68+a/(3*tau)*3.96+.27*sin(b))+
+            [0,(3.1+.27*cos(b))*cos(a),(3.1+.27*cos(b))*sin(a)] for b in np.arange(12)*tau/12])
+    spring=trimesh.Trimesh(np.vstack(rings),[
+        tri for i in range(90) for j in range(12)
+        for a,b in [(12*i+j,12*i+(j+1)%12)] for tri in [[a,b,b+12],[a,b+12,a+12]]]+
+        [[0,i,i+1] for i in range(1,11)]+[[1080,i+1,i] for i in range(1081,1091)])
+    spring.fix_normals()
+    item('spring','Conductive return spring','Steel',solid(spring.vertices,spring.faces))
+    path('Sensing chamber','switch',sensing)
+    path('Switch port','switch',lumen+cyl(-155,-139,2.05))
+    checks['switch']=dict(oe='25240KA040',terminal='E11 / 1',warningKPa=14.7,proofMinimumKPa=980,
+       source='LU(H6DO)-2, -8, -14. Thread proxy 1/8-28. Diaphragm, dry contacts and route from LH front transfer estimated.')
+    return cyl(-164,-139,11)+rib,port[-1]
+
 def pan():
     z=json.loads(Path('dist/timing-layout.json').read_text())['idlerZ']
     center=-json.loads(Path('dist/timing-layout.json').read_text())['pump']['e']
@@ -306,16 +389,26 @@ def pan():
            (-94,-122,-116),(-67,-102,-116),(-57,-87,-116),(-32,-87,-116),(-32,-98.4,-116)]
     jacket=[(-87,-73,-106.06),(-87,-73,-142),(87,-73,-142),(87,-73,-106.06)]
     stations=[(-32,(j-3)*pitch,2.35) for j in range(1,7)]+[(-94,-164,3),(94,-164,3)]
-    # The front crossover is in the block. The opposite port terminates
-    # at a short blind pocket in the pan (downstream consumer unresolved).
+    # Proposed sensing branch. The block crossover pressurizes the LH
+    # return port. Keep the front rail separate from the RH main feed.
+    switch_cut,branch_end=pressure_switch()
+    front=[(94,-164,-116),(83,-173,-115),branch_end]
     holes=[pipe(3.55,*pressure),pipe(4,*clean),pipe(4,(-32,-98.4,-116),(-32,148,-116)),pipe(7.4,*jacket),pipe(4.5,*suction)]
     stock=[pipe(7,*pressure),pipe(7.6,*clean),pipe(7.6,(-32,-98.4,-116),(-32,148,-116)),pipe(10.6,*jacket),pipe(7.2,*suction)]
+    holes.append(pipe(2.05,*front))
+    stock.append(pipe(5.6,*front))
+    # Catch the two cam returns at the block rail. Both outlets open
+    # into the upper crankcase cavity, above the level of the sump.
+    for sign in (-1,1):
+        points=[(sign*102,167,-106.06),(sign*102,167,-114),(sign*85,152,-135)]
+        holes.append(pipe(3.05,*points))
+        stock.append(pipe(6.25,*points))
     seatsCut=[]
     for x,y,h in (inlet,outlet):
         stock.append(bore((x,y,h),(x,y,h+12),12,48))
         holes.append(bore((x,y,h-1),(x,y,h+9),3.6))
         seatsCut.append(torus((x,y,h+.95),8.05,1.04))
-    # Join the blind port to the front wall with a cast web.
+    # Support the LH front transfer at the pan wall.
     stock.append(M.cube([15,14,12],True).translate([94,-172,-115]))
     recess=[]
     checks['sealSchedule']={}
@@ -341,18 +434,21 @@ def pan():
         record(C+name,original(C+name)-bead)
     add('panSeal','Upper pan liquid gasket','seals','Sealant',bead,'ME-03438')
     channels=merge(holes)
-    if len(channels.decompose())!=5:
+    if len(channels.decompose())!=7:
         from itertools import combinations
         print([(i,j,round((holes[i]^holes[j]).volume(),3)) for i,j in combinations(range(len(holes)),2) if (holes[i]^holes[j]).volume()>.01])
-    assert len(channels.decompose())==5
+    assert len(channels.decompose())==7
     for component in channels.decompose():
         x,y,h,X,Y,H=component.bounding_box()
-        label=('Jacket bridge' if X>80 and x<0 else 'Pickup to pump' if h<-200 else
-               'Front pocket' if x>80 else 'Bearing supply' if Y>0 else 'Pump to cooler')
+        label=('Jacket bridge' if X>80 and x<0 and y>-100 else 'Pickup to pump' if h<-200 else
+               ('RH drain' if X<0 else 'LH drain') if y>130 else
+               'Front sensing rail' if X>80 else 'Bearing supply' if Y>0 else 'Pump to cooler')
         path(label,'pan',component^M.cube([300,400,150]).translate([-150,-200,-256.06]))
     cuts=merge(holes+recess+seatsCut)
     print('Gallery circuits',len(merge(holes).decompose()),flush=True)
-    wall=merge(stock)-cuts-bead
+    wall=merge(stock)-cuts-bead-switch_cut
+    for seat in ['bell.seat.7','bell.seat.10']:
+        wall=wall-original(C+seat)
     # Integrate the cast network with the upper pan. Trim the flange, lower
     # land and pan skins at the new ribs so there is no double wall.
     for item in ['upper.pan.flange','upper.oil.pan','lower.pan.land']:
@@ -360,7 +456,7 @@ def pan():
         part=original(name)
         if item=='upper.oil.pan':
             part=part-bore(at(-169),at(-128.98),39,96)
-        trimmed=sorted((part-merge(stock)-bead-merge(recess)).decompose(),key=lambda m:-m.volume())
+        trimmed=sorted((part-merge(stock)-bead-merge(recess)-switch_cut).decompose(),key=lambda m:-m.volume())
         assert sum(abs(m.volume()) for m in trimmed[1:])<2
         record(name,trimmed[0])
     # Split physically separate galleries for the inspection controls.

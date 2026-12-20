@@ -160,6 +160,101 @@
       represents the thread envelope. The 84 folds were chosen to match the
       developed area of one face.
     </p>
+    <h2><a href="./?oil=switch#engine-oil">Oil pressure switch</a></h2>
+    <p>
+      Choose <a href="./?oil=switch#engine-oil">Low pressure</a> to see the
+      contact on the grounded housing. Choose
+      <a href="./?oil=switch&amp;contact=open#engine-oil">Pressurized</a> to
+      flex the diaphragm and lift the contact. The lamp shows the expected
+      switch state with the ignition on. Motion is illustrative. The model does
+      not simulate a pressure curve.
+    </p>
+    <p>
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=285"
+        >LU-02559, LU-02560 and LU-00129</a
+      >
+      place the threaded switch in the upper pan beside the cooler. Compare the
+      hex body, insulator and pierced blade with
+      <a
+        href="https://www.subarupartsdeal.com/parts/subaru-switch-assembly-oil-pressure~25240ka040.html"
+        >photos of 25240KA040</a
+      >. The
+      <a
+        href="https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/oil_pan.html"
+        >2010 parts catalog</a
+      >
+      identifies upper pan 11120AA080.
+      <a href="https://static.nhtsa.gov/odi/tsbs/2015/SB-10093067-2280.pdf"
+        >Subaru bulletin 02-162-15</a
+      >
+      documents the later 041 revision.
+    </p>
+    <p>
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=279"
+        >E11 pin 1</a
+      >
+      serves the warning lamp.
+      <a
+        href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=273"
+        >LU-2</a
+      >
+      lists a 14.7 kPa warning specification. The
+      <a
+        href="https://shengteng.de/index.php/de/produktansicht-32.html?article=st-07009&amp;id=299"
+        >1/8-28 thread proxy</a
+      >, contact stack and 0.65 mm travel are modeling assumptions.
+    </p>
+    <h2>Where the filter limits clearance</h2>
+    <p>
+      The installed switch sits beside the cooler. In the model, a straight
+      withdrawal first touches the rolled filter rim at 40 mm. The alternate
+      path raises the part 5 mm after thread release. The smallest sampled gap
+      on that path was 0.694 mm at the cooler mount during the first turn.
+    </p>
+    <figure>
+      <svg
+        viewBox="0 0 520 195"
+        role="img"
+        aria-label="Two modeled withdrawal paths. At 40 to 45 millimeters the straight path contacts the filter. The raised path stays clear."
+      >
+        <g fill="none" stroke="#4c6074" stroke-width="1">
+          <path
+            d="M44 52H476M44 112H476M44 39V140M188 39V140M332 39V140M428 39V140M476 39V140"
+          />
+        </g>
+        <path d="M44 112H428" stroke="#ffb365" stroke-width="4" />
+        <path
+          d="M44 112H188L332 52H476"
+          stroke="#66d7be"
+          stroke-width="4"
+          fill="none"
+        />
+        <path d="M428 112H476" stroke="#ff7070" stroke-width="7" />
+        <circle cx="428" cy="112" r="6" fill="#ff7070" />
+        <g font-size="16" fill="#efeff4">
+          <text x="44" y="24" fill="#66d7be">5 mm rise</text>
+          <text x="228" y="132" fill="#ffb365">Straight</text>
+          <text x="468" y="92" text-anchor="end" fill="#ff9999">
+            Filter contact
+          </text>
+          <g text-anchor="middle">
+            <text x="44" y="158">0</text>
+            <text x="188" y="158">15</text>
+            <text x="332" y="158">30</text>
+            <text x="428" y="158">40</text>
+            <text x="476" y="158">45</text>
+            <text x="260" y="186">Outward travel (mm)</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>
+        323 sampled positions per path. Vertical displacement is exaggerated.
+        This geometry study excludes the mating threads, harness and tools.
+        Actual clearance and a service procedure remain unverified.
+      </figcaption>
+    </figure>
     <h2>Pressure and flow at 80 °C</h2>
     <p>
       <a
@@ -301,8 +396,28 @@
         href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=71"
         >photo 210</a
       >. The count and pattern are documented. Individual functions, groove
-      sizes and casting paths are inferred. The opposite front pocket ends in
-      the model until its destination can be verified.
+      sizes and casting paths are inferred.
+    </p>
+    <p>
+      <a href="./?oil=pan&amp;rail=sense#engine-oil"
+        >Trace the green sensing line</a
+      >
+      from the left front transfer along the front wall to the diaphragm. The
+      model connects the two front transfers through the block. This route is a
+      hypothesis. The drawings establish the gauge location and seal pattern but
+      do not show the connecting drillings.
+    </p>
+    <p>
+      <a href="./?oil=pan&amp;rail=drains#engine-oil"
+        >Isolate the two red return passages</a
+      >
+      under the rear block outlets. Each opens into the upper pan cavity. The
+      outlet positions and slopes are estimates. See
+      <a
+        href="https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=70"
+        >Subaru teardown photo 209</a
+      >
+      for the pan casting.
     </p>
     <p>
       Nominal dimensions in millimeters. The last column gives ring section or

@@ -14,9 +14,9 @@ cores=json.loads((root/'.work/oil06/layout.json').read_text())['paths']
 for i,(label,core) in enumerate(cores.items()):
     v,f=core['mesh']
     key=core['section']
-    drawing={'relief':'104-H6 photo 235','drill':'ME-03958','pan':'ME-03422','pump':'LU-02509','cooler':'LU-02384'}[key]
+    drawing={'switch':'LU-02560','relief':'104-H6 photo 235','drill':'ME-03958','pan':'ME-03422','pump':'LU-02509','cooler':'LU-02384'}[key]
     color=((.01,.41,.9) if label.startswith(('Water','Jacket')) else
-           (.8,.08,.02) if label.startswith(('Inlet','Pickup','Return')) else (1,.42,.02))
+           (.8,.08,.02) if label.startswith(('Inlet','Pickup','Return','LH drain','RH drain')) else (.03,.76,.48) if label in ('Front sensing rail','Sensing chamber','Switch port') else (1,.42,.02))
     mesh=bpy.data.meshes.new(label)
     mesh.from_pydata([Vector(p)*.001 for p in v],[],f)
     mesh.update()

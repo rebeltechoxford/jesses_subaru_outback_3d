@@ -1,5 +1,13 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## 2026-12-19 · Phase 06 pressure switch and upper pan preview
+
+[Switch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=switch#engine-oil) · [Trace feed](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=sense#engine-oil) · [Rear returns](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=drains#engine-oil) · [Inspection and rebuild](documentation/phase06-switch.md)
+
+The pressure switch now mounts to the upper pan beside the cooler. The low-pressure contact and pressurized states, proposed LH sensing branch and two rear returns are selectable. The four new physical meshes bring the engine to 2,749 and the complete viewer to 6,600. The seven pan passages and 27 switch positions passed. The full coupled corner sweep cleared 3,640 poses. Existing mount and alternate-axis flags remain. Phase 06 stays open.
+
+Keep the straight withdrawal finding at 40 mm. The 5 mm offset is a clearance study only. Check switch position, tapped depth, actual thread, front transfer, harness and socket envelope before service animation. Preserve the Phase 03 watchlist and Phase 16 follow-ups.
+
 ## 2026-12-19 · Phase 06 filter bypass and rotating crank feed preview
 
 [Filter bypass](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=bypass&lift=3#engine-oil) · [Main 3 to pin 3](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=drill&pin=3&turn=65#engine-oil) · [Evidence and rebuild](documentation/phase06-feeds.md)

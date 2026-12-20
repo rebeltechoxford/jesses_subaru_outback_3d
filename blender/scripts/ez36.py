@@ -427,7 +427,9 @@ else:
     group,drawing,shift,kind=setgroup('service','LU-02560',V((-54,-55,0)))
     bridge('Pressure port',V((-138,-247,-118)),V((-135,-235,-110)),7,'Alloy')
     cyl('Pressure boss',(-144,-247,-118),X,10,30,'Alloy')
-    cyl('Oil pressure switch',(-170,-247,-118),X,10,22,'zinc',n=6)
+    switch=cyl('Oil pressure switch',(-170,-247,-118),X,10,22,'zinc',n=6)
+    switch['catalogue']='25240KA040'
+    switch['terminal']='E11 / 1'
     cyl('Pressure connector',(-188,-247,-118),X,7,15,'socket')
     cyl('Pressure terminal',(-199,-247,-118),X,2,9,'zinc')
     group,drawing,shift,kind=setgroup('service','LU-02593',V((74,0,-42)))
@@ -785,6 +787,8 @@ else:
                 ob.data.update()
                 ob['basis']='ME-03338, 104-H6 fig 232. Reconstructed coolant and lubrication cavities.'
                 if name in changes:ob['basis']='LU-02384 / ME-03422. Internal shape and routing estimated.'
+                if 'pressure.' in name and name in changes:
+                    ob['basis']='LU-02560 / LU-00129. Upper pan location. Estimated thread, feed and internal dimensions.'
     export_parts('ez36')
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':

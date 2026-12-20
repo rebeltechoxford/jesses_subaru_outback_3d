@@ -13,7 +13,7 @@ report=layout['checks']
 parts=load(assets,['ez36','ez36-timing','ez36-internals','ez36-valves','ez36-oil'])
 cores=load(assets,['ez36-galleries'])
 oil={k for k in parts if k.startswith('oil.')}
-assert len(parts)==2745 and len(cores)==24 and len(oil)==32
+assert len(parts)==2749 and len(cores)==28 and len(oil)==36
 def volume(obj):
     v,f=obj[:2]
     return trimesh.Trimesh(v,f,process=False).volume
@@ -47,6 +47,7 @@ report['interfaceGapsMM']={}
 for a,b in [('Pickup bore','Pickup to pump'),('Pickup to pump','Inlet pocket'),
             ('Delivery pocket','Pump to cooler'),('Pump to cooler','Supply to cooler'),
             ('Supply to cooler','Oil stack'),('Filtered return','Bearing supply'),
+            ('Front sensing rail','Switch port'),('Switch port','Sensing chamber'),
             ('Relief feed','Delivery pocket'),('Return window','Pickup bore')]:
     gap=max(0,fcl.distance(paths[a],paths[b]))
     assert gap<.001,(a,b,gap)
@@ -104,6 +105,8 @@ report['relief']=dict(poses=len(sweep),travelMM=7,windowXMM=[round(float(x),4) f
 transfer=sorted(k for k in oil if k.startswith('oil.ring.'))
 assert len(transfer)==10
 ports=load(assets,['ez36-passages'])
+from check_switch import verify_switch
+report['switch'].update(verify_switch(parts,cores,ports))
 mouths=[]
 for name in ['flow.coolant','flow.pressure']:
     for v in solid(*ports[name][:2]).decompose():
@@ -121,7 +124,7 @@ for side in transfer:
     p=parts[side][0]
     xy=(p.max(0)+p.min(0))[:2]/2
     n=int(side.split('.')[-1])
-    tag='Bearing supply' if n<8 else 'Front pocket' if n==8 else 'Jacket bridge'
+    tag='Bearing supply' if n<8 else 'Front sensing rail' if n==8 else 'Jacket bridge'
     v=next(v for v,f,d in cores.values() if d['part']==tag)
     face=v[(v[:,2]>-106.1)&(np.linalg.norm(v[:,:2]-xy,axis=1)<9)]
     assert len(face)>=12 and np.linalg.norm((face.max(0)+face.min(0))[:2]/2-xy)<.01,side
