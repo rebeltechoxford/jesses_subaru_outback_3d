@@ -2,7 +2,7 @@
 
 Engineering preview · 2010 US Outback 3.6R Limited · 20 December 2026
 
-[Front mount hardware](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Engine roll](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Test record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
+[Compare the factory datums](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/mount-datums.html) · [Front mount hardware](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Engine roll](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Test record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
 
 Select **Through bolt** and drag the slider to see the bolt move through the sleeve with its nut removed. Orange identifies the moving part. Try **LH long** and **RH long** with the mount installed. The viewer stops at the first sampled crossing, with the moving bolt in red and its obstruction in blue. The last two entries compare the same paths with the front mount unit removed. **Wide** frames the whole joint.
 
@@ -33,6 +33,12 @@ The [joint audit](../dist/mount-joint.json) covers all 528 pairs within the 28 m
 | Long pair with engine-side unit and transverse hardware absent | 75 mm clear each |
 
 [Path data](../dist/mount-paths.json) cover 1,106 positions after seating at half-millimeter spacing, including samples beyond the displayed stops. These are unloaded comparisons. They cannot establish tool access, thread disengagement or a safe engine support and removal procedure.
+
+## Independent spacing check
+
+The [transverse comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/mount-datums.html) uses the point 72 width of 925 mm, point 78 width of 504 mm and elevations in BS-63 through BS-65. It combines those values with the BS-86 and BS-87 diagonals and offsets for the automatic. The same-side, parallel-pair interpretation yields a spacing of 96.81 mm from the front and 0.34 mm from the rear. The rear solution would put both seats on the right. Allowing ±0.5 mm independently on each printed dimension still leaves disjoint ranges. This tests rounding only. No vehicle tolerance is implied. Recheck the callouts and measure the car before moving either seat.
+
+Regenerate this independent comparison with scripts/check_mount_datums.py and verify it with scripts/test-mount-datums.cjs.
 
 ## Coupled movement
 

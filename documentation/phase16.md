@@ -1,5 +1,14 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Front mount datum comparison · 20 December 2026
+
+[Interactive comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/mount-datums.html) · [Front mount in 3D](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy)
+
+The front and rear reference spans in L2460BE BS-63 to 65 and BS-86 to 87 cannot place the same pair of point 93 seats under the current same-side interpretation. The point 72 calculation gives 96.81 mm between centers. The point 78 calculation gives 0.34 mm, placing both on the RH side. Even propagating ±0.5 mm rounding per printed dimension leaves no overlap. The LH diagonal remains 15.14 mm short. Retain the point 72 registration until the labels and vehicle dimensions can be checked.
+
+Reproduce with scripts/check_mount_datums.py then scripts/test-mount-datums.cjs. Verified both readings in Chrome at 390 and 1350 px. The joint and both 3,640-state sweeps are unchanged.
+
+
 ## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
 
 The 64 mm sleeve, 48 mm shell, ear profiles and cover seats are fitted estimates. Measure the loaded supports and actual engine movement, resolve the LH 15.14 mm diagonal discrepancy and check the coil and brake line registration. Smooth fastener paths omit torque, tools and loads. Keep the earlier vehicle and Phase 03 checks open.

@@ -1,5 +1,14 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Front mount datum comparison · 20 December 2026
+
+[Interactive comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/mount-datums.html) · [Front mount in 3D](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy)
+
+The front and rear reference spans in L2460BE BS-63 to 65 and BS-86 to 87 cannot place the same pair of point 93 seats under the current same-side interpretation. The point 72 calculation gives 96.81 mm between centers. The point 78 calculation gives 0.34 mm, placing both on the RH side. Even propagating ±0.5 mm rounding per printed dimension leaves no overlap. The LH diagonal remains 15.14 mm short. Retain the point 72 registration until the labels and vehicle dimensions can be checked.
+
+Reproduce with scripts/check_mount_datums.py then scripts/test-mount-datums.cjs. Verified both readings in Chrome at 390 and 1350 px. The joint and both 3,640-state sweeps are unchanged.
+
+
 ## Phase 06 · Front mount hardware and two roll axes · 20 December 2026
 
 [Front mount hardware](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=joint#anatomy) · [Engine roll](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=mounts#anatomy) · [Full model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/#anatomy) · [Test record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/systems/sender06.html)
