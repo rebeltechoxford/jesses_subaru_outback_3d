@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Connecting rod identity and recovery · 20 December 2026
+
+Rod practice tests identity only. Confirm actual front marks, cap fracture faces, bolt and shell dimensions, the six blocked approaches and tool access on the real engine. The tray backup covers local practice only. Cross-device synchronization, cold offline launch, real device testing and expert repair review remain open. Keep mount travel and M7 thrust checks on the Phase 16 list.
+
+See [rod practice checks](phase06-rod-tray.md).
+
 ## Phase 06 · Main bearing tray and inspection recovery · 20 December 2026
 
 Practice saves locally in one browser. The JSON backup covers the tray only. Automatic cross-device sync, a cold offline launch, device testing and expert repair sign-off remain open. Verify the thrust location, lip geometry, pressure feeds and real bearing markings on a loose set and the actual case. A returned model shell establishes no fit, torque or service approval.

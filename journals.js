@@ -12,10 +12,8 @@ import {
 } from "three";
 
 const rodModes = ["rod", "cap", "tools", "bays"];
-const idsFor = (n) => {
-  const rod = "ezi.cyl." + n + ".rod";
-  return { rod, cap: rod + ".cap", A: rod + ".bolt.0", B: rod + ".bolt.1" };
-};
+import { idsFor } from "./rod-practice.mjs";
+import { rodTray } from "./rod-tray.js";
 const stageFor = (n) => rodFit.stages.find((s) => s.pair.includes(String(n)));
 const blockedFor = (n) =>
   ["A", "B"].filter((key, i) => stageFor(n).atMid[n][i].length);
@@ -202,7 +200,7 @@ export function journalStudy({
   row.innerHTML =
     '<select aria-label="Journal station">' +
     opts +
-    '</select><select aria-label="Journal view"><option value="shaft">Shaft</option><option value="bare">Isolate</option><option value="pair">Fitted</option><option value="split">Split</option><option value="rod">Rod</option><option value="cap">Cap split</option><option value="bays">Underside</option><option value="tools">E12 paths</option></select><button>Record</button>';
+    '</select><select aria-label="Journal view"><option value="shaft">Shaft</option><option value="bare">Isolate</option><option value="pair">Fitted</option><option value="split">Split</option><option value="rod">Rod</option><option value="cap">Cap split</option><option value="bays">Underside</option><option value="tools">E12 paths</option></select><button>Record</button><button data-rod-tray hidden aria-label="Connecting rod tray">Tray</button>';
   for (const el of row.querySelectorAll("select"))
     el.style.cssText =
       "background:#202d3d;border:1px solid #465769;padding:8px 2px;color:white;border-radius:6px;min-width:0;flex:1.28";
@@ -227,6 +225,27 @@ export function journalStudy({
     stop();
     refresh();
   };
+  const kitButton = row.querySelector("[data-rod-tray]");
+  function displayPin(key, mode) {
+    stop();
+    shell.value = "inspect";
+    choose(key);
+    view.value = mode;
+    normalize();
+    refresh();
+  }
+  const kit = rodTray({
+    audit, fit: rodFit, row, stop,
+    display: displayPin,
+    record(key) {
+      displayPin(key, "cap");
+      row.querySelector("button").click();
+      const input = dialog.querySelector('[data-field="' + key + '.capID"]');
+      input.focus({ preventScroll: true });
+      input.scrollIntoView({ block: "center" });
+    },
+  });
+  kitButton.onclick = () => kit.open(current().key);
   let draft = {},
     persisted = true;
   function sheet() {
@@ -276,7 +295,7 @@ export function journalStudy({
   <p class="ez-care">Physical readings in mm only. Blanks stay unknown. No fit, machining or repair approval.</p>
   ${
     s.pin
-      ? `<details><summary>Cap and bolt positions · #${s.n}</summary><p>Cap #${s.n} belongs with this rod. A and B are model labels for the two bolt seats, not factory markings. Select Cap split and tap each bolt to identify it.</p>
+      ? `<button data-kit>Practice · Pin ${s.n} rod tray</button><details><summary>Cap and bolt positions · #${s.n}</summary><p>Cap #${s.n} belongs with this rod. A and B are model labels for the two bolt seats, not factory markings. Select Cap split and tap each bolt to identify it.</p>
   <p>Study pair ${stageFor(s.n).pair.join(" + ")} · ${link(206, "ME-03423")} · ${link(207, "ME-03424–27")} · <a target="_blank" rel="noopener" href="${training.replace("page=73", "page=72")}">Photos 213–216</a>.</p>
   <p>${pathLabel(s.n)} These are simulated paths at the pair study angle. Verify opening dimensions, access and the fracture plane. <a href="./rod-fit.json" download>Tool checks</a></p></details>`
       : `<div class="ez-tray-links">Practice · M${s.n} <button data-half="0">LH tray</button> <button data-half="1">RH tray</button></div>`
@@ -295,6 +314,7 @@ export function journalStudy({
   </div>`;
 
     const q = (selector) => dialog.querySelector(selector);
+    if (s.pin) q("[data-kit]").onclick = () => { dialog.close(); kit.open(id); };
     for (const b of dialog.querySelectorAll("[data-half]"))
       b.onclick = () => {
         dialog.close();
@@ -428,7 +448,10 @@ export function journalStudy({
       input.focus({ preventScroll: true });
       input.scrollIntoView({ block: "center" });
     },
+    openRods: kit.open,
+    practicing: () => kit.active,
     reset(params) {
+      kit.leave();
       choose(params.get("journal"));
       view.value = ["split", "pair", "bare", ...rodModes].includes(
         params.get("bearing"),
@@ -458,11 +481,14 @@ export function journalStudy({
         : null,
     active: () => shell.value === "inspect",
     show(enabled) {
-      row.hidden = !enabled;
+      kit.show(enabled);
+      kitButton.hidden = !current().pin;
+      row.hidden = !enabled || kit.active;
       showPaths(enabled && view.value === "tools" ? current().n : 0);
     },
     select(o) {
       const id = o?.userData.occurrence;
+      if (kit.active) return kit.pick(id);
       if (view.value === "bays") {
         const n = o?.userData.cylinder;
         if (n >= 1 && n <= 6) choose("p" + n);
@@ -485,6 +511,7 @@ export function journalStudy({
         ? state.pin
         : [0, (s.n - 4) * kin.values.pinPitchMM, 0];
       centre.set(x, z, -y).multiplyScalar(0.001);
+      const targets = kit.targets();
       let count = 0,
         label = "";
       for (const p of internals) {
@@ -505,7 +532,7 @@ export function journalStudy({
           label = half >= 0 ? s.sides[half] + " shell" : o.userData.feature;
         if (
           (mode === "shaft" && id === s.shaft) ||
-          selected === o ||
+          (kit.active ? targets.includes(id) : selected === o) ||
           (bays && id.startsWith(hardware.rod))
         )
           o.material = tint(p.material);
@@ -531,6 +558,16 @@ export function journalStudy({
       }
       panel.dataset.journalCount = count;
       panel.dataset.journal = s.key;
+      if (kit.active) {
+        panel.dataset.rodFocus = targets.join(",");
+        kit.describe();
+        panel.querySelector("[data-ref]").href = manual + "#page=206";
+        panel.querySelector(".frame-info a:not([data-ref])").href =
+          training.replace("page=73", "page=72");
+        panel.querySelector("[data-review]").href = "./rod-fit.json";
+        return;
+      }
+      delete panel.dataset.rodFocus;
       if (bays) {
         const info = windowFit.bays[s.n - 1],
           d = selected?.userData;

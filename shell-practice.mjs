@@ -109,14 +109,14 @@ export function trayModel(stations, journals) {
 
 // Keep one complete snapshot per write. Never replace an unreadable or newer
 // copy silently. A blocked write leaves the in-memory practice exportable.
-export function practiceStore(model, storage) {
+export function practiceStore(model, storage, key = trayKey) {
   let data = model.empty(),
     raw = null,
     state = "local";
   function read() {
     let saved;
     try {
-      saved = storage.getItem(trayKey);
+      saved = storage.getItem(key);
     } catch {
       state = "memory";
       return;
@@ -136,12 +136,12 @@ export function practiceStore(model, storage) {
     if (state === "invalid" || state === "stale") return false;
     if (state === "local") {
       try {
-        if (storage.getItem(trayKey) !== raw) {
+        if (storage.getItem(key) !== raw) {
           state = "stale";
           return false;
         }
         const after = JSON.stringify(next);
-        storage.setItem(trayKey, after);
+        storage.setItem(key, after);
         raw = after;
       } catch {
         state = "memory";

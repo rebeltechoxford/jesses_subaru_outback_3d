@@ -1653,14 +1653,14 @@ export function engineStudy({ scene, side, frame, draw }) {
             ". Hypothetical crank-axis roll."
         : desc;
     $("[data-timing]").hidden = !timingView;
-    crankRow.hidden = !crankView;
+    crankRow.hidden = !crankView || journals.practicing();
     const inspecting = crankView && journals.active();
     journals.show(inspecting);
     $("[data-station]").hidden = !crankView || inspecting || jointStudy;
     $("[data-joint-row]").hidden = !isolated;
     $("[data-upper-row]").hidden = !jointStudy || shell.value !== "upper";
     $("[data-turn]").hidden = jointStudy;
-    split.parentElement.hidden = jointStudy;
+    split.parentElement.hidden = jointStudy || journals.practicing();
     for (const b of panel.querySelectorAll("[data-cycle]"))
       b.hidden = inspecting || jointStudy;
     refs.visible = crankView && shell.value === "compare";
@@ -2171,6 +2171,8 @@ export function engineStudy({ scene, side, frame, draw }) {
       angle = timingAngle(plane.value);
     }
     update();
+    if (crankView && journals.active() && params.get("rods") === "1")
+      journals.openRods(params.get("journal"));
     if (crankView && shell.value === "shells" && params.get("tray") === "1")
       seam.openTray(params.has("main") && params.has("bank")
         ? panel.querySelector('[aria-label="Main shell"]').value

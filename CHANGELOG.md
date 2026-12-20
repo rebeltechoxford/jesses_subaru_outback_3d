@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Connecting rod identity and recovery · 20 December 2026
+
+The connecting rod tray maps 54 installed meshes to 36 positions. Each pin keeps its rod, matched cap, two shell halves and two bolt seats. Tap the split assembly to change the orange highlight. Tag all six positions on one pin, then match them to their original pin and position. The tray opens the underside, E12 tool study and pin record. Local practice and physical observations stay separate.
+
+All 1,260 wrong position combinations were rejected. The rod check found zero overlaps above 0.001 mm³ across 216 joint pairs and no moving contacts in 360 crank poses. The installed case comparison confirmed all twelve modeled sockets seat. Six straight approaches still intersect the case in the paired poses. Chrome checks passed at 390, 1024 and 1350 px with reload, offline edits after loading, backup and recovery. Vehicle geometry did not change, so the coupled sweep results carry forward.
+
+Rod practice tests identity only. Confirm actual front marks, cap fracture faces, bolt and shell dimensions, the six blocked approaches and tool access on the real engine. The tray backup covers local practice only. Cross-device synchronization, cold offline launch, real device testing and expert repair review remain open. Keep mount travel and M7 thrust checks on the Phase 16 list.
+
+[Practice, references and checks](documentation/phase06-rod-tray.md)
+
 ## Phase 06 · Main bearing tray and inspection recovery · 20 December 2026
 
 The new Main bearing tray keeps all 14 halves tied to their original bank, saddle and journal. Take a shell out, use Review in 3D, mark the features you viewed and return it to its own seat. Flip the M7 view to compare both flange faces. Journal record opens the matching bank’s thickness field. The practice checklist and physical observations are separate.

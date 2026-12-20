@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Connecting rod identity and recovery · 20 December 2026
+
+[Resume rod practice](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&rods=1#engine-crank) · [Pin 4 LH](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&rods=1#engine-crank) · [Pin 1 E12 paths](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p1&bearing=tools#engine-crank) · [Pin 2 underside](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p2&bearing=bays&cycle=80#engine-crank) · [Joint checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-fit.json)
+
+Private preview published and verified. The connecting rod tray maps 54 installed meshes to 36 positions. Each pin keeps its rod, matched cap, two shell halves and two bolt seats. Tap the split assembly to change the orange highlight. Tag all six positions on one pin, then match them to their original pin and position. The tray opens the underside, E12 tool study and pin record. Local practice and physical observations stay separate.
+
+All 1,260 wrong position combinations were rejected. The rod check found zero overlaps above 0.001 mm³ across 216 joint pairs and no moving contacts in 360 crank poses. The installed case comparison confirmed all twelve modeled sockets seat. Six straight approaches still intersect the case in the paired poses. Chrome checks passed at 390, 1024 and 1350 px with reload, offline edits after loading, backup and recovery. Vehicle geometry did not change, so the coupled sweep results carry forward.
+
+Rod practice tests identity only. Confirm actual front marks, cap fracture faces, bolt and shell dimensions, the six blocked approaches and tool access on the real engine. The tray backup covers local practice only. Cross-device synchronization, cold offline launch, real device testing and expert repair review remain open. Keep mount travel and M7 thrust checks on the Phase 16 list.
+
+Next in Phase 06, inspect the six piston and rod assemblies. Compare the current closed rings, pin retainers and crown marks with ME-105 figures ME-02066, ME-02067 and ME-03609 and available photos. Resolve front orientation on both banks, distinguish both oil rails and expander, and rerun the coupled sweeps for geometry changes. Keep real gap measurements separate from illustrated positions.
+
+[Practice, references and checks](documentation/phase06-rod-tray.md)
+
 ## Phase 06 · Main bearing tray and inspection recovery · 20 December 2026
 
 [Resume the tray](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&tray=1#engine-crank) · [M7 RH practice](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&tray=1&main=7&bank=RH#engine-crank) · [M1 LH practice](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=shells&tray=1&main=1&bank=LH#engine-crank) · [Journal inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&bearing=pair#engine-crank)
