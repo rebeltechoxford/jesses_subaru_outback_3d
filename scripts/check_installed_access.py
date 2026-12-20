@@ -60,7 +60,8 @@ def inspect(parts):
             obstacles[k] = (v,f)
         if k in switch_ids or k.startswith('oil.switch.'):
             switch[k] = (v-origin, f)
-        elif k != 'ez.centre.pressure.boss' and (v.min(0)<origin+[65,75,75]).all() and (v.max(0)>origin-[140,75,75]).all():
+        # The terminal is unplugged and the pigtail parked for the switch study.
+        elif not k.startswith('p06.e11.') and k != 'ez.centre.pressure.boss' and (v.min(0)<origin+[65,75,75]).all() and (v.max(0)>origin-[140,75,75]).all():
             surroundings[k]=(v,f)
     print(len(parts),len(cartridge),len(switch),len(obstacles),len(surroundings),flush=True)
     manifest=json.loads((DIST/'systems/index.json').read_text())

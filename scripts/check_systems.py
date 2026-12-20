@@ -10,6 +10,7 @@ from linked_sweep import load,build
 folder=Path('dist/systems')
 packs=json.loads((folder/'index.json').read_text())
 items={}
+owner={}
 retire=set()
 for name,spec in packs.items():
     work=Path('.work')/name
@@ -22,6 +23,7 @@ for name,spec in packs.items():
     assert len(data)==spec['parts'] and not items.keys()&data.keys()
     assert sum(len(f) for v,f,m in data.values())==spec['faces']
     items.update(data)
+    owner.update(dict.fromkeys(data,name))
     assert not retire.intersection(spec['retire'])
     retire.update(spec['retire'])
     if name in ['drive10','exhaust09']:
@@ -40,7 +42,7 @@ def obj(k):
 pairs=[]
 for i,k in enumerate(keys):
     for j in np.flatnonzero(((lo<hi[i]+.01)&(hi>lo[i]-.01)).all(axis=1)):
-        if j<=i or k[:3]==keys[j][:3]:continue
+        if j<=i or owner[k]==owner[keys[j]]:continue
         if fcl.collide(obj(k),obj(keys[j]),fcl.CollisionRequest(),fcl.CollisionResult()):
             pairs.append([k,keys[j]])
 Path('.work/system-contacts.json').write_text(json.dumps(pairs,indent=2))

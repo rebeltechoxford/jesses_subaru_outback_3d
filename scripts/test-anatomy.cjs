@@ -65,8 +65,16 @@ server.listen(8341, "127.0.0.1");
         .locator(".at-layers")
         .getByRole("button", { name: "Engine", exact: true })
         .click();
-      assert.match(await panel.innerText(), /2,755/);
+      assert.match(await panel.innerText(), /2,761/);
       await snap("engine");
+      const section = panel.locator("[data-section]");
+      await section.selectOption("Oil pressure switch");
+      assert.match(await panel.innerText(), /6 of|6 parts|6 shown|6 visible/);
+      assert.equal(
+        await panel.locator("[data-evidence]").getAttribute("href"),
+        "./systems/sender06.html",
+      );
+      await section.selectOption("");
       assert.equal(
         await panel.locator("[data-crank-link]").getAttribute("href"),
         "#engine-crank",

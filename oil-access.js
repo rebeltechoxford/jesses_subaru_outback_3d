@@ -12,6 +12,7 @@ import {
   DoubleSide,
 } from "three";
 import { crankMM } from "./engine-report.json";
+import { reviewModes, createReview } from "./tool-review.js";
 import paths from "./dist/access06.json";
 import lead from "./dist/e11.json";
 const terminalStudy = {
@@ -57,16 +58,25 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
   const ui = document.createElement("div");
   ui.hidden = true;
   ui.innerHTML = `<div class="ref-title"><b>Oil access · Preview</b><button data-exit>Back to engine</button></div>
-  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
-  <div class="at-note" data-phase></div>
+  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
+  <div class="at-note" style="line-height:1.4;height:auto" data-phase></div>
   <div class="ref-row"><button data-prev aria-label="Previous position">‹</button><input style="flex:1;min-width:0;accent-color:#ffaf55" aria-label="Extraction position" type="range" min="0" value="0" step="1"><button data-next>Next ›</button></div>
   <div style="font-size:12px;color:#ffba80" data-gap></div>
-  <div class="at-note" data-limit></div>`;
+  <div class="at-note" style="line-height:1.4;height:auto;white-space:normal" data-limit></div>`;
   panel.append(ui);
   const $ = (q) => ui.querySelector(q),
     slider = $("input"),
     select = $("select");
-  let data, objects, stage, moving, center, wide, hidden, cleanup, visibility;
+  let review,
+    data,
+    objects,
+    stage,
+    moving,
+    center,
+    wide,
+    hidden,
+    cleanup,
+    visibility;
   function close() {
     if (!stage) return;
     root.remove(stage);
@@ -74,9 +84,18 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     for (const item of cleanup) item.dispose();
     for (const [node, value] of hidden) node.hidden = value;
     ui.hidden = true;
-    stage = data = objects = moving = null;
+    review = stage = data = objects = moving = null;
   }
   function position(refit = true, initial = false) {
+    if (review) {
+      const i = +slider.value;
+      review.position(i, wide, refit, initial);
+      $("[data-prev]").disabled = i === 0;
+      $("[data-next]").textContent = i === review.max ? "Reset" : "Next ›";
+      slider.setAttribute("aria-valuetext", $("[data-phase]").textContent);
+      draw();
+      return;
+    }
     const i = +slider.value,
       [x, z, degrees, gap, id] = data.poses[i];
     const [_, release, corner, end] = data.stops;
@@ -175,9 +194,15 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     hidden.forEach(([n]) => (n.hidden = true));
     ui.hidden = false;
     const blocked = key === "socket";
-    data = key === "e11" ? terminalStudy : blocked ? paths.switch : paths[key];
+    const reviewing = reviewModes.includes(key);
+    data =
+      key === "e11"
+        ? terminalStudy
+        : blocked || reviewing
+          ? paths.switch
+          : paths[key];
     slider.parentNode.hidden = blocked;
-    $("[data-near]").hidden = blocked || data === terminalStudy;
+    $("[data-near]").hidden = reviewing || blocked || data === terminalStudy;
     $("[data-view]").hidden = blocked;
     select.value = key;
     center = crank.clone().add(mm(data.pivot));
@@ -217,6 +242,21 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
       side: DoubleSide,
     });
     cleanup = [shell, highlight, tool];
+    if (reviewing) {
+      review = createReview(key, {
+        stage,
+        cleanup,
+        tool,
+        mm,
+        center,
+        crank,
+        frame,
+        cam,
+        ui,
+      });
+      slider.max = review.max;
+      slider.value = review.initial;
+    }
     const context = new Set([
       ...paths.filter.ids,
       ...paths.switch.ids,
@@ -236,10 +276,15 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     ]);
     for (const src of parts) {
       const id = src.userData.occurrence;
-      if (!context.has(id)) continue;
+      const branch = id.startsWith("p06.e11.");
+      if (
+        review?.omit(id) ||
+        (!context.has(id) && !review?.includes(id) && !(filter && branch))
+      )
+        continue;
       const o = src.clone(false);
       o.visible = true;
-      if (data.ids.includes(id)) {
+      if (!review && data.ids.includes(id)) {
         if (
           id === "ez.centre.spin.on.filter" ||
           id === "ez.centre.oil.pressure.switch"
@@ -248,12 +293,17 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
         moving.add(o);
       } else {
         if (
-          (!id.startsWith("ez.") && !id.startsWith("oil.")) ||
+          (!branch && !id.startsWith("ez.") && !id.startsWith("oil.")) ||
           /timing.cover|upper.pan|upper.oil|lower.oil/.test(id)
         )
           o.material = shell;
+        review?.register(id, o, shell);
         stage.add(o);
       }
+    }
+    if (review) {
+      position(true, true);
+      return;
     }
     if (moving.children.length !== data.ids.length)
       throw Error("Access selection incomplete");
@@ -333,11 +383,12 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
   };
   $("[data-exit]").onclick = () => finish();
   $("[data-next]").onclick = () => {
-    slider.value = data.stops.find((i) => i > +slider.value) ?? 0;
+    slider.value = (review || data).stops.find((i) => i > +slider.value) ?? 0;
     position();
   };
   $("[data-prev]").onclick = () => {
-    slider.value = data.stops.findLast((i) => i < +slider.value) ?? 0;
+    slider.value =
+      (review || data).stops.findLast((i) => i < +slider.value) ?? 0;
     position();
   };
   $("[data-near]").onclick = () => {
@@ -354,6 +405,7 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
       return !!stage;
     },
     get height() {
+      if (review) return review.height;
       if (data === terminalStudy) return wide ? 1.14 : 0.67;
       return wide ? 6.4 : select.value !== "filter" ? 1.24 : 2.34;
     },

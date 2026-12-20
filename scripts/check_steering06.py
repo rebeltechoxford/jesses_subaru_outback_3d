@@ -12,14 +12,16 @@ cache={}
 def obj(k):
     if k not in cache:cache[k]=build({k:d[k][:2]})[0]
     return cache[k]
+def steering(key):
+    return key.startswith('p06.') and not key.startswith('p06.e11.')
 hits=[];inside=[]
 for i,k in enumerate(keys):
-    if not k.startswith('p06.'):continue
+    if not steering(k):continue
     for j in np.flatnonzero(np.all((a<b[i]+.01)&(b>a[i]-.01),axis=1)):
         q=keys[j]
-        if q.startswith('p06.') and i>=j:continue
+        if steering(q) and i>=j:continue
         if fcl.collide(obj(k),obj(q),fcl.CollisionRequest(),fcl.CollisionResult()):
-            (inside if q.startswith('p06.') else hits).append((k,q))
+            (inside if steering(q) else hits).append((k,q))
 print(len(d),len(hits),'external',len(inside),'internal')
 for k,j in hits:print(k,j)
 for k,j in inside:

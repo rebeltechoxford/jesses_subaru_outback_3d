@@ -47,7 +47,7 @@ if __name__=='__main__':
     pieces=make()
     obj=build({k:tuple(np.array(a) for a in vf) for k,vf in pieces.items()})[0]
     terminal=build({tip:parts[tip][:2]})
-    fixed=build({k:(v,f) for k,(v,f,_) in parts.items() if k!=tip and
+    fixed=build({k:(v,f) for k,(v,f,_) in parts.items() if k!=tip and not k.startswith('p06.e11.') and
                 (v.max(0)>[-290,-190,-145]).all() and (v.min(0)<[-165,-145,-95]).all()})
     gaps=[]
     for x in np.linspace(0,20,81):

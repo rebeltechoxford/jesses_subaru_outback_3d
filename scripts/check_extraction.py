@@ -51,7 +51,7 @@ def run():
         low=np.array([min(bounds[:,0].min(),-300 if key=='filter' else 0)-pull,pivot[1]-r,pivot[2]-r-drop])
         high=np.array([bounds[:,0].max(),pivot[1]+r,pivot[2]+r+lift])
         assert low[2]>-590 and high[2]-drop < -366
-        neighbors={k:(v,f) for k,(v,f,_) in parts.items() if k not in group|cover
+        neighbors={k:(v,f) for k,(v,f,_) in parts.items() if k not in group|cover and not (key=='switch' and k.startswith('p06.e11.'))
                    and (v.min(0)<high+80).all() and (v.max(0)>low-80).all()}
         assert seat.issubset(neighbors)
         fixed=build({k:d for k,d in neighbors.items() if k not in seat})

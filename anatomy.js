@@ -1,4 +1,5 @@
 import { Group, Box3, Vector3, Plane, DoubleSide } from "three";
+import { reviewModes } from "./tool-review.js";
 import { accessStudy } from "./oil-access.js";
 import { loadAnatomy } from "./anatomy-parts.js";
 
@@ -169,15 +170,24 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       caption = selected?.userData.label || activeGroup || "Full model";
     $("strong").textContent = caption;
     const group = groups.get(activeGroup) || [];
-    const phase =
-      selected?.userData.phase ||
-      (activeGroup === "Engine" && section.value !== "Power steering"
-        ? null
-        : group.find((m) => m.userData.phase)?.userData.phase);
-    study.hidden = !phase;
-    if (phase) {
+    const sender = selected
+      ? selected.userData.occurrence.startsWith("p06.e11.")
+      : section.value === "Oil pressure switch" ||
+        (activeGroup === "Wiring" && !section.value);
+    const phase = sender
+      ? "06"
+      : selected?.userData.phase ||
+        (activeGroup === "Engine" && section.value !== "Power steering"
+          ? null
+          : group.find((m) => m.userData.phase)?.userData.phase);
+    const engineSections = activeGroup === "Engine" && !selected;
+    study.hidden = !phase && !engineSections;
+    if (!study.hidden) {
       const info = study.querySelector("a");
-      info.href = "./systems/phase" + phase + ".html";
+      info.hidden = !phase;
+      info.href = sender
+        ? "./systems/sender06.html"
+        : "./systems/phase" + phase + ".html";
       info.textContent = "Phase " + phase + " · Evidence";
       study.querySelector("label").hidden =
         activeGroup !== "Cooling" || !["", "fans"].includes(section.value);
@@ -478,6 +488,10 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
               share("HVAC", d.section);
             if (id.startsWith("p11.Structure."))
               share("Fuel delivery", "Access covers");
+            if (id.startsWith("p06.e11.")) {
+              share("Engine", d.section);
+              share("Electrical", d.section);
+            }
             if (id.startsWith("ez.centre.generator."))
               share("Electrical", "Generator");
           }
@@ -532,7 +546,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
           : params.get("system");
       if (groups.has(group)) showGroup(group, params.get("section"));
       const key = params.get("access");
-      if (["filter", "switch", "socket", "e11"].includes(key))
+      if (["filter", "switch", "socket", "e11", ...reviewModes].includes(key))
         inspectAccess(key);
     },
     close() {

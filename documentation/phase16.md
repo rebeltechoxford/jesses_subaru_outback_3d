@@ -1,5 +1,9 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
+
+Measure [E11](e11-route.md) wire OD, stripe, insulation, clip and slack at the actual vehicle. Record cooler OD, face depths, switch hex, axis spacing and angle relative to the filter. Verify [socket access](phase06-tools.md) and the seal profile before moving the seat or changing the internal feed. The 61 mm hypothetical spacing still has 10 blocked positions. No assumed move has been applied.
+
 ## Phase 06 · Oil returns and tool access preview · 20 December 2026
 
 - [Phase 06 inspection](phase06-access.md) · Measure the cooler, switch axis, current part revision, wrench profile and E11 boot. The proposed straight socket overlaps 12 meshes. Verify the actual cable path and jacket dimensions.

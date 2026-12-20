@@ -1,5 +1,9 @@
 # Change log
 
+## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
+
+Added the installed oil pressure lead, selectable PBR hardware, harness close-ups and a tool comparison with 26 and 24 mm profiles. Added cross-pack screening within the same phase. Rechecked the switch, filter, steering, engine motion, timing, crank and valve train. [Results and open questions](documentation/phase06-tools.md).
+
 ## Phase 06 · Oil returns and tool access preview · 20 December 2026
 
 Recut both block-to-pan drains and the upper-pan bead seat, checked five sections of the proposed switch feed and added interactive withdrawal, socket and E11 studies. The 3,640-state baseline and texture checks passed after repairing one collapsed flange triangle. See [Oil access and validation](documentation/phase06-access.md).

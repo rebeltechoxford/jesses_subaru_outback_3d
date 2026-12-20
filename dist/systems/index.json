@@ -208,6 +208,22 @@
       ]
     }
   },
+  "sender06": {
+    "faces": 34936,
+    "groups": {
+      "wiring": 6
+    },
+    "images": 6,
+    "materials": 6,
+    "parts": 6,
+    "phase": "06",
+    "retire": [],
+    "sections": {
+      "wiring": [
+        "Oil pressure switch"
+      ]
+    }
+  },
   "steering06": {
     "faces": 147524,
     "groups": {

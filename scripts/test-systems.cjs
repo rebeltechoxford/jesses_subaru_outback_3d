@@ -126,6 +126,35 @@ server.listen(8377, "127.0.0.1");
           await sec.waitFor();
           assert.equal(await sec.inputValue(), target);
         }
+        if (phase === "06" || phase === "11") {
+          const group = phase === "06" ? "Wiring" : "Electrical";
+          await p.goto(
+            base +
+              "?system=" +
+              group +
+              "&section=Oil%20pressure%20switch#anatomy",
+          );
+          await sec.waitFor();
+          assert.equal(await sec.inputValue(), "Oil pressure switch");
+          assert.equal(
+            await link.getAttribute("href"),
+            "./systems/sender06.html",
+          );
+          assert.match(await panel.innerText(), /6 parts visible/);
+          await link.click();
+          await p.locator("main h1").first().waitFor();
+          assert.match(await p.locator("main").innerText(), /4300H-26/);
+          assert.ok(
+            await p.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+          );
+          const mode = phase === "06" ? "loom" : "special";
+          await p.goto(base + "?access=" + mode + "#anatomy");
+          const menu = panel.getByLabel("Access study");
+          await menu.waitFor();
+          assert.equal(await menu.inputValue(), mode);
+        }
         assert.deepEqual(errors, []);
         console.log(phase, width, "OK");
       }

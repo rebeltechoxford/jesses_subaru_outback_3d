@@ -66,6 +66,12 @@ hvac12,AC / Nitrile,12,256,Map,0.0,0.7397,Estimated
 hvac12,AC / Polyamide,48,256,Map,0.0392,0.4701,Estimated
 hvac12,AC / Safety orange,1,256,Map,0.0,0.4999,Estimated
 hvac12,AC / Zinc,12,256,Map,0.8,0.3303,Estimated
+sender06,Black nylon,1,0,Factor,0,0.6,Estimated
+sender06,Copper,1,0,Factor,0.9,0.3,Estimated
+sender06,GOr insulation,1,512,Map,0.0,0.4827,Estimated
+sender06,Harness tape,1,512,Map,0.0,0.6039,Estimated
+sender06,Natural nylon,1,0,Factor,0,0.47,Estimated
+sender06,Tin plated brass,1,0,Factor,0.85,0.3,Estimated
 steering06,Cap,1,0,Factor,0,0.42,Estimated
 steering06,EZ36 / Black elastomer,14,512,Map,0.0118,0.7308,Estimated
 steering06,EZ36 / Bright steel,8,512,Map,0.8784,0.3244,Estimated

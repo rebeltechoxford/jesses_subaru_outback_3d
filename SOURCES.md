@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
+
+[Engine wiring and harness photography](documentation/e11-route.md) · [Switch, cooler, socket drawings and tool catalog dimensions](documentation/phase06-tools.md). Nominal dimensions and appearance have separate evidence. No exact installed harness or tool CAD was available.
+
 ## Phase 06 · Oil returns and tool access preview · 20 December 2026
 
 [Oil access and validation](documentation/phase06-access.md) records the USDM mechanical and lubrication drawings, 104-H6 figure 226, casting photo and WI-173 / WI-247. The GOr wire code and natural connector are documented. Insulation diameter, socket size and the internal sensing branch remain estimates.

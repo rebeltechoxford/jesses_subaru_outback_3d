@@ -77,12 +77,40 @@ server.listen(8395, "127.0.0.1");
       await click("next");
       assert.equal(await slider.inputValue(), "80");
       await snap("e11-open");
+      for (const [key, match, end] of [
+        ["loom", /452 mm/, 3],
+        ["special", /5 contacts/, 160],
+        ["small", /24 mm comparison/, 160],
+        ["deep", /12 contacts/, 160],
+        ["foot", /1 contact · RH crankcase/, 5],
+        ["tilt", /5 contacts/, 30],
+        ["spacing", /161 of 161/, 8],
+      ]) {
+        await select.selectOption(key);
+        assert.match(await panel.innerText(), match);
+        await snap(key);
+        await click("next");
+        if (key === "loom") await snap("terminal");
+        if (key === "small") {
+          await slider.fill("120");
+          assert.match(await panel.innerText(), /No surface contact/);
+        }
+        await click("view");
+        await click("prev");
+        await slider.fill(String(end));
+        assert.equal(await panel.locator("[data-next]").innerText(), "Reset");
+        if (key === "spacing")
+          assert.match(await panel.innerText(), /23 of 161/);
+        await click("next");
+        assert.equal(await slider.inputValue(), "0");
+        console.log(width, key, "passed");
+      }
       await click("exit");
       await panel.locator("[data-extract]").click();
       await slider.waitFor();
       await click("exit");
       await click("reset");
-      assert.match(await panel.innerText(), /8,339/);
+      assert.match(await panel.innerText(), /8,345/);
       assert.deepEqual(errors, []);
       await page.close();
     }

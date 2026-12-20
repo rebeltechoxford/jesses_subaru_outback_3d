@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
+
+[Tool fit](documentation/phase06-tools.md) and [E11](documentation/e11-route.md) supersede the wire sample as the installed representation. All six new parts are selectable. The 601-pose filter path clears the new branch by 8.121 mm at minimum. The two 26 mm socket profiles and all six crowfoot positions interfere. Keep Phase 06 open. The 3,640-state engine-to-wheel check is clear. The separate mount warnings remain.
+
 ## Phase 06 · Oil returns and tool access preview · 20 December 2026
 
 [Oil access and validation](documentation/phase06-access.md) supersedes the previous 84 mm access limit. The cover-off studies reach below the modeled pan. The bare switch clears by 0.694 mm but the straight socket envelope interferes. The two returns now descend throughout the model. The minimum 0.33° slope and higher pickups need physical checks. The front seal bead is open per ME-03438. Phase 06 stays open.

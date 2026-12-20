@@ -1,5 +1,11 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
+
+[Installed E11 branch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=loom#anatomy) · [Switch socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=special#anatomy) · [Deep socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=deep#anatomy) · [Crowfoot](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=foot#anatomy) · [Axis spacing](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=spacing#anatomy) · [Engineering notes](documentation/phase06-tools.md)
+
+Follow E11 from the switch to the RH coil harness. Tool access is still blocked in the model. The viewer compares reconstructed profiles and does not validate a repair.
+
 ## Phase 06 · Oil returns and tool access preview · 20 December 2026
 
 [Oil access and validation](documentation/phase06-access.md) · [Filter and cup](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=filter#anatomy) · [Switch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=switch#anatomy) · [Socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=socket#anatomy) · [E11 lead](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=e11#anatomy) · [Head to sump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=drains#engine-oil) · [Proposed sensing path](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=sense#engine-oil)

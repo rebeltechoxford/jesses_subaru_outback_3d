@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
+
+Read [tool fit](documentation/phase06-tools.md) and [harness](documentation/e11-route.md) first. The real hex, boss normal, cooler dimensions and chain-case seal location are the next measurements. Preserve the existing coordinates pending evidence. Keep the original 34 mm comparison, the 24 mm alternative and the detached wire sample separate from installed geometry. Re-run check_systems.py before check_route_e11.py and check_switch_tools.py. The steering and E11 packs both have Phase 06 identifiers. Compare pack owners when checking cross-pack contacts. Keep the Phase 03 watchlist, mount flags and Phase 16 register open.
+
 ## Phase 06 · Oil returns and tool access preview · 20 December 2026
 
 Start with [Oil access and validation](documentation/phase06-access.md). Next resolve the 12 socket-envelope contacts against actual tool dimensions, cooler position and port angle. Confirm the E11 wire diameter, boot and harness path. Keep the revised side pickups, pan geometry and crossover flagged as estimates until measured. Retain the Phase 03 watchlist, mount sensitivity flags and Phase 16 register.

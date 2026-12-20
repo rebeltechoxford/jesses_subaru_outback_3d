@@ -5,10 +5,15 @@ from urllib.parse import quote
 
 folder=Path('dist/systems')
 groups=['Power steering','Cooling','Fuel delivery','Exhaust','5-speed automatic','Electrical','HVAC']
-for entry in json.loads((folder/'index.json').read_text()).values():
+for key,entry in json.loads((folder/'index.json').read_text()).items():
     phase=entry['phase']
     target=quote(groups[int(phase)-6])
     source=Path('documentation/steering06.md' if phase=='06' else f'documentation/phase{phase}.md').read_text(encoding='utf8')
+    page=f'phase{phase}'
+    if key=='sender06':
+        page=key
+        target='Wiring&amp;section=Oil%20pressure%20switch'
+        source='\n\n'.join(Path(f'documentation/{name}.md').read_text(encoding='utf8') for name in ['phase06-tools','e11-route'])
     assert not re.search(r'4S4[A-Z0-9]{14}|[A-Z]:[\\/]',source)
     html=markdown.markdown(source,extensions=['tables','fenced_code','sane_lists'])
     html=re.sub(r'href="(?!https?://|#)(?:\.\./)?',r'href="https://github.com/rebeltechoxford/jesses_subaru_outback_3d/blob/main/',html)
@@ -21,4 +26,4 @@ nav{{border-bottom:1px solid #37414a;padding-bottom:1.2rem;font-size:14px}}a{{co
 </style>
 <nav><a href="../?system={target}#anatomy">← View assembly</a> · Outback 3.6R / Engineering preview</nav>
 <main>{html}</main></html>'''
-    (folder/f'phase{phase}.html').write_text(output,encoding='utf8',newline='\n')
+    (folder/f'{page}.html').write_text(output,encoding='utf8',newline='\n')
