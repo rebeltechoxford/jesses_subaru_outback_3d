@@ -1,13 +1,15 @@
 """Audit the deployed GLBs, including PBR factors, packed maps, and texture areas."""
-import csv
+import csv,sys,gzip
+systems='--systems' in sys.argv
 import json,struct,collections,numpy as np,io
 from PIL import Image
 from pathlib import Path
 rows=[]
 seen=set()
 triangles=mapped=images=0
-for file in sorted(Path('dist/assets').glob('*.glb')):
- g=file.read_bytes()
+assets=Path('dist/systems').glob('*.bin') if systems else Path('dist/assets').glob('*.glb')
+for file in sorted(assets):
+ g=gzip.decompress(file.read_bytes()) if systems else file.read_bytes()
  size=struct.unpack_from('<I',g,12)[0]
  doc=json.loads(g[20:20+size])
  def buf(idx):
@@ -60,8 +62,9 @@ for file in sorted(Path('dist/assets').glob('*.glb')):
    metal*=float(packed[:,:,2].mean())
   rows.append([file.stem,m['name'],usage[i],width,'Map' if 'baseColorTexture' in q else 'Factor',round(metal,4),round(rough,4),'Estimated'])
 # Ten mapped case meshes augment the uniform internal study.
-assert len(seen)==20 and mapped==1737
-with open('dist/materials.csv','w',encoding='utf-8',newline='') as out:
+if systems:assert seen==set(json.loads(Path('dist/systems/index.json').read_text()))
+else:assert len(seen)==20 and mapped==1737
+with open('dist/systems/materials.csv' if systems else 'dist/materials.csv','w',encoding='utf-8',newline='') as out:
  writer=csv.writer(out,lineterminator='\n')
  writer.writerow(['Asset','Finish','Mesh primitives','Normal and packed map width (px)','Base color','Mean metallic','Mean roughness','Appearance'])
  writer.writerows(sorted(rows))

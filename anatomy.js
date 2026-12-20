@@ -147,7 +147,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       h = Math.max(h, extent(up));
     }
     span = Math.max(0.12, h * 1.19);
-    frame(point, Math.max(0.16, w * 1.15), dir.multiplyScalar(78));
+    frame(point, Math.max(0.16, w * 1.23), dir.multiplyScalar(78));
   }
   function sync(refit = false, initial = false) {
     for (const m of parts) m.visible = !hidden.has(m);
@@ -217,9 +217,12 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     side.classList.remove("show");
   }
   function showGroup(name, sub = "") {
-    const sections = new Set(
-      (groups.get(name) || []).map((m) => m.userData.section).filter(Boolean),
-    );
+    const members = new Set(groups.get(name) || []);
+    const sectionOf = (m) =>
+      m.userData.system === name
+        ? m.userData.section
+        : m.userData.sharedSection;
+    const sections = new Set([...members].map(sectionOf).filter(Boolean));
     section.replaceChildren(new window.Option("All sections", ""));
     for (const s of [...sections].sort())
       section.add(new window.Option(s[0].toUpperCase() + s.slice(1), s));
@@ -231,8 +234,8 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     if (name)
       for (const m of parts)
         if (
-          m.userData.system !== name ||
-          (section.value && m.userData.section !== section.value)
+          !members.has(m) ||
+          (section.value && sectionOf(m) !== section.value)
         )
           hidden.add(m);
     search.value = "";
@@ -356,7 +359,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     sync(true);
   };
   $("[data-only]").onclick = () => {
-    if (!selected) return showGroup(activeGroup);
+    if (!selected) return showGroup(activeGroup, section.value);
     for (const m of parts) if (m !== selected) hidden.add(m);
     sync(true);
   };
@@ -366,6 +369,11 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     for (const m of [...cuts.keys()]) {
       cuts.delete(m);
       style(m);
+    }
+    const angle = study.querySelector("input");
+    if (angle.value !== "0") {
+      angle.value = 0;
+      angle.dispatchEvent(new Event("input"));
     }
     showGroup("");
   }
@@ -390,6 +398,32 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
             if (!groups.has(d.system)) groups.set(d.system, []);
             groups.get(d.system).push(m);
             root.add(m);
+          }
+          // Share the installed occurrences with functional subsystems.
+          // No scene clones or duplicate picks. Keep the owning system first.
+          for (const m of parts) {
+            const d = m.userData,
+              id = d.occurrence;
+            const share = (name, section) => {
+              if (groups.has(name)) {
+                d.sharedSection = section;
+                groups.get(name).push(m);
+              }
+            };
+            if (/^ez\.(LH|RH)\.(fuel\.rail|injector\.)/.test(id))
+              share("Fuel delivery", "Injection");
+            if (d.system === "Fuel tank") share("Fuel delivery", "Tank");
+            if (/^ez\.centre\.(compressor|ac)\./.test(id))
+              share("HVAC", "refrigeration");
+            if (
+              d.system === "Cooling" &&
+              ["heater", "fans"].includes(d.section)
+            )
+              share("HVAC", d.section);
+            if (id.startsWith("p11.Structure."))
+              share("Fuel delivery", "Access covers");
+            if (id.startsWith("ez.centre.generator."))
+              share("Electrical", "Generator");
           }
           for (const name of [...groups.keys()].sort()) {
             const row = document.createElement("div"),

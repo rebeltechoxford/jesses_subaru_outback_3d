@@ -159,7 +159,7 @@
     }
   },
   "fuel08": {
-    "faces": 117328,
+    "faces": 118106,
     "groups": {
       "cabin": 1,
       "emissions": 27,
@@ -186,6 +186,25 @@
       ],
       "intake": [
         ""
+      ]
+    }
+  },
+  "hvac12": {
+    "faces": 121908,
+    "groups": {
+      "hvac": 179
+    },
+    "images": 33,
+    "materials": 11,
+    "parts": 179,
+    "phase": "12",
+    "retire": [],
+    "sections": {
+      "hvac": [
+        "blower",
+        "distribution",
+        "heater",
+        "refrigeration"
       ]
     }
   }

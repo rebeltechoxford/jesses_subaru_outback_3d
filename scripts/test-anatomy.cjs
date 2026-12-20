@@ -74,7 +74,8 @@ server.listen(8341, "127.0.0.1");
       await click("all");
       if (width < 800) await p.locator("#parts").click();
       await p.getByRole("button", { name: "Hide Body", exact: true }).click();
-      assert.match(await panel.innerText(), /Show hidden \(433\)/);
+      // The structural pans now replace the duplicate ref.floor body sheet.
+      assert.match(await panel.innerText(), /Show hidden \(432\)/);
       if (width < 800) await p.locator("#parts").click();
       await click("all");
       if (width < 800) await p.locator("#parts").click();

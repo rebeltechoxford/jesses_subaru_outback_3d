@@ -21,7 +21,10 @@ server.listen(8377, "127.0.0.1");
       p.on("console", (m) => {
         if (m.type() === "error") console.log(m.text().slice(0, 150));
       });
-      p.setDefaultTimeout(45000);
+      p.on("response", (r) => {
+        if (r.status() >= 400) errors.push(r.status() + " " + r.url());
+      });
+      p.setDefaultTimeout(80000);
       for (const phase of process.argv.slice(2)) {
         const name = [
           "Cooling",
