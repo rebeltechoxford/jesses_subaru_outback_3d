@@ -57,8 +57,8 @@ const crank = mm(crankMM),
 export function accessStudy({ cam, panel, root, draw, frame, finish }) {
   const ui = document.createElement("div");
   ui.hidden = true;
-  ui.innerHTML = `<div class="ref-title"><b>Oil access · Preview</b><button data-exit>Back to engine</button></div>
-  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
+  ui.innerHTML = `<div class="ref-title"><b>Engine fit · Preview</b><a href="./systems/sender06.html" style="font-size:12px;color:#ffb473">Evidence</a><button data-exit>Back to engine</button></div>
+  <div class="ref-row"><select aria-label="Access study" style="flex:1;min-width:0"><option value="cover">Cover · 39 fasteners</option><option value="seal">Cover · Sealant</option><option value="axis">Switch · Photo fit</option><option value="filter">Filter + cup</option><option value="switch">Pressure switch</option><option value="socket">Socket fit · 34 mm</option><option value="e11">E11 · Wire sample</option><option value="loom">E11 · Installed branch</option><option value="special">Switch socket · 4300H</option><option value="small">24 mm comparison · 4300H</option><option value="deep">Deep socket · 4300M</option><option value="foot">Crowfoot · 540/26</option><option value="tilt">Socket pitch</option><option value="spacing">Axis spacing</option></select><button data-near>Closest</button><button data-view>Wide</button></div>
   <div class="at-note" style="line-height:1.4;height:auto" data-phase></div>
   <div class="ref-row"><button data-prev aria-label="Previous position">‹</button><input style="flex:1;min-width:0;accent-color:#ffaf55" aria-label="Extraction position" type="range" min="0" value="0" step="1"><button data-next>Next ›</button></div>
   <div style="font-size:12px;color:#ffba80" data-gap></div>
@@ -90,6 +90,8 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     if (review) {
       const i = +slider.value;
       review.position(i, wide, refit, initial);
+      if (select.value === "axis")
+        $("[data-near]").textContent = i === 0 ? "Photo 209" : "Installed";
       $("[data-prev]").disabled = i === 0;
       $("[data-next]").textContent = i === review.max ? "Reset" : "Next ›";
       slider.setAttribute("aria-valuetext", $("[data-phase]").textContent);
@@ -202,7 +204,9 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
           ? paths.switch
           : paths[key];
     slider.parentNode.hidden = blocked;
-    $("[data-near]").hidden = reviewing || blocked || data === terminalStudy;
+    $("[data-near]").textContent = "Closest";
+    $("[data-near]").hidden =
+      (reviewing && key !== "axis") || blocked || data === terminalStudy;
     $("[data-view]").hidden = blocked;
     select.value = key;
     center = crank.clone().add(mm(data.pivot));
@@ -297,7 +301,7 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
           /timing.cover|upper.pan|upper.oil|lower.oil/.test(id)
         )
           o.material = shell;
-        review?.register(id, o, shell);
+        review?.register(id, o, shell, src.material);
         stage.add(o);
       }
     }
@@ -392,6 +396,11 @@ export function accessStudy({ cam, panel, root, draw, frame, finish }) {
     position();
   };
   $("[data-near]").onclick = () => {
+    if (select.value === "axis") {
+      slider.value = +slider.value === 0 ? review.initial : 0;
+      position();
+      return;
+    }
     slider.value = data.poses.reduce(
       (min, p, i) => (p[3] < data.poses[min][3] ? i : min),
       0,

@@ -334,17 +334,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.591,
+        "mm": 61.3969,
         "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -19.362,
-            -250.65,
-            -217.1599
+            -6.8822,
+            -244.3,
+            -212.6116
           ],
           [
-            -19.362,
+            -6.8822,
             -293.0,
             -250.0
           ]
@@ -393,14 +393,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -331.1602,
             -249.5,
-            38.2671
+            43.657
           ],
           [
-            -328.5,
+            -331.1602,
             -252.5,
-            38.2671
+            43.657
           ]
         ],
         "contacts": []
@@ -497,17 +497,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.8191,
+        "mm": 61.4899,
         "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -23.149,
-            -250.65,
-            -216.7889
+            -10.5917,
+            -244.3,
+            -212.4591
           ],
           [
-            -23.149,
+            -10.5917,
             -293.0,
             -250.0
           ]
@@ -556,14 +556,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -331.065,
             -249.5,
-            42.0743
+            49.3099
           ],
           [
-            -328.5,
+            -331.065,
             -252.5,
-            42.0743
+            49.3099
           ]
         ],
         "contacts": []
@@ -672,17 +672,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 54.0867,
-        "engine": "ez.centre.cover.screw.17.hex",
+        "mm": 61.6228,
+        "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            30.0798,
-            -250.65,
-            -216.357
+            -14.298,
+            -244.3,
+            -212.2419
           ],
           [
-            30.0798,
+            -14.298,
             -293.0,
             -250.0
           ]
@@ -731,14 +731,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.9698,
             -249.5,
-            45.8099
+            54.9584
           ],
           [
-            -328.5,
+            -330.9698,
             -252.5,
-            45.8099
+            54.9584
           ]
         ],
         "contacts": []
@@ -847,17 +847,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.7821,
-        "engine": "ez.centre.cover.screw.17.hex",
+        "mm": 61.7959,
+        "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            26.2993,
-            -250.65,
-            -216.849
+            -18.0,
+            -244.3,
+            -211.96
           ],
           [
-            26.2993,
+            -18.0,
             -293.0,
             -250.0
           ]
@@ -906,14 +906,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.8746,
             -249.5,
-            49.5763
+            60.6058
           ],
           [
-            -328.5,
+            -330.8746,
             -252.5,
-            49.5763
+            60.6058
           ]
         ],
         "contacts": []
@@ -1022,17 +1022,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.5206,
+        "mm": 61.5373,
         "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            22.5107,
-            -250.65,
-            -217.2749
+            22.2968,
+            -244.3,
+            -212.3815
           ],
           [
-            22.5107,
+            22.2968,
             -293.0,
             -250.0
           ]
@@ -1081,14 +1081,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -330.9576,
+            -330.7794,
             -249.5,
-            55.6822
+            66.2557
           ],
           [
-            -330.9576,
+            -330.7794,
             -252.5,
-            55.6822
+            66.2557
           ]
         ],
         "contacts": []
@@ -1185,17 +1185,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.3013,
+        "mm": 61.3199,
         "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            18.7153,
-            -250.65,
-            -217.6347
+            18.5869,
+            -244.3,
+            -212.7383
           ],
           [
-            18.7153,
+            18.5869,
             -293.0,
             -250.0
           ]
@@ -1244,14 +1244,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -330.0,
+            -330.6841,
             -249.5,
-            61.4742
+            71.9115
           ],
           [
-            -330.0,
+            -330.6841,
             -252.5,
-            61.4742
+            71.9115
           ]
         ],
         "contacts": []
@@ -1348,17 +1348,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.1237,
+        "mm": 61.1429,
         "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            14.9142,
-            -250.65,
-            -217.9282
+            14.8712,
+            -244.3,
+            -213.0303
           ],
           [
-            14.9142,
+            14.8712,
             -293.0,
             -250.0
           ]
@@ -1407,14 +1407,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -330.1181,
+            -330.5469,
             -249.5,
-            67.8575
+            80.0513
           ],
           [
-            -330.1181,
+            -330.5469,
             -252.5,
-            67.8575
+            80.0513
           ]
         ],
         "contacts": []
@@ -1525,17 +1525,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.4166,
+        "mm": 61.2326,
         "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -28.8798,
-            -250.678,
-            -217.4089
+            -16.4059,
+            -244.3162,
+            -212.8608
           ],
           [
-            -28.8798,
+            -16.4059,
             -293.0,
             -250.0
           ]
@@ -1698,17 +1698,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.7361,
+        "mm": 61.4137,
         "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -29.4958,
-            -250.6689,
-            -216.8995
+            -16.9425,
+            -244.311,
+            -212.5698
           ],
           [
-            -29.4958,
+            -16.9425,
             -293.0,
             -250.0
           ]
@@ -1873,17 +1873,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 54.0653,
+        "mm": 61.6014,
         "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            -30.1029,
-            -250.6595,
-            -216.3795
+            -17.4739,
+            -244.3056,
+            -212.2695
           ],
           [
-            -30.1029,
+            -17.4739,
             -293.0,
             -250.0
           ]
@@ -2048,17 +2048,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.7821,
-        "engine": "ez.centre.cover.screw.17.hex",
+        "mm": 61.7959,
+        "engine": "ez.centre.cover.screw.16.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            26.2993,
-            -250.65,
-            -216.849
+            -18.0,
+            -244.3,
+            -211.96
           ],
           [
-            26.2993,
+            -18.0,
             -293.0,
             -250.0
           ]
@@ -2107,14 +2107,14 @@
         "fixed": "abs.VDC.controller.cover",
         "localMM": [
           [
-            -328.5,
+            -330.8746,
             -249.5,
-            49.5763
+            60.6058
           ],
           [
-            -328.5,
+            -330.8746,
             -252.5,
-            49.5763
+            60.6058
           ]
         ],
         "contacts": []
@@ -2223,17 +2223,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.4972,
+        "mm": 61.514,
         "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            25.6846,
-            -250.6582,
-            -217.3026
+            25.4727,
+            -244.3081,
+            -212.4091
           ],
           [
-            25.6846,
+            25.4727,
             -293.0,
             -250.0
           ]
@@ -2398,17 +2398,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 53.2214,
+        "mm": 61.24,
         "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            25.0622,
-            -250.6661,
-            -217.7453
+            24.9376,
+            -244.316,
+            -212.849
           ],
           [
-            25.0622,
+            24.9376,
             -293.0,
             -250.0
           ]
@@ -2571,17 +2571,17 @@
         "contacts": []
       },
       "engineBracket": {
-        "mm": 52.9546,
+        "mm": 60.9736,
         "engine": "ez.centre.cover.screw.17.hex",
         "fixed": "fit.centre.cradle.flange",
         "localMM": [
           [
-            24.4321,
-            -250.6739,
-            -218.1772
+            24.395,
+            -244.3237,
+            -213.2794
           ],
           [
-            24.4321,
+            24.395,
             -293.0,
             -250.0
           ]

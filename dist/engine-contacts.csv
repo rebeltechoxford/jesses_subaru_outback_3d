@@ -1,11 +1,9 @@
 part_a,part_b,assembly_a,assembly_b,review_family
 ez.LH.cam.boss.0,ez.LH.cam.centre.0,timing,timing,casting or fitted detail
 ez.LH.cam.boss.0,ez.LH.diagonal.web.0,timing,timing,casting or fitted detail
-ez.LH.cam.boss.0,ez.centre.chain.lug.26,timing,timing,casting or fitted detail
 ez.LH.cam.boss.0,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.LH.cam.boss.1,ez.LH.cam.centre.1,timing,timing,casting or fitted detail
 ez.LH.cam.boss.1,ez.LH.diagonal.web.1,timing,timing,casting or fitted detail
-ez.LH.cam.boss.1,ez.centre.chain.lug.27,timing,timing,casting or fitted detail
 ez.LH.cam.boss.1,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.LH.cam.carrier.0.-1.hex,ez.LH.cam.carrier.0.-1.seat,head,head,fastener or seat
 ez.LH.cam.carrier.0.-1.seat,ez.LH.cylinder.head,head,head,fastener or seat
@@ -239,13 +237,10 @@ ez.LH.cylinder.liner.3,ez.LH.deck,case,case,casting or fitted detail
 ez.LH.cylinder.liner.3,ez.LH.fire.ring.3,case,gasket,sealing interface
 ez.LH.cylinder.liner.3,ez.LH.head.gasket,case,gasket,sealing interface
 ez.LH.deck,ez.LH.head.gasket,case,gasket,sealing interface
-ez.LH.diagonal.web.0,ez.centre.chain.lug.31,timing,timing,casting or fitted detail
-ez.LH.diagonal.web.0,ez.centre.chain.lug.32,timing,timing,casting or fitted detail
 ez.LH.diagonal.web.0,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.LH.diagonal.web.1,ez.centre.accessory.mount.2,timing,hardware,accessory or mount
 ez.LH.diagonal.web.1,ez.centre.accessory.mount.3,timing,hardware,accessory or mount
 ez.LH.diagonal.web.1,ez.centre.bracket.2,timing,hardware,accessory or mount
-ez.LH.diagonal.web.1,ez.centre.chain.lug.34,timing,timing,casting or fitted detail
 ez.LH.diagonal.web.1,ez.centre.mount.stud.2.seat,timing,hardware,fastener or seat
 ez.LH.diagonal.web.1,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.LH.engine.coupler,ez.LH.wiring.bend,loom,loom,wiring or clip
@@ -575,7 +570,6 @@ ez.LH.shoulder.rib.2,ez.LH.valley.web.2,case,case,casting or fitted detail
 ez.LH.shoulder.rib.3,ez.LH.valley.web.3,case,case,casting or fitted detail
 ez.RH.cam.boss.0,ez.RH.cam.centre.0,timing,timing,casting or fitted detail
 ez.RH.cam.boss.0,ez.RH.diagonal.web.0,timing,timing,casting or fitted detail
-ez.RH.cam.boss.0,ez.centre.chain.lug.0,timing,timing,casting or fitted detail
 ez.RH.cam.boss.0,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.RH.cam.boss.1,ez.RH.cam.centre.1,timing,timing,casting or fitted detail
 ez.RH.cam.boss.1,ez.RH.diagonal.web.1,timing,timing,casting or fitted detail
@@ -811,14 +805,11 @@ ez.RH.cylinder.liner.3,ez.RH.deck,case,case,casting or fitted detail
 ez.RH.cylinder.liner.3,ez.RH.fire.ring.3,case,gasket,sealing interface
 ez.RH.cylinder.liner.3,ez.RH.head.gasket,case,gasket,sealing interface
 ez.RH.deck,ez.RH.head.gasket,case,gasket,sealing interface
-ez.RH.diagonal.web.0,ez.centre.chain.lug.6,timing,timing,casting or fitted detail
-ez.RH.diagonal.web.0,ez.centre.chain.lug.7,timing,timing,casting or fitted detail
 ez.RH.diagonal.web.0,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.RH.diagonal.web.1,ez.centre.accessory.mount.0,timing,hardware,accessory or mount
 ez.RH.diagonal.web.1,ez.centre.accessory.mount.1,timing,hardware,accessory or mount
 ez.RH.diagonal.web.1,ez.centre.bracket.0,timing,hardware,accessory or mount
 ez.RH.diagonal.web.1,ez.centre.bracket.1,timing,hardware,accessory or mount
-ez.RH.diagonal.web.1,ez.centre.chain.lug.4,timing,timing,casting or fitted detail
 ez.RH.diagonal.web.1,ez.centre.mount.stud.0.seat,timing,hardware,fastener or seat
 ez.RH.diagonal.web.1,ez.centre.tension.arm,timing,accessories,accessory or mount
 ez.RH.diagonal.web.1,ez.centre.tensioner.shaft,timing,drive,shaft interface
@@ -1395,7 +1386,6 @@ ez.centre.bracket.0,ez.centre.timing.cover,hardware,timing,accessory or mount
 ez.centre.bracket.1,ez.centre.bracket.eye.1,hardware,hardware,accessory or mount
 ez.centre.bracket.1,ez.centre.timing.cover,hardware,timing,accessory or mount
 ez.centre.bracket.2,ez.centre.bracket.eye.2,hardware,hardware,accessory or mount
-ez.centre.bracket.2,ez.centre.chain.lug.38,hardware,timing,accessory or mount
 ez.centre.bracket.2,ez.centre.timing.cover,hardware,timing,accessory or mount
 ez.centre.bracket.3,ez.centre.bracket.eye.3,hardware,hardware,accessory or mount
 ez.centre.bracket.3,ez.centre.timing.cover,hardware,timing,accessory or mount
@@ -1448,7 +1438,6 @@ ez.centre.chain.lug.12,ez.centre.cover.screw.12.seat,timing,timing,fastener or s
 ez.centre.chain.lug.12,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.centre.chain.lug.13,ez.centre.cover.screw.13.seat,timing,timing,fastener or seat
 ez.centre.chain.lug.13,ez.centre.timing.cover,timing,timing,casting or fitted detail
-ez.centre.chain.lug.14,ez.centre.cooler.return,timing,cooling,plumbing or switch
 ez.centre.chain.lug.14,ez.centre.cover.screw.14.seat,timing,timing,fastener or seat
 ez.centre.chain.lug.14,ez.centre.timing.cover,timing,timing,casting or fitted detail
 ez.centre.chain.lug.15,ez.centre.cover.screw.15.seat,timing,timing,fastener or seat

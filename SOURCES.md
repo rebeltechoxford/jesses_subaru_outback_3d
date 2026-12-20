@@ -1,5 +1,9 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Chain cover and switch photo preview · 20 December 2026
+
+[ME-03499, ME-03545, ME-04264, ME-04266, Subaru training figures 143, 144 and 209 and ThreeBond 1217G](documentation/phase06-cover.md). Groups, order, drive split and liquid gasket are supported. Installed XYZ, pressed film thickness, thread profile and switch axis still need measurement.
+
 ## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
 
 [Engine wiring and harness photography](documentation/e11-route.md) · [Switch, cooler, socket drawings and tool catalog dimensions](documentation/phase06-tools.md). Nominal dimensions and appearance have separate evidence. No exact installed harness or tool CAD was available.

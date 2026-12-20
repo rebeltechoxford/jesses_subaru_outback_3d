@@ -1,5 +1,9 @@
 # Change log
 
+## Phase 06 · Chain cover and switch photo preview · 20 December 2026
+
+Corrected chain-cover fastener types and seating. Replaced a composite ring with gray silicone and extended the cover to the joint face. Added the 39-bolt study, perimeter separation and 118 switch trials, including the photo 209 estimate. [Results and sources](documentation/phase06-cover.md).
+
 ## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
 
 Added the installed oil pressure lead, selectable PBR hardware, harness close-ups and a tool comparison with 26 and 24 mm profiles. Added cross-pack screening within the same phase. Rechecked the switch, filter, steering, engine motion, timing, crank and valve train. [Results and open questions](documentation/phase06-tools.md).

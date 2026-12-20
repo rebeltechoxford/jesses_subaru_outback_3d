@@ -41,7 +41,7 @@ server.listen(8395, "127.0.0.1");
           ),
         );
       };
-      const key = width > 500 ? "filter" : "switch";
+      const key = width > 500 ? "cover" : "axis";
       await page.goto(base + "?access=" + key + "#anatomy");
       await slider.waitFor();
       assert.equal(await select.inputValue(), key);
@@ -78,6 +78,9 @@ server.listen(8395, "127.0.0.1");
       assert.equal(await slider.inputValue(), "80");
       await snap("e11-open");
       for (const [key, match, end] of [
+        ["cover", /External hex/, 38],
+        ["seal", /0.20 mm film/, 3],
+        ["axis", /Photo 209/, 117],
         ["loom", /452 mm/, 3],
         ["special", /5 contacts/, 160],
         ["small", /24 mm comparison/, 160],
@@ -91,6 +94,49 @@ server.listen(8395, "127.0.0.1");
         await snap(key);
         await click("next");
         if (key === "loom") await snap("terminal");
+        if (key === "cover") {
+          assert.match(await panel.innerText(), /Recessed hex/);
+          await slider.fill("20");
+          assert.match(await panel.innerText(), /M6 × 53/);
+          await snap("cover-long");
+          await click("view");
+          await snap("cover-wide");
+          const results = await slider.evaluate((el) =>
+            Array.from({ length: 39 }, (_, i) => {
+              el.value = i;
+              el.dispatchEvent(new Event("input"));
+              return el.closest(".anatomy-panel").querySelector("[data-gap]")
+                .textContent;
+            }),
+          );
+          assert.equal(
+            results.filter((label) => label.includes("M6 × 21")).length,
+            5,
+          );
+          assert.equal(
+            results.filter((label) => label.includes("M6 × 53")).length,
+            4,
+          );
+          assert.equal(
+            results.filter((label) => label.includes("External hex")).length,
+            1,
+          );
+          await click("view");
+        }
+        if (key === "seal") {
+          await slider.fill("2");
+          await snap("seal-open");
+        }
+        if (key === "axis") {
+          await click("near");
+          assert.equal(await slider.inputValue(), "0");
+          await click("near");
+          assert.equal(await slider.inputValue(), "16");
+          assert.match(
+            await panel.locator("[data-phase]").innerText(),
+            /Photo 209/,
+          );
+        }
         if (key === "small") {
           await slider.fill("120");
           assert.match(await panel.innerText(), /No surface contact/);

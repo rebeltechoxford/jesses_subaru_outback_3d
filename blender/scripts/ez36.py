@@ -51,6 +51,7 @@ for key,label in [('OilMark','Oil cap lettering'),('GoldPoly','Safety yellow nyl
     mats[key]=mapped(key,'EZ36 / '+label)
 for key,label in [('rubber','Black elastomer'),('socket','Connector polymer'),('red','Terminal boot'),('gasket','Composite gasket'),('plate','Pressed steel'),('zinc','Plated hardware'),('copper','Winding copper'),('liner','Ground steel'),('ferrule','Bright steel')]:
     mats[key]=mapped(key,'EZ36 / '+label)
+mats['RTV']=mapped('RTV','EZ36 / Grey silicone FIPG')
 role='fixed'
 parts=[]
 def add(name, pts, faces, mat, move=(0,0,0), edge=0):
@@ -169,7 +170,7 @@ def export_parts(asset):
         ob['finish']=mat.name
         if not mat.get('ezSurface'):continue
         uv=mesh.uv_layers.new(name='Engine surface')
-        pitch={'rubber':.073,'socket':.062,'red':.056,'gasket':.074,'plate':.127,'zinc':.062,'copper':.06,'liner':.105,'ferrule':.087,'GoldPoly':.056,'OilMark':.036,'Cam':.168,'Plenum':.108,'Cut':.155,'Enamel':.204,'Alloy':.142}[mat['ezSurface']]
+        pitch={'RTV':.036,'rubber':.073,'socket':.062,'red':.056,'gasket':.074,'plate':.127,'zinc':.062,'copper':.06,'liner':.105,'ferrule':.087,'GoldPoly':.056,'OilMark':.036,'Cam':.168,'Plenum':.108,'Cut':.155,'Enamel':.204,'Alloy':.142}[mat['ezSurface']]
         for f in mesh.polygons:
             w=[abs(c) for c in f.normal]
             axis=w.index(max(w))
@@ -495,9 +496,15 @@ else:
             a,b=(u+v)*(offset/(1+u.dot(v)))
             row.append(V((x-b,-depth,z+a)))
         return row
-    loft('Chain case seal',[section(d,f) for d,f in [(181,0),(184,0),(184,5),(181,5)]],'gasket',loop=True)
+    # ME-03499 / ME-03545. The 3.5 ± 0.5 mm diameter is before compression.
+    film=loft('Chain case seal',[section(d,f) for d,f in [
+        (181,.42),(181.04,.32),(181.1,.30),(181.16,.32),(181.2,.42),
+        (181.2,4.58),(181.16,4.68),(181.1,4.7),(181.04,4.68),(181,4.58)]],'RTV',loop=True)
+    film['drawing']='ME-03545'
+    film['basis']='Liquid gasket perimeter. 3.5 ± 0.5 mm applied bead. Compressed thickness estimated.'
+    film['filmMM']=.20
     timing=loft('Timing cover',[section(d,f) for d,f in
-        [(233.5,8),(230,5),(184,5),(184,0),(232,0),(235,1),(237,4)]],'Alloy')
+        [(233.5,8),(230,5),(181.2,5),(181.2,0),(232,0),(235,1),(237,4)]],'Alloy')
     drill(timing,V((0,-235,0)),Y,35,72)
     drill(timing,V((307,-206,129)),Z,17,50)
     G=V((.32,0,1)).normalized()
@@ -521,18 +528,40 @@ else:
     channel='centre'
     # ME-04264. Keep all 39 fasteners and register the seats to the new face.
     group,drawing,shift,kind=setgroup('timing','ME-04264',-Y*120)
-    stations=[(-389,-54),(-389,46),(-352,115),(-250,94),(-154,79),(-229,10),(-146,-55),(-74,-32),
-        (-68,24),(-320,-123),(-244,-128),(-190,-95),(-160,-92),
-        (-140,-180),(-112,-195),(-78,-201),(-32,-211),(25,-212),(65,-201),(103,-195),(125,-155),(150,-162),
-        (164,-148),(194,-148),(245,-143),(313,-126),(389,-50),(389,51),(333,122),
-        (252,85),(235,3),(187,-63),(120,-82),(76,-32),(73,37),(190,65),(-11,95),(20,93),(113,74)]
+    with open(R+'dist/chain-bolts.json') as stream:
+        stations=json.load(stream)
     assert len(stations)==39
-    for j,(x,z) in enumerate(stations):
-        # Low bosses below the hydraulic controller retain the same screw heads.
-        height=4 if j in (1,2) else 8
-        p=V((x,-235-height/2,z))
-        cyl('Chain lug '+str(j),p,Y,8.4,height,'Alloy',bore=3.3)
-        bolt('Cover screw '+str(j),p-Y*height/2,-Y,5.5)
+    # End at the cover skin until the tapped seats and depths are known.
+    for spec in sorted(stations,key=lambda s:s['id']):
+        j=spec['id']
+        c=V((spec['x'],-237,spec['z']))
+        name='Cover screw '+str(j)
+        lug=cyl('Chain lug '+str(j),c-Y*.50,Y,7.45,1,'Alloy',bore=3.3)
+        seat=cyl(name+' seat',c-Y*1.65,Y,7,1.3,'plate',bore=3.12)
+        # Match ring counts through the recessed hex and its lead-in chamfer.
+        external=spec['drive']=='external'
+        def ring(depth,r,hexagonal=False):
+            row=[]
+            for i in range(48):
+                a=tau*i/48
+                radius=r/cos(a%(tau/6)-tau/12) if hexagonal else r
+                row.append(c+V((radius*cos(a),-depth,radius*sin(a))))
+            return row
+        profile=[(.1,2.72),(0.25,3),(2.3,3)]
+        if external:
+            rows=[ring(*s) for s in profile]+[ring(d,r,True) for d,r in [(2.3,4.7),(2.58,5),(6.16,5),(6.6,4.55)]]
+        else:
+            rows=[ring(*s) for s in profile+[(2.3,5.05),(2.54,5.35),(6.92,5.35),(7.3,4.96)]]
+            rows.extend([ring(d,r,True) for d,r in [(7.3,2.76),(7.06,2.51),(4.12,2.51),(3.95,2.37)]])
+        cap=loft(name+' hex',rows,'zinc')
+        for ob in (lug,seat,cap):
+            ob['drawing']='ME-04264 / ME-04266'
+            ob['sequence']=spec['number']
+            ob['boltGroup']=spec['group']
+            ob['lengthMM']=spec['length']
+            ob['driveType']=spec['drive']
+            ob['basis']='104-H6 figures 143-144. Estimated seat and head dimensions. Hidden shank omitted.'
+        cap['part']='Cover '+str(spec['number'])+' · M6 × '+str(spec['length'])+(' external hex' if external else ' socket head')
 
     # Shared six-pulley reference path, coordinates from model.js shifted to crank origin.
     group,drawing,shift,kind=setgroup('hardware','ME-04411',V((0,-137,0)))

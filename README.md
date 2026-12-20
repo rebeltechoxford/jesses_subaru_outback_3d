@@ -1,5 +1,11 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Chain cover and switch photo preview · 20 December 2026
+
+[39 cover bolts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=cover#anatomy) · [Sealant](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=seal#anatomy) · [Photo 209 comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=axis#anatomy) · [Results](documentation/phase06-cover.md)
+
+Use Wide to locate a fastener, then Close-up to inspect the loose bolt. The switch position remains provisional. The socket still interferes at every tested location somewhere along its path.
+
 ## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
 
 [Installed E11 branch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=loom#anatomy) · [Switch socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=special#anatomy) · [Deep socket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=deep#anatomy) · [Crowfoot](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=foot#anatomy) · [Axis spacing](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=spacing#anatomy) · [Engineering notes](documentation/phase06-tools.md)

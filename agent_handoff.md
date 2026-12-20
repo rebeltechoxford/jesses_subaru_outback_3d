@@ -1,5 +1,9 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Chain cover and switch photo preview · 20 December 2026
+
+Start with [cover and photo evidence](documentation/phase06-cover.md). Preserve the February 2010 configuration, existing switch coordinates and routing until the photo hypothesis can be reconciled with the pan and RH exhaust geometry. Recheck casting depth, header flange, cooler axis and drilled feed as a set. Model the missing internal cover sleeves and sealing paths before extending the installed screws. Use scripts/chain_rtv.py, blender/scripts/ez36.py, scripts/check_cover06.py and scripts/check_switch_tools.py. The visible Blender review contains the cover and hardware. Keep the Phase 03 watchlist, mount sensitivity and Phase 16 register open.
+
 ## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
 
 Read [tool fit](documentation/phase06-tools.md) and [harness](documentation/e11-route.md) first. The real hex, boss normal, cooler dimensions and chain-case seal location are the next measurements. Preserve the existing coordinates pending evidence. Keep the original 34 mm comparison, the 24 mm alternative and the detached wire sample separate from installed geometry. Re-run check_systems.py before check_route_e11.py and check_switch_tools.py. The steering and E11 packs both have Phase 06 identifiers. Compare pack owners when checking cross-pack contacts. Keep the Phase 03 watchlist, mount flags and Phase 16 register open.

@@ -1,5 +1,9 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Chain cover and switch photo preview · 20 December 2026
+
+See [the 118-position test](phase06-cover.md). Measure the relative switch and cooler pad centers and face depths against the upper pan and RH exhaust. Retain the actual flange, feed and loom interfaces in the next combined check. The original axis spacing trial at 61 mm now has nine blocked poses. The cover still needs actual bolt seats, tapped holes, center sleeves, interior sealant and measured joint thickness.
+
 ## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
 
 Measure [E11](e11-route.md) wire OD, stripe, insulation, clip and slack at the actual vehicle. Record cooler OD, face depths, switch hex, axis spacing and angle relative to the filter. Verify [socket access](phase06-tools.md) and the seal profile before moving the seat or changing the internal feed. The 61 mm hypothetical spacing still has 10 blocked positions. No assumed move has been applied.

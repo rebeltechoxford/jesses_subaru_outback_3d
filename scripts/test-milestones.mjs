@@ -1093,6 +1093,7 @@ assert.deepEqual([...finishes].sort(), [
   "GoldPoly",
   "OilMark",
   "Plenum",
+  "RTV",
   "copper",
   "ferrule",
   "gasket",
@@ -1166,7 +1167,7 @@ for (const name of [
 ])
   assert.ok(engine.has("ez.centre." + name), name);
 console.log(
-  "Phase 05 · 1184 exterior parts, six 92 mm bores, 16 mapped finishes.",
+  "Phase 05 · 1184 exterior parts, six 92 mm bores, 17 mapped finishes.",
 );
 
 const contacts = fs
@@ -1175,7 +1176,7 @@ const contacts = fs
   .split("\n")
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2202);
+assert.equal(contacts.length, 2191);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1508,11 +1509,41 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
 assert.equal(checkedGeometries.size, 1737);
-// Recut both descending returns and the open upper-pan seal seat.
-assert.equal(texturedTriangles, 1269464);
+// Cover FIPG perimeter, stepped screw heads and recessed drives.
+assert.equal(texturedTriangles, 1323994);
+const switchTrial = JSON.parse(
+  fs.readFileSync("dist/switch-grid.json", "utf8"),
+);
+assert.equal(switchTrial.length, 118);
+assert.equal(
+  new Set(switchTrial.map((p) => [p.aft, p.height, p.outboard].join("/"))).size,
+  118,
+);
+assert.ok(switchTrial.every((p) => p.blocked > 0 && p.blocked <= 161));
+assert.equal(
+  switchTrial.reduce((sum, p) => sum + p.blocked, 0),
+  17953,
+);
+const photograph = switchTrial.find(
+  (p) => p.aft === 20 && p.height === 62 && p.outboard === 0,
+);
+assert.deepEqual(photograph.switch, ["ez.centre.upper.pan.flange"]);
+assert.equal(photograph.blocked, 161);
+const chainBolts = JSON.parse(fs.readFileSync("dist/chain-bolts.json", "utf8"));
+assert.equal(chainBolts.length, 39);
+for (const [i, row] of chainBolts.entries()) {
+  const b = engine.get("ez.centre.cover.screw." + row.id + ".hex").userData;
+  assert.equal(b.sequence, i + 1);
+  assert.equal(b.driveType, i === 0 ? "external" : "socket");
+  assert.equal(b.lengthMM, row.length);
+}
+assert.equal(
+  engine.get("ez.centre.chain.case.seal").material.userData.ezSurface,
+  "RTV",
+);
 const access = JSON.parse(fs.readFileSync("dist/access06.json", "utf8"));
 for (const [name, count, minimum, cover] of [
-  ["filter", 601, 2.42, 129],
+  ["filter", 601, 2.55, 129],
   ["switch", 794, 0.69, 214],
 ]) {
   const run = access[name];
@@ -1529,7 +1560,7 @@ const finishRows = fs
   .split("\n")
   .slice(1);
 // Include the case, drive, crank and valvetrain finishes.
-assert.equal(finishRows.length, 221);
+assert.equal(finishRows.length, 222);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
   7,

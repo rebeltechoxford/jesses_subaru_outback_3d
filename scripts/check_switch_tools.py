@@ -124,7 +124,7 @@ def inspect():
         results['spacing'].append(dict(value=round(spacing,2),hits=sorted(tests[worst]),offset=(center-ORIGIN-X*worst).tolist(),dx=worst,blocked=sum(map(bool,tests))))
         print('spacing',round(spacing,2),'blocked',sum(map(bool,tests)), 'seated',len(tests[0]),
               'other',sorted(k for k in set.union(*tests) if 'cooler' not in k and 'filter' not in k),flush=True)
-    assert [s['blocked'] for s in results['spacing']]==[161,161,136,125,31,24,16,10,23]
+    assert [s['blocked'] for s in results['spacing']]==[161,161,134,122,28,21,13,9,23]
     print('tilt',[(r['value'],len(r['hits'])) for r in study[::3]])
     Path('dist/switch-tools.json').write_text(json.dumps(results,separators=(',',':'))+'\n',newline='\n')
 

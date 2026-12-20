@@ -715,14 +715,14 @@
   },
   "filterAccess": {
     "filter": {
-      "mm": 3.1873,
-      "atMM": 8.0,
-      "part": "ez.centre.chain.case.seal"
+      "mm": 3.3237,
+      "atMM": 5.0,
+      "part": "ez.centre.timing.cover"
     },
     "cup": {
-      "mm": 2.4242,
+      "mm": 2.5505,
       "atMM": 0.0,
-      "part": "ez.centre.chain.case.seal"
+      "part": "ez.centre.timing.cover"
     },
     "switch": {
       "mm": 17.0342,
@@ -758,6 +758,6 @@
     "Pickup to pump": 3.2e-05
   },
   "hardOverlaps": 0,
-  "boundsCandidates": 223,
+  "boundsCandidates": 224,
   "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Physical pairs exclude display volumes. maxObstructionMM3 independently checks each non-crank passage against physical parts. No hydraulic seal or pressure test."
 }

@@ -1,5 +1,9 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Chain cover and switch photo preview · 20 December 2026
+
+[Chain cover validation](documentation/phase06-cover.md) supersedes the earlier seal, tool spacing table and contact count. 39 registered heads, 38 recessed drives, one external hex, three illustrated lengths, 2,191 contact candidates. The engine-to-wheel sweep cleared 3,640 states. The cup cleared the new aluminum edge by 2.5505 mm. Of 118 trial positions, none passed the complete straight socket sweep. Keep Phase 06 open.
+
 ## Phase 06 · Installed E11 branch and tool fit preview · 20 December 2026
 
 [Tool fit](documentation/phase06-tools.md) and [E11](documentation/e11-route.md) supersede the wire sample as the installed representation. All six new parts are selectable. The 601-pose filter path clears the new branch by 8.121 mm at minimum. The two 26 mm socket profiles and all six crowfoot positions interfere. Keep Phase 06 open. The 3,640-state engine-to-wheel check is clear. The separate mount warnings remain.

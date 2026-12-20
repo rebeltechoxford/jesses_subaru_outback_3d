@@ -1,4 +1,5 @@
 import { BufferGeometry, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import { coverStudy } from "./cover-study.js";
 import tools from "./dist/switch-tools.json";
 
 const stations = [
@@ -36,11 +37,13 @@ const presets = {
   tilt: [0, 5, 10, 15, 20, 25, 30],
   spacing: [0, 1, 2, 3, 4, 5, 6, 7, 8],
 };
-export const reviewModes = Object.keys(presets);
+export const reviewModes = [...Object.keys(presets), "cover", "seal", "axis"];
 export function createReview(
   key,
   { stage, cleanup, tool, mm, center, crank, frame, cam, ui },
 ) {
+  if (["cover", "seal", "axis"].includes(key))
+    return coverStudy(key, { stage, cleanup, mm, crank, frame, ui });
   const loom = key === "loom",
     pitch = key === "tilt",
     offset = key === "spacing",
