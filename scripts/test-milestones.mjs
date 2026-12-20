@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Box3, Vector3, Raycaster } from "three";
 
@@ -44,7 +45,14 @@ function inspectFinish(m) {
   }
 }
 async function load(name, count) {
-  const data = fs.readFileSync("dist/assets/" + name + ".glb");
+  const path = "dist/assets/" + name + ".glb";
+  // The Site ships the engine as a lossless gzip bundle. Exercise exactly
+  // those bytes and compare with the Blender export when it is present.
+  const data = name === "ez36"
+    ? gunzipSync(fs.readFileSync("dist/assets/ez36.bin"))
+    : fs.readFileSync(path);
+  if (name === "ez36" && fs.existsSync(path))
+    assert.ok(data.equals(fs.readFileSync(path)), "Engine bundle is stale");
   const { scene } = await new GLTFLoader().parseAsync(
     data.buffer.slice(data.byteOffset, data.byteOffset + data.length),
     "",
@@ -583,7 +591,7 @@ console.log(
   }
   assert.equal(rows.filter((r) => r[3] === "fit").length, 584);
   assert.equal(
-    fs.readFileSync("dist/phase03-pairs.csv", "utf8").trim().split("\n").length,
+    fs.readFileSync("dist/phase03-pairs.csv", "utf8").trim().split(/\r?\n/).length,
     rows.length + 1,
   );
   console.log(
@@ -771,7 +779,7 @@ console.log(
   const csv = fs
     .readFileSync("dist/epb-sweep.csv", "utf8")
     .trim()
-    .split("\n")
+    .split(/\r?\n/)
     .slice(1);
   assert.equal(csv.length, 32);
   function verifyGap(d) {
@@ -793,7 +801,7 @@ console.log(
   const mounts = fs
     .readFileSync("dist/epb-mounts.csv", "utf8")
     .trim()
-    .split("\n")
+    .split(/\r?\n/)
     .slice(1);
   assert.equal(mounts.length, 15);
   for (const row of mounts) {
@@ -806,7 +814,7 @@ console.log(
   const gaps = fs
     .readFileSync("dist/epb-fixed.csv", "utf8")
     .trim()
-    .split("\n")
+    .split(/\r?\n/)
     .slice(1);
   assert.equal(gaps.length, 20);
   const markers = JSON.parse(fs.readFileSync("epb-mounts.json"));
@@ -968,7 +976,7 @@ console.log(
     fs
       .readFileSync("dist/" + name + ".csv", "utf8")
       .trim()
-      .split("\n")
+      .split(/\r?\n/)
       .slice(1)
       .map((s) => s.split(","));
   const fine = csv("phase03-refined"),
@@ -1120,7 +1128,7 @@ console.log(
   const entries = fs
     .readFileSync("dist/upstream-sweep.csv", "utf8")
     .trim()
-    .split("\n")
+    .split(/\r?\n/)
     .slice(1)
     .map((s) => s.split(","));
   assert.equal(new Set(entries.map((r) => r.slice(0, 3).join(","))).size, 520);
@@ -1258,7 +1266,7 @@ console.log(
 const contacts = fs
   .readFileSync("dist/engine-contacts.csv", "utf8")
   .trim()
-  .split("\n")
+  .split(/\r?\n/)
   .slice(1)
   .map((r) => r.split(","));
 assert.equal(contacts.length, 2218);
@@ -1278,7 +1286,7 @@ const engineFit = JSON.parse(fs.readFileSync("engine-report.json"));
 const engineRows = fs
   .readFileSync("dist/engine-sweep.csv", "utf8")
   .trim()
-  .split("\n")
+  .split(/\r?\n/)
   .slice(1)
   .map((x) => x.split(","));
 assert.equal(engineRows.length, 520);
@@ -1303,7 +1311,7 @@ assert.equal(engineFit.retiredSheet.reproduced, 26);
 const coverRows = fs
   .readFileSync("dist/engine-apron.csv", "utf8")
   .trim()
-  .split("\n")
+  .split(/\r?\n/)
   .slice(1)
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
@@ -1391,7 +1399,7 @@ const mountFit = await load("front-mount", 28);
   const rows = fs
     .readFileSync("dist/support-sweep.csv", "utf8")
     .trim()
-    .split("\n")
+    .split(/\r?\n/)
     .slice(1)
     .map((r) => r.split(","));
   assert.equal(coupled.poses, 3640);
@@ -1500,7 +1508,7 @@ const timingParts = await load("ez36-timing", 940);
   const corrected = fs
     .readFileSync("dist/timing-resolution.csv", "utf8")
     .trim()
-    .split("\n")
+    .split(/\r?\n/)
     .slice(1);
   assert.equal(
     new Set(corrected.map((line) => line.split(",").slice(0, 2).join(",")))
@@ -1520,7 +1528,7 @@ const timingParts = await load("ez36-timing", 940);
   const rows = fs
     .readFileSync("dist/timing-sweep.csv", "utf8")
     .trim()
-    .split("\n")
+    .split(/\r?\n/)
     .slice(1);
   assert.equal(rows.length, 721);
   const getPart = (name) => {
@@ -1612,7 +1620,7 @@ import { valvePose } from "../valvetrain.mjs";
   const rows = fs
     .readFileSync("dist/valve-sweep.csv", "utf8")
     .trim()
-    .split("\n");
+    .split(/\r?\n/);
   const cols = rows.shift().split(",");
   assert.equal(rows.length, 2163);
   for (const line of rows) {
@@ -1687,7 +1695,7 @@ import { valvePose } from "../valvetrain.mjs";
     assert.ok(row.numericalResidualMM3 < row.expectedCutMM3 * 0.0001);
   }
   assert.equal(
-    fs.readFileSync("dist/passage-ports.csv", "utf8").trim().split("\n").length,
+    fs.readFileSync("dist/passage-ports.csv", "utf8").trim().split(/\r?\n/).length,
     43,
   );
   assert.deepEqual(Object.values(audit.sharedMM3), [0, 0, 0]);
@@ -1894,7 +1902,7 @@ assert.equal(Math.min(...fitTools.coupled.map((p) => p[0])), 0.5);
 const finishRows = fs
   .readFileSync("dist/materials.csv", "utf8")
   .trim()
-  .split("\n")
+  .split(/\r?\n/)
   .slice(1);
 // Include the case, drive, crank and valvetrain finishes.
 assert.equal(finishRows.length, 232);
@@ -1926,7 +1934,7 @@ const supports = JSON.parse(fs.readFileSync("dist/engine-mounts.json"));
 const samples = fs
   .readFileSync("dist/engine-motion.csv", "utf8")
   .trim()
-  .split("\n")
+  .split(/\r?\n/)
   .slice(1)
   .map((x) => x.split(","));
 assert.equal(samples.length, 3640);
@@ -1976,6 +1984,103 @@ console.log(
 const { crankKinematics } = await import("../crank.mjs");
 const crankRef = JSON.parse(fs.readFileSync("crank-reference.json", "utf8"));
 const kin = crankKinematics(crankRef);
+{
+  const { extractionPose, leavesWithCap } = await import("../extraction.mjs");
+  const audit = JSON.parse(fs.readFileSync("dist/extraction.json"));
+  const cuts = JSON.parse(fs.readFileSync("dist/extraction-sections.json"));
+  assert.deepEqual(
+    audit.stations.map((s) => s.cylinder),
+    [1, 4, 2, 5, 3, 6],
+  );
+  assert.equal(audit.contacts, 0);
+  assert.equal(audit.jointHardware, 45);
+  assert.equal(audit.caseMeshes, 12);
+  assert.equal(audit.installedMeshes, 12);
+  assert.equal(audit.samples, 4008);
+  let samples = 0;
+  const distance = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
+  for (const s of audit.stations) {
+    const n = s.cylinder,
+      c = kin.cylinders[n - 1];
+    assert.equal(c.bank, s.bank);
+    assert.equal(s.samples, s.preRoll.length + audit.path.length);
+    assert.equal(s.controls[0], "ezi.crank.pin." + n);
+    assert.equal(
+      s.controls[1],
+      "ez." + c.bank + ".cylinder.liner." + Math.ceil(n / 2),
+    );
+    assert.equal(s.preRoll.length, n > 3 ? 180 : 0);
+    assert.equal(s.rodToLinerMM.length, s.samples);
+    assert.equal(s.closestLinerMM, Math.min(...s.rodToLinerMM));
+    assert.equal(
+      s.rodToLinerMM[s.closestSample + s.preRoll.length],
+      s.closestLinerMM,
+    );
+    assert.ok(
+      Math.abs(distance(...s.witnessesMM) - s.closestLinerMM) < 0.00001,
+    );
+    assert.ok(s.closestLinerMM >= s.alignedRadialMM && s.alignedRadialMM > 0);
+    assert.ok(s.deckExitMM > 0 && s.rodErrorMM < 0.0001);
+    const keys = [...inner.keys()].filter((id) =>
+      id.startsWith("ezi.cyl." + n + "."),
+    );
+    assert.equal(keys.filter(leavesWithCap).length, 4);
+    assert.equal(keys.filter((k) => !leavesWithCap(k)).length, 19);
+    assert.equal(cuts[n].length, 2);
+    for (const [i, cut] of cuts[n].entries()) {
+      assert.ok(Math.abs(cut.y - c.y - i * 16) < 0.0001);
+      assert.equal(Object.keys(cut.faces).length, 3);
+      for (const face of Object.values(cut.faces)) {
+        assert.equal(face.indices.length % 3, 0);
+        assert.ok(
+          face.indices.length &&
+            face.indices.every((i) => i >= 0 && i < face.points.length),
+        );
+      }
+    }
+    let prev;
+    for (let i = -s.preRoll.length; i < audit.path.length; i++) {
+      const p = extractionPose(audit, kin, s, i),
+        a = (p.rodDeg * Math.PI) / 180,
+        l = kin.values.rodLengthMM;
+      const q = [
+        p.big[0] + l * Math.cos(a),
+        p.big[1],
+        p.big[2] - l * Math.sin(a),
+      ];
+      assert.ok(distance(p.wrist, q) < 1e-6);
+      assert.ok(Math.abs(p.wrist[1] - c.y) < 0.0001 && p.wrist[2] === 0);
+      if (i <= 0) {
+        const k = kin.state(p.crank)[n - 1];
+        assert.ok(
+          distance(k.pin, p.big) < 1e-5 && distance(k.wrist, p.wrist) < 1e-5,
+        );
+      }
+      if (i >= audit.aligned) assert.ok(Math.abs(p.big[2]) < 0.0001);
+      if (s.keys[i]) {
+        assert.ok(distance(p.big, s.keys[i].bigEndMM) < 0.00001);
+        assert.ok(Math.abs(p.crank - s.keys[i].crankDeg) < 0.00001);
+      }
+      if (prev) {
+        assert.ok(
+          distance(prev.big, p.big) < 1 && distance(prev.wrist, p.wrist) < 1,
+        );
+        assert.ok(Math.abs(((p.crank - prev.crank + 540) % 360) - 180) < 0.501);
+      }
+      prev = p;
+      samples++;
+    }
+    if (n > 3) {
+      const first = audit.stations.find((r) => r.cylinder === s.first);
+      const at = extractionPose(audit, kin, s, -s.preRoll.length);
+      assert.equal(first.keys[audit.path.length - 1].crankDeg, at.crank);
+    }
+  }
+  assert.equal(samples, audit.samples);
+  console.log(
+    "Piston removal · 4,008 poses, six passage checks, 36 cut faces and twelve controls.",
+  );
+}
 {
   // Independent ME(H6DO)-2 reference. Companion pistons also reach
   // TDC, so check compression, power and both sets of valves as well.
@@ -2148,7 +2253,7 @@ for (const c of kin.cylinders) {
 const sweep = fs
   .readFileSync("dist/crank-sweep.csv", "utf8")
   .trim()
-  .split("\n")
+  .split(/\r?\n/)
   .slice(1)
   .map((r) => r.split(","));
 assert.equal(sweep.length, 721 * 6);

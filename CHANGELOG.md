@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Paired piston removal and liner clearance · 20 December 2026
+
+The removal viewer follows the modeled pairs 1/4, 2/5 and 3/6. Play a path, drag the slider or jump to a stage. Follow rod shows the changing distance to the liner. Liner gap marks the two nearest surface points. The moving assembly keeps its rod-side bearing, wrist pin and clips. Each study starts with both caps, their bearing halves and bolts already off.
+
+Across 4,008 sampled poses, the active assemblies cleared the crank, neighboring parts, two versions of the block and 45 case hardware pieces. The smallest modeled rod-to-liner distance was 2.70 mm. All 12 deliberately misaligned poses produced contact. Both 3,640-pose vehicle sweeps returned zero wheel-group contacts. The fixed-structure mount limits remain open. Chrome checked six views at 390, 1024 and 1350 px and confirmed that switching from crank lift restores the shaft position.
+
+Phase 16 needs measured rod and liner profiles, pin release angles, tool paths, ring behavior, gravity and support checks. Six straight E12 approaches remain blocked in the paired poses. The modeled path assumes support and a stripped block. Real removal and reassembly require independent service review. Keep the Phase 03 watchlist, mount travel and M7 thrust location open.
+
+[Geometry, references and checks](documentation/phase06-piston-paths.md)
+
 ## Phase 06 · Piston crowns, ring gaps and firing order · 20 December 2026
 
 The EZ36D fires 1–6–3–2–5–4. The six numbered buttons in Mechanism jump to compression TDC at 120° intervals. The crank and valve exports distinguish both visits to top dead center. All six piston assemblies now have two front marks, four valve reliefs, open rings, separate oil rails and expander, drains, coated skirts and two wire clips. The inspection viewer has eleven views per cylinder. The full model has 8,374 parts.

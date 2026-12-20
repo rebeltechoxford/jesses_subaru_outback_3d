@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Paired piston removal and liner clearance · 20 December 2026
+
+Phase 16 needs measured rod and liner profiles, pin release angles, tool paths, ring behavior, gravity and support checks. Six straight E12 approaches remain blocked in the paired poses. The modeled path assumes support and a stripped block. Real removal and reassembly require independent service review. Keep the Phase 03 watchlist, mount travel and M7 thrust location open.
+
+See [piston path checks](phase06-piston-paths.md).
+
 ## Phase 06 · Piston crowns, ring gaps and firing order · 20 December 2026
 
 Phase 16 needs physical measurements of the piston grade, relief locations and depths, ring gaps, pin and clip dimensions, port spacing, valve timing and hot running clearances. The model uses estimated 125 mm rods and 31 mm pin-to-crown height. Keep the mount limits, six blocked tool approaches and M7 thrust location open. No service or fit decision is authorized by this preview.

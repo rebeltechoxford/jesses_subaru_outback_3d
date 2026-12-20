@@ -19,7 +19,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Preserve all 14 main shell positions](phase06-tray.md) through simulated removal, inspection, reload, local file recovery and return.
 - [x] [Track each rod, matched cap, bearing pair and two bolt seats](phase06-rod-tray.md) through interrupted practice, recovery and matching to the original pin.
 - [x] [Check all six modeled pistons, ring packs, pins, retainers, rod and liner interfaces](phase06-pistons.md). Distinguish compression and overlap TDC and check the 24 valves against the crowns.
-- [ ] Check the three paired removal paths after the caps and cap bolts are removed. Inspect the deck, crank, case and liner for obstruction.
+- [x] [Check all three paired paths after cap and bolt removal](phase06-piston-paths.md). Probe the deck, crank, case and liner, verify negative controls and compare the installed model with the section view.
+- [ ] Check the independent piston insertion path, guide 398744300, front orientation, ring entry and crankpin clearance against ME-105–106.
 - [ ] Measure actual reliefs, ring gaps, skirt and pin fit, clip profiles and valve clearances before making fit decisions.
 - [ ] Verify each lip, pocket, opening and feed against a marked loose set and the actual case.
 - [ ] Verify actual dimensions, sealing, separation and support before enabling repair steps.

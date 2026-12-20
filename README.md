@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Paired piston removal and liner clearance · 20 December 2026
+
+[Start with #1](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=1#engine-crank) · [Pin separation](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=1&sample=130#engine-crank) · [Closest liner gap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=1&scope=gap#engine-crank) · [Reposition #4](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=4&scope=pair#engine-crank) · [Pair 2/5](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=2&scope=pair#engine-crank) · [Pair 3/6](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=extract&cylinder=3&scope=block#engine-crank) · [Path data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/extraction.json)
+
+The removal viewer follows the modeled pairs 1/4, 2/5 and 3/6. Play a path, drag the slider or jump to a stage. Follow rod shows the changing distance to the liner. Liner gap marks the two nearest surface points. The moving assembly keeps its rod-side bearing, wrist pin and clips. Each study starts with both caps, their bearing halves and bolts already off.
+
+Phase 16 needs measured rod and liner profiles, pin release angles, tool paths, ring behavior, gravity and support checks. Six straight E12 approaches remain blocked in the paired poses. The modeled path assumes support and a stripped block. Real removal and reassembly require independent service review. Keep the Phase 03 watchlist, mount travel and M7 thrust location open.
+
+[Geometry, references and checks](documentation/phase06-piston-paths.md)
+
 ## Phase 06 · Piston crowns, ring gaps and firing order · 20 December 2026
 
 [Step through the firing order](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=none&cylinder=1&cycle=0#engine-crank) · [Piston 2](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&cylinder=2#engine-crank) · [Crown](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&surface=crown#engine-crank) · [Separate the rings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&surface=rings#engine-crank) · [Upper oil rail](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&surface=oil.upper#engine-crank) · [Pin clip](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&surface=front#engine-crank) · [Valve clearances](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crown-clearance.json)
