@@ -52,6 +52,7 @@ const base = "http://127.0.0.1:8372/";
       assert.equal(await input("p6.oil").inputValue(), "");
       assert.equal(await input("shaft.bend").inputValue(), "0");
       await input("p6.oil").fill("0.019");
+      await input("p6.boltA").selectOption("Identified");
       await dialog.getByText("Close", { exact: true }).click();
       await p.reload();
       await select.waitFor();
@@ -66,7 +67,10 @@ const base = "http://127.0.0.1:8372/";
       assert.equal(report.readings["m7.oil"], 0.023);
       assert.equal(report.readings["shaft.bend"], 0);
       assert.equal(report.readings["m1.oil"], null);
-      assert.equal(Object.keys(report.readings).length, 113);
+      assert.equal(Object.keys(report.readings).length, 131);
+      assert.equal(report.rodHardware.p6.A, "ezi.cyl.6.rod.bolt.0");
+      assert.equal(report.readings["p6.boltA"], "Identified");
+      assert.equal(report.readings["p6.boltB"], null);
       assert.equal(report.stations.p6.halves[1], "ezi.cyl.6.rod.bearing.cap");
       assert.equal(report.fields["m7.shell0"], "LH shell thickness");
       assert.equal(report.fields["p6.shell0"], "Rod shell thickness");
@@ -98,14 +102,61 @@ const base = "http://127.0.0.1:8372/";
       }
       await mode.selectOption("split");
       await snap("pin");
+      for (const n of [1, 4, 2, 5, 3, 6]) {
+        await select.selectOption("p" + n);
+        for (const [v, count] of [
+          ["rod", "10"],
+          ["cap", "9"],
+          ["tools", "10"],
+        ]) {
+          await mode.selectOption(v);
+          assert.equal(await panel.getAttribute("data-journal-count"), count);
+          assert.equal(
+            await panel.locator("#eng-split").isDisabled(),
+            v === "tools",
+          );
+          if (v === "tools") {
+            assert.match(
+              await panel.locator(".frame-info").innerText(),
+              /Both paths blocked/,
+            );
+            assert.equal(await panel.getAttribute("data-case-count"), "2");
+          }
+          if (n === 1 || n === 4) await snap(v + n);
+          if (width === 1350 && n === 1 && v === "cap") {
+            for (const [x, y, letter] of [
+              [1105, 300, "A"],
+              [1040, 453, "B"],
+            ]) {
+              await p.mouse.click(x, y);
+              assert.match(
+                await panel.locator(".frame-info strong").innerText(),
+                new RegExp("E12 cap bolt " + letter),
+              );
+            }
+          }
+        }
+      }
+      await select.selectOption("m1");
+      assert.equal(await mode.inputValue(), "shaft");
+      assert.equal(await panel.locator("#eng-split").isDisabled(), false);
       await panel.locator("[data-shell]").selectOption("open");
       assert.ok(await select.isHidden());
       assert.equal(await panel.getAttribute("data-case-count"), "5");
+      await p.goto(base + "?journal=p1&bearing=cap#engine-crank");
+      await mode.waitFor();
+      assert.equal(await mode.inputValue(), "cap");
+      await snap("link");
+      await p.goto(base + "?journal=p4&bearing=tools#engine-crank");
+      await mode.waitFor();
+      assert.equal(await mode.inputValue(), "tools");
+      assert.equal(await panel.getAttribute("data-case-count"), "2");
+      await snap("access");
       assert.deepEqual(errors, []);
       await p.close();
       console.log(
         width,
-        "passed 13 stations, 4 views, persistence, export and return to case",
+        "passed 13 stations, 7 views, persistence, export and return to case",
       );
     }
   } finally {

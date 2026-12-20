@@ -1,5 +1,86 @@
 import audit from "./dist/journals.json";
-import { Vector3 } from "three";
+import rodFit from "./dist/rod-fit.json";
+import {
+  Vector3,
+  Mesh,
+  Group,
+  CylinderGeometry,
+  SphereGeometry,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+} from "three";
+
+const rodModes = ["rod", "cap", "tools"];
+const idsFor = (n) => {
+  const rod = "ezi.cyl." + n + ".rod";
+  return { rod, cap: rod + ".cap", A: rod + ".bolt.0", B: rod + ".bolt.1" };
+};
+const stageFor = (n) => rodFit.stages.find((s) => s.pair.includes(String(n)));
+const xyz = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
+function socketPaths(root) {
+  const layer = new Group();
+  layer.visible = false;
+  root.add(layer);
+  const t = rodFit.tool;
+  const steel = new MeshStandardMaterial({
+    color: 0x98b5c8,
+    metalness: 0.86,
+    roughness: 0.3,
+  });
+  const red = new MeshBasicMaterial({
+    color: 0xea251e,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    toneMapped: false,
+  });
+  const amber = new MeshBasicMaterial({
+    color: 0xff8119,
+    transparent: true,
+    opacity: 0.26,
+    depthWrite: false,
+  });
+  const cylinder = (od, length) =>
+    new CylinderGeometry(od * 0.0005, od * 0.0005, length * 0.001, 48);
+  const face = cylinder(t.tipOD, t.transition),
+    back = cylinder(t.backOD, t.length - t.transition),
+    guide = cylinder(t.backOD, t.stroke);
+  const point = new SphereGeometry(0.0046, 20, 14);
+  const paths = Object.entries(rodFit.midpoints).map(([id, item]) => {
+    const g = new Group();
+    const start = xyz(item.start),
+      dir = xyz(item.tip).sub(start).normalize();
+    g.position.copy(start);
+    g.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), dir);
+    for (const [geo, material, y] of [
+      [face, steel, t.transition / 2],
+      [back, steel, (t.length + t.transition) / 2],
+      [guide, amber, t.length + t.stroke / 2],
+    ]) {
+      const o = new Mesh(geo, material);
+      o.position.y = y * 0.001;
+      g.add(o);
+    }
+    if (item.hit) {
+      const dot = new Mesh(point, red);
+      dot.position.y = item.depth * 0.001;
+      dot.renderOrder = 60;
+      g.add(dot);
+    }
+    layer.add(g);
+    return { g, id };
+  });
+  const show = (n) => {
+    layer.visible = !!n;
+    if (n)
+      for (const { g, id } of paths)
+        g.visible = id.startsWith(idsFor(n).rod + ".");
+  };
+  show.frame = (box) => {
+    for (const { g } of paths) if (g.visible) box.expandByObject(g, true);
+  };
+  return show;
+}
 
 const stations = Object.entries(audit.stations).map(([key, s]) => {
   const pin = key.startsWith("p"),
@@ -25,16 +106,24 @@ function fieldsFor(s) {
     ["round", "Out-of-roundness"],
     ["form", "Cylindricality"],
     ["oil", "Oil clearance"],
-    ...(s.pin ? [["side", "Rod side clearance"]] : []),
+    ...(s.pin
+      ? [
+          ["side", "Rod side clearance"],
+          ["capID", "Cap number and front mark", "identity"],
+          ["boltA", "Bolt A position", "identity"],
+          ["boltB", "Bolt B position", "identity"],
+        ]
+      : []),
     ...s.sides.flatMap((side, i) => [
       ["shell" + i, side + " shell thickness"],
       ["surface" + i, side + " shell condition", "condition"],
     ]),
   ];
 }
+const marks = ["", "Identified", "Review needed"];
 const outcomes = ["", "No defect reported", "Review needed"];
 function acceptable(v, [name, , type]) {
-  if (type) return outcomes.includes(v);
+  if (type) return (type === "identity" ? marks : outcomes).includes(v);
   return (
     /^\d{1,3}(?:[.,]\d{1,6})?$/.test(v) &&
     (!["diameter", "shell0", "shell1"].includes(name) ||
@@ -70,7 +159,16 @@ dialog.ez-sheet{font:14px/1.45 system-ui,sans-serif;box-sizing:border-box;max-wi
 @media(max-width:620px){.ez-sheet input,.ez-sheet select{font-size:16px}.ez-sheet label:has(select){grid-template-columns:1fr}.ez-sheet .ez-section{padding:6px 12px 15px}}
 `;
 
-export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
+export function journalStudy({
+  panel,
+  manual,
+  refresh,
+  stop,
+  tint,
+  kin,
+  root,
+}) {
+  const showPaths = socketPaths(root);
   const row = document.createElement("div");
   row.className = "ref-row";
   row.hidden = true;
@@ -81,7 +179,7 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
   row.innerHTML =
     '<select aria-label="Journal station">' +
     opts +
-    '</select><select aria-label="Journal view"><option value="shaft">Shaft</option><option value="bare">Isolate</option><option value="pair">Fitted</option><option value="split">Split</option></select><button>Record</button>';
+    '</select><select aria-label="Journal view"><option value="shaft">Shaft</option><option value="bare">Isolate</option><option value="pair">Fitted</option><option value="split">Split</option><option value="rod">Rod</option><option value="cap">Cap split</option><option value="tools">E12 paths</option></select><button>Record</button>';
   for (const el of row.querySelectorAll("select"))
     el.style.cssText =
       "background:#202d3d;border:1px solid #465769;padding:8px 2px;color:white;border-radius:6px;min-width:0;flex:1.28";
@@ -96,7 +194,16 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
   function choose(key) {
     picker.value = stations.some((s) => s.key === key) ? key : "m1";
   }
-  picker.onchange = view.onchange = () => refresh(true);
+  function normalize() {
+    for (const opt of view.options)
+      if (rodModes.includes(opt.value)) opt.disabled = !current().pin;
+    if (!current().pin && rodModes.includes(view.value)) view.value = "shaft";
+  }
+  picker.onchange = view.onchange = () => {
+    normalize();
+    stop();
+    refresh();
+  };
   let draft = {},
     persisted = true;
   function sheet() {
@@ -114,7 +221,7 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
             ? '<select data-field="' +
               code +
               '">' +
-              outcomes
+              (f[2] === "identity" ? marks : outcomes)
                 .map(
                   (t) =>
                     '<option value="' +
@@ -144,6 +251,13 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
   <nav><button data-back aria-label="Previous station">←</button><select aria-label="Record station">${opts}</select><button data-next aria-label="Next station">→</button></nav>
   <p><strong>${s.label}</strong> · Station ${picker.selectedIndex + 1} of 13 from the front. ${s.pin ? "Keep the rod and cap with cylinder " + s.n + "." : "LH and RH identify the two case halves."}</p>
   <p class="ez-care">Physical readings in mm only. Blanks stay unknown. No fit, machining or repair approval.</p>
+  ${
+    s.pin
+      ? `<details><summary>Cap and bolt positions · #${s.n}</summary><p>Cap #${s.n} belongs with this rod. A and B are model labels for the two bolt seats, not factory markings. Select Cap split and tap each bolt to identify it.</p>
+  <p>Study pair ${stageFor(s.n).pair.join(" + ")} · ${link(206, "ME-03423")} · ${link(207, "ME-03424–27")} · <a target="_blank" rel="noopener" href="${training.replace("page=73", "page=72")}">Photos 213–216</a>.</p>
+  <p>The model blocks both straight socket paths. Actual opening dimensions, tool access and the fracture plane need verification. <a href="./rod-fit.json" download>Tool checks</a></p></details>`
+      : ""
+  }
   <h3>Journal and bearing pair</h3>
   ${inputs(fields.slice(shaftFields.length))}
   <p>${link(222, "Wear · ME-114")} · ${s.pin ? link(221, "Rod bearings · ME-113") : link(223, "Main bearings · ME-115")}</p>
@@ -162,6 +276,7 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
     nav.value = id;
     function navigate(index) {
       choose(stations[index].key);
+      normalize();
       refresh(true);
       sheet();
       dialog.scrollTop = 0;
@@ -224,6 +339,9 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
         fields: Object.fromEntries(
           [...schema].map(([k, [, name]]) => [k, name]),
         ),
+        rodHardware: Object.fromEntries(
+          stations.filter((s) => s.pin).map((s) => [s.key, idsFor(s.n)]),
+        ),
         readings: {},
       };
       for (const [code, [, , type]] of schema) {
@@ -270,15 +388,33 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
   return {
     reset(params) {
       choose(params.get("journal"));
-      view.value = ["split", "pair", "bare"].includes(params.get("bearing"))
+      view.value = ["split", "pair", "bare", ...rodModes].includes(
+        params.get("bearing"),
+      )
         ? params.get("bearing")
         : "shaft";
+      normalize();
       if (params.has("journal")) shell.value = "inspect";
     },
-    angle: () => (view.value === "shaft" ? "shaft" : "bearing"),
+    angle: () =>
+      view.value === "shaft"
+        ? "shaft"
+        : rodModes.includes(view.value)
+          ? view.value === "tools"
+            ? "tool"
+            : current().n % 2
+              ? "rodRH"
+              : "rodLH"
+          : "bearing",
+    frameTools: showPaths.frame,
+    toolPose: () =>
+      view.value === "tools" && current().pin
+        ? stageFor(current().n).midDeg
+        : null,
     active: () => shell.value === "inspect",
     show(enabled) {
       row.hidden = !enabled;
+      showPaths(enabled && view.value === "tools" ? current().n : 0);
     },
     select(o) {
       const id = o?.userData.occurrence;
@@ -290,7 +426,10 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
     display(internals, st, selected) {
       const s = current(),
         mode = view.value,
-        state = st[s.n - 1];
+        state = st[s.n - 1],
+        hardware = idsFor(s.n),
+        rod = rodModes.includes(mode),
+        tools = mode === "tools";
       const [x, y, z] = s.pin
         ? state.pin
         : [0, (s.n - 4) * kin.values.pinPitchMM, 0];
@@ -301,8 +440,9 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
         const { o } = p,
           id = o.userData.occurrence;
         const half = s.halves.indexOf(id);
-        o.visible =
-          mode === "shaft"
+        o.visible = rod
+          ? id.startsWith(hardware.rod) || (mode !== "cap" && id === s.shaft)
+          : mode === "shaft"
             ? id.startsWith("ezi.crank.")
             : id === s.shaft || (half >= 0 && mode !== "bare");
         o.material = p.material;
@@ -312,12 +452,58 @@ export function journalStudy({ panel, manual, refresh, stop, tint, kin }) {
           label = half >= 0 ? s.sides[half] + " shell" : o.userData.feature;
         if ((mode === "shaft" && id === s.shaft) || selected === o)
           o.material = tint(p.material);
-        if (mode !== "shaft") o.position.sub(centre);
-        if (mode === "split" && half >= 0)
-          o.translateX((half === 0 ? 1 : -1) * 0.055);
+        if (mode !== "shaft" && !tools) o.position.sub(centre);
+        const slope = ((o.userData.splitDeg || 0) * Math.PI) / 180;
+        const move =
+          mode === "split" && half >= 0
+            ? half === 0
+              ? 0.055
+              : -0.055
+            : mode === "cap"
+              ? id === hardware.cap || half === 1
+                ? -0.047
+                : id === hardware.A || id === hardware.B
+                  ? -0.089
+                  : 0
+              : 0;
+        if (move)
+          o.translateOnAxis(
+            new Vector3(Math.cos(slope), Math.sin(slope), 0),
+            move,
+          );
       }
       panel.dataset.journalCount = count;
       panel.dataset.journal = s.key;
+      if (rod) {
+        const pair = stageFor(s.n);
+        const blocked = ["A", "B"].filter(
+          (k) => rodFit.midpoints[hardware[k]].seated.length,
+        );
+        panel.querySelector(".frame-info strong").textContent =
+          s.label +
+          " · " +
+          (label ||
+            (tools
+              ? "E12 access"
+              : mode === "cap"
+                ? "Cap split"
+                : "Rod and cap"));
+        panel.querySelector(".frame-info span").textContent = tools
+          ? "Red dots mark case crossings. Both paths blocked." +
+            (blocked.length
+              ? " Socket " + blocked.join(" + ") + " also overlaps when seated."
+              : " Seated envelopes clear.")
+          : mode === "cap"
+            ? "Tap bolts A and B to identify them. Illustrative spacing."
+            : "Pair " +
+              pair.pair.join(" + ") +
+              " · E12 bolts · Estimated 17.5° split. Record tracks original positions.";
+        panel.querySelector("[data-ref]").href = manual + "#page=206";
+        const evidence = panel.querySelector(".frame-info a:not([data-ref])");
+        evidence.href = training.replace("page=73", "page=72");
+        panel.querySelector("[data-review]").href = "./rod-fit.json";
+        return;
+      }
       panel.querySelector(".frame-info strong").textContent =
         s.label + " · " + (label || "Ø" + s.envelopeOD + " model");
       panel.querySelector(".frame-info span").textContent =

@@ -36,7 +36,7 @@
    0,
    720
   ],
-  "maxRodLengthErrorMM": 5.554357714743219e-05,
+  "maxRodLengthErrorMM": 5.562221670629697e-05,
   "maxWristToEyeMM": 7.173293877523558e-05,
   "maxBoreAxisDriftMM": 5.0187110929300616e-06,
   "minDeckClearanceMM": 0.5,
@@ -105,32 +105,32 @@
    "crank | rod.1": {
     "coarseMM": 0.024,
     "refinedMM": 0.024,
-    "atDeg": 290.0
+    "atDeg": 110.0
    },
    "crank | rod.2": {
     "coarseMM": 0.024,
     "refinedMM": 0.024,
-    "atDeg": 290.0
+    "atDeg": 250.0
    },
    "crank | rod.3": {
     "coarseMM": 0.024,
     "refinedMM": 0.024,
-    "atDeg": 310.0
+    "atDeg": 350.0
    },
    "crank | rod.4": {
     "coarseMM": 0.024,
     "refinedMM": 0.024,
-    "atDeg": 310.0
+    "atDeg": 130.0
    },
    "crank | rod.5": {
     "coarseMM": 0.024,
     "refinedMM": 0.024,
-    "atDeg": 300.0
+    "atDeg": 230.0
    },
    "crank | rod.6": {
     "coarseMM": 0.024,
     "refinedMM": 0.024,
-    "atDeg": 300.0
+    "atDeg": 10.0
    },
    "piston.1 | rod.1": {
     "coarseMM": 0.035,
@@ -206,27 +206,27 @@
    },
    "crank | rod.1": {
     "mm": 0.024,
-    "atDeg": 290.0
+    "atDeg": 110.0
    },
    "crank | rod.2": {
     "mm": 0.024,
-    "atDeg": 290.0
+    "atDeg": 250.0
    },
    "crank | rod.3": {
     "mm": 0.024,
-    "atDeg": 310.0
+    "atDeg": 350.0
    },
    "crank | rod.4": {
     "mm": 0.024,
-    "atDeg": 310.0
+    "atDeg": 130.0
    },
    "crank | rod.5": {
     "mm": 0.024,
-    "atDeg": 300.0
+    "atDeg": 230.0
    },
    "crank | rod.6": {
     "mm": 0.024,
-    "atDeg": 300.0
+    "atDeg": 10.0
    },
    "piston.1 | rod.1": {
     "mm": 0.035,
@@ -318,39 +318,39 @@
    },
    "piston.3 | rod.4": {
     "mm": 9.4,
-    "atDeg": 30
+    "atDeg": 38
    },
    "piston.4 | rod.3": {
     "mm": 9.4,
-    "atDeg": 30
+    "atDeg": 38
    },
    "piston.1 | rod.2": {
     "mm": 9.4,
-    "atDeg": 208
+    "atDeg": 202
    },
    "piston.2 | rod.1": {
     "mm": 9.4,
-    "atDeg": 208
+    "atDeg": 202
    },
    "piston.5 | rod.6": {
     "mm": 9.4,
-    "atDeg": 328
+    "atDeg": 322
    },
    "piston.6 | rod.5": {
     "mm": 9.4,
-    "atDeg": 328
+    "atDeg": 322
    }
   }
  },
  "linerWall": {
   "note": "Moving parts (not the own piston) found 46-52 mm from each bore axis. A plain liner must end farther from the crank than this, or be notched.",
   "needsBottomAtLeastMM": {
-   "1": 80.15,
-   "2": 80.15,
-   "3": 80.15,
-   "4": 80.15,
-   "5": 80.15,
-   "6": 80.15
+   "1": 77.97,
+   "2": 77.97,
+   "3": 77.97,
+   "4": 77.97,
+   "5": 77.97,
+   "6": 77.97
   },
   "linerBottomMM": {
    "1": 78.0,

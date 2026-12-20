@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Connecting rods, cap bolts and E12 access · 20 December 2026
+
+Rebuilt the six big ends with inclined cap seams, recessed shanks, bolt seats and bores. The twelve external E12 heads replace round placeholders. Each cap and both bolt positions now have separate observation fields. The installed engine and inspection views share the same asset.
+
+Removed 36 positive-volume overlaps inside the six rod assemblies. All 216 same-rod pairs were below the 0.001 mm³ reporting threshold. The 360-position rod and installed case checks, 4,326 kinematic samples, 180 inter-body frames, timing, oil and valve checks passed. Both 3,640-position coupled wheel sweeps passed with the previous 94.355 and 84.7503 mm minima. Earlier mount and pipe contact limits remain open.
+
+All twelve straight E12 paths cross the estimated case. Nine socket envelopes clear when seated. The other three intersect before any extension is added. Subaru shows access from below, but the current casting closes the underside of the crank bays. The 17.5° inclination, bolt dimensions, opening profiles and loaded clearances remain unverified. Do not use the preview as a repair procedure.
+
+[Evidence, assumptions and checks](documentation/phase06-rods.md)
+
 ## Phase 06 · Crankshaft journal inspection · 20 December 2026
 
 Inspect all seven main journals and six crankpins. Tap a journal or pin on the shaft, isolate it or compare its fitted and separated bearing halves. Record keeps 113 optional fields in this browser and exports JSON with part identities. Blanks stay unknown. No bearing selection or repair approval.

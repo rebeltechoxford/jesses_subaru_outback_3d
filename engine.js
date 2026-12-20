@@ -550,6 +550,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     return tints.get(src);
   }
   const journals = journalStudy({
+    root,
     panel,
     manual,
     stop: stopTurn,
@@ -563,6 +564,12 @@ export function engineStudy({ scene, side, frame, draw }) {
   });
   const crankAxis = new Vector3(0, 0, -1),
     toThree = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
+  const toolCase = new MeshBasicMaterial({
+    color: 0x233747,
+    transparent: true,
+    opacity: 0.038,
+    depthWrite: false,
+  });
   function ghost(material) {
     if (!ghosts.has(material)) {
       const g = material.clone();
@@ -870,6 +877,9 @@ export function engineStudy({ scene, side, frame, draw }) {
     }));
   }
   const directions = {
+    rodRH: [0.53, 0.23, 1],
+    rodLH: [-0.53, 0.23, 1],
+    tool: [0.22, -0.23, 1],
     shaft: [-1, 0.29, 0.21],
     bearing: [-0.48, 0.84, 0.85],
     flow: [0.36, 0.93, 1],
@@ -926,7 +936,11 @@ export function engineStudy({ scene, side, frame, draw }) {
     }
     const box = new Box3();
     root.updateMatrixWorld(true);
-    for (const { o, key } of parts) if (o.visible) box.expandByObject(o);
+    const toolView =
+      sel.value === "crank" && journals.active() && journals.toolPose() != null;
+    for (const { o, key } of parts)
+      if (o.visible && !(toolView && key === "section")) box.expandByObject(o);
+    if (toolView) journals.frameTools(box);
     if (sel.value === "crank" && !journals.active()) {
       // Fixed bounds keep the view centered across the stroke.
       box.expandByPoint(root.localToWorld(toThree([-202, -214, -106])));
@@ -996,6 +1010,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       crankView = sel.value === "crank",
       timingView = sel.value === "chains",
       amount = crankView || timingView ? 0 : split.valueAsNumber / 100;
+    const locked = crankView && journals.active() ? journals.toolPose() : null;
     const flow = sel.value === "passages",
       lube = sel.value === "lube";
     $("[data-oil]").hidden = !lube;
@@ -1304,8 +1319,12 @@ export function engineStudy({ scene, side, frame, draw }) {
         continue;
       }
       o.material =
-        crankView && shell.value === "ghost" && key !== "internal"
-          ? ghost(p.material)
+        crankView &&
+        (shell.value === "ghost" || locked !== null) &&
+        key !== "internal"
+          ? locked !== null
+            ? toolCase
+            : ghost(p.material)
           : p.material;
       if (
         crankView &&
@@ -1364,6 +1383,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         o.visible =
           crankView &&
           (mode === "ghost" ||
+            (locked !== null && o.userData.occurrence.endsWith(".casting")) ||
             mode === "solid" ||
             (mode === "open" && bank === "LH") ||
             (mode === "other" && bank === "RH"));
@@ -1387,7 +1407,8 @@ export function engineStudy({ scene, side, frame, draw }) {
     if (sel.value === "all") pose(0);
     if (gap && parts.filter((p) => p.o.visible).length !== 2)
       throw Error("Measured pair is incomplete");
-    split.disabled = sel.value === "fit";
+    split.disabled = sel.value === "fit" || locked !== null;
+    $("[data-turn]").disabled = locked !== null;
     $("output").textContent = split.value + (gap ? "°" : "%");
     const drawing = selected?.userData.drawing;
     const isFiller = ["filler", "cap", "oring", "gauge"].includes(
@@ -1514,7 +1535,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     finishes.textContent = crankView ? "Sources" : "Finishes";
     photo.textContent = crankView ? "Evidence" : "Photo";
     if (crankView) {
-      const cycle = split.valueAsNumber % 720,
+      const cycle = locked ?? split.valueAsNumber % 720,
         st = pose(cycle),
         one = st[0],
         n = +cylinder.value,
@@ -1526,7 +1547,9 @@ export function engineStudy({ scene, side, frame, draw }) {
       ).length;
       for (const b of panel.querySelectorAll("[data-cycle]"))
         b.textContent = "#" + n + (b.dataset.cycle === "0" ? " TDC" : " BDC");
-      $("output").textContent = split.value + "°";
+      if (locked !== null) split.value = String(Math.round(locked));
+      $("output").textContent =
+        (locked !== null ? locked.toFixed(1) : split.value) + "°";
       review.href = "./crank-report.json";
       review.textContent = "Checks";
       travel.href = "./crank-sweep.csv";
@@ -1562,7 +1585,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     if (inspecting)
       journals.display(
         internals,
-        kin.state(split.valueAsNumber % 720),
+        kin.state(locked ?? split.valueAsNumber % 720),
         selected,
       );
     if (timingView) {
@@ -2107,7 +2130,10 @@ export function engineStudy({ scene, side, frame, draw }) {
         update(false);
         return;
       }
-      const ghosted = sel.value === "crank" && shell.value === "ghost";
+      const ghosted =
+        sel.value === "crank" &&
+        (shell.value === "ghost" ||
+          (journals.active() && journals.toolPose() !== null));
       selected = ray.intersectObjects(
         parts
           .filter((p) => p.o.visible && !(ghosted && p.key !== "internal"))

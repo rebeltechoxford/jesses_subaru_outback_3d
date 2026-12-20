@@ -67,6 +67,11 @@ for i in range(13):
             wrist = pieces[f"ezi.cyl.{n}.pin"][0]
             axis = ((wrist.max(0)+wrist.min(0))/2-centre)[[0, 2]]
             axis /= np.linalg.norm(axis)
+            # Plane is inclined relative to the rod. Test the half-space
+            # and keep the wrist pin on the rod side, never on the cap side.
+            angle = np.radians(meta["splitDeg"])
+            assert abs(meta["splitDeg"] - (-17.5 if n%2 else 17.5)) < .001
+            axis = axis*np.cos(angle)+np.array([-axis[1],axis[0]])*np.sin(angle)
         projection = (verts-centre)[:, [0, 2]] @ axis * (-1)**index
         assert projection.min() > -.0001 and projection.max() > 25, name
         gap = inside_radius(verts, faces, centre) - outer

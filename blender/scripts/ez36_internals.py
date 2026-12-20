@@ -1,9 +1,10 @@
 """Phase 06 · EZ36D crank, rods and pistons as an isolated internal study.
 
 Run from the project root:
+  python -B scripts/rod_layout.py
   blender -b --factory-startup --python blender/scripts/ez36_internals.py
 
-Every number comes from crank-reference.json. Each rigid body (crank, rod n,
+See crank-reference.json and scripts/rod_layout.py. Each rigid body (crank, rod n,
 piston n, main bearings) is built in its own local frame and placed at cycle
 0 degrees, so the viewer and the sweep can drive the exported objects directly.
 Shafts use inscribed polygons and bores circumscribed ones, so tessellation
@@ -57,6 +58,7 @@ parts = []
 body = None  # dict describing the current rigid body
 
 
+rod_geo=json.loads((ROOT/'.work/rod06/rods.json').read_text())
 recut=json.loads((ROOT/'.work/oil06/layout.json').read_text())['changes']
 
 def add(name, pts, faces, mat, **props):
@@ -237,26 +239,25 @@ for c in cyls:
     setbody('rod.%d' % n, 'Connecting rod #%d' % n, c['bank'], origin=tuple(P), rotY=psi)
     hw = (wP - .2) / 2
     note = 'Rod length %s mm (%s). ' % (L, REF['values']['rodLengthMM']['confidence'])
-    arc_band('Rod %d big end' % n, RP + val['rodShellMM'], 38, -hw, hw, -90, 90, 'rod', occurrence='ezi.cyl.%d.rod' % n,
-             feature='Rod big end', cylinder=n, trace=trace, lengthMM=L, basis=note + src('rodLengthMM'))
-    prism('Rod %d shank' % n, [(33, -10), (L - 13, -7), (L - 13, 7), (33, 10)], -6, 6, 'rod', occurrence='ezi.cyl.%d.rod.shank' % n,
-          feature='Rod shank', cylinder=n, trace=trace, basis=note + 'Section estimated.')
+    for suffix, feature in (('', 'Rod big end'), ('.shank', 'Rod I-beam'), ('.cap', 'Fracture-split cap'),
+                            ('.bolt.0', 'E12 cap bolt A'), ('.bolt.1', 'E12 cap bolt B')):
+        pts, faces = rod_geo['parts'][str(b)+suffix]
+        bolt = suffix.startswith('.bolt')
+        info = ('12109AA070 · E12 per ME-98. Lobe profile and shank estimated. Threads omitted.' if bolt else
+                note + '104-H6 photos 211–214. Split inclination, fracture face and forged profile estimated.')
+        add('Rod %d %s' % (n,feature), pts, faces, 'bolt' if bolt else 'rod',
+            occurrence='ezi.cyl.%d.rod' % n+suffix, feature=feature, cylinder=n, trace=trace,
+            lengthMM=L, basis=info, splitDeg=b*rod_geo['angle'])
     tube('Rod %d small end' % n, (L, -8.5, 0), Y, 0, 17, 16, 12.5, 'rod', n=48, occurrence='ezi.cyl.%d.rod.eye' % n,
          feature='Rod small end', cylinder=n, trace=trace, basis=note + 'Eye estimated.')
     tube('Rod %d bushing' % n, (L, -8.5, 0), Y, 0, 17, 12.5, RPIN + .011, 'shell', n=48, occurrence='ezi.cyl.%d.rod.bush' % n,
          feature='Small end bushing', cylinder=n, trace=trace, confidence='A',
          basis='Bore for the Ø22 pin per ' + src('pistonPinDiaMM') + '. Pin to bushing 0–0.022 mm (ME-4).')
-    arc_band('Rod %d cap' % n, RP + val['rodShellMM'], 38, -hw, hw, 90, 270, 'rod', occurrence='ezi.cyl.%d.rod.cap' % n,
-             feature='Rod cap', cylinder=n, trace=trace, basis='Cap and front mark per ME-98. Split line estimated.')
-    # Heads seat on the cap outside the pin: at |x| >= 8 the 26 mm pin reaches |z| <= 24.7.
-    for k, z in enumerate([-32.5, 32.5]):
-        shaft('Rod %d bolt %d' % (n, k), (0, 0, z), X, [(-14, 0.001), (-14, 6), (-8, 6), (-8, 4), (20, 4), (20, 0.001)], 'bolt', n=24,
-              occurrence='ezi.cyl.%d.rod.bolt.%d' % (n, k), feature='Rod cap bolt', cylinder=n, trace=trace,
-              basis='Two TORX E12 bolts per ME-98. Length estimated. Torque deliberately not modelled.')
+    slope=b*rod_geo['angle']
     for half, (a0, a1) in [('rod', (-90, 90)), ('cap', (90, 270))]:
-        arc_band('Rod %d shell %s' % (n, half), RP + .01, RP + val['rodShellMM'], -(wP - 2.5) / 2, (wP - 2.5) / 2, a0, a1, 'shell',
+        arc_band('Rod %d shell %s' % (n, half), RP + .01, RP + val['rodShellMM'], -(wP - 2.5) / 2, (wP - 2.5) / 2, a0+slope, a1+slope, 'shell',
                  occurrence='ezi.cyl.%d.rod.bearing.%s' % (n, half), feature='Rod bearing %s half' % half, cylinder=n, trace=trace,
-                 confidence='A', basis='Thickness per ' + src('rodShellMM') + '. Width estimated.')
+                 confidence='E', splitDeg=slope, basis='Nominal thickness based on ' + src('rodShellMM') + '. Width and split estimated.')
 
 # ---- Pistons, pins, clips and rings. Local: +X toward crown, pin along Y.
 for c in cyls:

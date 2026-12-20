@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Connecting rods, cap bolts and E12 access · 20 December 2026
+
+All twelve straight E12 paths cross the estimated case. Nine socket envelopes clear when seated. The other three intersect before any extension is added. Subaru shows access from below, but the current casting closes the underside of the crank bays. The 17.5° inclination, bolt dimensions, opening profiles and loaded clearances remain unverified. Do not use the preview as a repair procedure.
+
+Record the actual seam inclination, bearing seating and oil features, cap and bolt orientation, through bore, thread and head dimensions, opening boundaries, tool profile and approach. Retain the actual identities of the fracture pairs. See the [access study](phase06-rods.md).
+
 ## Phase 06 · Crankshaft journal inspection · 20 December 2026
 
 The mesh spans 64.000 mm at main journal vertices but 63.9657 mm across flats. Crankpins span 52.000 and 51.9722 mm. Polygon error alone rules out using this model as a gauge. Confirm thrust location, journals, shell sizes, clearances and bearing condition on the actual engine.

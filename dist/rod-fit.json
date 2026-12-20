@@ -1,0 +1,389 @@
+{
+  "tool": {
+    "socket": "HAZET 880-E12",
+    "length": 28,
+    "tipOD": 14.9,
+    "backOD": 17,
+    "transition": 10,
+    "stroke": 210,
+    "flange": 1.9,
+    "facets": 64
+  },
+  "seat": 13.5,
+  "spread": 33.6,
+  "angle": 17.5,
+  "audit": {
+    "parts": 54,
+    "pairs": 216,
+    "overlapMM3Threshold": 0.001,
+    "overlaps": [],
+    "phases": 360,
+    "movingContacts": 0,
+    "bottomCandidates": 1632,
+    "installedComparisons": 24
+  },
+  "stages": [
+    {
+      "pair": [
+        "1",
+        "4"
+      ],
+      "midDeg": 280.4863,
+      "atMid": {
+        "1": [
+          [
+            "case06.LH.casting"
+          ],
+          [
+            "case06.LH.casting",
+            "case06.RH.casting"
+          ]
+        ],
+        "4": [
+          [
+            "case06.LH.casting",
+            "case06.RH.casting"
+          ],
+          [
+            "case06.RH.casting"
+          ]
+        ]
+      },
+      "shared": []
+    },
+    {
+      "pair": [
+        "2",
+        "5"
+      ],
+      "midDeg": 79.5137,
+      "atMid": {
+        "2": [
+          [
+            "case06.LH.casting",
+            "case06.RH.casting"
+          ],
+          [
+            "case06.RH.casting"
+          ]
+        ],
+        "5": [
+          [
+            "case06.LH.casting"
+          ],
+          [
+            "case06.LH.casting",
+            "case06.RH.casting"
+          ]
+        ]
+      },
+      "shared": []
+    },
+    {
+      "pair": [
+        "3",
+        "6"
+      ],
+      "midDeg": 160.4863,
+      "atMid": {
+        "3": [
+          [
+            "case06.LH.casting"
+          ],
+          [
+            "case06.LH.casting",
+            "case06.RH.casting"
+          ]
+        ],
+        "6": [
+          [
+            "case06.LH.casting",
+            "case06.RH.casting"
+          ],
+          [
+            "case06.RH.casting"
+          ]
+        ]
+      },
+      "shared": []
+    }
+  ],
+  "midpoints": {
+    "ezi.cyl.1.rod.bolt.0": {
+      "start": [
+        24.67965,
+        -123.0,
+        -28.01538
+      ],
+      "tip": [
+        211.01135,
+        -123.0,
+        -176.08462
+      ],
+      "seated": [],
+      "hit": [
+        83.35669,
+        -123.0,
+        -74.64333
+      ],
+      "blocker": "case06.LH.casting",
+      "depth": 74.948
+    },
+    "ezi.cyl.1.rod.bolt.1": {
+      "start": [
+        -17.12814,
+        -123.0,
+        -80.62669
+      ],
+      "tip": [
+        169.20356,
+        -123.0,
+        -228.69592
+      ],
+      "seated": [
+        "case06.LH.casting",
+        "case06.RH.casting"
+      ],
+      "hit": [
+        -2.81583,
+        -123.0,
+        -92.00002
+      ],
+      "blocker": "case06.RH.casting",
+      "depth": 18.281
+    },
+    "ezi.cyl.4.rod.bolt.0": {
+      "start": [
+        38.81955,
+        24.6,
+        -66.26165
+      ],
+      "tip": [
+        -164.82125,
+        24.6,
+        -189.44618
+      ],
+      "seated": [],
+      "hit": [
+        -3.72947,
+        24.6,
+        -92.00002
+      ],
+      "blocker": "case06.RH.casting",
+      "depth": 49.728
+    },
+    "ezi.cyl.4.rod.bolt.1": {
+      "start": [
+        4.03803,
+        24.6,
+        -8.76307
+      ],
+      "tip": [
+        -199.60276,
+        24.6,
+        -131.9476
+      ],
+      "seated": [],
+      "hit": [
+        -86.0,
+        24.6,
+        -63.22806
+      ],
+      "blocker": "case06.RH.casting",
+      "depth": 105.23
+    },
+    "ezi.cyl.2.rod.bolt.0": {
+      "start": [
+        17.12814,
+        -73.8,
+        -80.62669
+      ],
+      "tip": [
+        -169.20356,
+        -73.8,
+        -228.69592
+      ],
+      "seated": [
+        "case06.LH.casting",
+        "case06.RH.casting"
+      ],
+      "hit": [
+        2.81583,
+        -73.8,
+        -92.00002
+      ],
+      "blocker": "case06.LH.casting",
+      "depth": 18.281
+    },
+    "ezi.cyl.2.rod.bolt.1": {
+      "start": [
+        -24.67965,
+        -73.8,
+        -28.01538
+      ],
+      "tip": [
+        -211.01135,
+        -73.8,
+        -176.08462
+      ],
+      "seated": [],
+      "hit": [
+        -83.35669,
+        -73.8,
+        -74.64333
+      ],
+      "blocker": "case06.RH.casting",
+      "depth": 74.948
+    },
+    "ezi.cyl.5.rod.bolt.0": {
+      "start": [
+        -4.03803,
+        73.8,
+        -8.76307
+      ],
+      "tip": [
+        199.60276,
+        73.8,
+        -131.9476
+      ],
+      "seated": [],
+      "hit": [
+        86.0,
+        73.8,
+        -63.22806
+      ],
+      "blocker": "case06.LH.casting",
+      "depth": 105.23
+    },
+    "ezi.cyl.5.rod.bolt.1": {
+      "start": [
+        -38.81955,
+        73.8,
+        -66.26165
+      ],
+      "tip": [
+        164.82125,
+        73.8,
+        -189.44618
+      ],
+      "seated": [],
+      "hit": [
+        3.72947,
+        73.8,
+        -92.00002
+      ],
+      "blocker": "case06.LH.casting",
+      "depth": 49.728
+    },
+    "ezi.cyl.3.rod.bolt.0": {
+      "start": [
+        24.67965,
+        -24.6,
+        -28.01538
+      ],
+      "tip": [
+        211.01135,
+        -24.6,
+        -176.08462
+      ],
+      "seated": [],
+      "hit": [
+        83.35669,
+        -24.6,
+        -74.64333
+      ],
+      "blocker": "case06.LH.casting",
+      "depth": 74.948
+    },
+    "ezi.cyl.3.rod.bolt.1": {
+      "start": [
+        -17.12814,
+        -24.6,
+        -80.62669
+      ],
+      "tip": [
+        169.20356,
+        -24.6,
+        -228.69592
+      ],
+      "seated": [
+        "case06.LH.casting",
+        "case06.RH.casting"
+      ],
+      "hit": [
+        -2.81583,
+        -24.6,
+        -92.00002
+      ],
+      "blocker": "case06.RH.casting",
+      "depth": 18.281
+    },
+    "ezi.cyl.6.rod.bolt.0": {
+      "start": [
+        38.81955,
+        123.0,
+        -66.26165
+      ],
+      "tip": [
+        -164.82125,
+        123.0,
+        -189.44618
+      ],
+      "seated": [],
+      "hit": [
+        -3.72947,
+        123.0,
+        -92.00002
+      ],
+      "blocker": "case06.RH.casting",
+      "depth": 49.728
+    },
+    "ezi.cyl.6.rod.bolt.1": {
+      "start": [
+        4.03803,
+        123.0,
+        -8.76307
+      ],
+      "tip": [
+        -199.60276,
+        123.0,
+        -131.9476
+      ],
+      "seated": [],
+      "hit": [
+        -86.0,
+        123.0,
+        -63.22806
+      ],
+      "blocker": "case06.RH.casting",
+      "depth": 105.23
+    }
+  },
+  "clearAngles": {
+    "1": [
+      [],
+      []
+    ],
+    "2": [
+      [],
+      []
+    ],
+    "3": [
+      [],
+      []
+    ],
+    "4": [
+      [],
+      []
+    ],
+    "5": [
+      [],
+      []
+    ],
+    "6": [
+      [],
+      []
+    ]
+  },
+  "scope": "Estimated geometry. Sump and heads off. No extraction, torque or hand clearance. Degrees are model poses only."
+}

@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Connecting rods, cap bolts and E12 access · 20 December 2026
+
+[Fitted rod](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p1&bearing=rod#engine-crank) · [Separate the cap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p1&bearing=cap#engine-crank) · [E12 paths](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&bearing=tools#engine-crank) · [Tool results](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-fit.json)
+
+Rebuilt the six big ends with inclined cap seams, recessed shanks, bolt seats and bores. The twelve external E12 heads replace round placeholders. Each cap and both bolt positions now have separate observation fields. The installed engine and inspection views share the same asset.
+
+All twelve straight E12 paths cross the estimated case. Nine socket envelopes clear when seated. The other three intersect before any extension is added. Subaru shows access from below, but the current casting closes the underside of the crank bays. The 17.5° inclination, bolt dimensions, opening profiles and loaded clearances remain unverified. Do not use the preview as a repair procedure.
+
+[Evidence, assumptions and checks](documentation/phase06-rods.md)
+
 ## Phase 06 · Crankshaft journal inspection · 20 December 2026
 
 [Crankshaft](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m1#engine-crank) · [Rear main](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&bearing=split#engine-crank) · [Rod shells](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p3&bearing=split#engine-crank) · [Mesh audit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/journals.json)
