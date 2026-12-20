@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Piston crowns, ring gaps and firing order · 20 December 2026
+
+Phase 16 needs physical measurements of the piston grade, relief locations and depths, ring gaps, pin and clip dimensions, port spacing, valve timing and hot running clearances. The model uses estimated 125 mm rods and 31 mm pin-to-crown height. Keep the mount limits, six blocked tool approaches and M7 thrust location open. No service or fit decision is authorized by this preview.
+
+See [piston checks](phase06-pistons.md).
+
 ## Phase 06 · Connecting rod identity and recovery · 20 December 2026
 
 Rod practice tests identity only. Confirm actual front marks, cap fracture faces, bolt and shell dimensions, the six blocked approaches and tool access on the real engine. The tray backup covers local practice only. Cross-device synchronization, cold offline launch, real device testing and expert repair review remain open. Keep mount travel and M7 thrust checks on the Phase 16 list.

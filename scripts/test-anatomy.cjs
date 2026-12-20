@@ -1,6 +1,6 @@
 const inventory = require("../dist/systems/index.json");
 const count =
-  6615 +
+  6627 +
   Object.values(inventory).reduce((t, s) => t + s.parts - s.retire.length, 0);
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
@@ -36,6 +36,7 @@ server.listen(8341, "127.0.0.1");
       await panel.waitFor();
       const click = (key) => panel.locator("[data-" + key + "]").click();
       const part = panel.locator("strong");
+      console.log("Installed model", await panel.innerText());
       assert.ok(
         (await panel.innerText()).includes(count.toLocaleString("en-US")),
       );
@@ -65,7 +66,7 @@ server.listen(8341, "127.0.0.1");
         .locator(".at-layers")
         .getByRole("button", { name: "Engine", exact: true })
         .click();
-      assert.match(await panel.innerText(), /2,782/);
+      assert.match(await panel.innerText(), /2,794/);
       await snap("engine");
       const section = panel.locator("[data-section]");
       await section.selectOption("Oil pressure switch");

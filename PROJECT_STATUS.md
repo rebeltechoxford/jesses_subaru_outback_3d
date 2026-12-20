@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Piston crowns, ring gaps and firing order · 20 December 2026
+
+[Step through the firing order](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=none&cylinder=1&cycle=0#engine-crank) · [Piston 2](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&cylinder=2#engine-crank) · [Crown](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&surface=crown#engine-crank) · [Separate the rings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&surface=rings#engine-crank) · [Upper oil rail](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&surface=oil.upper#engine-crank) · [Pin clip](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=piston&surface=front#engine-crank) · [Valve clearances](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crown-clearance.json)
+
+Private preview published and verified. The EZ36D fires 1–6–3–2–5–4. The six numbered buttons in Mechanism jump to compression TDC at 120° intervals. The crank and valve exports distinguish both visits to top dead center. All six piston assemblies now have two front marks, four valve reliefs, open rings, separate oil rails and expander, drains, coated skirts and two wire clips. The inspection viewer has eleven views per cylinder. The full model has 8,374 parts.
+
+The 546 piston pairs showed no overlap above 0.001 mm³. All 30 ring openings and 60 modeled drains passed. The 24 valves cleared the crowns across 795,984 sampled combinations. Smallest modeled gaps were 1.239 mm intake and 1.512 mm exhaust. Both 3,640-pose vehicle sweeps returned zero contacts in their tested groups. The 180 crank frames and 360 case poses passed. Chrome covered the firing buttons and piston views at 390, 1024 and 1350 px.
+
+Phase 16 needs physical measurements of the piston grade, relief locations and depths, ring gaps, pin and clip dimensions, port spacing, valve timing and hot running clearances. The model uses estimated 125 mm rods and 31 mm pin-to-crown height. Keep the mount limits, six blocked tool approaches and M7 thrust location open. No service or fit decision is authorized by this preview.
+
+Next in Phase 06, compare the piston and rod removal paths with [ME-98 to ME-100](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=206). Check pairs 1/4, 2/5 and 3/6 with caps and bolts removed. Test liner, crank, crankcase and deck obstructions before adding guided motion. Keep the Phase 03 watchlist open.
+
+[Geometry, references and checks](documentation/phase06-pistons.md)
+
 ## Phase 06 · Connecting rod identity and recovery · 20 December 2026
 
 [Resume rod practice](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&rods=1#engine-crank) · [Pin 4 LH](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&rods=1#engine-crank) · [Pin 1 E12 paths](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p1&bearing=tools#engine-crank) · [Pin 2 underside](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p2&bearing=bays&cycle=80#engine-crank) · [Joint checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-fit.json)

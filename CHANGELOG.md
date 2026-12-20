@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Piston crowns, ring gaps and firing order · 20 December 2026
+
+The EZ36D fires 1–6–3–2–5–4. The six numbered buttons in Mechanism jump to compression TDC at 120° intervals. The crank and valve exports distinguish both visits to top dead center. All six piston assemblies now have two front marks, four valve reliefs, open rings, separate oil rails and expander, drains, coated skirts and two wire clips. The inspection viewer has eleven views per cylinder. The full model has 8,374 parts.
+
+The 546 piston pairs showed no overlap above 0.001 mm³. All 30 ring openings and 60 modeled drains passed. The 24 valves cleared the crowns across 795,984 sampled combinations. Smallest modeled gaps were 1.239 mm intake and 1.512 mm exhaust. Both 3,640-pose vehicle sweeps returned zero contacts in their tested groups. The 180 crank frames and 360 case poses passed. Chrome covered the firing buttons and piston views at 390, 1024 and 1350 px.
+
+Phase 16 needs physical measurements of the piston grade, relief locations and depths, ring gaps, pin and clip dimensions, port spacing, valve timing and hot running clearances. The model uses estimated 125 mm rods and 31 mm pin-to-crown height. Keep the mount limits, six blocked tool approaches and M7 thrust location open. No service or fit decision is authorized by this preview.
+
+[Geometry, references and checks](documentation/phase06-pistons.md)
+
 ## Phase 06 · Connecting rod identity and recovery · 20 December 2026
 
 The connecting rod tray maps 54 installed meshes to 36 positions. Each pin keeps its rod, matched cap, two shell halves and two bolt seats. Tap the split assembly to change the orange highlight. Tag all six positions on one pin, then match them to their original pin and position. The tray opens the underside, E12 tool study and pin record. Local practice and physical observations stay separate.

@@ -12,7 +12,7 @@ assets = Path("dist/assets")
 pieces = load(assets, ["ez36-internals"])
 offset = np.array(json.loads(Path("engine-report.json").read_text())["crankMM"])
 ref = json.loads(Path("crank-reference.json").read_text())
-assert len(pieces) == 167 and tuple(offset) == (0, -267, 590)
+assert len(pieces) == 179 and tuple(offset) == (0, -267, 590)
 rows = {}
 seen = set()
 

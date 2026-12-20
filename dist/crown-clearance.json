@@ -1,0 +1,256 @@
+{
+  "scope": "Cold model. Integer crank and AVCS degrees. No dynamic, production or service clearance claim.",
+  "method": "Exported crank sweep and timing base cross-checked at 721 positions. Axial lower bound, then FCL mesh distances. Forced interference control for every valve.",
+  "cycle": [
+    {
+      "cylinder": 1,
+      "compressionTDC": 0,
+      "overlapTDC": 360
+    },
+    {
+      "cylinder": 6,
+      "compressionTDC": 120,
+      "overlapTDC": 480
+    },
+    {
+      "cylinder": 3,
+      "compressionTDC": 240,
+      "overlapTDC": 600
+    },
+    {
+      "cylinder": 2,
+      "compressionTDC": 360,
+      "overlapTDC": 0
+    },
+    {
+      "cylinder": 5,
+      "compressionTDC": 480,
+      "overlapTDC": 120
+    },
+    {
+      "cylinder": 4,
+      "compressionTDC": 600,
+      "overlapTDC": 240
+    }
+  ],
+  "combinations": 795984,
+  "meshTests": 1366,
+  "valves": [
+    {
+      "id": "vt.RH.intake.1A.valve",
+      "minimumMM": 1.23941,
+      "crankDeg": 366,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.RH.intake.1B.valve",
+      "minimumMM": 1.23928,
+      "crankDeg": 366,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.RH.exhaust.1A.valve",
+      "minimumMM": 1.51402,
+      "crankDeg": 355,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.RH.exhaust.1B.valve",
+      "minimumMM": 1.51223,
+      "crankDeg": 355,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.LH.intake.2A.valve",
+      "minimumMM": 1.23941,
+      "crankDeg": 6,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 75,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.LH.intake.2B.valve",
+      "minimumMM": 1.23928,
+      "crankDeg": 6,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 75,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.LH.exhaust.2A.valve",
+      "minimumMM": 1.51402,
+      "crankDeg": 715,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 43,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.LH.exhaust.2B.valve",
+      "minimumMM": 1.51223,
+      "crankDeg": 715,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 43,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.RH.intake.3A.valve",
+      "minimumMM": 1.23941,
+      "crankDeg": 606,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59106
+    },
+    {
+      "id": "vt.RH.intake.3B.valve",
+      "minimumMM": 1.23928,
+      "crankDeg": 606,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59106
+    },
+    {
+      "id": "vt.RH.exhaust.3A.valve",
+      "minimumMM": 1.51402,
+      "crankDeg": 595,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.RH.exhaust.3B.valve",
+      "minimumMM": 1.51223,
+      "crankDeg": 595,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.LH.intake.4A.valve",
+      "minimumMM": 1.23941,
+      "crankDeg": 246,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.LH.intake.4B.valve",
+      "minimumMM": 1.23928,
+      "crankDeg": 246,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.LH.exhaust.4A.valve",
+      "minimumMM": 1.51402,
+      "crankDeg": 235,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.LH.exhaust.4B.valve",
+      "minimumMM": 1.51224,
+      "crankDeg": 235,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.RH.intake.5A.valve",
+      "minimumMM": 1.23941,
+      "crankDeg": 126,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.RH.intake.5B.valve",
+      "minimumMM": 1.23928,
+      "crankDeg": 126,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.RH.exhaust.5A.valve",
+      "minimumMM": 1.51401,
+      "crankDeg": 115,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.RH.exhaust.5B.valve",
+      "minimumMM": 1.51223,
+      "crankDeg": 115,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.LH.intake.6A.valve",
+      "minimumMM": 1.23941,
+      "crankDeg": 486,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.LH.intake.6B.valve",
+      "minimumMM": 1.23928,
+      "crankDeg": 486,
+      "phaseDeg": 50.0,
+      "grid": 36771,
+      "exactTests": 72,
+      "planeMinMM": 0.59107
+    },
+    {
+      "id": "vt.LH.exhaust.6A.valve",
+      "minimumMM": 1.51402,
+      "crankDeg": 475,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    },
+    {
+      "id": "vt.LH.exhaust.6B.valve",
+      "minimumMM": 1.51224,
+      "crankDeg": 475,
+      "phaseDeg": -40.0,
+      "grid": 29561,
+      "exactTests": 41,
+      "planeMinMM": 1.1243
+    }
+  ]
+}

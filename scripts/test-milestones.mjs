@@ -1308,7 +1308,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
 assert.equal(coverRows.length, 28);
-assert.equal(engineFit.installedMeshes, 2768);
+assert.equal(engineFit.installedMeshes, 2780);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1403,7 +1403,45 @@ const mountFit = await load("front-mount", 28);
 const section = await load("ez36-case", 12);
 const seam = await load("ez36-seam", 32);
 const seats = await load("ez36-seats", 21);
-const inner = await load("ez36-internals", 167);
+const inner = await load("ez36-internals", 179);
+{
+  const report = JSON.parse(fs.readFileSync("dist/crown-clearance.json"));
+  assert.deepEqual(report.cycle.map((r) => r.cylinder), [1,6,3,2,5,4]);
+  report.cycle.forEach((r,i) => {
+    assert.equal(r.compressionTDC, i*120);
+    assert.equal(r.overlapTDC, (i*120+360)%720);
+  });
+  assert.equal(report.combinations, 721*12*(51+41));
+  assert.equal(new Set(report.valves.map((r) => r.id)).size, 24);
+  for (const r of report.valves) {
+    assert.ok(r.minimumMM >= r.planeMinMM-.0001 && r.planeMinMM > 0);
+    assert.ok(r.exactTests > 0 && r.exactTests <= r.grid);
+  }
+}
+{
+  const { stations } = JSON.parse(fs.readFileSync("dist/pistons.json"));
+  assert.deepEqual(stations.map((s) => s.cylinder), [1, 2, 3, 4, 5, 6]);
+  for (const s of stations) {
+    assert.equal(s.testedPairs, 91);
+    assert.ok(s.worstOverlapMM3 < .001);
+    assert.equal(s.front, "-Y");
+    assert.equal(s.bank, s.cylinder % 2 ? "RH" : "LH");
+    const gaps = {top:180, second:0, "oil.upper":155, oil:-25, "oil.lower":35};
+    for (const [key, angle] of Object.entries(gaps)) {
+      const r = s.rings[key];
+      assert.equal(r.id, "ezi.cyl." + s.cylinder + ".ring." + key);
+      const d = inner.get(r.id).userData;
+      assert.equal(d.body, "piston." + s.cylinder);
+      assert.equal(d.clockDeg, angle);
+      assert.equal(r.deg, angle);
+      assert.ok(r.gapMM > 0 && Math.abs(d.modelGapMM - r.gapMM) < .0001);
+    }
+    for (const side of ["front", "rear"]) {
+      assert.ok(inner.has("ezi.cyl." + s.cylinder + ".clip." + side));
+      assert.ok(s.clips[side].pinGapMM > 0 && s.clips[side].seatGapMM > 0);
+    }
+  }
+}
 {
   const fit = JSON.parse(fs.readFileSync("dist/seam-fit.json"));
   const { traces, partitions, owners, translation } = fit;
@@ -1705,9 +1743,9 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1820);
+assert.equal(checkedGeometries.size, 1904);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1682044);
+assert.equal(texturedTriangles, 1871956);
 {
   const rear = JSON.parse(fs.readFileSync("dist/rear-joint.json"));
   assert.ok(rear.testedPairs > 350 && rear.maxOverlapMM3 < 0.01);
@@ -1859,10 +1897,10 @@ const finishRows = fs
   .split("\n")
   .slice(1);
 // Include the case, drive, crank and valvetrain finishes.
-assert.equal(finishRows.length, 230);
+assert.equal(finishRows.length, 232);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
-  8,
+  10,
 );
 assert.equal(new Set(finishRows.map((line) => line.split(",")[0])).size, 22);
 console.log(
@@ -2081,7 +2119,7 @@ assert.equal(body("crank").length, 27);
 assert.equal(body("mains").length, 14);
 for (let n = 1; n <= 6; n++) {
   assert.equal(body("rod." + n).length, 9);
-  assert.equal(body("piston." + n).length, 12);
+  assert.equal(body("piston." + n).length, 14);
 }
 // Factory diameters and stations measured from the exported geometry.
 for (let j = 1; j <= 7; j++) {
@@ -2124,7 +2162,7 @@ for (const r of sweep) {
   assert.ok(+r[11] < 1e-3 && +r[12] < 1e-3 && +r[13] >= 0.5 - 1e-6);
 }
 const crank = JSON.parse(fs.readFileSync("dist/crank-report.json"));
-assert.equal(crank.meshes, 167);
+assert.equal(crank.meshes, 179);
 assert.equal(crank.crankAxis.offAxisMM, 0);
 assert.equal(crank.interference.pairsWithContact, 0);
 assert.deepEqual(crank.kinematics.sharedTDCPairs, [
@@ -2156,7 +2194,7 @@ for (const n of ["1", "2", "3", "4", "5", "6"]) {
 for (const f of crank.interference.history)
   assert.ok(fs.existsSync(f.split(":")[0]), f);
 console.log(
-  "Phase 06 · 167 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
+  "Phase 06 · 179 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
 assert.equal(caseFit.installedMeshes, 1239);

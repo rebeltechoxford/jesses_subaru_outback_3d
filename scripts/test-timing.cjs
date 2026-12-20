@@ -68,7 +68,7 @@ server.listen(8352, "127.0.0.1");
         const total = +(await panel.getAttribute("data-visible-count"));
         // Exterior, crank, valvetrain, timing drive and oil assemblies.
         // Exclude the split case, section replacements and seal tracks.
-        const installed = 1205 + 167 + 422 + 940 + 34;
+        const installed = 1205 + 179 + 422 + 940 + 34;
         if (mode === "installed") assert.equal(total, installed);
         if (mode === "open" || mode === "well")
           assert.ok(total > 1107 && total < installed);

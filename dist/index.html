@@ -567,6 +567,9 @@
     .engine-panel [data-crank] select,.engine-panel [data-station] select{min-width:0;max-width:33%;color:white;border-radius:6px;background:#202d3d;border:1px solid #465769;padding:7px 3px}
     .engine-panel [data-station] a{color:#ffb464;font-size:13px;white-space:nowrap}
     .engine-panel [data-crank] button{min-width:0;font-size:13px}
+    .engine-panel:has([data-firing-order]:not([hidden])) .ref-row {margin-top:5px}
+    .engine-panel:has([data-firing-order]:not([hidden])) .frame-info {min-height:44px;margin-top:6px}
+    .engine-panel [data-firing-order] a {color:#ffb464;font-size:13px;white-space:nowrap;padding-inline:0}
     .anatomy-panel [hidden]{display:none!important}
     .anatomy-panel select{background:#202d3d;color:white;border:1px solid #526478;padding:7px 4px;border-radius:5px}
     .anatomy-panel input{min-width:44px;flex:2;accent-color:#ff973f}

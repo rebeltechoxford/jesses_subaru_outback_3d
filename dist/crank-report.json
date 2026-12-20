@@ -1,6 +1,6 @@
 {
  "reference": "crank-reference.json",
- "meshes": 167,
+ "meshes": 179,
  "bodies": [
   "crank",
   "mains",
@@ -37,7 +37,7 @@
    720
   ],
   "maxRodLengthErrorMM": 5.562221670629697e-05,
-  "maxWristToEyeMM": 7.173293877523558e-05,
+  "maxWristToEyeMM": 7.173293877535759e-05,
   "maxBoreAxisDriftMM": 5.0187110929300616e-06,
   "minDeckClearanceMM": 0.5,
   "maxStepPerDegreeMM": 0.8457,
@@ -135,22 +135,22 @@
    "piston.1 | rod.1": {
     "coarseMM": 0.035,
     "refinedMM": 0.035,
-    "atDeg": 180.0
+    "atDeg": 298.25
    },
    "piston.2 | rod.2": {
     "coarseMM": 0.035,
     "refinedMM": 0.035,
-    "atDeg": 180.0
+    "atDeg": 298.25
    },
    "piston.3 | rod.3": {
     "coarseMM": 0.035,
     "refinedMM": 0.035,
-    "atDeg": 240.0
+    "atDeg": 358.25
    },
    "piston.4 | rod.4": {
     "coarseMM": 0.035,
     "refinedMM": 0.035,
-    "atDeg": 240.0
+    "atDeg": 358.25
    },
    "piston.5 | rod.5": {
     "coarseMM": 0.035,
@@ -163,34 +163,34 @@
     "atDeg": 300.0
    },
    "crank | piston.3": {
-    "coarseMM": 1.7,
-    "refinedMM": 1.7,
-    "atDeg": 81.25
+    "coarseMM": 0.6,
+    "refinedMM": 0.6,
+    "atDeg": 87.0
    },
    "crank | piston.4": {
-    "coarseMM": 1.7,
-    "refinedMM": 1.7,
-    "atDeg": 81.25
+    "coarseMM": 0.6,
+    "refinedMM": 0.6,
+    "atDeg": 87.0
    },
    "crank | piston.1": {
-    "coarseMM": 1.7,
-    "refinedMM": 1.7,
-    "atDeg": 201.25
+    "coarseMM": 0.6,
+    "refinedMM": 0.6,
+    "atDeg": 154.0
    },
    "crank | piston.2": {
-    "coarseMM": 1.7,
-    "refinedMM": 1.7,
-    "atDeg": 160.0
+    "coarseMM": 0.6,
+    "refinedMM": 0.6,
+    "atDeg": 154.0
    },
    "crank | piston.5": {
-    "coarseMM": 1.7,
-    "refinedMM": 1.7,
-    "atDeg": 280.0
+    "coarseMM": 0.6,
+    "refinedMM": 0.6,
+    "atDeg": 274.0
    },
    "crank | piston.6": {
-    "coarseMM": 1.7,
-    "refinedMM": 1.7,
-    "atDeg": 321.25
+    "coarseMM": 0.6,
+    "refinedMM": 0.6,
+    "atDeg": 274.0
    }
   },
   "method": "BVH triangle overlap between rigid bodies; clearance is vertex-to-surface (upper bound). Near each coarse minimum below 3 mm, every vertex was sampled at 0.25 degree steps over a four-degree window, excluding crank to mains.",
@@ -230,19 +230,19 @@
    },
    "piston.1 | rod.1": {
     "mm": 0.035,
-    "atDeg": 180.0
+    "atDeg": 298.25
    },
    "piston.2 | rod.2": {
     "mm": 0.035,
-    "atDeg": 180.0
+    "atDeg": 298.25
    },
    "piston.3 | rod.3": {
     "mm": 0.035,
-    "atDeg": 240.0
+    "atDeg": 358.25
    },
    "piston.4 | rod.4": {
     "mm": 0.035,
-    "atDeg": 240.0
+    "atDeg": 358.25
    },
    "piston.5 | rod.5": {
     "mm": 0.035,
@@ -253,44 +253,44 @@
     "atDeg": 300.0
    },
    "crank | piston.3": {
-    "mm": 1.7,
-    "atDeg": 81.25
+    "mm": 0.6,
+    "atDeg": 87.0
    },
    "crank | piston.4": {
-    "mm": 1.7,
-    "atDeg": 81.25
+    "mm": 0.6,
+    "atDeg": 87.0
    },
    "crank | piston.1": {
-    "mm": 1.7,
-    "atDeg": 201.25
+    "mm": 0.6,
+    "atDeg": 154
    },
    "crank | piston.2": {
-    "mm": 1.7,
-    "atDeg": 160
+    "mm": 0.6,
+    "atDeg": 154
    },
    "crank | piston.5": {
-    "mm": 1.7,
-    "atDeg": 280
+    "mm": 0.6,
+    "atDeg": 274
    },
    "crank | piston.6": {
-    "mm": 1.7,
-    "atDeg": 321.25
+    "mm": 0.6,
+    "atDeg": 274
    },
    "piston.3 | piston.5": {
-    "mm": 6.4,
-    "atDeg": 358
+    "mm": 6.42,
+    "atDeg": 4
    },
    "piston.4 | piston.6": {
-    "mm": 6.4,
-    "atDeg": 358
+    "mm": 6.42,
+    "atDeg": 4
    },
    "piston.1 | piston.3": {
-    "mm": 6.4,
-    "atDeg": 306
+    "mm": 6.42,
+    "atDeg": 124
    },
    "piston.2 | piston.4": {
-    "mm": 6.4,
-    "atDeg": 306
+    "mm": 6.42,
+    "atDeg": 124
    },
    "mains | rod.6": {
     "mm": 7.74,
@@ -317,28 +317,28 @@
     "atDeg": 358
    },
    "piston.3 | rod.4": {
-    "mm": 9.4,
-    "atDeg": 38
+    "mm": 8.3,
+    "atDeg": 32
    },
    "piston.4 | rod.3": {
-    "mm": 9.4,
-    "atDeg": 38
+    "mm": 8.3,
+    "atDeg": 32
    },
    "piston.1 | rod.2": {
-    "mm": 9.4,
-    "atDeg": 202
+    "mm": 8.3,
+    "atDeg": 152
    },
    "piston.2 | rod.1": {
-    "mm": 9.4,
-    "atDeg": 202
+    "mm": 8.3,
+    "atDeg": 208
    },
    "piston.5 | rod.6": {
-    "mm": 9.4,
-    "atDeg": 322
+    "mm": 8.3,
+    "atDeg": 328
    },
    "piston.6 | rod.5": {
-    "mm": 9.4,
-    "atDeg": 322
+    "mm": 8.3,
+    "atDeg": 272
    }
   }
  },

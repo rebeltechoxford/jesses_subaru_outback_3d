@@ -1,0 +1,437 @@
+{
+  "scope": "Modeled cold inspection only. Estimated machining, coating, expander, clips and clocking. No fit decision.",
+  "stations": [
+    {
+      "cylinder": 1,
+      "bank": "RH",
+      "liner": "ez.RH.cylinder.liner.1",
+      "front": "-Y",
+      "rings": {
+        "top": {
+          "id": "ezi.cyl.1.ring.top",
+          "deg": 180,
+          "gapMM": 0.225,
+          "radialMM": 0.00999,
+          "axialMM": [
+            26.83,
+            28.17
+          ]
+        },
+        "second": {
+          "id": "ezi.cyl.1.ring.second",
+          "deg": 0,
+          "gapMM": 0.45,
+          "radialMM": 0.00999,
+          "axialMM": [
+            22.325,
+            23.675
+          ]
+        },
+        "oil.upper": {
+          "id": "ezi.cyl.1.ring.oil.upper",
+          "deg": 155,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            18.96,
+            19.345
+          ]
+        },
+        "oil": {
+          "id": "ezi.cyl.1.ring.oil",
+          "deg": -25,
+          "gapMM": 0.38,
+          "radialMM": 1.02999,
+          "axialMM": [
+            17.05,
+            18.95
+          ]
+        },
+        "oil.lower": {
+          "id": "ezi.cyl.1.ring.oil.lower",
+          "deg": 35,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            16.655,
+            17.04
+          ]
+        }
+      },
+      "clips": {
+        "front": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        },
+        "rear": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        }
+      },
+      "testedPairs": 91,
+      "worstOverlapMM3": 0.0
+    },
+    {
+      "cylinder": 2,
+      "bank": "LH",
+      "liner": "ez.LH.cylinder.liner.1",
+      "front": "-Y",
+      "rings": {
+        "top": {
+          "id": "ezi.cyl.2.ring.top",
+          "deg": 180,
+          "gapMM": 0.225,
+          "radialMM": 0.00999,
+          "axialMM": [
+            26.83,
+            28.17
+          ]
+        },
+        "second": {
+          "id": "ezi.cyl.2.ring.second",
+          "deg": 0,
+          "gapMM": 0.45,
+          "radialMM": 0.00999,
+          "axialMM": [
+            22.325,
+            23.675
+          ]
+        },
+        "oil.upper": {
+          "id": "ezi.cyl.2.ring.oil.upper",
+          "deg": 155,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            18.96,
+            19.345
+          ]
+        },
+        "oil": {
+          "id": "ezi.cyl.2.ring.oil",
+          "deg": -25,
+          "gapMM": 0.38,
+          "radialMM": 1.02999,
+          "axialMM": [
+            17.05,
+            18.95
+          ]
+        },
+        "oil.lower": {
+          "id": "ezi.cyl.2.ring.oil.lower",
+          "deg": 35,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            16.655,
+            17.04
+          ]
+        }
+      },
+      "clips": {
+        "front": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        },
+        "rear": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        }
+      },
+      "testedPairs": 91,
+      "worstOverlapMM3": 0.0
+    },
+    {
+      "cylinder": 3,
+      "bank": "RH",
+      "liner": "ez.RH.cylinder.liner.2",
+      "front": "-Y",
+      "rings": {
+        "top": {
+          "id": "ezi.cyl.3.ring.top",
+          "deg": 180,
+          "gapMM": 0.225,
+          "radialMM": 0.00999,
+          "axialMM": [
+            26.83,
+            28.17
+          ]
+        },
+        "second": {
+          "id": "ezi.cyl.3.ring.second",
+          "deg": 0,
+          "gapMM": 0.45,
+          "radialMM": 0.00999,
+          "axialMM": [
+            22.325,
+            23.675
+          ]
+        },
+        "oil.upper": {
+          "id": "ezi.cyl.3.ring.oil.upper",
+          "deg": 155,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            18.96,
+            19.345
+          ]
+        },
+        "oil": {
+          "id": "ezi.cyl.3.ring.oil",
+          "deg": -25,
+          "gapMM": 0.38,
+          "radialMM": 1.02999,
+          "axialMM": [
+            17.05,
+            18.95
+          ]
+        },
+        "oil.lower": {
+          "id": "ezi.cyl.3.ring.oil.lower",
+          "deg": 35,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            16.655,
+            17.04
+          ]
+        }
+      },
+      "clips": {
+        "front": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        },
+        "rear": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        }
+      },
+      "testedPairs": 91,
+      "worstOverlapMM3": 0.0
+    },
+    {
+      "cylinder": 4,
+      "bank": "LH",
+      "liner": "ez.LH.cylinder.liner.2",
+      "front": "-Y",
+      "rings": {
+        "top": {
+          "id": "ezi.cyl.4.ring.top",
+          "deg": 180,
+          "gapMM": 0.225,
+          "radialMM": 0.00999,
+          "axialMM": [
+            26.83,
+            28.17
+          ]
+        },
+        "second": {
+          "id": "ezi.cyl.4.ring.second",
+          "deg": 0,
+          "gapMM": 0.45,
+          "radialMM": 0.00999,
+          "axialMM": [
+            22.325,
+            23.675
+          ]
+        },
+        "oil.upper": {
+          "id": "ezi.cyl.4.ring.oil.upper",
+          "deg": 155,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            18.96,
+            19.345
+          ]
+        },
+        "oil": {
+          "id": "ezi.cyl.4.ring.oil",
+          "deg": -25,
+          "gapMM": 0.38,
+          "radialMM": 1.02999,
+          "axialMM": [
+            17.05,
+            18.95
+          ]
+        },
+        "oil.lower": {
+          "id": "ezi.cyl.4.ring.oil.lower",
+          "deg": 35,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            16.655,
+            17.04
+          ]
+        }
+      },
+      "clips": {
+        "front": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        },
+        "rear": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        }
+      },
+      "testedPairs": 91,
+      "worstOverlapMM3": 0.0
+    },
+    {
+      "cylinder": 5,
+      "bank": "RH",
+      "liner": "ez.RH.cylinder.liner.3",
+      "front": "-Y",
+      "rings": {
+        "top": {
+          "id": "ezi.cyl.5.ring.top",
+          "deg": 180,
+          "gapMM": 0.225,
+          "radialMM": 0.00999,
+          "axialMM": [
+            26.83,
+            28.17
+          ]
+        },
+        "second": {
+          "id": "ezi.cyl.5.ring.second",
+          "deg": 0,
+          "gapMM": 0.45,
+          "radialMM": 0.00999,
+          "axialMM": [
+            22.325,
+            23.675
+          ]
+        },
+        "oil.upper": {
+          "id": "ezi.cyl.5.ring.oil.upper",
+          "deg": 155,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            18.96,
+            19.345
+          ]
+        },
+        "oil": {
+          "id": "ezi.cyl.5.ring.oil",
+          "deg": -25,
+          "gapMM": 0.38,
+          "radialMM": 1.02999,
+          "axialMM": [
+            17.05,
+            18.95
+          ]
+        },
+        "oil.lower": {
+          "id": "ezi.cyl.5.ring.oil.lower",
+          "deg": 35,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            16.655,
+            17.04
+          ]
+        }
+      },
+      "clips": {
+        "front": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        },
+        "rear": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        }
+      },
+      "testedPairs": 91,
+      "worstOverlapMM3": 0.0
+    },
+    {
+      "cylinder": 6,
+      "bank": "LH",
+      "liner": "ez.LH.cylinder.liner.3",
+      "front": "-Y",
+      "rings": {
+        "top": {
+          "id": "ezi.cyl.6.ring.top",
+          "deg": 180,
+          "gapMM": 0.225,
+          "radialMM": 0.00999,
+          "axialMM": [
+            26.83,
+            28.17
+          ]
+        },
+        "second": {
+          "id": "ezi.cyl.6.ring.second",
+          "deg": 0,
+          "gapMM": 0.45,
+          "radialMM": 0.00999,
+          "axialMM": [
+            22.325,
+            23.675
+          ]
+        },
+        "oil.upper": {
+          "id": "ezi.cyl.6.ring.oil.upper",
+          "deg": 155,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            18.96,
+            19.345
+          ]
+        },
+        "oil": {
+          "id": "ezi.cyl.6.ring.oil",
+          "deg": -25,
+          "gapMM": 0.38,
+          "radialMM": 1.02999,
+          "axialMM": [
+            17.05,
+            18.95
+          ]
+        },
+        "oil.lower": {
+          "id": "ezi.cyl.6.ring.oil.lower",
+          "deg": 35,
+          "gapMM": 0.35,
+          "radialMM": 0.00999,
+          "axialMM": [
+            16.655,
+            17.04
+          ]
+        }
+      },
+      "clips": {
+        "front": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        },
+        "rear": {
+          "openingDeg": 52.0,
+          "pinGapMM": 0.18359,
+          "seatGapMM": 0.06
+        }
+      },
+      "testedPairs": 91,
+      "worstOverlapMM3": 0.0
+    }
+  ]
+}

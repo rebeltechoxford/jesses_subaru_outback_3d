@@ -2,6 +2,7 @@
 
 Run from the project root:
   python -B scripts/rod_layout.py
+  python -B scripts/piston_layout.py
   blender -b --factory-startup --python blender/scripts/ez36_internals.py
 
 See crank-reference.json and scripts/rod_layout.py. Each rigid body (crank, rod n,
@@ -95,6 +96,37 @@ def shell_uv(mesh,side):
             else:
                 uv.data[i].uv=(p[(axis+1)%3]/.018,p[(axis+2)%3]/.018)
 
+for key,label in [('alloy','Machined piston alloy'),('graphite','Dark skirt coating'),
+                  ('spring','Oxide spring steel'),('rail','Polished ring steel')]:
+    m=bpy.data.materials.new('EZ36 internals / '+label)
+    m.use_nodes=True
+    nodes=m.node_tree.nodes
+    link=m.node_tree.links.new
+    shader=next(n for n in nodes if n.type=='BSDF_PRINCIPLED')
+    sep=nodes.new('ShaderNodeSeparateColor')
+    normal=nodes.new('ShaderNodeNormalMap')
+    sep.location=(-360,160)
+    normal.location=(-360,-210)
+    for suffix,slot,y in [('Color',shader.inputs['Base Color'],390),('Normal',normal.inputs['Color'],-290),('ORM',sep.inputs[0],35)]:
+        t=nodes.new('ShaderNodeTexImage')
+        t.location=(-750,y)
+        t.image=bpy.data.images.load(str(ROOT/'.work/rings06'/(key+suffix+'.png')))
+        if suffix!='Color':t.image.colorspace_settings.name='Non-Color'
+        t.image.pack()
+        link(t.outputs[0],slot)
+    link(normal.outputs[0],shader.inputs['Normal'])
+    link(sep.outputs[1],shader.inputs['Roughness'])
+    link(sep.outputs[2],shader.inputs['Metallic'])
+    mats[key]=m
+
+def piston_uv(mesh):
+    uv=mesh.uv_layers.new(name='Piston')
+    for t in mesh.polygons:
+        axis=max(range(3),key=lambda i:abs(t.normal[i]))
+        for i in t.loop_indices:
+            p=mesh.vertices[mesh.loops[i].vertex_index].co
+            uv.data[i].uv=(p[(axis+1)%3]/.015,p[(axis+2)%3]/.015)
+
 parts = []
 body = None  # dict describing the current rigid body
 
@@ -131,6 +163,9 @@ def add(name, pts, faces, mat, **props):
     assert all(e.is_manifold for e in bm.edges) and bm.calc_volume() > 0, name
     bm.to_mesh(mesh)
     bm.free()
+    if body['id'].startswith('piston.'):
+        mesh.update()
+        piston_uv(mesh)
     if mat=='main':
         mesh.update()
         shell_uv(mesh,props['occurrence'].split('.')[-1])
@@ -308,46 +343,72 @@ for c in cyls:
                  occurrence='ezi.cyl.%d.rod.bearing.%s' % (n, half), feature='Rod bearing %s half' % half, cylinder=n, trace=trace,
                  confidence='E', splitDeg=slope, basis='Nominal thickness based on ' + src('rodShellMM') + '. Width and split estimated.')
 
-# ---- Pistons, pins, clips and rings. Local: +X toward crown, pin along Y.
+# ---- Pistons, pins, clips and rings. Local +X points to the crown.
+# Looking straight at the crown with local Z up, vehicle front is left
+# (-Y) on both banks. Do not mirror the Y coordinates for the RH bank.
+cast=json.loads((ROOT/'.work/rings06/piston.json').read_text())
+labels={'piston':'Ring lands and oil drains','piston.crown':'Crown, reliefs and two front marks',
+        'piston.boss.front':'Front pin boss and snap ring groove',
+        'piston.boss.rear':'Rear pin boss and snap ring groove',
+        'piston.skirt.lower':'Coated lower slipper skirt','piston.skirt.upper':'Coated upper slipper skirt'}
 for c in cyls:
-    n = c['n']
-    P, W, psi, b = rod_state(c, 0)
-    trace = n == 1
-    setbody('piston.%d' % n, 'Piston #%d' % n, c['bank'], origin=tuple(W), rotY=0 if b > 0 else 180)
-    pb = 'Crown %s mm above the pin (%s). Skirt and grooves estimated.' % (Hc, REF['values']['compressionHeightMM']['confidence'])
-    grooves = [(16.6, 19.4), (22.3, 23.7), (26.8, 28.2)]
-    # Full-round ring belt above x = 14, slipper skirt below on the thrust faces only.
-    # A full-round skirt reaches the neighbouring bank's crankpin at BDC (first sweep).
-    prof = [(14, 45.95)]
-    for g0, g1 in grooves: prof += [(g0, 45.95), (g0, 42.2), (g1, 42.2), (g1, 45.95)]
-    prof += [(30.4, 45.95), (Hc, 45.3)]
-    a, u, v = frame(X)
-    nseg = 96
-    ring = lambda t, rad: [a * t + rad * (u * cos(tau * i / nseg) + v * sin(tau * i / nseg)) for i in range(nseg)]
-    loft('Piston %d body' % n, [ring(t, rad) for t, rad in prof] + [ring(Hc - 1, 39), ring(14, 39)], 'piston', loop=True,
-         occurrence='ezi.cyl.%d.piston' % n, feature='Piston ring belt', cylinder=n, trace=trace, basis=pb)
-    for side, zc in [('upper', 1), ('lower', -1)]:
-        ang = [radians(90 * zc + d) for d in range(-35, 36, 5)]
-        arc = lambda rad: [(rad * cos(t), rad * sin(t)) for t in ang]
-        outline = arc(45.95) + list(reversed(arc(43.2)))
-        loft('Piston %d skirt %s' % (n, side), [[V((x, y, z)) for y, z in outline] for x in (-19.5, 14.2)], 'piston',
-             occurrence='ezi.cyl.%d.piston.skirt.%s' % (n, side), feature='Slipper skirt, %s thrust face' % side, cylinder=n, trace=trace,
-             basis='Slipper skirt ±35° on the thrust faces. Shape estimated; ME-03958 draws a relieved skirt. ' + pb)
-    shaft('Piston %d crown' % n, (0, 0, 0), X, [(Hc - 7, 0.001), (Hc - 7, 39.6), (Hc - .6, 39.6), (Hc - .6, 0.001)], 'piston',
-          occurrence='ezi.cyl.%d.piston.crown' % n, feature='Piston crown (valve reliefs omitted)', cylinder=n, trace=trace, basis=pb)
-    for side, (y0, y1) in [('front', (-29.2, -9.2)), ('rear', (9.2, 29.2))]:
-        tube('Piston %d boss %s' % (n, side), (0, y0, 0), Y, 0, y1 - y0, 16, RPIN + .003, 'piston', n=48,
-             occurrence='ezi.cyl.%d.piston.boss.%s' % (n, side), feature='Pin boss %s' % side, cylinder=n, trace=trace,
-             confidence='A', basis='Pin hole 22.000–22.006 per ME-4. Boss shape estimated.')
-    tube('Piston %d pin' % n, (0, -30, 0), Y, 0, 60, RPIN, 6.5, 'ring', n=48, occurrence='ezi.cyl.%d.pin' % n,
-         feature='Piston pin', cylinder=n, trace=trace, confidence='A', basis='Ø22 per ' + src('pistonPinDiaMM') + '. Length 60 mm estimated, about 0.65 x bore. 74 mm reached the next web in sweep 2.')
-    for side, y in [('front', -30.9), ('rear', 30.1)]:
-        tube('Piston %d clip %s' % (n, side), (0, y, 0), Y, 0, .8, 11.6, 9.2, 'ring', n=48, occurrence='ezi.cyl.%d.clip.%s' % (n, side),
-             feature='Snap ring', cylinder=n, trace=trace, basis='Snap rings per ME-03958 item 7, replace on reassembly. Size estimated.')
-    for (g0, g1), key, label in zip(grooves, ['oil', 'second', 'top'], ['Oil ring', 'Second ring', 'Top ring']):
-        tube('Piston %d %s ring' % (n, key), (0, 0, 0), X, g0 + .1, g1 - .1, RB, 42.3, 'ring', n=96, occurrence='ezi.cyl.%d.ring.%s' % (n, key),
-             feature=label + ' (gap not modelled)', cylinder=n, trace=trace,
-             basis='Two pressure rings and one oil ring per ME-2. Gap positions are in ME-105 and not yet modelled.')
+    n=c['n']
+    P,W,psi,b=rod_state(c,0)
+    setbody('piston.%d'%n,'Piston #%d'%n,c['bank'],origin=tuple(W),rotY=0 if b>0 else 180)
+    def info(key,feature,basis,**kwargs):
+        return dict(occurrence=f'ezi.cyl.{n}.'+key,feature=feature,cylinder=n,trace=n==1,basis=basis,**kwargs)
+    for key,(pts,faces) in cast.items():
+        basis='ME-03609 and 12006AD651 photos. Crown height, reliefs, ports, skirt finish and profile estimated.'
+        if '.boss.' in key:basis='Pin bore from ME-4. Retainer groove per ME-00175. Position and profile estimated.'
+        add(f'Piston {n} {key}',pts,faces,'graphite' if '.skirt.' in key else 'alloy',
+            **info(key,labels[key],basis))
+    tube(f'Piston {n} pin',(0,-30,0),Y,0,60,RPIN,6.5,'rail',n=96,
+         **info('pin','Floating wrist pin','Ø22 per ME-4. Hollow bore and 60 mm length estimated.'))
+    for side,y in [('front',-30.63),('rear',30.63)]:
+        # Split wire ring inside each grooved boss. Open-end angle unverified.
+        rows=[]
+        for i in range(113):
+            t=radians(26+i*308/112)
+            rows.append([V(((11.19+.49*cos(a))*cos(t),y+.49*sin(a),(11.19+.49*cos(a))*sin(t)))
+                         for a in [j*tau/12 for j in range(12)]])
+        loft(f'Piston {n} clip {side}',rows,'spring',
+             **info('clip.'+side,side.title()+' wire snap ring','ME-03958 item 7 and 12006AD651 photos. Section, gap and clocking estimated.'))
+    # Positive angle runs counterclockwise in the ME-105 crown view,
+    # measured from rear (+Y). Values are the illustrated initial poses.
+    for key,label,angle,gap,low,high,finish in [
+        ('top','Top compression ring',180,.225,26.83,28.17,'rail'),
+        ('second','Second compression ring',0,.45,22.325,23.675,'spring'),
+        ('oil.upper','Upper oil rail',155,.35,18.96,19.345,'rail'),
+        ('oil','Oil expander',-25,.38,17.05,18.95,'spring'),
+        ('oil.lower','Lower oil rail',35,.35,16.655,17.04,'rail')]:
+        inner=42.38 if key in ('top','second') else 42.62
+        outer=45.99
+        if key=='top':
+            profile=[(low,inner),(low,outer-.18),(low+.16,outer),(high-.16,outer),(high,outer-.18),(high,inner)]
+        elif key=='second':
+            profile=[(low,inner),(low,outer-1),(low+.27,outer-.76),(low+.27,outer),(high,outer-.08),(high,inner)]
+        else:
+            profile=[(low,inner),(low,outer-.07),(low+.06,outer),(high-.06,outer),(high,outer-.07),(high,inner)]
+        count=480 if key=='oil' else 192
+        rows=[]
+        for i in range(count+1):
+            s=i/count
+            if key=='oil':
+                # Formed spacer, 60 estimated corrugations. The rail faces
+                # are separate meshes. The factory does not give a butt gap.
+                a=max(-1,min(1,1.55*sin(60*tau*s)))
+                mid=18+.82*a
+                profile=[(mid-.13,42.55),(mid-.13,44.97),(mid+.13,44.97),(mid+.13,42.55)]
+            row=[]
+            for x,rho in profile:
+                # Planar gap faces, instead of a widening radial wedge.
+                half=math.asin(gap/(2*rho))
+                t=radians(angle)+half+s*(tau-2*half)
+                row.append(V((x,rho*cos(t),rho*sin(t))))
+            rows.append(row)
+        basis='ME-105 illustrated orientation. ME-112 section and clearance. Width, radial profile and finish estimated.'
+        if key=='oil':basis='ME-02067 and ME-00591. Corrugation geometry, count and expander end spacing estimated.'
+        loft(f'Piston {n} {label}',rows,finish,**info('ring.'+key,label,basis,clockDeg=angle,modelGapMM=gap))
 
 assert len(parts) == len({o['occurrence'] for o in parts})
 bpy.context.view_layer.update()

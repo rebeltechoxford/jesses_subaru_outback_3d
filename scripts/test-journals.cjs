@@ -107,7 +107,7 @@ const base = "http://127.0.0.1:8372/";
         for (const [v, count] of [
           ["rod", "10"],
           ["cap", "9"],
-          ["bays", "167"],
+          ["bays", "179"],
           ["tools", "10"],
         ]) {
           await mode.selectOption(v);
