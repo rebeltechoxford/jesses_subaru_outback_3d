@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Rod bolt travel through the fitted caps · 20 December 2026
+
+[Subaru ME-03437](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=214) identifies the inclined fastener positions at cap installation. [Technician photos 213–216](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=72) show the split, bearing halves and external drive. The [2010 36D parts diagram](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/piston_crankshaft.html) lists the connecting rod bolt 12109AA070. The translation, seat geometry and clearances are inferred from the model.
+
+[Geometry, references and checks](documentation/phase06-rod-bolts.md)
+
 ## Phase 06 · Timing case closure and rod cap travel · 20 December 2026
 
 [Subaru ME-03499](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=161) and [104-H6 photo 146](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=52) show the joint across the heads, cylinder block and upper pan. [ME-03545](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=162) shows the liquid gasket route. [ME-03437](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=214) and [technician photos 213–216](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=72) show the matched rod split, bearing halves and underside access. The [open crankcase photographs](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73) locate the journals and webs. The photographs do not specify the depth of the casting returns or the cap trajectory.

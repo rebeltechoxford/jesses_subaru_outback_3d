@@ -1997,6 +1997,38 @@ const crankRef = JSON.parse(fs.readFileSync("crank-reference.json", "utf8"));
 const kin = crankKinematics(crankRef);
 {
   const caps = JSON.parse(fs.readFileSync("dist/cap-travel.json"));
+  const bolts = JSON.parse(fs.readFileSync("dist/rod-bolts.json"));
+  const { idsFor } = await import("../rod-practice.mjs");
+  assert.equal(bolts.samples, 9132);
+  assert.equal(bolts.faults, 36);
+  assert.equal(bolts.path.length, 761);
+  assert.equal(new Set(bolts.stations.map(s=>s.id)).size, 12);
+  assert.deepEqual(bolts.path[bolts.turn], [40,0]);
+  assert.deepEqual(bolts.path[478], [28.2,0]);
+  assert.deepEqual(bolts.path[613], [14.7,0]);
+  assert.deepEqual(bolts.path.at(-1), [0,0]);
+  for (const [i,row] of bolts.stations.entries()) {
+    const n=Math.floor(i/2)+1, ids=idsFor(n), cap=caps.stations[n-1];
+    assert.equal(row.cylinder,n);
+    assert.equal(row.id, i%2 ? ids.B : ids.A);
+    assert.equal(row.id, ids[row.role]);
+    assert.equal(row.peer,i%2 ? ids.A : ids.B);
+    assert.equal(inner.get(row.id).userData.body, "rod."+n);
+    assert.ok(row.axis.length===3 && row.axis.every((x,j)=>x===cap.axis[j]));
+    assert.equal(row.crankDeg,cap.crankDeg);
+    assert.equal(row.gaps.length,bolts.path.length);
+    assert.ok(row.gaps.every(([c,w])=>c>6.54 && w>2.54));
+    assert.deepEqual(row.radialMM,[.33,.06]);
+    assert.equal(row.tipToBottomMM,.6);
+    const v=row.seat.map((x,k)=>x-cap.origin[k]);
+    assert.ok(Math.abs(v.reduce((sum,x,j)=>sum+x*row.axis[j],0)-13.5)<.00001);
+    assert.ok(Math.abs(Math.hypot(...v)-Math.hypot(33.6,13.5))<.00001);
+    assert.deepEqual(row.faults,[ids.cap,ids.rod,ids.cap]);
+    if ((n%2===1)===(row.role==="A")) {
+      assert.equal(row.straightHit.offset,n===2?80.75:92.25);
+      assert.equal(row.straightHit.part,n%2?"ez.LH.crankcase":"ez.RH.crankcase");
+    } else assert.equal(row.straightHit,null);
+  }
   const inspection = JSON.parse(fs.readFileSync("dist/chain-lands.json"));
   assert.ok(inspection.baselineMissingMM2 > 7800 && inspection.missingMM2 < .001);
   assert.equal(inspection.openings.length, 6);

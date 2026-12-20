@@ -22,7 +22,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Check all three paired paths after cap and bolt removal](phase06-piston-paths.md). Probe the deck, crank, case and liner, verify negative controls and compare the installed model with the section view.
 - [x] [Check simulated insertion and guide 398744300](phase06-piston-installation.md), front orientation, ring entry and crankpin clearance against ME-105–106.
 - [x] [Check matched cap and bearing approach and front casting support](phase06-chain-lands.md) at the six installation endpoints.
-- [ ] Check bolt shank travel at the installation endpoints separately from tool clearance during paired removal.
+- [x] [Check all twelve bolt shanks at the installation endpoints](phase06-rod-bolts.md) separately from tool clearance during paired removal.
+- [ ] Verify interrupted practice and recovery across the main and rod trays, journal record and independent installation views.
 - [ ] Verify the actual guide, free ring profiles, casting depth and oil seals on measured parts.
 - [ ] Measure actual reliefs, ring gaps, skirt and pin fit, clip profiles and valve clearances before making fit decisions.
 - [ ] Verify each lip, pocket, opening and feed against a marked loose set and the actual case.

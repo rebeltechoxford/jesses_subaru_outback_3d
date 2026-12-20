@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Rod bolt travel through the fitted caps · 20 December 2026
+
+Phase 16 needs measured fasteners, tapped profiles, fracture surfaces, true crank positions and physical access checks. The smooth shank preview cannot establish thread fit, tightening, hand clearance or tool access. Six E12 paths at the earlier paired removal poses are still blocked. The M7 thrust discrepancy, fixed mount contacts, sealing and Phase 03 watchlist remain open.
+
+See [rod bolt path checks](phase06-rod-bolts.md).
+
 ## Phase 06 · Timing case closure and rod cap travel · 20 December 2026
 
 Phase 16 needs measured casting profiles, internal seal routes, filter relief and independent oil containment review. The support test measures projected area only. Nominal mating faces have small mesh residuals below 0.02 mm³ per pair. The cap path assumes a stripped, supported engine. Bolt and hand access remain unverified. Six E12 paths remain blocked at the paired removal poses. Keep M7 thrust, fixed mount contacts and the Phase 03 watchlist open.

@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Rod bolt travel through the fitted caps · 20 December 2026
+
+[Bolt A at cap entry](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=1&scope=boltA&sample=478#engine-crank) · [Bolt B at rod entry](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=2&scope=boltB&sample=613#engine-crank) · [Lift from below](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&cylinder=2&scope=boltB&sample=0#engine-crank) · [Rod tray](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p1&rods=1#engine-crank) · [Path data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/rod-bolts.json)
+
+Private preview published and verified. The rod tray now opens each matched cap and both bolt studies on its own pin. The camera follows the orange bolt through a section of the cap and rod. The other bolt stays seated for each independent check. Play or scrub from below the open sump to the flange seat. A and B identify existing tray positions and imply no tightening order.
+
+All 12 two-stage bolt paths passed 9,132 sampled positions. Six straight approaches hit the case, first at 80.75 mm on 2B and 92.25 mm on 1A, 3A, 4B, 5A and 6B, measured from the seated position. The other six cleared through 240 mm. All 36 deliberately displaced poses triggered contact. The smallest modeled distances were 6.55 mm to installed case hardware or castings and 2.55 mm to crank webs. The 360-angle rod check and 3,006 cap samples passed again. No installed geometry changed.
+
+Phase 16 needs measured fasteners, tapped profiles, fracture surfaces, true crank positions and physical access checks. The smooth shank preview cannot establish thread fit, tightening, hand clearance or tool access. Six E12 paths at the earlier paired removal poses are still blocked. The M7 thrust discrepancy, fixed mount contacts, sealing and Phase 03 watchlist remain open.
+
+Next in Phase 06, verify recovery across the existing main shell and rod trays, crank inspection record and installation previews. Exercise an interrupted practice session and reload with the same pin identities. Preserve unknown readings, keep practice separate from service decisions and report any offline or device gaps. Stay in Phase 06.
+
+[Geometry, references and checks](documentation/phase06-rod-bolts.md)
+
 ## Phase 06 · Timing case closure and rod cap travel · 20 December 2026
 
 [Original underside angle](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?return=LH#engine) · [Opposite bank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?return=RH#engine) · [Chain case inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?access=seal#anatomy) · [Cap travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=cap#engine-crank) · [Follow cap](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=install&scope=seat&sample=360#engine-crank)

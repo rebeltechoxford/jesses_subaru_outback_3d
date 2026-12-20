@@ -26,6 +26,8 @@ const style = `
 .ez-rods .study{border:1px solid #3b536d;padding:11px;border-radius:10px;background:#142436;margin:12px 0}
 .ez-rods [data-next]{flex:1;background:#ffab5c;color:#251607;border-color:#ffbe7d}
 .ez-rods .line.links button{flex:1}
+.ez-rods .paths{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;color:#bfcede;font-size:13px}
+.ez-rods .paths a{display:inline-flex;align-items:center;padding:0 6px;min-height:40px;color:#ffb56e}
 .ez-rods button:disabled{opacity:.5}
 .ez-rods details{border-top:1px solid #40546b;padding-top:9px;margin-top:10px}
 .ez-rods summary{cursor:pointer}
@@ -92,6 +94,7 @@ export function rodTray({ audit, fit, row, display, record, stop }) {
  <p data-instructions></p>
  <div class="line"><button data-next></button></div>
  </div>
+ <div class="paths"><span>Install preview ↗</span><a data-motion="cap" target="_blank" rel="noopener">Cap</a><a data-motion="boltA" target="_blank" rel="noopener">Bolt A</a><a data-motion="boltB" target="_blank" rel="noopener">Bolt B</a></div>
  <p data-path></p>
  <div class="line links"><button data-bays>Underside</button><button data-tools>E12 paths</button><button data-sheet>Pin record</button></div>
  <p>Practice only. Tags track model positions. Tool access and physical fit remain unverified.</p>
@@ -178,6 +181,10 @@ export function rodTray({ audit, fit, row, display, record, stop }) {
       "Pin " + s.n + " · " + s.bank + " · Cylinder " + s.n;
     const tagging = key && items[key].state === "Open";
     q("[data-stage]").textContent = tagging ? "TAG" : key ? "MATCH" : "MATCHED";
+    for (const link of dialog.querySelectorAll("[data-motion]")) {
+      link.href = `?case=install&cylinder=${s.n}&scope=${link.dataset.motion}#engine-crank`;
+      link.setAttribute("aria-label", `Pin ${s.n} · ${link.textContent} installation in new tab`);
+    }
     q("[data-path]").textContent = "E12 at pair pose · " + path(pin) + ".";
     q("[data-instructions]").textContent = tagging
       ? "Tag each highlighted part. Keep the cap with its original rod."
