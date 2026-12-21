@@ -1,0 +1,638 @@
+{
+  "scope": "Isolated fit study. Current installed geometry remains unchanged. Estimated sizes, motion and coolant path.",
+  "beforeIds": [
+    "ez.centre.butterfly",
+    "ez.centre.butterfly.shaft",
+    "ez.centre.intake.bell",
+    "ez.centre.throttle.0.hex",
+    "ez.centre.throttle.0.seat",
+    "ez.centre.throttle.1.hex",
+    "ez.centre.throttle.1.seat",
+    "ez.centre.throttle.2.hex",
+    "ez.centre.throttle.2.seat",
+    "ez.centre.throttle.3.hex",
+    "ez.centre.throttle.3.seat",
+    "ez.centre.throttle.actuator",
+    "ez.centre.throttle.body",
+    "ez.centre.throttle.flange"
+  ],
+  "beforeMM3": {
+    "ez.centre.butterfly / ez.centre.butterfly.shaft": 646.706975,
+    "ez.centre.butterfly.shaft / ez.centre.throttle.actuator": 271.39162,
+    "ez.centre.butterfly.shaft / ez.centre.throttle.body": 894.479199,
+    "ez.centre.throttle.0.hex / ez.centre.throttle.0.seat": 12.201097,
+    "ez.centre.throttle.1.hex / ez.centre.throttle.1.seat": 12.201097,
+    "ez.centre.throttle.2.hex / ez.centre.throttle.2.seat": 12.201091,
+    "ez.centre.throttle.3.hex / ez.centre.throttle.3.seat": 12.201091,
+    "ez.centre.throttle.actuator / ez.centre.throttle.body": 5227.430068
+  },
+  "afterMM3": {},
+  "installed": 8442,
+  "externalPairs": 183,
+  "prototype": 25,
+  "pivot": [
+    0.0,
+    207.0,
+    242.0
+  ],
+  "line": [
+    [
+      61,
+      227,
+      192
+    ],
+    [
+      21,
+      227,
+      192
+    ],
+    [
+      14,
+      227,
+      192
+    ],
+    [
+      10,
+      229,
+      192
+    ],
+    [
+      10,
+      231,
+      192
+    ],
+    [
+      6,
+      244,
+      186
+    ],
+    [
+      -2,
+      255,
+      183
+    ]
+  ],
+  "probeMM3": 0.0,
+  "offsetMM3": 585.8105630206824,
+  "plateMM": [
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13551,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13697,
+    0.13986,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13551,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13551,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13551,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13696,
+    0.13986,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13551,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13551,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13552,
+    0.13552,
+    0.13696,
+    0.13985,
+    0.13696,
+    0.13551,
+    0.13551,
+    0.13696,
+    0.13985
+  ],
+  "boot": [
+    2.19076,
+    "p08.intake.intake.boot"
+  ],
+  "roll": [
+    {
+      "axis": "crank",
+      "deg": -3.0,
+      "gap": [
+        2.53278,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -2.75,
+      "gap": [
+        2.41961,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -2.5,
+      "gap": [
+        2.31187,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -2.25,
+      "gap": [
+        2.20591,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -2.0,
+      "gap": [
+        2.10174,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -1.75,
+      "gap": [
+        1.99935,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -1.5,
+      "gap": [
+        1.89873,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -1.25,
+      "gap": [
+        1.79989,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -1.0,
+      "gap": [
+        1.70282,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -0.75,
+      "gap": [
+        1.60751,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -0.5,
+      "gap": [
+        1.51397,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -0.25,
+      "gap": [
+        1.4222,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 0.0,
+      "gap": [
+        1.33218,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 0.25,
+      "gap": [
+        1.24392,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 0.5,
+      "gap": [
+        1.15742,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 0.75,
+      "gap": [
+        1.07267,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 1.0,
+      "gap": [
+        0.98967,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 1.25,
+      "gap": [
+        0.90843,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 1.5,
+      "gap": [
+        0.82893,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 1.75,
+      "gap": [
+        0.75118,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 2.0,
+      "gap": [
+        0.67517,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 2.25,
+      "gap": [
+        0.60091,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 2.5,
+      "gap": [
+        0.52839,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 2.75,
+      "gap": [
+        0.45761,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 3.0,
+      "gap": [
+        0.38857,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -3.0,
+      "gap": [
+        8.03823,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -2.75,
+      "gap": [
+        6.66478,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -2.5,
+      "gap": [
+        5.38824,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -2.25,
+      "gap": [
+        4.11205,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -2.0,
+      "gap": [
+        3.02514,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -1.75,
+      "gap": [
+        2.42132,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -1.5,
+      "gap": [
+        1.9493,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -1.25,
+      "gap": [
+        1.83745,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -1.0,
+      "gap": [
+        1.72921,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -0.75,
+      "gap": [
+        1.62456,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -0.5,
+      "gap": [
+        1.52351,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -0.25,
+      "gap": [
+        1.42605,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 0.0,
+      "gap": [
+        1.33218,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 0.25,
+      "gap": [
+        1.2419,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 0.5,
+      "gap": [
+        1.1552,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 0.75,
+      "gap": [
+        1.07209,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 1.0,
+      "gap": [
+        0.99256,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 1.25,
+      "gap": [
+        0.91662,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 1.5,
+      "gap": [
+        0.84425,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 1.75,
+      "gap": [
+        0.77546,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 2.0,
+      "gap": [
+        0.71025,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 2.25,
+      "gap": [
+        0.64861,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 2.5,
+      "gap": [
+        0.59056,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 2.75,
+      "gap": [
+        0.53608,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 3.0,
+      "gap": [
+        0.48518,
+        "p08.emissions.purge.manifold.hose"
+      ]
+    }
+  ],
+  "sweeps": {
+    "crank": {
+      "poses": 3640,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": 3,
+        "mm": 94.355,
+        "source": "ez.LH.ignition.coil.1",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            393.6117,
+            -223.5227,
+            549.3442
+          ],
+          [
+            485.6075,
+            -223.5227,
+            528.3762
+          ]
+        ],
+        "flex": 138.2875,
+        "spin": 49.655,
+        "contacts": []
+      },
+      "flex": 132.8828,
+      "spin": 49.497,
+      "contactPoses": 0
+    },
+    "support": {
+      "poses": 3640,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": 3,
+        "mm": 84.7503,
+        "source": "ez.LH.ignition.coil.1",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            403.4051,
+            -222.7913,
+            549.0912
+          ],
+          [
+            486.0401,
+            -222.8694,
+            530.2744
+          ]
+        ],
+        "flex": 129.7742,
+        "spin": 40.072,
+        "contacts": []
+      },
+      "flex": 128.4305,
+      "spin": 40.072,
+      "contactPoses": 0
+    }
+  }
+}

@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Throttle and preheat fit study · 21 December 2026
+
+[Throttle study](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=throttle&plate=35#engine-timing) · [Plate and shaft](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=throttle&air=shaft&plate=80#engine-timing) · [Coolant ports](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=throttle&air=ports#engine-timing) · [Installed comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=throttle&air=installed#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/throttle-fit.json)
+
+The 14 installed throttle pieces have eight overlapping pairs. A separate 25-part comparison removes those overlaps and adds the missing flange seal, six connector pins, plate screws and two hollow preheat fittings. The original 8,442-part assembly stays in place while the hose routes are unresolved.
+
+Phase 06 remains open. The narrowest simulated gap is 0.39 mm between the flange and the purge hose at +3° about the crank. Confirm which end of the purge hose follows the manifold, check real hose deformation and verify the port locations, bends, clamps and bracket seats before promoting the study. The illustrated 0–90° motion and the internal coolant path are estimates.
+
+[Throttle fit study](documentation/phase06-throttle.md)
+
 ## Phase 06 · E8 coolant connector · 21 December 2026
 
 [E8 release and refit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender#engine-timing) · [Unplugged](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=off#engine-timing) · [Pins and copper](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=pins#engine-timing) · [Wire colors](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=loom#engine-timing) · [Installed bank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=LH#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/ect-fit.json)

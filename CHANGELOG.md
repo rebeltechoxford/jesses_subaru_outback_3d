@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Throttle and preheat fit study · 21 December 2026
+
+The 14 installed throttle pieces have eight overlapping pairs. A separate 25-part comparison removes those overlaps and adds the missing flange seal, six connector pins, plate screws and two hollow preheat fittings. The original 8,442-part assembly stays in place while the hose routes are unresolved.
+
+The candidate cleared 183 surrounding pairs, 91 plate angles, 50 roll positions and both 3,640-position coupled sweeps. A 1.9 mm radius probe passed through the proposed channel. Moving it 3 mm into the wall gave 585.81 mm³ interference. The closest moving plate assembly gap was 0.136 mm. Chrome checks covered 390, 1024 and 1350 px layouts. The 25 mapped surfaces passed the UV check across 17,596 triangles. Blender 4.5 opened the separate comparison scene. The installed engine was unchanged.
+
+Phase 06 remains open. The narrowest simulated gap is 0.39 mm between the flange and the purge hose at +3° about the crank. Confirm which end of the purge hose follows the manifold, check real hose deformation and verify the port locations, bends, clamps and bracket seats before promoting the study. The illustrated 0–90° motion and the internal coolant path are estimates.
+
+[Throttle fit study](documentation/phase06-throttle.md)
+
 ## Phase 06 · E8 coolant connector · 21 December 2026
 
 Replaced the LH coolant sensor plug placeholder with a brown two-way connector, lock tab, blades, receptacles, seals and a taped branch to the LH harness. Release and Refit move the plug while the branch bends. Pins reveals the copper cores. Loom exposes the two factory wire colors. The installed model now contains 8,442 parts.

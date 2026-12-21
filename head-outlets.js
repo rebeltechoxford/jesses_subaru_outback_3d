@@ -2,6 +2,7 @@ import { Group, Mesh, MeshStandardMaterial, CurvePath, LineCurve3, TubeGeometry 
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import { connector } from "./ect-study.js";
+import { throttleStudy } from "./throttle-study.js";
 import report from "./dist/head-outlets.json";
 
 // Attach only the installed cooling parts needed by this study. Keep the
@@ -12,7 +13,9 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
   row.hidden = true;
   panel.querySelector("[data-timing]").after(row);
   const e8=connector(panel,row,point,(reframe)=>redraw(reframe,true));
+  const throttle=throttleStudy(panel,row,root,parts,point,redraw);
   const modes = {
+    throttle:["Throttle"],
     both: ["Both", "Two front outlets", "Each head feeds a separate upper radiator hose. The short stubs mark the radiator end."],
     LH: ["LH", "LH · compressor side", "The closest belt gap is 6.82 mm. The hose passes 6.01 mm from the fan wiring in the roll study."],
     RH: ["RH", "RH · steering pump side", "The clamp clears the belt by 6.51 mm in the model. The narrow passage behind the intake needs measurement."],
@@ -60,12 +63,13 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
     if(active)redraw(false);
   }
   return {
-    set(v,view){e8.set(view);mode=Object.hasOwn(modes,v)?v:"both";},
+    set(v,view,air,plate){e8.set(view);throttle.set(air,plate);mode=Object.hasOwn(modes,v)?v:"both";},
     show(on) {
       if(on&&!active&&["idle","offline"].includes(state))load();
       active=on;
       row.hidden=!on;
       e8.show(on&&mode==="sender");
+      throttle.show(on&&mode==="throttle");
       traces.visible=on&&mode==="probe";
       panel.dataset.hotPack=state;
       for(const b of row.children) {
@@ -74,11 +78,11 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
         b.setAttribute("aria-pressed",String(chosen));
       }
     },
-    direction(){return ({sender:e8.direction(),heater:"returnPipe",RH:"hotR",LH:"hotL"})[mode]||"hotFront";},
+    direction(){return ({throttle:throttle.direction(),sender:e8.direction(),heater:"returnPipe",RH:"hotR",LH:"hotL"})[mode]||"hotFront";},
     bounds(box) {
       const lim={
         LH:[[174,-310,99],[252,-124,201]], RH:[[-288,-310,72],[-190,-133,181]],
-        sender:e8.limits(),
+        sender:e8.limits(), throttle:throttle.limits(),
         heater:[[73,77,84],[123,337,167]],
         both:[[-413,-485,-183],[413,-109,295]],
         probe:[[-285,-485,50],[255,-109,264]]
@@ -87,6 +91,8 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
       for(const q of lim)box.expandByPoint(root.localToWorld(point(q)));
     },
     place({o,key,base,orientation,material},selected,tint,ghost) {
+      if(mode==="throttle")return throttle.place({o,key,base,orientation,material},selected,tint,ghost);
+      if(key==="throttleStudy"){o.visible=false;return;}
       const id=o.userData.occurrence||"";
       const bank=mode==="sender"?"LH":mode;
       const either=mode==="both"||mode==="probe";
@@ -107,9 +113,9 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
       o.material=host||(mode==="sender"&&e8.ghost(id)&&o!==selected)||mode==="probe"||(context&&mode!=="both"&&id!=="ez.centre.serpentine.belt")?ghost(material):o===selected?tint(material):material;
     },
     caption(d) {
-      const [,title,body]=mode==="sender"?e8.caption():modes[mode];
+      const [,title,body]=mode==="throttle"?throttle.caption():mode==="sender"?e8.caption():modes[mode];
       panel.querySelector(".frame-info strong").textContent=d?.part||title;
-      panel.querySelector(".frame-info span").textContent=state==="offline"&&mode!=="sender"?"Engine only. Download Cooling and reopen this view to see the radiator hoses.":body;
+      panel.querySelector(".frame-info span").textContent=state==="offline"&&mode!=="sender"&&mode!=="throttle"?"Engine only. Download Cooling and reopen this view to see the radiator hoses.":body;
       return mode;
     }
   };

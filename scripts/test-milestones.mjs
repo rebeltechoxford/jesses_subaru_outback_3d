@@ -2938,3 +2938,21 @@ for (const c of kin.cylinders) {
 console.log(
   "Phase 06 case · six aligned axes, twelve mapped meshes, 360 crank poses.",
 );
+
+// The throttle is a separate candidate until its purge and coolant hoses fit.
+{
+  const t=JSON.parse(fs.readFileSync("dist/throttle-fit.json"));
+  const trial=await load("throttle06",25);
+  assert.ok(t.beforeIds.length===14 && t.beforeIds.every(k=>engine.has(k)&&trial.has(k)));
+  assert.equal(Object.keys(t.beforeMM3).length,8);
+  assert.deepEqual(t.afterMM3,{});
+  assert.ok(t.installed===8442 && t.externalPairs===183);
+  assert.ok(t.plateMM.length===91 && Math.min(...t.plateMM)>.13);
+  assert.ok(t.probeMM3<.001 && t.offsetMM3>500 && t.boot[0]>2);
+  assert.ok(t.roll.length===50 && Math.min(...t.roll.map(r=>r.gap[0]))>.38);
+  for(const label of ["crank","support"]){
+    const q=t.sweeps[label];
+    assert.ok(q.poses===3640 && q.contactPoses===0 && q.closest.mm>0 && q.spin>0 && q.flex>0);
+  }
+  console.log("Throttle study · 25 parts, 91 angles, 50 rolls and 7,280 coupled poses.");
+}

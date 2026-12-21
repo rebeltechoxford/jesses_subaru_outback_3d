@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Throttle and preheat fit study · 21 December 2026
+
+Phase 06 remains open. The narrowest simulated gap is 0.39 mm between the flange and the purge hose at +3° about the crank. Confirm which end of the purge hose follows the manifold, check real hose deformation and verify the port locations, bends, clamps and bracket seats before promoting the study. The illustrated 0–90° motion and the internal coolant path are estimates.
+
+See [Throttle fit study](phase06-throttle.md).
+
 ## Phase 06 · E8 coolant connector · 21 December 2026
 
 Phase 06 remains open. Verify the sender revision, connector keying, wire gauge, seals, latch travel, actual routing and access on the car. The narrowest modeled bend is 8.38 mm. Check strain and hot movement before treating this path as serviceable. The preheat plumbing, crankshaft, separator and access watchlists remain open.

@@ -44,6 +44,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [ ] Verify the return bends, hose flex, port, clamps, brackets and access against the car. Check the steering pressure hose under actual engine travel.
 - [x] [Replace the provisional crossover with twin front head outlets](phase06-head-outlets.md). Inspect the heater supply, bead, sender, clamp sleeves, belt and wiring clearances. Check the three probes and the separated circuits.
 - [x] [Trace the E8 sender connector and local harness](phase06-e8.md). Check release and refit, conductor colors, the lock and installed clearances during engine movement.
+- [x] [Audit the installed throttle and test a separate replacement](phase06-throttle.md) against the purge line, boot and coupled sweeps.
+- [ ] Resolve the 0.39 mm purge gap, hose pairing, clamps, actual ports, linkage clearances and plate travel before replacing the installed throttle.
 - [ ] Confirm the actual E8 variant, latch travel, routing, bend radius, hot flex and hand access. Trace the heater preheat branches and the remaining access paths at the front of the engine.
 - [ ] Measure the actual pump discharge and separator geometry. Confirm head passage size, casting thickness, hose strain, radiator entrances, wet-side continuity, pump version and seal groove.
 - [ ] Verify the cooler hose fits, hidden water passage, pump connection, cover screw engagement and hot valve travel. Check actual hose and clamp dimensions.

@@ -1057,6 +1057,9 @@ export function engineStudy({ scene, side, frame, draw }) {
     hotFront:[.04,.38,1],
     hotL:[.85,.46,.55],
     hotR:[-.86,.42,.65],
+    throttleRear:[-.33,-.28,-1],
+    throttlePorts:[.31,-1,-.61],
+    throttleShaft:[.31,.18,-1],
     senderClose:[.64,.27,1],
     e8Rear:[-.22,.22,-1],
     waterRear: [.32,.22,-1],
@@ -1390,7 +1393,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         hot.place(p,selected,tint,ghost);
         continue;
       }
-      if (p.key==="hoseStudy") {o.visible=false;continue;}
+      if (p.key==="hoseStudy"||p.key==="throttleStudy") {o.visible=false;continue;}
       if (returnView) {
         heater.place(p,selected,tint,ghost);
         continue;
@@ -2237,6 +2240,14 @@ export function engineStudy({ scene, side, frame, draw }) {
         engineLink.href=engineBlob;
         engineLink.download="ez36.glb";
         review.href="./head-outlets.json";
+        if(view==="throttle"){
+          $("[data-ref]").href=manual+"#page=18";
+          photo.href="https://brillbuy.co.uk/product/subaru-legacy-tribeca-outback-mk4-10-14-36-petrol-throttle--TFBHQkEwMDAwMDAzODIzNDM1NjU";
+          photo.textContent="Photo";
+          review.href="./throttle-fit.json";
+          engineLink.href="./assets/throttle06.glb";
+          engineLink.download="throttle06.glb";
+        }
         if(view==="sender"){
           $("[data-ref]").href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=139";
           photo.href="https://www.ebay.com/itm/225743310822";
@@ -2588,7 +2599,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         ? params.get("layer")
         : "all";
       heater.set(params.get("returnView"));
-      hot.set(params.get("headView"),params.get("e8"));
+      hot.set(params.get("headView"),params.get("e8"),params.get("air"),params.get("plate"));
       angle = timingAngle(plane.value);
     }
     update();
