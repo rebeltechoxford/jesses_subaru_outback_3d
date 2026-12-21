@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Cooler water pipe and thermostat · 20 December 2026
+
+The aft cooler elbow now meets a bored upper pan branch that reaches the jacket. The forward hose meets the transverse pipe, two brackets and the LH hose to the thermostat chamber. Removed the blind forward stub. Six clips, two pipe bolts and a cold thermostat are in the installed engine. The oil study adds a valve section. The hose view now spans both banks.
+
+Checked 39 parts in the 8,378-part installation, 416 candidate pairs, 43 contacts and five clear bore probes with offset controls. The closest tested hose to cover gap was 2.862 mm. The 360° case, 720° timing, 520 steering and travel poses and both 3,640-pose wheel sweeps passed their collision checks. PBR audit covered 1,908 mapped geometries and 1,966,172 textured triangles. Desktop and touch-layout checks ran in Chrome at 390, 1,024 and 1,350 px.
+
+The separate fixed ATF line test found contacts in 19 of 50 simulated engine positions, eight about the crank and eleven about the support line. Both neutral positions clear by 3.249 mm. These provisional transmission routes omit the actual frame pipe and flexible ends. The contacts are a model warning. The 0.077 mm modeled pad gap, engine hose bends, passage and casting dimensions, mounting holes, thermostat dimensions, spring and travel, seal compression, full coolant circuit, physical tool access, device checks and expert review remain open. Keep Phase 03 on watch and Phase 07 gated.
+
+[Water pipe and thermostat checks](documentation/phase06-water.md)
+
 ## Phase 06 · Cooler pad and oil ports · 20 December 2026
 
 Closed the two 0.02002 mm splits and the missing wall at the RH cooler pad. A second 0.020 mm stand-off at the seal groove was corrected. The machined step now surrounds the filtered return without blocking the feed. The cooler sections show oil direction, coolant and all three old gap locations. Rerouted the hose studies clear of the timing cover, trimmed the two bands and separated all eight fins from the exchanger body.

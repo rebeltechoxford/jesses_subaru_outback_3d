@@ -1,0 +1,59 @@
+# Phase 06 · Oil cooler water connections and cold thermostat
+
+February 2010 US Outback 3.6R Limited · EZ36D · Engineering preview · 20 December 2026
+
+[Cooler hoses](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=hoses#engine-oil) · [Thermostat section](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50#engine-oil) · [Spring and valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=ghost#engine-oil) · [Oil ports](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=50#engine-oil) · [Water and roll checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/water-fit.json)
+
+## What to inspect
+
+The aft cooler elbow now meets a bored upper pan branch that reaches the jacket. The forward hose meets the transverse pipe, two brackets and the LH hose to the thermostat chamber. Removed the blind forward stub. Six clips, two pipe bolts and a cold thermostat are in the installed engine. The oil study adds a valve section. The hose view now spans both banks.
+
+In **Hoses**, orbit underneath to see the aft elbow. Choose **See inside** for the upper pan behind it. **Valve** restores the 50% cut through the cold thermostat. Blue marks the closed poppet, orange the wax capsule and yellow the spindle and upper pin. The section colors are annotations on top of the physical materials. Choose **Uncut** to check the outer housing. Section fills follow actual triangles at the three inspection presets only. Free slider positions use live clipping.
+
+## Evidence and interpretation
+
+[LU-02508](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=274), [LU-02562](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=287), [ME-04263](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=164) and [Subaru 104-H6 photo 209](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=70) support the cooler, three hose runs, two pipe mounts and aft elbow arrangement. [CO-02659](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=247) and [CO-02613](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=259) distinguish the thermostat and separate water return pipe, two cover screws and upper jiggle pin. [CO inspection](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=260) is a reference for future hot travel. The [36D oil cooler catalogue](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/oil_cooler_engine.html) and [replacement thermostat listings](https://2407.pl/en/thermostats-thermostat-housing/subaru-cars/outback-br-12465/modif-53834/) are comparison sources. [5AT-59 through 61](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/5.%20Transmission%20Section.pdf#page=558) show the transmission hoses and frame-mounted cooler pipes. The [5AT transmission catalogue](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/automatic_transmission/automatic_transmission_case.html) distinguishes the inlet and outlet from CVT parts.
+
+Coordinates in the engine files are millimetres about the crank. Positive X is vehicle left, positive Y aft and positive Z up. The drawing callouts support relative order and connections. Exact bends, bore axes and hidden metal are reconstructed.
+
+| Feature | Implementation and limit |
+|---|---|
+| Aft connection | LU-02508 item 5. The hose from nipple 1 turns up into the RH pan shoulder at (−156, −99, −163). An angled 4.2 mm radius core cuts both the casting and the embedded gallery to reach the jacket near (−87, −73, −142). |
+| Front connection | Items 6 and 7. Nipple 0 feeds into the front hose geometry, then the cross pipe at Y −248 and Z −165. The two pipe feet contact the chain cover. Fasteners end at its face. Depth, threads and clamps are schematic. |
+| LH connection | Item 8. The hose curves around the cover and reaches the thermostat chamber near (151, −126, −201). It does not represent the separate heater return. The chamber still needs the pump connection. |
+| Cold thermostat | Modelled as a two-ear housing, gasket, valve seat, poppet, capsule, spindle, bridge, cage, coil and upper jiggle pin. The 56 mm gasket envelope is a comparison estimate. The flat face at X 164 is the cold contact. No opening curve or simulated coolant pressure. |
+| Hose fits | Annular ends meet on common planes and bands touch the outer walls. Insertion length, compressed rubber, spring clip ears and hose deformation remain unmeasured. Legacy supply and return IDs are for scene continuity. They do not certify flow direction. |
+
+## Rechecks
+
+Checked 39 parts in the 8,378-part installation, 416 candidate pairs, 43 contacts and five clear bore probes with offset controls. The closest tested hose to cover gap was 2.862 mm. The 360° case, 720° timing, 520 steering and travel poses and both 3,640-pose wheel sweeps passed their collision checks. PBR audit covered 1,908 mapped geometries and 1,966,172 textured triangles. Desktop and touch-layout checks ran in Chrome at 390, 1,024 and 1,350 px.
+
+| Test | Observed result |
+|---|---|
+| Installed broad phase | 38 edited meshes and the regenerated pan chain land. One positive volume each. No pair above the declared 0.02 mm³ casting and 0.001 mm³ other tolerances. Sheet references use triangle distance. |
+| Water probes | Both nipple junctions, the full cross pipe including both ends, the thermostat branch and the aft branch had zero measured obstruction. Displaced controls all hit metal or rubber. The aft gauge entered the jacket by 258.591 mm³ and avoided the oil cores. These local probes do not simulate full circulation. |
+| Lubrication | 221 oil hardware candidates cleared the original 0.01 mm³ threshold. The first export rounded the embedded gallery twice and failed the bearing supply check at 0.02794 mm³. Converting units before float rounding reduced that result to 0.000162 mm³. No relaxation of the threshold. |
+| Pan and installation | Repeated 26 backing sections, both port gauges, three original seam checks, seal projections, chain returns, lower pressing, ten O-ring paths, filter and switch access. Straight approaches at 3, 5, 7, 9, 10, 11 and 12 remain obstructed. |
+| Wheel and crank checks | The closest wheel samples were 94.355 mm about the crank and 84.7503 mm about the support line. The crank motion checks still show a very small 77.97 to 78.00 mm liner edge margin in the model. Retain the existing mount and tool access warnings. |
+| Historical underbody fixture | The retired sheet currently cuts 25 of the original 26 IDs and seven other pieces. The aft elbow and two old thermostat locations now clear that sheet. The CSV retains all 28 earlier rows and adds the seven. The installed apron has zero engine contacts. |
+
+## Why the transmission routes need another pass
+
+The separate fixed ATF line test found contacts in 19 of 50 simulated engine positions, eight about the crank and eleven about the support line. Both neutral positions clear by 3.249 mm. These provisional transmission routes omit the actual frame pipe and flexible ends. The contacts are a model warning. The 0.077 mm modeled pad gap, engine hose bends, passage and casting dimensions, mounting holes, thermostat dimensions, spring and travel, seal compression, full coolant circuit, physical tool access, device checks and expert review remain open. Keep Phase 03 on watch and Phase 07 gated.
+
+The first trial elbow intersected the transmission supply by about 308 mm³. The opposite elbow intersected the return by about 2.37 mm³. The revised bends cleared both at rest. A separate 0.25° scan then moved the engine between −3° and +3° about each of two axes, holding the current transmission lines fixed. This is intentionally a sensitivity test. It does not predict contact on Jesse's car.
+
+- The first sampled interference at negative roll is a cooler plate at −1.25° on either axis. The crank-axis test also reaches the elbow, clip, nipple and chain cover. The support-axis test reaches the lower thermostat bolt at +2.5°.
+- The existing routes are two single sweeps. Subaru shows separate hoses, paired pipes mounted to the frame and short connections at the transmission. The two transmission-side proxies also touch the sump side rails and one crosses control parts. Treat that routing as unresolved.
+- In the installed exports the RH and LH radiator tubes terminate on the same axes as the two drive pack unions at Y −693 mm. The axes are X −245 and +80 mm at Z 463.5 mm. This is registration in the model. The raw source coordinates in the radiator generator differ from the final installed export.
+
+Next in Phase 06, trace the cooler interface against 5AT-59–61, AT-05474, AT-05505, AT-05510 and AT-05638. Register the two existing radiator unions and transmission connections before changing either line. Separate fixed pipe from flexible ends, include both roll axes and compare against the current 19 affected poses. Preserve the two matching radiator axes at X −245 and +80 mm, Y −693 mm, Z 463.5 mm in vehicle space. Retain the verified oil ports. Read documentation/phase06-water.md before rebuilding.
+
+## Reproducing the preview
+
+Start from the pre-change 7a45827 engine. Keep the high precision intermediates from the pan and cooler pad steps locally. The checked-in GLBs and JSON reports allow model inspection without the private build cache.
+
+1. Stage ez36.glb and ez36-oil.glb in .work/water06/old. Use the local saddle and oil layout inputs described in [the cooler pad notes](phase06-cooler-pad.md). Run scripts/water.py, then blender/scripts/water.py in background Blender, then chain_lands.export on the staged exterior. Promote the two files and Blender sources together. Pack with scripts/pack-engine.cjs.
+2. Run scripts/check_water.py on the installed parts. Its inputs are the installed exports and the system packs. scripts/check_systems.py can populate missing local pack inputs. Inspect [the water report](../dist/water-fit.json), especially fixedATF. The visible Blender scene **BR | EZ36 cooler · water pipe and valve** has 45 selected study parts. Frame 1 shows the interfaces and frame 2 exposes the valve. It is a local inspection scene.
+3. Recheck check_engine, check_crank in Blender, check_engine_case, check_case_windows, check_timing_fit, check_oil, check_wet_fit, check_cooler, check_sump, check_chain_lands, check_pan_install, check_pan_mounts and check_installed_access. Run engine_fit, engine_motion and check_support_sweep for the installed sweeps. Rebuild cut faces with cooler_cuts and audit using audit_materials.
+4. Run npm run build, npm test and node scripts/test-cooler.cjs. The browser checks cover touch and mouse, direct links, switching views, returning to the saddle and leaving the study. These desktop browser tests do not establish physical iOS or Quest performance.

@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Cooler water pipe and thermostat · 20 December 2026
+
+The separate fixed ATF line test found contacts in 19 of 50 simulated engine positions, eight about the crank and eleven about the support line. Both neutral positions clear by 3.249 mm. These provisional transmission routes omit the actual frame pipe and flexible ends. The contacts are a model warning. The 0.077 mm modeled pad gap, engine hose bends, passage and casting dimensions, mounting holes, thermostat dimensions, spring and travel, seal compression, full coolant circuit, physical tool access, device checks and expert review remain open. Keep Phase 03 on watch and Phase 07 gated.
+
+See [cooler water pipe checks](phase06-water.md).
+
 ## Phase 06 · Cooler pad and oil ports · 20 December 2026
 
 The tight pad-to-cover gap needs physical confirmation. The new hose study retains provisional end assignments. LU-02562 and photo 209 suggest a short aft elbow and a forward crossover connection. The water stub ends inside the pad. Crossover supports and LH thermostat parts still overlap. Do not use these routes for service. Seal compression, internal dimensions, pressure performance, physical access, device tests and expert review remain open. Keep the Phase 03 watchlist.

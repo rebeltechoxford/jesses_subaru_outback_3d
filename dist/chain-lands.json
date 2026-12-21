@@ -19,7 +19,7 @@
     },
     {
       "part": "ez.LH.cylinder.head.chain.land",
-      "volumeMM3": 95874.85105843948,
+      "volumeMM3": 96043.03356621995,
       "nearbyOverlapMM3": {
         "ez.LH.deck": 0.0,
         "ez.LH.head.gasket": 0.0,
@@ -28,7 +28,6 @@
         "ez.LH.cover.flange": 0.000387,
         "ez.LH.valve.cover": 0.003751,
         "ez.centre.chain.case.seal": 0.0,
-        "ez.centre.lower.water.neck": 7.6e-05,
         "ez.LH.crankcase.chain.land": 0.0,
         "ez.centre.upper.oil.pan.chain.land": 0.0
       }
@@ -65,19 +64,16 @@
     },
     {
       "part": "ez.centre.upper.oil.pan.chain.land",
-      "volumeMM3": 98755.3339370728,
+      "volumeMM3": 104694.09787892946,
       "nearbyOverlapMM3": {
         "ez.LH.crankcase": 0.0,
         "ez.RH.crankcase": 0.0,
         "ez.centre.upper.pan.flange": 0.004796,
-        "ez.centre.upper.oil.pan": 0.001309,
-        "ez.centre.lower.pan.land": 7.1e-05,
+        "ez.centre.upper.oil.pan": 0.013557,
+        "ez.centre.lower.pan.land": 0.007965,
         "ez.centre.cooler.mount": 0.000678,
         "ez.centre.pressure.port": 0.0,
         "ez.centre.chain.case.seal": 0.0,
-        "ez.centre.thermostat.seat": 0.000432,
-        "ez.centre.thermostat.housing": 0.00012,
-        "ez.centre.lower.water.neck": 0.000295,
         "ez.RH.cylinder.head.chain.land": 0.0,
         "ez.LH.cylinder.head.chain.land": 0.0,
         "ez.RH.crankcase.chain.land": 0.0,
@@ -85,8 +81,8 @@
       }
     }
   ],
-  "baselineMissingMM2": 7866.381009669094,
-  "missingMM2": 0.00011409827613381822,
+  "baselineMissingMM2": 8072.906320990158,
+  "missingMM2": 1.3756952063460048e-05,
   "openings": [
     "crank",
     "pump",

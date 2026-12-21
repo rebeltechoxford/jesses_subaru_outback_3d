@@ -1,0 +1,1177 @@
+{
+  "scope": "Installed cold preview. Rigid nominal contacts only. Ports and bends estimated. No pressure, leak, flow or service approval.",
+  "installed": 8378,
+  "checked": [
+    "ez.centre.upper.oil.pan",
+    "oil.gallery.0",
+    "ez.centre.cooler.mount",
+    "ez.centre.upper.oil.pan.chain.land",
+    "ez.centre.lower.water.neck",
+    "ez.centre.radiator.bead",
+    "ez.centre.cooler.crossover",
+    "ez.centre.cooler.supply",
+    "ez.centre.cooler.return",
+    "ez.centre.cooler.crossover.elbow",
+    "ez.centre.pipe.clamp.0",
+    "ez.centre.pipe.foot.0",
+    "ez.centre.pipe.clamp.1",
+    "ez.centre.pipe.foot.1",
+    "ez.centre.cooler.clip.0",
+    "ez.centre.cooler.clip.1",
+    "ez.centre.thermostat.seat",
+    "ez.centre.thermostat.housing",
+    "ez.centre.thermostat.ear.0",
+    "ez.centre.thermostat.0.seat",
+    "ez.centre.thermostat.0.hex",
+    "ez.centre.thermostat.ear.1",
+    "ez.centre.thermostat.1.seat",
+    "ez.centre.thermostat.1.hex",
+    "ez.centre.cooler.clip.2",
+    "ez.centre.cooler.clip.3",
+    "ez.centre.cooler.clip.4",
+    "ez.centre.cooler.clip.5",
+    "ez.centre.pipe.mount.0",
+    "ez.centre.pipe.mount.1",
+    "ez.centre.thermostat.gasket",
+    "ez.centre.thermostat.flange",
+    "ez.centre.thermostat.poppet",
+    "ez.centre.thermostat.capsule",
+    "ez.centre.thermostat.stem",
+    "ez.centre.thermostat.bridge",
+    "ez.centre.thermostat.cage",
+    "ez.centre.thermostat.spring",
+    "ez.centre.thermostat.jiggle.pin"
+  ],
+  "candidates": 416,
+  "residualMM3": {
+    "ez.centre.upper.oil.pan / ez.centre.upper.pan.flange": 0.0051795,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.0": 0.0004755,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.1": 0.0007481,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.2": 0.0018476,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.3": 0.0003242,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.4": 0.0019777,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.1.0": 0.0040266,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.1.1": 0.0012295,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.1.2": 0.0021616,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.1.3": 0.0009043,
+    "ez.centre.upper.oil.pan / ez.centre.pan.rib.1.4": 0.0009836,
+    "ez.centre.upper.oil.pan / ez.centre.lower.pan.land": 0.001742,
+    "ez.centre.upper.oil.pan / ez.centre.cooler.mount": 0.0016471,
+    "ez.centre.upper.oil.pan / ez.centre.pressure.port": 7.98e-05,
+    "ez.centre.upper.oil.pan / ez.centre.pressure.boss": 0.0003815,
+    "ez.centre.upper.oil.pan / ez.centre.level.switch": 0.0004594,
+    "ez.centre.upper.oil.pan / ez.centre.thermostat.seat": 0.0010329,
+    "ez.centre.upper.oil.pan / ez.centre.upper.oil.pan.chain.land": 0.0135571,
+    "ez.centre.upper.oil.pan / oil.gallery.0": 0.0002587,
+    "oil.gallery.0 / ez.centre.upper.pan.flange": 0.0009133,
+    "ez.centre.cooler.mount / ez.centre.lower.pan.land": 0.0101567,
+    "ez.centre.cooler.mount / ez.centre.upper.oil.pan.chain.land": 0.0006782,
+    "ez.centre.upper.oil.pan.chain.land / ez.centre.upper.pan.flange": 0.004796,
+    "ez.centre.upper.oil.pan.chain.land / ez.centre.lower.pan.land": 0.007965,
+    "ez.centre.lower.water.neck / ez.centre.radiator.bead": 0.0007621,
+    "ez.centre.cooler.supply / ez.centre.cooler.clip.2": 0.0006489,
+    "ez.centre.cooler.supply / ez.centre.cooler.clip.3": 8.97e-05,
+    "ez.centre.cooler.return / ez.centre.cooler.clip.0": 0.0004146,
+    "ez.centre.cooler.return / ez.centre.cooler.clip.1": 0.0002004,
+    "ez.centre.cooler.return / oil.nipple.1": 8.82e-05,
+    "ez.centre.cooler.crossover.elbow / ez.centre.cooler.clip.4": 0.0004716,
+    "ez.centre.cooler.crossover.elbow / ez.centre.cooler.clip.5": 0.0006563,
+    "ez.centre.thermostat.ear.1 / ez.centre.thermostat.gasket": 1.97e-05
+  },
+  "contacts": [
+    [
+      "ez.centre.cooler.return",
+      "ez.centre.upper.oil.pan"
+    ],
+    [
+      "ez.centre.cooler.return",
+      "oil.nipple.1"
+    ],
+    [
+      "ez.centre.cooler.supply",
+      "oil.nipple.0"
+    ],
+    [
+      "ez.centre.cooler.supply",
+      "ez.centre.cooler.crossover"
+    ],
+    [
+      "ez.centre.cooler.crossover.elbow",
+      "ez.centre.cooler.crossover"
+    ],
+    [
+      "ez.centre.cooler.crossover.elbow",
+      "ez.centre.thermostat.seat"
+    ],
+    [
+      "ez.centre.lower.water.neck",
+      "ez.centre.thermostat.housing"
+    ],
+    [
+      "ez.centre.lower.water.neck",
+      "ez.centre.radiator.bead"
+    ],
+    [
+      "ez.centre.thermostat.seat",
+      "ez.centre.upper.oil.pan"
+    ],
+    [
+      "ez.centre.cooler.return",
+      "ez.centre.cooler.clip.0"
+    ],
+    [
+      "ez.centre.cooler.return",
+      "ez.centre.cooler.clip.1"
+    ],
+    [
+      "ez.centre.cooler.supply",
+      "ez.centre.cooler.clip.2"
+    ],
+    [
+      "ez.centre.cooler.supply",
+      "ez.centre.cooler.clip.3"
+    ],
+    [
+      "ez.centre.cooler.crossover.elbow",
+      "ez.centre.cooler.clip.4"
+    ],
+    [
+      "ez.centre.cooler.crossover.elbow",
+      "ez.centre.cooler.clip.5"
+    ],
+    [
+      "ez.centre.pipe.clamp.0",
+      "ez.centre.cooler.crossover"
+    ],
+    [
+      "ez.centre.pipe.clamp.0",
+      "ez.centre.pipe.foot.0"
+    ],
+    [
+      "ez.centre.pipe.foot.0",
+      "ez.centre.timing.cover"
+    ],
+    [
+      "ez.centre.pipe.mount.0",
+      "ez.centre.pipe.foot.0"
+    ],
+    [
+      "ez.centre.pipe.mount.0",
+      "ez.centre.timing.cover"
+    ],
+    [
+      "ez.centre.thermostat.0.hex",
+      "ez.centre.thermostat.0.seat"
+    ],
+    [
+      "ez.centre.thermostat.0.seat",
+      "ez.centre.thermostat.ear.0"
+    ],
+    [
+      "ez.centre.thermostat.ear.0",
+      "ez.centre.thermostat.seat"
+    ],
+    [
+      "ez.centre.pipe.clamp.1",
+      "ez.centre.cooler.crossover"
+    ],
+    [
+      "ez.centre.pipe.clamp.1",
+      "ez.centre.pipe.foot.1"
+    ],
+    [
+      "ez.centre.pipe.foot.1",
+      "ez.centre.timing.cover"
+    ],
+    [
+      "ez.centre.pipe.mount.1",
+      "ez.centre.pipe.foot.1"
+    ],
+    [
+      "ez.centre.pipe.mount.1",
+      "ez.centre.timing.cover"
+    ],
+    [
+      "ez.centre.thermostat.1.hex",
+      "ez.centre.thermostat.1.seat"
+    ],
+    [
+      "ez.centre.thermostat.1.seat",
+      "ez.centre.thermostat.ear.1"
+    ],
+    [
+      "ez.centre.thermostat.ear.1",
+      "ez.centre.thermostat.seat"
+    ],
+    [
+      "ez.centre.thermostat.gasket",
+      "ez.centre.thermostat.seat"
+    ],
+    [
+      "ez.centre.thermostat.gasket",
+      "ez.centre.thermostat.housing"
+    ],
+    [
+      "ez.centre.thermostat.flange",
+      "ez.centre.thermostat.gasket"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.flange"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.poppet"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.cage"
+    ],
+    [
+      "ez.centre.thermostat.cage",
+      "ez.centre.thermostat.flange"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.poppet"
+    ],
+    [
+      "ez.centre.thermostat.stem",
+      "ez.centre.thermostat.capsule"
+    ],
+    [
+      "ez.centre.thermostat.stem",
+      "ez.centre.thermostat.bridge"
+    ],
+    [
+      "ez.centre.thermostat.bridge",
+      "ez.centre.thermostat.housing"
+    ],
+    [
+      "ez.centre.thermostat.flange",
+      "ez.centre.thermostat.jiggle.pin"
+    ]
+  ],
+  "gauges": {
+    "aft nipple": {
+      "obstructionMM3": 0.0,
+      "offsetMM3": 116.5249,
+      "targets": [
+        "ez.centre.cooler.return",
+        "oil.nipple.1"
+      ]
+    },
+    "front nipple": {
+      "obstructionMM3": 0.0,
+      "offsetMM3": 116.5159,
+      "targets": [
+        "ez.centre.cooler.supply",
+        "oil.nipple.0"
+      ]
+    },
+    "transverse pipe": {
+      "obstructionMM3": 0.0,
+      "offsetMM3": 2767.905,
+      "targets": [
+        "ez.centre.cooler.supply",
+        "ez.centre.cooler.crossover",
+        "ez.centre.cooler.crossover.elbow"
+      ]
+    },
+    "thermostat branch": {
+      "obstructionMM3": 0.0,
+      "offsetMM3": 923.7176,
+      "targets": [
+        "ez.centre.cooler.crossover.elbow",
+        "ez.centre.thermostat.seat",
+        "ez.centre.upper.oil.pan"
+      ]
+    },
+    "aft branch": {
+      "obstructionMM3": 0.0,
+      "offsetMM3": 1734.7015,
+      "targets": [
+        "ez.centre.cooler.return",
+        "ez.centre.upper.oil.pan",
+        "oil.gallery.0",
+        "ez.centre.cooler.mount"
+      ]
+    }
+  },
+  "jacketIntersectionMM3": 258.5909,
+  "gapsMM": {
+    "ez.centre.cooler.return / ez.centre.timing.cover": 68.2037,
+    "ez.centre.cooler.return / p10.ATF.centre.ATF.cooler.supply": 5.72829,
+    "ez.centre.cooler.return / p10.ATF.centre.ATF.cooler.return": 337.03555,
+    "ez.centre.cooler.supply / ez.centre.timing.cover": 3.95512,
+    "ez.centre.cooler.supply / p10.ATF.centre.ATF.cooler.supply": 13.98562,
+    "ez.centre.cooler.supply / p10.ATF.centre.ATF.cooler.return": 233.93398,
+    "ez.centre.cooler.crossover.elbow / ez.centre.timing.cover": 2.86172,
+    "ez.centre.cooler.crossover.elbow / p10.ATF.centre.ATF.cooler.supply": 284.58881,
+    "ez.centre.cooler.crossover.elbow / p10.ATF.centre.ATF.cooler.return": 7.76346,
+    "ez.centre.lower.water.neck / ez.centre.timing.cover": 5.54496,
+    "ez.centre.lower.water.neck / p10.ATF.centre.ATF.cooler.supply": 350.46154,
+    "ez.centre.lower.water.neck / p10.ATF.centre.ATF.cooler.return": 15.39195,
+    "ez.centre.cooler.crossover / ez.centre.timing.cover": 5.0,
+    "ez.centre.cooler.crossover / p10.ATF.centre.ATF.cooler.supply": 84.97207,
+    "ez.centre.cooler.crossover / p10.ATF.centre.ATF.cooler.return": 47.82394
+  },
+  "fixedATF": {
+    "assumption": "Hold the existing two ATF route proxies fixed. No flexible hose response. Angles are illustrative. Open sensitivity study, not an acceptance pass.",
+    "affectedPoses": 19,
+    "samples": [
+      {
+        "axis": "crank",
+        "angle": -3.0,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.4"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.5"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.return"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "oil.nipple.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.timing.cover"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.cooler.crossover.elbow"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.cooler.clip.0",
+          "mm": 0.619816
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -2.75,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.4"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.5"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.return"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.clip.0"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "oil.nipple.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.timing.cover"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.cooler.crossover.elbow"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.1",
+          "mm": 4.515851
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -2.5,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.4"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.return"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.clip.0"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "oil.nipple.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.cooler.crossover.elbow"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 0.126236
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -2.25,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.4"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.return"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.clip.0"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "oil.nipple.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.cooler.crossover.elbow"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 0.54032
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -2.0,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.4"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.return"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.clip.0"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "oil.nipple.1"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.cooler.crossover.elbow",
+          "mm": 0.047529
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -1.75,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.return"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.clip.0"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "oil.nipple.1"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.4",
+          "mm": 0.252667
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -1.5,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.cooler.clip.0"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.cooler.return",
+          "mm": 0.45873
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -1.25,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.cooler.clip.0",
+          "mm": 0.425529
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -1.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 0.40166
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -0.75,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 1.018507
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -0.5,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 1.700298
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": -0.25,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 2.449076
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 0.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 3.24949
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 0.25,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 4.107299
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 0.5,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 4.846526
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 0.75,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 5.215413
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 1.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.thermostat.0.hex",
+          "mm": 5.540828
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 1.25,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.thermostat.0.hex",
+          "mm": 5.322877
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 1.5,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.thermostat.0.hex",
+          "mm": 5.252308
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 1.75,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.thermostat.0.hex",
+          "mm": 5.416594
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 2.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.pan.mount.12.boss",
+          "mm": 5.243995
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 2.25,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.pan.mount.12.boss",
+          "mm": 4.706853
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 2.5,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.pan.mount.12.boss",
+          "mm": 4.18155
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 2.75,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.lower.water.neck",
+          "mm": 3.50328
+        }
+      },
+      {
+        "axis": "crank",
+        "angle": 3.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.lower.water.neck",
+          "mm": 2.390452
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -3.0,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.0",
+          "mm": 1.365861
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -2.75,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.0",
+          "mm": 1.370774
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -2.5,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.0",
+          "mm": 1.381316
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -2.25,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.0",
+          "mm": 1.400465
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -2.0,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.3"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.0",
+          "mm": 1.629258
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -1.75,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.heat.exchanger"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.3",
+          "mm": 0.260737
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -1.5,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.heat.exchanger",
+          "mm": 0.70224
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -1.25,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.1"
+          ],
+          [
+            "p10.ATF.centre.ATF.cooler.supply",
+            "ez.centre.oil.cooler.plate.2"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.3",
+          "mm": 1.421327
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -1.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 0.256396
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -0.75,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 1.00476
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -0.5,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 1.753073
+        }
+      },
+      {
+        "axis": "support",
+        "angle": -0.25,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 2.501321
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 0.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.supply",
+          "part": "ez.centre.oil.cooler.plate.2",
+          "mm": 3.24949
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 0.25,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 3.848375
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 0.5,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 3.597032
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 0.75,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 3.343442
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 1.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 3.087607
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 1.25,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 2.82953
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 1.5,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 2.569214
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 1.75,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.thermostat.0.hex",
+          "mm": 1.887024
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 2.0,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.thermostat.0.hex",
+          "mm": 1.224204
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 2.25,
+        "hits": [],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.thermostat.0.hex",
+          "mm": 0.57859
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 2.5,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.thermostat.0.hex"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 1.50561
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 2.75,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.thermostat.0.hex"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 1.234136
+        }
+      },
+      {
+        "axis": "support",
+        "angle": 3.0,
+        "hits": [
+          [
+            "p10.ATF.centre.ATF.cooler.return",
+            "ez.centre.thermostat.0.hex"
+          ]
+        ],
+        "nearestClearPair": {
+          "tube": "p10.ATF.centre.ATF.cooler.return",
+          "part": "ez.centre.timing.cover",
+          "mm": 0.960437
+        }
+      }
+    ]
+  },
+  "pending": "Confirm hose bend radii and seats, bracket fasteners, thermostat dimensions and hot travel, chamber to pump and radiator connections."
+}

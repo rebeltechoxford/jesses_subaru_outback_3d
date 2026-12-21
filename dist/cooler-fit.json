@@ -1,6 +1,6 @@
 {
   "scope": "Rigid installed estimate. Nominally joined castings. No pressure, leak, flow or service approval.",
-  "installed": 8362,
+  "installed": 8378,
   "changed": 14,
   "frontToBackMM": [
     -129.02,
@@ -160,13 +160,13 @@
   },
   "coverGapsMM": {
     "ez.centre.cooler.mount": 0.07722,
-    "ez.centre.cooler.supply": 2.34026,
-    "ez.centre.cooler.return": 0.70481,
-    "ez.centre.cooler.clip.0": 16.84999,
-    "ez.centre.cooler.clip.1": 1.18407
+    "ez.centre.cooler.supply": 3.95512,
+    "ez.centre.cooler.return": 50.0,
+    "ez.centre.cooler.clip.0": 50.0,
+    "ez.centre.cooler.clip.1": 50.0
   },
   "residualMM3": {
-    "ez.centre.upper.oil.pan / ez.centre.upper.pan.flange": 0.005588,
+    "ez.centre.upper.oil.pan / ez.centre.upper.pan.flange": 0.005179,
     "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.0": 0.000476,
     "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.1": 0.000748,
     "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.2": 0.001848,
@@ -177,23 +177,23 @@
     "ez.centre.upper.oil.pan / ez.centre.pan.rib.1.2": 0.002162,
     "ez.centre.upper.oil.pan / ez.centre.pan.rib.1.3": 0.000904,
     "ez.centre.upper.oil.pan / ez.centre.pan.rib.1.4": 0.000984,
-    "ez.centre.upper.oil.pan / ez.centre.lower.pan.land": 0.001732,
+    "ez.centre.upper.oil.pan / ez.centre.lower.pan.land": 0.001742,
     "ez.centre.upper.oil.pan / ez.centre.cooler.mount": 0.001647,
-    "ez.centre.upper.oil.pan / ez.centre.cooler.crossover": 0.001571,
     "ez.centre.upper.oil.pan / ez.centre.pressure.port": 8e-05,
     "ez.centre.upper.oil.pan / ez.centre.pressure.boss": 0.000381,
     "ez.centre.upper.oil.pan / ez.centre.level.switch": 0.000459,
-    "ez.centre.upper.oil.pan / ez.centre.thermostat.seat": 0.012335,
-    "ez.centre.upper.oil.pan / ez.centre.upper.oil.pan.chain.land": 0.001309,
-    "ez.centre.upper.oil.pan / oil.gallery.0": 0.000258,
+    "ez.centre.upper.oil.pan / ez.centre.thermostat.seat": 0.001033,
+    "ez.centre.upper.oil.pan / ez.centre.upper.oil.pan.chain.land": 0.013557,
+    "ez.centre.upper.oil.pan / oil.gallery.0": 0.000259,
     "ez.centre.cooler.mount / ez.centre.upper.oil.pan": 0.001647,
     "ez.centre.cooler.mount / ez.centre.lower.pan.land": 0.010157,
     "ez.centre.cooler.mount / ez.centre.upper.oil.pan.chain.land": 0.000678,
-    "ez.centre.cooler.supply / ez.centre.cooler.clip.0": 0.000514,
-    "ez.centre.cooler.supply / ez.centre.cooler.clip.1": 0.000771,
-    "ez.centre.cooler.clip.0 / ez.centre.cooler.supply": 0.000514,
-    "ez.centre.cooler.clip.1 / ez.centre.cooler.supply": 0.000771,
-    "ez.centre.cooler.return / ez.centre.cooler.crossover": 0.000141,
+    "ez.centre.cooler.supply / ez.centre.cooler.clip.2": 0.000649,
+    "ez.centre.cooler.supply / ez.centre.cooler.clip.3": 9e-05,
+    "ez.centre.cooler.clip.0 / ez.centre.cooler.return": 0.000415,
+    "ez.centre.cooler.clip.1 / ez.centre.cooler.return": 0.0002,
+    "ez.centre.cooler.return / ez.centre.cooler.clip.0": 0.000415,
+    "ez.centre.cooler.return / ez.centre.cooler.clip.1": 0.0002,
     "ez.centre.cooler.return / oil.nipple.1": 8.8e-05,
     "ez.centre.oil.cooler.plate.0 / ez.centre.heat.exchanger": 0.000999,
     "ez.centre.oil.cooler.plate.1 / ez.centre.heat.exchanger": 0.0009,
@@ -223,5 +223,5 @@
       "unsupportedMM2": 0.0
     }
   ],
-  "pending": "Casting thickness estimated. Check hose end assignments against LU-02562 and photo 209. The provisional water stub stops inside the pad. Review LH thermostat connections."
+  "pending": "Casting thickness estimated. See water-fit.json for the revised hoses. Coolant port sizes and casting sections remain estimated."
 }

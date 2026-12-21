@@ -15,7 +15,7 @@ report=json.loads(out.read_text())
 fills=load(assets,['ez36-passages'])
 engine=load(assets,['ez36','ez36-valves','ez36-oil','ez36-internals','ez36-timing'])
 neighbors={n:obj[:2] for n,obj in engine.items() if n not in report['castings'] and not n.endswith('.journal.insert')}
-assert len(engine)==2768 and len(neighbors)==2758
+assert len(engine)==2784 and len(neighbors)==2774
 assert sum(k.endswith('.chain.land') for k in neighbors)==5
 assert sum('.rod.bolt.' in k for k in neighbors)==12
 assert set(fills)=={'flow.coolant','flow.pressure','flow.return'}

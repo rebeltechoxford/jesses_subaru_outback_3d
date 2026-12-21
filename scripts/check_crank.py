@@ -39,7 +39,7 @@ def load(path):
 internal = load(ROOT / 'dist/assets/ez36-internals.glb')
 exterior = load(ROOT / 'dist/assets/ez36.glb')
 assert len(internal) == 179, len(internal)
-assert len(exterior) == 1193, len(exterior)
+assert len(exterior) == 1209, len(exterior)
 
 
 def mm(o):

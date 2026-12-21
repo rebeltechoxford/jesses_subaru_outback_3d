@@ -1,4 +1,4 @@
-"""Create local cut faces at the two cooler inspection stations."""
+"""Create local cut faces at the cooler and thermostat inspection stations."""
 from pathlib import Path
 from manifold3d import CrossSection as CS,triangulate
 import json
@@ -15,11 +15,17 @@ def build():
             tags[k]='oil'
         if d.get('part')=='Water stack':tags[k]='coolant'
     out={}
-    for y in (152,159):
+    valve={C+'lower.water.neck':'casting'}
+    for k in a:
+        if k.startswith(C+'thermostat.'):
+            valve[k]={'capsule':'wax','poppet':'valve','stem':'pin','jiggle.pin':'pin',
+                      'spring':'union','gasket':'seal','housing':'body','seat':'casting'
+                     }.get(k.removeprefix(C+'thermostat.'),'land')
+    for y in (145,152,159):
         meshes=[]
-        for k,tag in tags.items():
+        for k,tag in (valve if y==145 else tags).items():
             m=solid(*a[k][:2]).rotate([-90,0,0]).slice(y)
-            section=(m^CS.square([140,110]).translate([-231,-220])).simplify(.002)
+            section=(m if y==145 else m^CS.square([140,110]).translate([-231,-220])).simplify(.002)
             if section.area()<.001:continue
             loops=section.to_polygons()
             xy=np.concatenate(loops)

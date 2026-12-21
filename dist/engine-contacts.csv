@@ -239,7 +239,6 @@ ez.LH.cylinder.head.chain.land,ez.LH.deck,head,case,casting or fitted detail
 ez.LH.cylinder.head.chain.land,ez.LH.head.gasket,head,gasket,sealing interface
 ez.LH.cylinder.head.chain.land,ez.LH.valve.cover,head,valve,casting or fitted detail
 ez.LH.cylinder.head.chain.land,ez.centre.chain.case.seal,head,timing,sealing interface
-ez.LH.cylinder.head.chain.land,ez.centre.lower.water.neck,head,cooling,plumbing or switch
 ez.LH.cylinder.head.chain.land,ez.centre.upper.oil.pan.chain.land,head,oil,casting or fitted detail
 ez.LH.cylinder.liner.1,ez.LH.deck,case,case,casting or fitted detail
 ez.LH.cylinder.liner.1,ez.LH.fire.ring.1,case,gasket,sealing interface
@@ -1487,9 +1486,6 @@ ez.centre.cap.legend,ez.centre.oil.filler.cap,cap,cap,oil controls
 ez.centre.cap.spigot,ez.centre.cap.thread,cap,cap,oil controls
 ez.centre.cap.spigot,ez.centre.oil.filler.cap,cap,cap,oil controls
 ez.centre.chain.case.seal,ez.centre.cooler.mount,timing,cooling,sealing interface
-ez.centre.chain.case.seal,ez.centre.lower.water.neck,timing,cooling,sealing interface
-ez.centre.chain.case.seal,ez.centre.thermostat.housing,timing,cooling,sealing interface
-ez.centre.chain.case.seal,ez.centre.thermostat.seat,timing,cooling,sealing interface
 ez.centre.chain.case.seal,ez.centre.timing.cover,timing,timing,sealing interface
 ez.centre.chain.case.seal,ez.centre.upper.oil.pan.chain.land,timing,oil,sealing interface
 ez.centre.chain.lug.0,ez.centre.cover.screw.0.seat,timing,timing,fastener or seat
@@ -1622,23 +1618,24 @@ ez.centre.converter.tab.4,ez.centre.drive.plate.rim,plate,plate,rear assembly
 ez.centre.converter.tab.6,ez.centre.drive.plate.rim,plate,plate,rear assembly
 ez.centre.coolant.sender,ez.centre.sender.plug,cooling,cooling,plumbing or switch
 ez.centre.coolant.sender,ez.centre.water.gallery,cooling,cooling,plumbing or switch
-ez.centre.cooler.clip.0,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
-ez.centre.cooler.clip.1,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
+ez.centre.cooler.clip.0,ez.centre.cooler.return,cooling,cooling,plumbing or switch
+ez.centre.cooler.clip.1,ez.centre.cooler.return,cooling,cooling,plumbing or switch
+ez.centre.cooler.clip.2,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
+ez.centre.cooler.clip.3,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
+ez.centre.cooler.clip.4,ez.centre.cooler.crossover.elbow,cooling,cooling,plumbing or switch
+ez.centre.cooler.clip.5,ez.centre.cooler.crossover.elbow,cooling,cooling,plumbing or switch
 ez.centre.cooler.connector,ez.centre.heat.exchanger,cooling,cooling,plumbing or switch
-ez.centre.cooler.crossover,ez.centre.cooler.return,cooling,cooling,plumbing or switch
+ez.centre.cooler.crossover,ez.centre.cooler.crossover.elbow,cooling,cooling,plumbing or switch
+ez.centre.cooler.crossover,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
 ez.centre.cooler.crossover,ez.centre.pipe.clamp.0,cooling,cooling,plumbing or switch
 ez.centre.cooler.crossover,ez.centre.pipe.clamp.1,cooling,cooling,plumbing or switch
-ez.centre.cooler.crossover,ez.centre.pipe.foot.0,cooling,cooling,plumbing or switch
-ez.centre.cooler.crossover,ez.centre.pipe.foot.1,cooling,cooling,plumbing or switch
-ez.centre.cooler.crossover,ez.centre.thermostat.seat,cooling,cooling,fastener or seat
-ez.centre.cooler.crossover,ez.centre.timing.cover,cooling,timing,plumbing or switch
-ez.centre.cooler.crossover,ez.centre.upper.oil.pan,cooling,oil,plumbing or switch
+ez.centre.cooler.crossover.elbow,ez.centre.thermostat.seat,cooling,cooling,fastener or seat
 ez.centre.cooler.mount,ez.centre.cooler.o.ring,cooling,cooling,sealing interface
-ez.centre.cooler.mount,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
 ez.centre.cooler.mount,ez.centre.lower.pan.land,cooling,oil,plumbing or switch
 ez.centre.cooler.mount,ez.centre.upper.oil.pan,cooling,oil,plumbing or switch
 ez.centre.cooler.mount,ez.centre.upper.oil.pan.chain.land,cooling,oil,plumbing or switch
 ez.centre.cooler.o.ring,ez.centre.heat.exchanger,cooling,cooling,sealing interface
+ez.centre.cooler.return,ez.centre.upper.oil.pan,cooling,oil,plumbing or switch
 ez.centre.cover.screw.0.hex,ez.centre.cover.screw.0.seat,timing,timing,fastener or seat
 ez.centre.cover.screw.1.hex,ez.centre.cover.screw.1.seat,timing,timing,fastener or seat
 ez.centre.cover.screw.10.hex,ez.centre.cover.screw.10.seat,timing,timing,fastener or seat
@@ -1909,9 +1906,8 @@ ez.centre.lower.pan.land,ez.centre.sump.seal,oil,oil,sealing interface
 ez.centre.lower.pan.land,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.upper.oil.pan.chain.land,oil,oil,casting or fitted detail
 ez.centre.lower.water.neck,ez.centre.radiator.bead,cooling,cooling,plumbing or switch
+ez.centre.lower.water.neck,ez.centre.thermostat.bridge,cooling,cooling,plumbing or switch
 ez.centre.lower.water.neck,ez.centre.thermostat.housing,cooling,cooling,plumbing or switch
-ez.centre.lower.water.neck,ez.centre.timing.cover,cooling,timing,plumbing or switch
-ez.centre.lower.water.neck,ez.centre.upper.oil.pan.chain.land,cooling,oil,plumbing or switch
 ez.centre.mount.stud.0.hex,ez.centre.mount.stud.0.seat,hardware,hardware,fastener or seat
 ez.centre.mount.stud.1.hex,ez.centre.mount.stud.1.seat,hardware,hardware,fastener or seat
 ez.centre.mount.stud.2.hex,ez.centre.mount.stud.2.seat,hardware,hardware,fastener or seat
@@ -1966,11 +1962,13 @@ ez.centre.pan.rib.1.3,ez.centre.upper.pan.flange,oil,oil,casting or fitted detai
 ez.centre.pan.rib.1.4,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.4,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
 ez.centre.pipe.clamp.0,ez.centre.pipe.foot.0,cooling,cooling,plumbing or switch
-ez.centre.pipe.clamp.0,ez.centre.timing.cover,cooling,timing,plumbing or switch
 ez.centre.pipe.clamp.1,ez.centre.pipe.foot.1,cooling,cooling,plumbing or switch
-ez.centre.pipe.clamp.1,ez.centre.timing.cover,cooling,timing,plumbing or switch
+ez.centre.pipe.foot.0,ez.centre.pipe.mount.0,cooling,cooling,plumbing or switch
 ez.centre.pipe.foot.0,ez.centre.timing.cover,cooling,timing,plumbing or switch
+ez.centre.pipe.foot.1,ez.centre.pipe.mount.1,cooling,cooling,plumbing or switch
 ez.centre.pipe.foot.1,ez.centre.timing.cover,cooling,timing,plumbing or switch
+ez.centre.pipe.mount.0,ez.centre.timing.cover,cooling,timing,plumbing or switch
+ez.centre.pipe.mount.1,ez.centre.timing.cover,cooling,timing,plumbing or switch
 ez.centre.pivot.fixing.0.hex,ez.centre.pivot.fixing.0.seat,accessories,accessories,fastener or seat
 ez.centre.pivot.fixing.1.hex,ez.centre.pivot.fixing.1.seat,accessories,accessories,fastener or seat
 ez.centre.plenum.seam.0,ez.centre.resonator,intake,intake,air or fuel system
@@ -2179,20 +2177,29 @@ ez.centre.tensioner.pulley,ez.centre.tensioner.rim,drive,drive,pulley assembly
 ez.centre.tensioner.shaft,ez.centre.timing.cover,drive,timing,shaft interface
 ez.centre.thermostat.0.hex,ez.centre.thermostat.0.seat,cooling,cooling,fastener or seat
 ez.centre.thermostat.0.seat,ez.centre.thermostat.ear.0,cooling,cooling,fastener or seat
-ez.centre.thermostat.0.seat,ez.centre.thermostat.housing,cooling,cooling,fastener or seat
 ez.centre.thermostat.1.hex,ez.centre.thermostat.1.seat,cooling,cooling,fastener or seat
 ez.centre.thermostat.1.seat,ez.centre.thermostat.ear.1,cooling,cooling,fastener or seat
-ez.centre.thermostat.1.seat,ez.centre.thermostat.housing,cooling,cooling,fastener or seat
+ez.centre.thermostat.bridge,ez.centre.thermostat.housing,cooling,cooling,plumbing or switch
+ez.centre.thermostat.bridge,ez.centre.thermostat.stem,cooling,cooling,plumbing or switch
+ez.centre.thermostat.cage,ez.centre.thermostat.capsule,cooling,cooling,plumbing or switch
+ez.centre.thermostat.cage,ez.centre.thermostat.flange,cooling,cooling,plumbing or switch
+ez.centre.thermostat.cage,ez.centre.thermostat.spring,cooling,cooling,plumbing or switch
+ez.centre.thermostat.capsule,ez.centre.thermostat.poppet,cooling,cooling,plumbing or switch
+ez.centre.thermostat.capsule,ez.centre.thermostat.stem,cooling,cooling,plumbing or switch
+ez.centre.thermostat.ear.0,ez.centre.thermostat.gasket,cooling,cooling,sealing interface
 ez.centre.thermostat.ear.0,ez.centre.thermostat.housing,cooling,cooling,plumbing or switch
 ez.centre.thermostat.ear.0,ez.centre.thermostat.seat,cooling,cooling,fastener or seat
+ez.centre.thermostat.ear.1,ez.centre.thermostat.gasket,cooling,cooling,sealing interface
 ez.centre.thermostat.ear.1,ez.centre.thermostat.housing,cooling,cooling,plumbing or switch
 ez.centre.thermostat.ear.1,ez.centre.thermostat.seat,cooling,cooling,fastener or seat
+ez.centre.thermostat.flange,ez.centre.thermostat.gasket,cooling,cooling,sealing interface
+ez.centre.thermostat.flange,ez.centre.thermostat.jiggle.pin,cooling,cooling,plumbing or switch
+ez.centre.thermostat.flange,ez.centre.thermostat.poppet,cooling,cooling,plumbing or switch
+ez.centre.thermostat.gasket,ez.centre.thermostat.housing,cooling,cooling,sealing interface
+ez.centre.thermostat.gasket,ez.centre.thermostat.seat,cooling,cooling,sealing interface
 ez.centre.thermostat.housing,ez.centre.thermostat.seat,cooling,cooling,fastener or seat
-ez.centre.thermostat.housing,ez.centre.timing.cover,cooling,timing,plumbing or switch
-ez.centre.thermostat.housing,ez.centre.upper.oil.pan.chain.land,cooling,oil,plumbing or switch
-ez.centre.thermostat.seat,ez.centre.timing.cover,cooling,timing,fastener or seat
+ez.centre.thermostat.poppet,ez.centre.thermostat.spring,cooling,cooling,plumbing or switch
 ez.centre.thermostat.seat,ez.centre.upper.oil.pan,cooling,oil,fastener or seat
-ez.centre.thermostat.seat,ez.centre.upper.oil.pan.chain.land,cooling,oil,fastener or seat
 ez.centre.throttle.0.hex,ez.centre.throttle.0.seat,intake,intake,fastener or seat
 ez.centre.throttle.0.seat,ez.centre.throttle.flange,intake,intake,fastener or seat
 ez.centre.throttle.1.hex,ez.centre.throttle.1.seat,intake,intake,fastener or seat

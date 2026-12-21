@@ -50,13 +50,16 @@ old=build({'ref.shield01':(wall,faces)})
 previous={}
 hits(exterior,old,previous,0)
 d.update(load('dist/assets',['ez36-internals','ez36-timing','ez36-valves','ez36-oil']))
-assert len(d)==2768
+assert len(d)==2784
 summary['installedMeshes']=len(d)
 base=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})
-# Keep the 26 original IDs as a regression fixture. Repositioned thermostat
-# hardware also meets the obsolete plane. Neither touches the installed apron.
-added=['ez.centre.thermostat.ear.0','ez.centre.thermostat.0.seat']
-assert {x for x,y in previous}==set(expected+added),previous
+# Retain the 28 historical rows even when parts clear the obsolete plane.
+historic=['ez.centre.thermostat.ear.0','ez.centre.thermostat.0.seat']
+cleared=historic+['ez.centre.cooler.return']
+added=['ez.centre.cooler.crossover.elbow']+['ez.centre.thermostat.'+k for k in
+       ('gasket','cage','flange','spring','poppet','bridge')]
+actual={x for x,y in previous}
+assert actual==set(expected+historic+added)-set(cleared),previous
 apron={n:item for n,item in u.items() if n.startswith('structure.ub.apron')}
 assert len(apron)==60 and 'structure.ub.apron' in apron
 def nearest(source,target):
@@ -64,7 +67,7 @@ def nearest(source,target):
     gap=fcl.distance(source[0],target[0],fcl.DistanceRequest(enable_nearest_points=True),res)
     assert gap>0
     return dict(mm=round(gap,4),source=source[2][np.searchsorted(source[1],res.b1,side='right')],target=target[2][np.searchsorted(target[1],res.b2,side='right')])
-summary['retiredSheet']={'baseline':'bd06289','reproduced':len(expected),'additional':added}
+summary['retiredSheet']={'baseline':'bd06289','reproduced':len(actual.intersection(expected)),'additional':added,'cleared':cleared}
 summary['proxyContacts']=[]
 for label,mesh in [('structure',u),('abs',a),('controls',{n:(v+master,f,m) for n,(v,f,m) in masterParts.items()}),('underCover',apron)]:
     contacts={}
@@ -77,7 +80,7 @@ for label,mesh in [('structure',u),('abs',a),('controls',{n:(v+master,f,m) for n
         with Path('dist/engine-apron.csv').open('w',newline='') as stream:
             writer=csv.writer(stream,lineterminator='\n')
             writer.writerow(['engine_piece','retired_surface','nearest_cover_piece','gap_mm','installed_contacts'])
-            for name in expected+added:
+            for name in expected+historic+added:
                 v,f,_=d[name]
                 row=nearest(build({name:(v+summary['crankMM'],f)}),subset)
                 writer.writerow([name,'ref.shield01',row['target'],row['mm'],0])

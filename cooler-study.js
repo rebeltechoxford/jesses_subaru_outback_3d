@@ -3,9 +3,10 @@ import {
 } from "three";
 import cuts from "./dist/cooler-cuts.json";
 
-// Caps are sampled from the installed GLBs at the two inspection planes.
+// Caps are sampled from the installed GLBs at the three inspection planes.
 // Arbitrary slider positions continue to use the usual live clipping plane.
 const colors = {
+  wax: 0xe07732, valve: 0x186e93, pin: 0xffc65e,
   pad: 0x306da0, casting: 0x637480, land: 0x45505f, runner: 0x23817d,
   oil: 0xffaf32, coolant: 0x66dafa, body: 0x9baabe, union: 0x48515f, seal: 0xbc4828,
 };
@@ -48,7 +49,7 @@ export function coolerStudy(root, panel, choose) {
         mesh.raycast = () => {};
         layer.add(mesh);
       }
-    } else {
+    } else if (plane === "159") {
       for (const z of [-188,-184,-181]) {
         for (const [radius,mat,offset] of [[1.27,ink,.00011],[.82,white,.00016]]) {
           const dot = new Mesh(new CircleGeometry(radius*.001,24),mat);
@@ -59,24 +60,27 @@ export function coolerStudy(root, panel, choose) {
       }
     }
   }
-  for (const [label,value] of [["Oil ports",50],["Backing",45],["Hoses",0]]) {
+  for (const [label,value,stage] of [["Oil ports",50,"saddle"],["Backing",45,"saddle"],["Hoses",0,"hoses"],["Valve",50,"thermostat"]]) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
     button.dataset.plane = String(value);
-    button.onclick = () => choose(value ? "saddle" : "hoses",value);
+    button.dataset.stage = stage;
+    button.onclick = () => choose(stage,value);
     row.append(button);
   }
   return function show(section, mode, at) {
-    const active = section === "saddle" || section === "hoses";
+    const active = ["saddle","hoses","thermostat"].includes(section);
     if (active && !row.parentNode) panel.querySelector("[data-oil]").after(row);
     if (!active) row.remove();
-    const plane = section === "saddle" && mode === "slice" ? ({50:"152",45:"159"})[at] : null;
+    const plane = mode !== "slice" ? null
+      : section === "thermostat" && at === 50 ? "145"
+      : section === "saddle" ? ({50:"152",45:"159"})[at] : null;
     group.visible = !!plane;
     for (const layer of group.children) layer.visible = layer.name === plane;
     for (const b of row.children) {
       const value = Number(b.dataset.plane);
-      b.setAttribute("aria-pressed",value ? !!plane && value===at : section==="hoses");
+      b.setAttribute("aria-pressed",section === b.dataset.stage && (section !== "saddle" || (!!plane && value===at)));
     }
   };
 }

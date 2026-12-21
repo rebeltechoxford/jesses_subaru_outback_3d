@@ -34,7 +34,9 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Partition the lower pan land and inspect the sump](phase06-sump.md) against LU-02377 and ME-03441. Check the bead, drain, magnet, all thirteen mounts and the approach past the pickup.
 - [x] [Rebuild the cooler pad and check the gallery and pump openings](phase06-cooler-pad.md). Test the three original rays, backing, ring projections and offset controls.
 - [ ] Confirm the lower pressing, mount locations, cooler pad clearance and installed seals against measured parts.
-- [ ] Resolve the cooler hose end assignments, jacket path, crossover brackets and thermostat interfaces against the underside and exploded views.
+- [x] [Rebuild the three cooler hose connections, upper pan water passage, two brackets and cold thermostat](phase06-water.md) against the underside and exploded views. Check installed joints and the two roll axes.
+- [ ] Replace the preliminary ATF routes using 5AT-59–61. Resolve the 19 affected fixed-line positions and validate the installed transmission and radiator connections.
+- [ ] Verify the cooler hose fits, hidden water passage, pump connection, cover screw engagement and hot valve travel. Check actual hose and clamp dimensions.
 - [ ] Verify the actual guide, free ring profiles, casting depth and oil seals on measured parts.
 - [ ] Measure actual reliefs, ring gaps, skirt and pin fit, clip profiles and valve clearances before making fit decisions.
 - [ ] Verify each lip, pocket, opening and feed against a marked loose set and the actual case.

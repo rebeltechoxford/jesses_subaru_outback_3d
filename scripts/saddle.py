@@ -71,7 +71,7 @@ def hoses():
     path+=bezier(b,b+33*p,c-28*q,c,39)[1:]
     path+=bezier(c,c+21*q,end-30*v,end,34)[1:]
     yield RET,tube(path,u,v,True)
-def stock():
+def stock(front_stub=True):
     # The front relief is behind the original groove and ahead of the RTV.
     # The gland, connector lead-in, feed opening and exterior face are retained.
     a=load(ROOT/'old',['ez36','ez36-oil'])
@@ -105,7 +105,7 @@ def stock():
     wall=(p(WALL)+back)-opening-sleeve
     # Water stub ends in the adapter. The upstream jacket is pending.
     stub=water(-158.75,-185,-201,-179,4.8)+water(-158.75,-185,-201,-195,6.6)
-    pad=(pad+stub)-water(-158.75,-185,-202,-174,3.25)
+    if front_stub:pad=(pad+stub)-water(-158.75,-185,-202,-174,3.25)
     changes={WALL:wall,PAD:pad,**dict(hoses())}
     for i in range(8):
         k=C+'oil.cooler.plate.'+str(i)

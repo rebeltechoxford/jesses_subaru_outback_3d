@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Cooler water pipe and thermostat · 20 December 2026
+
+[Cooler hoses](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=hoses#engine-oil) · [Thermostat section](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50#engine-oil) · [Spring and valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=ghost#engine-oil) · [Oil ports](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=50#engine-oil) · [Water and roll checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/water-fit.json)
+
+Private preview published and verified. The aft cooler elbow now meets a bored upper pan branch that reaches the jacket. The forward hose meets the transverse pipe, two brackets and the LH hose to the thermostat chamber. Removed the blind forward stub. Six clips, two pipe bolts and a cold thermostat are in the installed engine. The oil study adds a valve section. The hose view now spans both banks.
+
+Checked 39 parts in the 8,378-part installation, 416 candidate pairs, 43 contacts and five clear bore probes with offset controls. The closest tested hose to cover gap was 2.862 mm. The 360° case, 720° timing, 520 steering and travel poses and both 3,640-pose wheel sweeps passed their collision checks. PBR audit covered 1,908 mapped geometries and 1,966,172 textured triangles. Desktop and touch-layout checks ran in Chrome at 390, 1,024 and 1,350 px.
+
+The separate fixed ATF line test found contacts in 19 of 50 simulated engine positions, eight about the crank and eleven about the support line. Both neutral positions clear by 3.249 mm. These provisional transmission routes omit the actual frame pipe and flexible ends. The contacts are a model warning. The 0.077 mm modeled pad gap, engine hose bends, passage and casting dimensions, mounting holes, thermostat dimensions, spring and travel, seal compression, full coolant circuit, physical tool access, device checks and expert review remain open. Keep Phase 03 on watch and Phase 07 gated.
+
+Next in Phase 06, trace the cooler interface against 5AT-59–61, AT-05474, AT-05505, AT-05510 and AT-05638. Register the two existing radiator unions and transmission connections before changing either line. Separate fixed pipe from flexible ends, include both roll axes and compare against the current 19 affected poses. Preserve the two matching radiator axes at X −245 and +80 mm, Y −693 mm, Z 463.5 mm in vehicle space. Retain the verified oil ports. Read documentation/phase06-water.md before rebuilding.
+
+[Water pipe and thermostat checks](documentation/phase06-water.md)
+
 ## Phase 06 · Cooler pad and oil ports · 20 December 2026
 
 [Oil ports](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=50#engine-oil) · [Three backing checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=45#engine-oil) · [See inside](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=ghost#engine-oil) · [Hose study](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=hoses#engine-oil) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/cooler-fit.json)

@@ -4,13 +4,23 @@
     -267,
     590
   ],
-  "installedMeshes": 2768,
+  "installedMeshes": 2784,
   "retiredSheet": {
     "baseline": "bd06289",
-    "reproduced": 26,
+    "reproduced": 25,
     "additional": [
+      "ez.centre.cooler.crossover.elbow",
+      "ez.centre.thermostat.gasket",
+      "ez.centre.thermostat.cage",
+      "ez.centre.thermostat.flange",
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.bridge"
+    ],
+    "cleared": [
       "ez.centre.thermostat.ear.0",
-      "ez.centre.thermostat.0.seat"
+      "ez.centre.thermostat.0.seat",
+      "ez.centre.cooler.return"
     ]
   },
   "proxyContacts": [],
@@ -36,8 +46,8 @@
     "contacts": 0
   },
   "underCover": {
-    "mm": 91.8368,
-    "source": "ez.centre.cooler.return",
+    "mm": 98.2677,
+    "source": "ez.centre.cooler.crossover.elbow",
     "target": "structure.ub.apron.hem",
     "checked": 60,
     "contacts": 0

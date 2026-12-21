@@ -708,7 +708,7 @@
     "method": "M20 \u00d7 1.5 lead, 10 illustrative turns in 15\u00b0 steps then straight to 84 mm. 86 mm OD \u00d7 31 mm cup proxy. Engine and headers only. Filter gap excludes the mating adapter and exchanger, checked separately during disengagement."
   },
   "transferRings": 10,
-  "installedParts": 2768,
+  "installedParts": 2784,
   "hardware": 34,
   "recut": 54,
   "inspectionVolumes": 28,
@@ -726,10 +726,10 @@
     "Switch port": 0.000101,
     "RH drain": 0.0,
     "LH drain": 0.0,
-    "Bearing supply": 0.000161,
+    "Bearing supply": 0.000162,
     "Pump to cooler": 5.7e-05,
     "Front sensing rail": 8e-06,
-    "Jacket bridge": 0.000162,
+    "Jacket bridge": 0.000458,
     "Pickup to pump": 3.2e-05
   },
   "hardOverlaps": 0,

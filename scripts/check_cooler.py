@@ -75,8 +75,8 @@ def check():
             assert abs((p('tm.pump.'+name)^p(k)).volume())<.0001
     shifted=abs((gauge.translate([1,0,0])^p(EDGE)).volume())
     assert shifted>10
-    pairs=[(SUP,PAD),(SUP,'oil.nipple.0'),(RET,'oil.nipple.1'),(RET,C+'cooler.crossover'),
-           (SUP,CLIP+'0'),(SUP,CLIP+'1')]
+    pairs=[(RET,WALL),(SUP,'oil.nipple.0'),(RET,'oil.nipple.1'),(SUP,C+'cooler.crossover'),
+           (RET,CLIP+'0'),(RET,CLIP+'1')]
     for k,j in pairs:assert p(k).min_gap(p(j),2)<.0001,(k,j)
     for i in range(8):
         for fin in p(C+'oil.cooler.plate.'+str(i)).decompose():
@@ -88,7 +88,7 @@ def check():
         backingAreaMM2=round(face.area(),4),sections=sections,rays=rays,ports=ports,
         pumpPort=dict(radiusMM=18.4,offsetOverlapMM3=round(shifted,4)),
         coverGapsMM=gaps,residualMM3=joins,ringChecks=ringChecks,
-        pending="Casting thickness estimated. Check hose end assignments against LU-02562 and photo 209. The provisional water stub stops inside the pad. Review LH thermostat connections.")
+        pending="Casting thickness estimated. See water-fit.json for the revised hoses. Coolant port sizes and casting sections remain estimated.")
     Path('dist/cooler-fit.json').write_text(json.dumps(out,indent=2)+'\n',newline='\n')
     print(len(sections),ports,gaps)
 if __name__=='__main__':check()
