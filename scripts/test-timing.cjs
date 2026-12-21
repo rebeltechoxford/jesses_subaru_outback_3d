@@ -53,11 +53,29 @@ server.listen(8352, "127.0.0.1");
       }
       await panel.locator("[data-plane]").selectOption("headsHot");
       await p.waitForSelector('.engine-panel[data-hot-pack="ready"]');
-      for(const [view,count] of Object.entries({both:333,LH:188,RH:185,sender:13,heater:3,probe:23})){
+      for(const [view,count] of Object.entries({both:347,LH:202,RH:185,sender:27,heater:3,probe:23})){
         await panel.locator('[data-hot-mode="'+view+'"]').click();
         assert.equal(+(await panel.getAttribute("data-visible-count")),count);
-        assert.equal(await panel.getByText("Checks",{exact:true}).getAttribute("href"),"./head-outlets.json");
+        assert.equal(await panel.getByText("Checks",{exact:true}).getAttribute("href"),view==="sender"?"./ect-fit.json":"./head-outlets.json");
         await shot("hot-"+view);
+        if(view==="sender"){
+          const slider=panel.locator("[data-e8-step][type=range]");
+          await slider.fill("11");
+          assert.match(await panel.innerText(),/Latch · 11°/);
+          await press("Pins");
+          await slider.fill("35");
+          await shot("e8-pins");
+          await slider.fill("46");
+          await press("Loom");
+          assert.match(await panel.innerText(),/pin 2 brown\/white/);
+          await shot("e8-loom");
+          await press("Refit");
+          await p.waitForSelector('.engine-panel[data-e8-step="0"]');
+          await press("Loom");
+          await press("Release");
+          await p.waitForSelector('.engine-panel[data-e8-step="46"]');
+          await shot("e8-off");
+        }
       }
       await panel.locator("[data-plane]").selectOption("heater");
       assert.ok(!(await panel.locator("[data-spin]").isVisible()));
@@ -99,7 +117,7 @@ server.listen(8352, "127.0.0.1");
         const total = +(await panel.getAttribute("data-visible-count"));
         // Exterior, crank, valvetrain, timing drive and oil assemblies.
         // Exclude the split case, section replacements and seal tracks.
-        const installed = 1237 + 179 + 422 + 940 + 34;
+        const installed = 1250 + 179 + 422 + 940 + 34;
         if (mode === "installed") assert.equal(total, installed);
         if (mode === "open" || mode === "well")
           assert.ok(total > 1107 && total < installed);

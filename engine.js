@@ -690,9 +690,10 @@ export function engineStudy({ scene, side, frame, draw }) {
   const crankAxis = new Vector3(0, 0, -1),
     toThree = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
   const outlet = outletStudy(root, toThree);
-  const hot = headOutlets(panel,root,parts,toThree,fitReport.crankMM,(reframe)=>{
-    if(reframe){selected=null;angle=hot.direction();}
-    update();
+  const hot = headOutlets(panel,root,parts,toThree,fitReport.crankMM,(reframe,clear)=>{
+    if(clear||reframe)selected=null;
+    if(reframe)angle=hot.direction();
+    update(reframe);
   });
   const heater = returnStudy(panel, root, toThree, () => {
     selected = null;
@@ -1057,6 +1058,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     hotL:[.85,.46,.55],
     hotR:[-.86,.42,.65],
     senderClose:[.64,.27,1],
+    e8Rear:[-.22,.22,-1],
     waterRear: [.32,.22,-1],
     returnPipe:[1,.39,.48],
     returnBack:[.35,.24,-1],
@@ -2235,6 +2237,12 @@ export function engineStudy({ scene, side, frame, draw }) {
         engineLink.href=engineBlob;
         engineLink.download="ez36.glb";
         review.href="./head-outlets.json";
+        if(view==="sender"){
+          $("[data-ref]").href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=139";
+          photo.href="https://www.ebay.com/itm/225743310822";
+          photo.textContent="Plug photo";
+          review.href="./ect-fit.json";
+        }
         travel.href="?layer=heater#engine-timing";
         travel.removeAttribute("download");
         travel.textContent="Return";
@@ -2580,7 +2588,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         ? params.get("layer")
         : "all";
       heater.set(params.get("returnView"));
-      hot.set(params.get("headView"));
+      hot.set(params.get("headView"),params.get("e8"));
       angle = timingAngle(plane.value);
     }
     update();

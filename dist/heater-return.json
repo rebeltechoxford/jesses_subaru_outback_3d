@@ -29,7 +29,7 @@
     }
   },
   "scope": "Estimated CO-02659 cold fit. Bypass gauge is geometric only. Two 25-pose rigid roll trials per group, with surroundings held fixed.",
-  "installed": 8429,
+  "installed": 8442,
   "parts": [
     "ez.centre.heater.bead",
     "ez.centre.heater.pipe.clamp.0",

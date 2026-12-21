@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · E8 coolant connector · 21 December 2026
+
+[E8 release and refit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender#engine-timing) · [Unplugged](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=off#engine-timing) · [Pins and copper](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=pins#engine-timing) · [Wire colors](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=loom#engine-timing) · [Installed bank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=LH#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/ect-fit.json)
+
+Replaced the LH coolant sensor plug placeholder with a brown two-way connector, lock tab, blades, receptacles, seals and a taped branch to the LH harness. Release and Refit move the plug while the branch bends. Pins reveals the copper cores. Loom exposes the two factory wire colors. The installed model now contains 8,442 parts.
+
+Phase 06 remains open. Verify the sender revision, connector keying, wire gauge, seals, latch travel, actual routing and access on the car. The narrowest modeled bend is 8.38 mm. Check strain and hot movement before treating this path as serviceable. The preheat plumbing, crankshaft, separator and access watchlists remain open.
+
+[E8 connector checks](documentation/phase06-e8.md)
+
 ## Phase 06 · Front cylinder head outlets · 21 December 2026
 
 [Both head outlets](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot#engine-timing) · [LH](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=LH#engine-timing) · [RH](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=RH#engine-timing) · [Temperature sensor](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender#engine-timing) · [Heater supply](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=heater#engine-timing) · [Bore probes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=probe#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/head-outlets.json)

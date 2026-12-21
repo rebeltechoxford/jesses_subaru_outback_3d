@@ -1161,7 +1161,7 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-const engine = await load("ez36", 1237);
+const engine = await load("ez36", 1250);
 const finishes = new Set();
 for (const [id, mesh] of engine) {
   const data = mesh.userData;
@@ -1260,7 +1260,7 @@ for (const name of [
 ])
   assert.ok(engine.has("ez.centre." + name), name);
 console.log(
-  "Phase 05 · 1237 exterior parts, six 92 mm bores, 17 mapped finishes.",
+  `Phase 05 · ${engine.size} exterior parts, six 92 mm bores, ${new Set([...engine.values()].map(o=>o.material.name)).size} finishes.`,
 );
 
 const contacts = fs
@@ -1269,12 +1269,12 @@ const contacts = fs
   .split(/\r?\n/)
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2040);
+assert.equal(contacts.length, 2062);
 const fitDrive = JSON.parse(fs.readFileSync("dist/accessory-fit.json"));
 assert.equal(fitDrive.parts,119);
 assert.equal(fitDrive.arm.samples,61);
 assert.ok(fitDrive.arm.minimumMM>.08);
-assert.equal(fitDrive.pairs,1191);
+assert.equal(fitDrive.pairs,1194);
 assert.ok(fitDrive.worstMM3 < .001);
 const {checkBeltMotion} = await import("../belt-motion.mjs");
 assert.equal(checkBeltMotion(200).poses,201);
@@ -1324,7 +1324,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 35);
 assert.equal(coverRows.length, 35);
-assert.equal(engineFit.installedMeshes, 2812);
+assert.equal(engineFit.installedMeshes, 2825);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1689,7 +1689,7 @@ import { valvePose } from "../valvetrain.mjs";
   const cavities = await load("ez36-passages", 3);
   const audit = JSON.parse(fs.readFileSync("dist/passage-report.json"));
   assert.equal(Object.keys(audit.castings).length, 8);
-  assert.equal(audit.installed.otherMeshes, 2802);
+  assert.equal(audit.installed.otherMeshes, 2815);
   assert.equal(audit.installed.otherSurfaceContacts, 0);
   for (const [name, info] of Object.entries(audit.castings)) {
     assert.ok(engine.has(name) && info.removedMM3 > 0);
@@ -1736,9 +1736,31 @@ import { valvePose } from "../valvetrain.mjs";
     assert.equal(slices.length, 10);
     assert.equal(fit.boltPattern.drawing, 12);
     const water = JSON.parse(fs.readFileSync("dist/water-fit.json"));
-    assert.equal(water.installed,8429);
+    assert.equal(water.installed,8442);
     const hot=JSON.parse(fs.readFileSync("dist/head-outlets.json"));
-    assert.equal(hot.pairs,245);
+    assert.equal(hot.pairs,273);
+    const ect=JSON.parse(fs.readFileSync("dist/ect-fit.json"));
+    assert.equal(ect.installed,water.installed);
+    assert.ok(ect.pairs===191 && ect.socketSeatResidualMM3<.002 && ect.blockedMM3>1);
+    assert.ok(Object.keys(ect.seatsMM).length===19 && Math.max(...Object.values(ect.seatsMM))<.1);
+    assert.ok(ect.roll.length===50 && ect.roll.every(r=>r.gap[0]>3.99));
+    assert.ok(ect.samples.length===47 && ect.samples.every(s=>s.worstMM3<.001 &&
+      Object.values(s.clearance).every(([d])=>d>4)));
+    assert.ok(ect.samples[46].separationMM>2.7 && ect.samples[11].angle===-11);
+    assert.ok(ect.flex.length===25 && ect.flex.every(q=>q.length===103));
+    assert.ok(Math.max(...ect.lengthMM)-Math.min(...ect.lengthMM)<.03 && Math.min(...ect.bendMM)>8);
+    assert.equal(Object.keys(ect.indices).length,5);
+    for(const [k,indices] of Object.entries(ect.indices)){
+      const part=engine.get(k);
+      assert.equal(part.userData.ectRole,"flex");
+      assert.equal(indices.length,part.geometry.attributes.position.count);
+      assert.equal(new Set(indices).size,k.endsWith("wrap")?4032:k.includes(".wire.")?4944:2472);
+    }
+    for(const [pin,code] of [[1,"YG"],[2,"BrW"]]){
+      const wire=engine.get("ez.centre.e8.wire."+pin);
+      assert.equal(wire.material.name,"EZ36 / E8 "+code);
+      assert.ok(wire.material.map && wire.material.normalMap);
+    }
     assert.equal(Object.keys(hot.seatsMM).length,25);
     assert.ok(Math.max(...Object.values(hot.seatsMM))<.05 && Math.max(...Object.values(hot.residualMM3))<.001);
     for(const k of ["RH","LH","heater"]){
@@ -1891,7 +1913,7 @@ import { valvePose } from "../valvetrain.mjs";
     }
     const sump = JSON.parse(fs.readFileSync("dist/sump-fit.json"));
     assert.equal(sump.sites.length, 13);
-    assert.equal(sump.installed, 8429);
+    assert.equal(sump.installed, 8442);
     assert.equal(sump.positions, 369);
     assert.equal(sump.moving.length, 10);
     assert.equal(sump.fixed.length, 82);
@@ -1999,9 +2021,9 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1936);
+assert.equal(checkedGeometries.size, 1949);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 2223584);
+assert.equal(texturedTriangles, 2265518);
 const lands = [...engine.values()].filter(o=>o.userData.chainLand);
 assert.equal(lands.length, 5);
 for (const land of lands) {
@@ -2212,7 +2234,7 @@ const finishRows = fs
   .split(/\r?\n/)
   .slice(1);
 // Include the case, drive, crank and valvetrain finishes.
-assert.equal(finishRows.length, 234);
+assert.equal(finishRows.length, 239);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
   10,
@@ -2860,7 +2882,7 @@ console.log(
   "Phase 06 · 179 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
-assert.equal(caseFit.installedMeshes, 1271);
+assert.equal(caseFit.installedMeshes, 1284);
 assert.deepEqual(caseFit.installedContacts, []);
 assert.deepEqual(
   caseFit.shaftJoints.map((j) => j.planeMM),

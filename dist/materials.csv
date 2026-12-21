@@ -48,24 +48,29 @@ epb,EPB shell,25,0,Factor,0.56,0.28,Estimated
 epb,EPB tank,1,0,Factor,0.71,0.37,Estimated
 epb,EPB tread,2,0,Factor,0.03,0.57,Estimated
 epb,EPB zinc,60,0,Factor,0.8,0.29,Estimated
-ez36,EZ36 / Black elastomer,66,512,Map,0.0118,0.7308,Estimated
+ez36,EZ36 / Black elastomer,67,512,Map,0.0118,0.7308,Estimated
 ez36,EZ36 / Bright steel,22,512,Map,0.8784,0.3244,Estimated
 ez36,EZ36 / Cast aluminium,166,512,Map,0.6834,0.5583,Estimated
 ez36,EZ36 / Composite gasket,3,512,Map,0.4588,0.6096,Estimated
-ez36,EZ36 / Connector polymer,207,512,Map,0.0196,0.4783,Estimated
+ez36,EZ36 / Connector polymer,206,512,Map,0.0196,0.4783,Estimated
 ez36,EZ36 / Cover alloy,112,512,Map,0.6588,0.4318,Estimated
+ez36,EZ36 / E8 BrW,1,512,Map,0.0235,0.3905,Estimated
+ez36,EZ36 / E8 YG,1,512,Map,0.0235,0.3905,Estimated
+ez36,EZ36 / E8 brass,3,512,Map,0.7804,0.3971,Estimated
+ez36,EZ36 / E8 brown,3,512,Map,0.0235,0.3905,Estimated
+ez36,EZ36 / E8 silicone,2,512,Map,0.0118,0.7308,Estimated
 ez36,EZ36 / Grey silicone FIPG,1,512,Map,0.0,0.6107,Estimated
 ez36,EZ36 / Ground steel,62,512,Map,0.8196,0.3669,Estimated
 ez36,EZ36 / Milled deck,47,512,Map,0.8706,0.3137,Estimated
 ez36,EZ36 / Moulded intake,59,512,Map,0.0235,0.3905,Estimated
 ez36,EZ36 / Oil cap lettering,1,512,Map,0.0196,0.4406,Estimated
-ez36,EZ36 / Plated hardware,227,512,Map,0.7804,0.3971,Estimated
+ez36,EZ36 / Plated hardware,228,512,Map,0.7804,0.3971,Estimated
 ez36,EZ36 / Pressed steel,196,512,Map,0.8392,0.3446,Estimated
 ez36,EZ36 / Safety yellow nylon,8,512,Map,0.0196,0.4422,Estimated
 ez36,EZ36 / Sump enamel,29,512,Map,0.1608,0.3186,Estimated
 ez36,EZ36 / Terminal boot,1,512,Map,0.0196,0.4207,Estimated
 ez36,EZ36 / Water pump seal orange,1,512,Map,0.0118,0.7308,Estimated
-ez36,EZ36 / Winding copper,28,512,Map,0.7216,0.4284,Estimated
+ez36,EZ36 / Winding copper,30,512,Map,0.7216,0.4284,Estimated
 ez36,EZ36 / Woven drive belt,1,512,Map,0.0118,0.7308,Estimated
 ez36-case,EZ36 / Cast aluminium,2,512,Map,0.6834,0.5583,Estimated
 ez36-case,EZ36 / Ground steel,8,512,Map,0.8196,0.3669,Estimated

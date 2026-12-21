@@ -1,5 +1,21 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · E8 coolant connector · 21 December 2026
+
+[E8 release and refit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender#engine-timing) · [Unplugged](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=off#engine-timing) · [Pins and copper](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=pins#engine-timing) · [Wire colors](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender&e8=loom#engine-timing) · [Installed bank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=LH#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/ect-fit.json)
+
+Private preview published and verified. Replaced the LH coolant sensor plug placeholder with a brown two-way connector, lock tab, blades, receptacles, seals and a taped branch to the LH harness. Release and Refit move the plug while the branch bends. Pins reveals the copper cores. Loom exposes the two factory wire colors. The installed model now contains 8,442 parts.
+
+The E8 study screened 191 local pairs, 19 interfaces, 47 release poses and 50 seated roll poses. The model clears the compressor by 8.02 mm and fuel crossover by 5.07 mm during release. The smallest roll gap is 4.00 mm to the crossover. An unpressed 1 mm pull catches the lock. Treat the 0.00166 mm³ residual at the fixed socket seat as export rounding. The viewer and geometry check agreed to within 0.00002 mm over 1,262,467 vertex samples. These numbers describe the model only.
+
+The engine, support and two ATF sweeps passed 3,640 positions each without wheel contact. Both upper hoses cleared their 50 flex samples apiece. The timing test passed 721 angles, the Blender crank check passed 4,326 rows and the independent case test passed 360 positions. The two previously flagged mount angles remain open. Chrome checks passed for timing, the installed model, accessory drive and cooler. All four connector links passed a phone-size check. Local and Site checkout tests passed. A separate Blender 4.5 window shows the seated, released, terminal and wire views while preserving the existing sessions.
+
+Phase 06 remains open. Verify the sender revision, connector keying, wire gauge, seals, latch travel, actual routing and access on the car. The narrowest modeled bend is 8.38 mm. Check strain and hot movement before treating this path as serviceable. The preheat plumbing, crankshaft, separator and access watchlists remain open.
+
+Next in Phase 06, trace the preheat hoses at the throttle body, their supply and return ports, brackets and clamps against the US H6 drawings. Check the E75 oil temperature sensor separately from E8 and E11. Keep the existing crankshaft acceptance criteria in force.
+
+[E8 connector checks](documentation/phase06-e8.md)
+
 ## Phase 06 · Front cylinder head outlets · 21 December 2026
 
 [Both head outlets](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot#engine-timing) · [LH](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=LH#engine-timing) · [RH](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=RH#engine-timing) · [Temperature sensor](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender#engine-timing) · [Heater supply](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=heater#engine-timing) · [Bore probes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=probe#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/head-outlets.json)

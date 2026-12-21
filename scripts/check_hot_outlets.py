@@ -13,7 +13,7 @@ from scipy.spatial import cKDTree
 from numpy.linalg import norm
 
 def fit():
-    assert len(a)==8429 and not set(a).intersection(['p07.header','p07.RH.header','p07.LH.header'])
+    assert len(a)==8442 and not set(a).intersection(['p07.header','p07.RH.header','p07.LH.header'])
     pairs=set()
     residual={}
     for k in engine+hoses:
@@ -28,7 +28,7 @@ def fit():
             v=abs((m^p(j)).volume())
             if v>.00001:residual[k+' / '+j]=round(v,7)
             assert v<.001,(k,j,v)
-    joints=[(G,'ez.LH.crankcase'),(G,O),(O,B),(O,'p07.RH.heater'),(D,plug),(D,gasket),(gasket,E+'LH')]
+    joints=[(G,'ez.LH.crankcase'),(G,O),(O,B),(O,'p07.RH.heater'),(D,C+'e8.socket'),(D,gasket),(gasket,E+'LH')]
     for s in stem:
         t='p07.'+s+'.'
         joints.extend([(E+s,'ez.'+s+'.cylinder.head'),(E+s,t+'upper'),(t+'upper',t+'in.mouth')])

@@ -6,7 +6,7 @@ from check_installed_access import assembly
 from linked_sweep import build
 import fcl
 a=assembly()
-assert len(a)==8429
+assert len(a)==8442
 @lru_cache(None)
 def p(k):return solid(*a[k][:2])
 @lru_cache(None)

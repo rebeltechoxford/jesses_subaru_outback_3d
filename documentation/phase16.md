@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · E8 coolant connector · 21 December 2026
+
+Phase 06 remains open. Verify the sender revision, connector keying, wire gauge, seals, latch travel, actual routing and access on the car. The narrowest modeled bend is 8.38 mm. Check strain and hot movement before treating this path as serviceable. The preheat plumbing, crankshaft, separator and access watchlists remain open.
+
+See [E8 connector checks](phase06-e8.md).
+
 ## Phase 06 · Front cylinder head outlets · 21 December 2026
 
 Phase 06 remains open. The paths and hose sections are estimates. The RH riser is particularly narrow. Verify the actual separator, head castings, sender and connector, spring clamps, hot hose motion and radiator entrances. The largest modeled change in hose length was 18.90 mm. A clear route does not establish acceptable strain, flow or sealing. Retain the crank, access and mount watchlists.

@@ -1,6 +1,7 @@
 import { Group, Mesh, MeshStandardMaterial, CurvePath, LineCurve3, TubeGeometry } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
+import { connector } from "./ect-study.js";
 import report from "./dist/head-outlets.json";
 
 // Attach only the installed cooling parts needed by this study. Keep the
@@ -10,6 +11,7 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
   row.className = "ref-row frame-actions";
   row.hidden = true;
   panel.querySelector("[data-timing]").after(row);
+  const e8=connector(panel,row,point,(reframe)=>redraw(reframe,true));
   const modes = {
     both: ["Both", "Two front outlets", "Each head feeds a separate upper radiator hose. The short stubs mark the radiator end."],
     LH: ["LH", "LH · compressor side", "The closest belt gap is 6.82 mm. The hose passes 6.01 mm from the fan wiring in the roll study."],
@@ -58,11 +60,12 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
     if(active)redraw(false);
   }
   return {
-    set(v){mode=Object.hasOwn(modes,v)?v:"both";},
+    set(v,view){e8.set(view);mode=Object.hasOwn(modes,v)?v:"both";},
     show(on) {
       if(on&&!active&&["idle","offline"].includes(state))load();
       active=on;
       row.hidden=!on;
+      e8.show(on&&mode==="sender");
       traces.visible=on&&mode==="probe";
       panel.dataset.hotPack=state;
       for(const b of row.children) {
@@ -71,11 +74,11 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
         b.setAttribute("aria-pressed",String(chosen));
       }
     },
-    direction(){return ({sender:"senderClose",heater:"returnPipe",RH:"hotR",LH:"hotL"})[mode]||"hotFront";},
+    direction(){return ({sender:e8.direction(),heater:"returnPipe",RH:"hotR",LH:"hotL"})[mode]||"hotFront";},
     bounds(box) {
       const lim={
         LH:[[174,-310,99],[252,-124,201]], RH:[[-288,-310,72],[-190,-133,181]],
-        sender:[[186,-202,119],[235,-149,193]],
+        sender:e8.limits(),
         heater:[[73,77,84],[123,337,167]],
         both:[[-413,-485,-183],[413,-109,295]],
         probe:[[-285,-485,50],[255,-109,264]]
@@ -89,22 +92,24 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
       const either=mode==="both"||mode==="probe";
       const host=id.endsWith(".cylinder.head")&&(either||id.includes("."+bank+"."));
       const neck=id.startsWith("ez.centre.head.outlet.")&&(either||id.endsWith(bank));
-      const sensor=id.includes("sender")&&id.startsWith("ez.centre.")&&(either||bank==="LH");
+      const sensor=((id.includes("sender")&&id.startsWith("ez.centre."))||(o.userData.ectRole&&mode!=="probe"))&&(either||bank==="LH");
+      const trunk=id==="ez.LH.harness.trunk"&&["LH","both","sender"].includes(mode);
       const supply=["ez.centre.water.gallery","ez.centre.water.outlet","ez.centre.hose.bead"].includes(id);
       const hose=key==="hoseStudy"&&(either||id.includes("."+bank+"."));
       const drive=(["drive","accessories"].includes(o.userData.groupID)&&id!=="ez.centre.pump.inlet") || (mode==="both"&&o.userData.engineStudy&&o.userData.groupID==="timing");
       const context=drive&&["both","LH","RH"].includes(mode);
-      o.visible=Boolean(mode==="heater"?supply:host||neck||sensor||hose||context);
+      o.visible=Boolean(mode==="heater"?supply:host||neck||sensor||trunk||hose||context);
       o.material=material;
       if(!o.visible)return;
       o.position.copy(base);
       o.quaternion.copy(orientation);
-      o.material=host||mode==="probe"||(context&&mode!=="both"&&id!=="ez.centre.serpentine.belt")?ghost(material):o===selected?tint(material):material;
+      if(mode==="sender")e8.place(o,base,orientation);
+      o.material=host||(mode==="sender"&&e8.ghost(id)&&o!==selected)||mode==="probe"||(context&&mode!=="both"&&id!=="ez.centre.serpentine.belt")?ghost(material):o===selected?tint(material):material;
     },
     caption(d) {
-      const [,title,body]=modes[mode];
+      const [,title,body]=mode==="sender"?e8.caption():modes[mode];
       panel.querySelector(".frame-info strong").textContent=d?.part||title;
-      panel.querySelector(".frame-info span").textContent=state==="offline"?"Engine only. Download Cooling and reopen this view to see the radiator hoses.":body;
+      panel.querySelector(".frame-info span").textContent=state==="offline"&&mode!=="sender"?"Engine only. Download Cooling and reopen this view to see the radiator hoses.":body;
       return mode;
     }
   };

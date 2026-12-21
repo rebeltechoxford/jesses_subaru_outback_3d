@@ -1,5 +1,17 @@
 # Change log
 
+## Phase 06 · E8 coolant connector · 21 December 2026
+
+Replaced the LH coolant sensor plug placeholder with a brown two-way connector, lock tab, blades, receptacles, seals and a taped branch to the LH harness. Release and Refit move the plug while the branch bends. Pins reveals the copper cores. Loom exposes the two factory wire colors. The installed model now contains 8,442 parts.
+
+The E8 study screened 191 local pairs, 19 interfaces, 47 release poses and 50 seated roll poses. The model clears the compressor by 8.02 mm and fuel crossover by 5.07 mm during release. The smallest roll gap is 4.00 mm to the crossover. An unpressed 1 mm pull catches the lock. Treat the 0.00166 mm³ residual at the fixed socket seat as export rounding. The viewer and geometry check agreed to within 0.00002 mm over 1,262,467 vertex samples. These numbers describe the model only.
+
+The engine, support and two ATF sweeps passed 3,640 positions each without wheel contact. Both upper hoses cleared their 50 flex samples apiece. The timing test passed 721 angles, the Blender crank check passed 4,326 rows and the independent case test passed 360 positions. The two previously flagged mount angles remain open. Chrome checks passed for timing, the installed model, accessory drive and cooler. All four connector links passed a phone-size check. Local and Site checkout tests passed. A separate Blender 4.5 window shows the seated, released, terminal and wire views while preserving the existing sessions.
+
+Phase 06 remains open. Verify the sender revision, connector keying, wire gauge, seals, latch travel, actual routing and access on the car. The narrowest modeled bend is 8.38 mm. Check strain and hot movement before treating this path as serviceable. The preheat plumbing, crankshaft, separator and access watchlists remain open.
+
+[E8 connector checks](documentation/phase06-e8.md)
+
 ## Phase 06 · Front cylinder head outlets · 21 December 2026
 
 Replaced the provisional rear crossover with two front cylinder head outlets, separate molded upper hoses and four clamped sleeves. The rear chamber now supplies the heater. The upright coolant temperature sensor seats on a separate washer at the LH outlet. The new viewer shows the plumbing against the belt drive and isolates each connection.

@@ -1,7 +1,7 @@
 {
   "scope": "Installed static screen of tagged parts. Chassis by FCL, other solids by volume. Not an in-bay removal test.",
   "parts": 119,
-  "pairs": 1191,
+  "pairs": 1194,
   "worstMM3": 0.0008195,
   "residualMM3": {
     "ez.centre.steering.pump.pulley / ez.centre.steering.pump.hub": 6.72e-05,

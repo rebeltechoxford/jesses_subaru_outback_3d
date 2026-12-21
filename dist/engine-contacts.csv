@@ -276,6 +276,11 @@ ez.LH.harness.trunk,ez.LH.injector.lead.0,loom,loom,wiring or clip
 ez.LH.harness.trunk,ez.LH.injector.lead.1,loom,loom,wiring or clip
 ez.LH.harness.trunk,ez.LH.injector.lead.2,loom,loom,wiring or clip
 ez.LH.harness.trunk,ez.LH.wiring.bend,loom,loom,wiring or clip
+ez.LH.harness.trunk,ez.centre.e8.core.1,loom,loom,wiring or clip
+ez.LH.harness.trunk,ez.centre.e8.core.2,loom,loom,wiring or clip
+ez.LH.harness.trunk,ez.centre.e8.wire.1,loom,loom,wiring or clip
+ez.LH.harness.trunk,ez.centre.e8.wire.2,loom,loom,wiring or clip
+ez.LH.harness.trunk,ez.centre.e8.wrap,loom,loom,wiring or clip
 ez.LH.injector.0,ez.LH.injector.lead.0,intake,loom,wiring or clip
 ez.LH.injector.0,ez.LH.intake.gasket.0,intake,intake,sealing interface
 ez.LH.injector.0,ez.LH.intake.seat.0,intake,head,fastener or seat
@@ -1435,8 +1440,8 @@ ez.centre.converter.tab.0,ez.centre.drive.plate.rim,plate,plate,rear assembly
 ez.centre.converter.tab.2,ez.centre.drive.plate.rim,plate,plate,rear assembly
 ez.centre.converter.tab.4,ez.centre.drive.plate.rim,plate,plate,rear assembly
 ez.centre.converter.tab.6,ez.centre.drive.plate.rim,plate,plate,rear assembly
+ez.centre.coolant.sender,ez.centre.e8.socket,cooling,loom,plumbing or switch
 ez.centre.coolant.sender,ez.centre.sender.gasket,cooling,cooling,sealing interface
-ez.centre.coolant.sender,ez.centre.sender.plug,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.0,ez.centre.cooler.return,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.1,ez.centre.cooler.return,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.2,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
@@ -1571,6 +1576,23 @@ ez.centre.drive.plate.6.hex,ez.centre.drive.plate.6.seat,plate,plate,fastener or
 ez.centre.drive.plate.6.seat,ez.centre.reinforcement,plate,plate,fastener or seat
 ez.centre.drive.plate.7.hex,ez.centre.drive.plate.7.seat,plate,plate,fastener or seat
 ez.centre.drive.plate.7.seat,ez.centre.reinforcement,plate,plate,fastener or seat
+ez.centre.e8.blade.1,ez.centre.e8.socket,loom,loom,wiring or clip
+ez.centre.e8.blade.1,ez.centre.e8.terminal.1,loom,loom,wiring or clip
+ez.centre.e8.blade.2,ez.centre.e8.socket,loom,loom,wiring or clip
+ez.centre.e8.blade.2,ez.centre.e8.terminal.2,loom,loom,wiring or clip
+ez.centre.e8.core.1,ez.centre.e8.terminal.1,loom,loom,wiring or clip
+ez.centre.e8.core.1,ez.centre.e8.wire.1,loom,loom,wiring or clip
+ez.centre.e8.core.2,ez.centre.e8.terminal.2,loom,loom,wiring or clip
+ez.centre.e8.core.2,ez.centre.e8.wire.2,loom,loom,wiring or clip
+ez.centre.e8.latch,ez.centre.sender.plug,loom,loom,wiring or clip
+ez.centre.e8.seal.1,ez.centre.e8.wire.1,loom,loom,sealing interface
+ez.centre.e8.seal.1,ez.centre.sender.plug,loom,loom,sealing interface
+ez.centre.e8.seal.2,ez.centre.e8.wire.2,loom,loom,sealing interface
+ez.centre.e8.seal.2,ez.centre.sender.plug,loom,loom,sealing interface
+ez.centre.e8.terminal.1,ez.centre.e8.wire.1,loom,loom,wiring or clip
+ez.centre.e8.terminal.1,ez.centre.sender.plug,loom,loom,wiring or clip
+ez.centre.e8.terminal.2,ez.centre.e8.wire.2,loom,loom,wiring or clip
+ez.centre.e8.terminal.2,ez.centre.sender.plug,loom,loom,wiring or clip
 ez.centre.filler.gasket,ez.centre.filler.seat,oring,filler,filler seal
 ez.centre.filler.gasket,ez.centre.oil.filler.cap,oring,cap,filler seal
 ez.centre.filler.neck,ez.centre.filler.seat,filler,filler,fastener or seat
