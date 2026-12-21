@@ -1,5 +1,9 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · EGR actuator and E18 connector · 21 December 2026
+
+[Actuator and six circuits](phase06-egr.md) remain a trial. Measure socket angle, terminal pitch, blade and receptacle dimensions, jacket diameters, conductor fill, latch deflection, sealing faces, wire bends, loom entry and available slack. Check E4 and E18 during actual engine travel. The fixed E4 control has eleven contacts. Verify the pipe, gasket, valve seat and service access. No crankshaft or phase sign-off.
+
 ## Phase 06 · Collector bracket and blow-by hose · 21 December 2026
 
 Phase 06 remains open. The 8,442-part installed assembly is unchanged. The E18 lead still terminates inside the reference actuator. Confirm the vent connection at the head, clip access, boot and cover attachment, hose deformation, wire slack, actual engine movement and steering return before promotion. The gaps and withdrawal distances describe the preview only.

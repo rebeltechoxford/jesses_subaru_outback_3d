@@ -1,7 +1,7 @@
 """Full coupled wheel sweeps with the proposed throttle and revised boot, E57, purge and coolant hardware."""
 from engine_motion import ASSETS,load,build,current_structure,corner_sweep,minima,Path,json
 from check_atf import axes,crank
-import hashlib
+import hashlib,sys
 from engine_motion import np,V,norm,at,report,matrix,rot,radians,ANGLES
 
 def spin_certificate(parts,side,origin,axis):
@@ -41,6 +41,8 @@ def spin_certificate(parts,side,origin,axis):
     assert len(x)==len(z)==1820 and nfaces>0
     return dict(poses=len(x),outboardFaces=nfaces,aboveMM=round(min(z),4),inboardMM=round(min(x),4))
 names=['purge06','throttle06','loop06','release06']
+withE18='--e18' in sys.argv
+if withE18:names.append('egr06')
 def stamps():
     return {name:hashlib.sha256((Path(ASSETS)/(name+'.glb')).read_bytes()).hexdigest() for name in names}
 initial=stamps()
@@ -57,6 +59,10 @@ parts.update(branches)
 release=load(ASSETS,['release06'])
 assert len(release)==45 and len(parts.keys()&release.keys())==11
 parts.update(release)
+if withE18:
+    egr=load(ASSETS,['egr06'])
+    assert len(egr)==40 and not parts.keys()&egr.keys()
+    parts.update(egr)
 body=current_structure(ASSETS)
 hydraulic=load(ASSETS,['abs'])
 both={}
@@ -79,4 +85,4 @@ for label,(origin,axis) in axes.items():
     assert not result['contactPoses'] and min(result['closest']['mm'],result['flex'],result['spin'])>0
 assert initial==stamps()
 both.update(initial)
-Path('.work/release06/sweeps.json').write_text(json.dumps(both))
+(Path('.work/egr06' if withE18 else '.work/release06')/'sweeps.json').write_text(json.dumps(both))

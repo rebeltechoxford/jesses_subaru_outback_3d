@@ -20,16 +20,42 @@ if (fs.existsSync(raw)) {
   assert.equal(read().toString("ascii", 0, 4), "glTF");
 }
 
+const {restoreStudy}=require("../shared-glb.mjs");
+const engine=read();
+function images(bytes) {
+  const n=bytes.readUInt32LE(12), gltf=JSON.parse(bytes.toString("utf8",20,20+n));
+  return gltf.images.map(img=>{
+    const v=gltf.bufferViews[img.bufferView];
+    return [28+n+(v.byteOffset||0),v.byteLength];
+  });
+}
+const originals=images(engine);
+function shareImages(bytes){
+  const cleared=Buffer.from(bytes), table=[];
+  for(const [to,n] of images(bytes)){
+    const match=originals.find(([from,len])=>len===n && bytes.subarray(to,to+n).equals(engine.subarray(from,from+n)));
+    if(!match)continue;
+    table.push([to,match[0],n]);
+    cleared.fill(0,to,to+n);
+  }
+  return Buffer.concat([Buffer.from(JSON.stringify(table)+"\n"),cleared]);
+}
+
 // Keep the exact Blender export for offline analysis. Only the compressed
 // versions ship in the Sites checkout. A build in that checkout verifies them.
-for (const [source,target] of [["assets/release06.glb","assets/release06.bin"],["release-context.json","release-context.bin"]]) {
+for (const [source,target] of [["assets/egr06.glb","assets/egr06.bin"],["assets/release06.glb","assets/release06.bin"],["release-context.json","release-context.bin"]]) {
   const path="dist/"+source, packedPath="dist/"+target;
+  const isGLB=path.endsWith(".glb");
+  const unpack=()=>{
+    const raw=zlib.gunzipSync(fs.readFileSync(packedPath));
+    return isGLB?Buffer.from(restoreStudy(raw,engine)):raw;
+  };
   if(fs.existsSync(path)){
     const bytes=fs.readFileSync(path);
-    fs.writeFileSync(packedPath,zlib.gzipSync(bytes,{level:9}));
-    assert.ok(zlib.gunzipSync(fs.readFileSync(packedPath)).equals(bytes));
+    fs.writeFileSync(packedPath,zlib.gzipSync(isGLB?shareImages(bytes):bytes,{level:9}));
+    assert.ok(unpack().equals(bytes));
   }else{
-    const bytes=zlib.gunzipSync(fs.readFileSync(packedPath));
+    const bytes=unpack();
     if(source.endsWith(".json")) JSON.parse(bytes);
     else assert.equal(bytes.toString("ascii",0,4),"glTF");
   }

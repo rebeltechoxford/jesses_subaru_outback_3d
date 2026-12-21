@@ -44,8 +44,11 @@ function inspectFinish(m) {
     }
   }
 }
+import {restoreStudy} from "../shared-glb.mjs";
+const baseGLB=gunzipSync(Buffer.concat(["ez36","ez36-tail"].map(n=>fs.readFileSync("dist/assets/"+n+".bin"))));
 function packedStudy(path) {
-  const bytes=gunzipSync(fs.readFileSync(path.replace(/\.(json|glb)$/, ".bin")));
+  let bytes=gunzipSync(fs.readFileSync(path.replace(/\.(json|glb)$/, ".bin")));
+  if(path.endsWith(".glb"))bytes=Buffer.from(restoreStudy(bytes,baseGLB));
   if(fs.existsSync(path))assert.ok(bytes.equals(fs.readFileSync(path)),path+" is stale");
   return bytes;
 }
@@ -54,8 +57,8 @@ async function load(name, count) {
   // The Site ships the engine as a lossless gzip bundle. Exercise exactly
   // those bytes and compare with the Blender export when it is present.
   const data = name === "ez36"
-    ? gunzipSync(Buffer.concat(["ez36","ez36-tail"].map(n=>fs.readFileSync("dist/assets/"+n+".bin"))))
-    : name==="release06"?packedStudy(path):fs.readFileSync(path);
+    ? baseGLB
+    : ["release06","egr06"].includes(name)?packedStudy(path):fs.readFileSync(path);
   if (name === "ez36" && fs.existsSync(path))
     assert.ok(data.equals(fs.readFileSync(path)), "Engine bundle is stale");
   const { scene } = await new GLTFLoader().parseAsync(
@@ -3106,4 +3109,33 @@ console.log(
     assert.equal(createHash("sha256").update(name==="release06"?packedStudy(path):fs.readFileSync(path)).digest("hex"),fit.wheels[name]);
   }
   console.log("Throttle access ·",texturedTriangles-start,"mapped triangles, collector bolt, blow-by port, E18 clearance, E57 latch, four bolt pairs, two paths per lift and 7,280 coupled poses.");
+}
+
+{
+  const {createHash}=await import("node:crypto");
+  const start=texturedTriangles, unit=await load("egr06",40);
+  const f=JSON.parse(fs.readFileSync("dist/egr-fit.json"));
+  assert.equal(f.prototype,unit.size);
+  assert.equal(f.plug.length,27);
+  for(const k of f.plug)assert.ok(unit.has(k),k);
+  assert.deepEqual(f.colors,["BL","YL","BOr","YR","YL","Y"]);
+  assert.deepEqual(f.hits,{});
+  assert.ok(f.pairs>=560 && Object.keys(f.seats).length===62 && Math.max(...Object.values(f.seats))<.16);
+  assert.equal(f.clockSweep.length,91);
+  assert.equal(f.clockSweep[0][0],0);
+  assert.ok(f.clockSweep[f.clock][0]>4 && f.lockedAt2MM3>2);
+  for(const [rows,count,min] of [[f.latch,41,.04],[f.pull,21,.08],[f.vent,25,6]])
+    assert.ok(rows.length===count&&rows.every(([gap])=>gap>min));
+  assert.ok(f.roll.length===50 && f.roll.every(row=>row[2]>6 && row[4]>13));
+  assert.equal(f.fixedControl.filter(row=>row[2]<=0).length,11);
+  for(const axis of ["crank","support"]){
+    assert.equal(f.wheels[axis].poses,3640);
+    assert.equal(f.wheels[axis].contactPoses,0);
+  }
+  for(const name of ["loop06","throttle06","purge06","release06","egr06"]){
+    const p="dist/assets/"+name+".glb";
+    const bytes=["release06","egr06"].includes(name)?packedStudy(p):fs.readFileSync(p);
+    assert.equal(createHash("sha256").update(bytes).digest("hex"),f.wheels[name]);
+  }
+  console.log("E18 ·",texturedTriangles-start,"mapped triangles, 62 seats, 41 latch, 21 pull, 25 hose and 7,280 coupled poses. Fixed E4 control hits in 11/50 poses.");
 }

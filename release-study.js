@@ -1,11 +1,13 @@
 import {CanvasTexture,PointsMaterial,Points,BufferGeometry,Float32BufferAttribute,Mesh,MeshStandardMaterial,MeshBasicMaterial} from "three";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {gunzipSync} from "three/examples/jsm/libs/fflate.module.js";
+import egr from "./dist/egr-fit.json";
+import {restoreStudy} from "./shared-glb.mjs";
 import fit from "./dist/release-fit.json";
 
 // Inspection positions in crank millimeters. Separation offsets never enter
 // the installed layer. Each operation has its own suppressed prerequisites.
-export function releaseStudy(panel,root,parts,point,redraw){
+export function releaseStudy(panel,root,parts,point,source,redraw){
   const bar=document.createElement("div"),slider=document.createElement("div");
   for(const el of [bar,slider]){el.className="ref-row frame-actions";el.hidden=true;}
   panel.querySelector("[data-timing]").after(bar,slider);
@@ -13,6 +15,7 @@ export function releaseStudy(panel,root,parts,point,redraw){
     boot:["Boot","releaseBoot",[[-564,-48,146],[122,407,585]]],
     retainer:["Mount","releaseBracket",[[-180,119,211],[-61,244,330]]],
     vent:["Vent","releaseVent",[[16,216,175],[211,319,303]]],
+    e18:["E18","releaseEgr",[[62,192,164],[213,328,305]]],
     plug:["E57","releasePlug",[[-102,167,248],[-38,241,331]]],
     pins:["Pins","releasePins",[[-92,181,255],[-46,225,324]]],
     bolts:["Bolts","releaseBolts",[[-94,135,165],[95,344,318]]],
@@ -21,6 +24,10 @@ export function releaseStudy(panel,root,parts,point,redraw){
   bar.style.gap="3px";
   const {collector}=fit;
   const duct="p08.intake.intake.boot";
+  let eMode=0, prior=false, bare=false, egrDownload;
+  const ePins=()=>mode==="e18"&&eMode===2;
+  const eHinge=point(egr.hinge), right=point(egr.right).normalize(), outward=point(egr.axis);
+  const eColors=["Black / blue","Yellow / blue","Black / orange","Yellow / red","Yellow / blue","Yellow"];
   let open=false,ventMode=0;
   const originals=new WeakMap();
   // The free end pulls off the spigot. Keep the cylinder head end stationary.
@@ -54,7 +61,8 @@ export function releaseStudy(panel,root,parts,point,redraw){
     buttons[k].style.cssText="min-width:0;padding-inline:1px;font-size:12px;flex:1";
   }
   const option=button(slider,"switch",()=>{
-    if(mode==="bolts"){bolt=(bolt+1)%4;seek(0,true);}
+    if(mode==="e18"){eMode=(eMode+1)%3;seek(0,true);}
+    else if(mode==="bolts"){bolt=(bolt+1)%4;seek(0,true);}
     else if(mode==="retainer"){open=!open;redraw(true);}
     else if(mode==="vent"){ventMode=ventMode===3?0:(ventMode+1)%3;seek(ventMode===2?24:0,true);}
     else if(mode==="pins"){cut=!cut;redraw(false);}
@@ -62,26 +70,33 @@ export function releaseStudy(panel,root,parts,point,redraw){
     else{offset=!offset;seek(limit(),true);}
   });
   const type=button(slider,"gauge",()=>{
+    if(mode==="e18"){
+      if(ePins())bare=!bare;
+      else if(eMode===1){seek(track.valueAsNumber===40?0:40,false);return;}
+      else prior=!prior;
+      redraw(false);return;
+    }
     if(mode==="vent")ventMode=ventMode===3?0:3;
     else gauge=(gauge+1)%3;
     seek(0,true);
   });
   slider.append(track);
   const jump=button(slider,"end",()=>{
-    if(mode==="pins"){pin=(pin+1)%6;seek(pin,false);}
+    if(ePins())seek((track.valueAsNumber+1)%6,false);
+    else if(mode==="pins"){pin=(pin+1)%6;seek(pin,false);}
     else if(mode==="vent"&&ventMode===3)seek(track.valueAsNumber<24?24:track.valueAsNumber===24?25:0,false);
     else seek(track.valueAsNumber===limit()?0:limit(),false);
   });
   track.oninput=()=>{if(mode==="pins")pin=track.valueAsNumber;redraw(false);};
   const key=()=>mode==="retainer"?mode:mode==="bolts"?"bolt"+bolt:mode+(offset?"Offset":"");
-  const limit=()=>mode==="vent"?(ventMode===3?25:24):mode==="pins"?5:mode==="plug"?50:fit.paths[key()].length;
+  const limit=()=>mode==="e18"?[24,60,5][eMode]:mode==="vent"?(ventMode===3?25:24):mode==="pins"?5:mode==="plug"?50:fit.paths[key()].length;
   function seek(v,reframe){
     track.max=String(limit());
     track.value=String(Math.max(0,Math.min(limit(),v)));
     if(mode==="pins")pin=track.valueAsNumber;
     redraw(reframe);
   }
-  const moved=()=>mode==="vent"?[0,0,0]:mode==="pins"||mode==="plug"?[0,0,Math.max(0,track.valueAsNumber-32)]:fit.paths[key()][track.valueAsNumber-1]||[0,0,0];
+  const moved=()=>mode==="e18"||mode==="vent"?[0,0,0]:mode==="pins"||mode==="plug"?[0,0,Math.max(0,track.valueAsNumber-32)]:fit.paths[key()][track.valueAsNumber-1]||[0,0,0];
   const selectedTool=()=>fit.tools[bolt];
   const compareIds=new Set();
   let download;
@@ -106,11 +121,14 @@ export function releaseStudy(panel,root,parts,point,redraw){
       }
       const mark=new PointsMaterial({map:new CanvasTexture(canvas),size:28,sizeAttenuation:false,
         depthTest:false,depthWrite:false,transparent:true,toneMapped:false});
-      const [bytes,raw]=await Promise.all([unpack("./assets/release06.bin"),unpack("./release-context.bin")]);
+      const [base,releasePack,egrPack,raw]=await Promise.all([source().arrayBuffer(),unpack("./assets/release06.bin"),unpack("./assets/egr06.bin"),unpack("./release-context.bin")]);
+      const bytes=restoreStudy(releasePack,new Uint8Array(base)), eBytes=restoreStudy(egrPack,new Uint8Array(base));
       const context=JSON.parse(new TextDecoder().decode(raw));
       const {scene}=await new GLTFLoader().parseAsync(bytes.buffer,"");
       if(scene.children.length!==fit.prototype)throw Error("Incomplete release study");
-      const objects=scene.children.map(o=>[o,"releaseStudy"]);
+      const engineValve=await new GLTFLoader().parseAsync(eBytes.buffer,"");
+      if(engineValve.scene.children.length!==egr.prototype)throw Error("Incomplete E18");
+      const objects=scene.children.concat(engineValve.scene.children).map(o=>[o,"releaseStudy"]);
       for(const [id,[v,f]] of Object.entries(context)){
         const g=new BufferGeometry();
         g.setAttribute("position",new Float32BufferAttribute(v.flatMap(a=>point(a).toArray()),3));
@@ -135,6 +153,7 @@ export function releaseStudy(panel,root,parts,point,redraw){
         if(k==="releaseStudy")compareIds.add(o.userData.occurrence);
         o.visible=false;parts.push({o,key:k,base:o.position.clone(),orientation:o.quaternion.clone()});root.add(o);
       }
+      egrDownload=URL.createObjectURL(new Blob([eBytes],{type:"model/gltf-binary"}));
       download=URL.createObjectURL(new Blob([bytes],{type:"model/gltf-binary"}));
       state="ready";
     }catch{state="offline";}
@@ -150,6 +169,9 @@ export function releaseStudy(panel,root,parts,point,redraw){
       gauge=params?.get("tool")==="boot"?1:params?.get("tool")==="old"?2:0;
       open=params?.get("section")==="1";
       ventMode=params?.get("vent")==="a1"?3:params?.get("vent")==="bore"?1:params?.get("vent")==="control"?2:0;
+      eMode=params?.get("e18")==="pins"?2:params?.get("e18")==="pull"?1:0;
+      prior=params?.get("e18")==="old";
+      bare=params?.get("cut")==="1";
       cut=params?.get("cut")==="1";
       track.max=String(limit());
       track.value=String(params?.get("pose")==="end"?limit():clip(params?.get("pose"),0,limit()));
@@ -162,41 +184,56 @@ export function releaseStudy(panel,root,parts,point,redraw){
       for(const [k,b] of Object.entries(buttons)){b.classList.toggle("on",k===mode);b.setAttribute("aria-pressed",String(k===mode));}
       track.max=String(limit());
       const leg=mode==="boot"||mode==="body";
-      option.textContent=mode==="retainer"?(open?"Section":"Bracket"):mode==="vent"?["Hose","Bore","E18","Hose"][ventMode]:leg?(offset?"Offset":"Straight"):mode==="pins"?(cut?"Copper":"Jackets"):mode==="plug"?"Latch":"Bolt "+(bolt+1);
-      type.hidden=mode!=="bolts"&&mode!=="vent";
+      option.textContent=mode==="e18"?["Unplug","Pins","Fitted"][eMode]:mode==="retainer"?(open?"Section":"Bracket"):mode==="vent"?["Hose","Bore","E18","Hose"][ventMode]:leg?(offset?"Offset":"Straight"):mode==="pins"?(cut?"Copper":"Jackets"):mode==="plug"?"Latch":"Bolt "+(bolt+1);
+      type.hidden=mode!=="e18"&&mode!=="bolts"&&mode!=="vent";
       type.classList.toggle("on",mode==="vent"&&ventMode===3);
-      type.textContent=mode==="vent"?"A1":["Clear","Boot on","Earlier"][gauge];
+      type.textContent=mode==="e18"?[prior?"Revised":"Earlier","Latch",bare?"Jackets":"Copper"][eMode]:mode==="vent"?"A1":["Clear","Boot on","Earlier"][gauge];
       const blocked=mode==="bolts"&&((gauge===1&&Object.keys(selectedTool().bootOn).length)||(gauge===2&&Object.keys(selectedTool().earlier).length));
       if(blocked)track.value="0";
       track.disabled=jump.disabled=!!blocked;
-      jump.textContent=mode==="vent"&&ventMode===3?(track.valueAsNumber<24?"Pull":track.valueAsNumber===24?"Boot off":"Reset"):mode==="pins"?"Next":track.valueAsNumber===limit()?"Reset":"End";
+      jump.textContent=mode==="vent"&&ventMode===3?(track.valueAsNumber<24?"Pull":track.valueAsNumber===24?"Boot off":"Reset"):ePins()||mode==="pins"?"Next":track.valueAsNumber===limit()?"Reset":"End";
       shift.copy(point(moved()));
     },
-    download(){return download;},
-    wiringPage(){return mode==="vent"?141:140;},
+    egr(){return mode==="e18";},
+    download(){return mode==="e18"?egrDownload:download;},
+    wiringPage(){return mode==="vent"||mode==="e18"?141:140;},
     photo(){return ["boot","retainer","vent"].includes(mode);},
-    manual(){return mode==="vent"?"#page=101":mode==="retainer"||mode==="boot"?"#page=106":"#page=18";},
-    direction(){return mode==="vent"&&ventMode===3?"releaseA1":mode==="vent"&&ventMode===1?"releaseBore":views[mode][1];},
+    manual(){return mode==="e18"?"#page=38":mode==="vent"?"#page=101":mode==="retainer"||mode==="boot"?"#page=106":"#page=18";},
+    direction(){return mode==="e18"&&eMode===1?"releaseCatch":ePins()?"releaseWires":mode==="vent"&&ventMode===3?"releaseA1":mode==="vent"&&ventMode===1?"releaseBore":views[mode][1];},
     bounds(box){
       box.makeEmpty();
-      const limits=mode==="vent"&&ventMode===3?[[14,186,155],[97,298,304]]:mode==="vent"&&ventMode===1?[[21,244,216],[109,292,273]]:views[mode][2];
+      const limits=ePins()?[[96,233,208],[145,263,257]]:mode==="e18"&&eMode===1?[[80,213,166],[168,278,282]]:mode==="vent"&&ventMode===3?[[14,186,155],[97,298,304]]:mode==="vent"&&ventMode===1?[[21,244,216],[109,292,273]]:views[mode][2];
       for(const v of limits)box.expandByPoint(root.localToWorld(point(v)));
     },
     place({o,key:pack,base,orientation,material},selected,tint,ghost){
       const {occurrence:id,studyRole:role}=o.userData;
       const trial=pack==="releaseStudy",context=pack==="releaseContext";
+      const unit=trial&&(id.startsWith("trial.e18.")||id===collector.lead||id===collector.ends[0]);
       const prev=mode==="bolts"&&gauge===2;
-      const casting=pack==="throttleStudy"&&(!compareIds.has(id)||prev)||trial&&["casting","motor"].includes(role)&&!prev;
+      const casting=pack==="throttleStudy"&&(!compareIds.has(id)||prev)||trial&&!unit&&["casting","motor"].includes(role)&&!prev;
       const port=pack==="loopStudy"&&id.includes(".preheat.")&&!compareIds.has(id)||trial&&role==="clamp";
       const valve=pack==="purgeStudy";
-      const isBoot=trial&&role==="boot",plug=trial&&id.startsWith("trial.e57.");
+      const isBoot=trial&&!unit&&role==="boot",plug=trial&&id.startsWith("trial.e57.");
       const hose=context&&id.startsWith("p06.");
       const pos=track.valueAsNumber;
       let show=false,fade=false,translate=false,highlight=false;
       const earlier=mode==="vent"&&ventMode===2;
       const line=earlier?context&&id==="prior.breather":trial&&role==="breather";
       const supports=trial&&role==="support",screw=trial&&role==="fastener";
-      if(mode==="retainer"){
+      if(mode==="e18"){
+        if(eMode===0){
+          show=line||context&&collector.ends.slice(1).includes(id)||(prior?context&&(id===collector.lead||id===collector.ends[0]):unit);
+          fade=line||context&&id===collector.ends[2];
+          highlight=prior&&context&&id===collector.lead;
+        }else if(eMode===1){
+          show=unit&&id!==collector.lead;
+          highlight=role==="lock";
+        }else{
+          show=unit&&["terminal","blade",bare?"copper":"jacket","seal"].includes(role);
+          highlight=show&&id.endsWith("."+String(pos+1))&&["terminal","blade"].includes(role);
+          fade=show&&!id.endsWith("."+String(pos+1))&&!["jacket","copper"].includes(role);
+        }
+      }else if(mode==="retainer"){
         const tool=context&&id==="socket.B"&&pos===0;
         show=supports||screw||isBoot||tool||context&&id.includes("intake.runner");
         highlight=screw;
@@ -210,9 +247,9 @@ export function releaseStudy(panel,root,parts,point,redraw){
           fade=isBoot||host||casting&&!id.endsWith(".straight");
         }else{
           const error=ventMode===2&&pos===24;
-          show=isBoot||line||context&&(id===collector.lead||ventMode!==1&&collector.ends.includes(id)||ventMode===1&&pos===0&&id==="bore.vent"||error&&id==="clash.vent.e18");
+          show=isBoot||line||!earlier&&ventMode===0&&unit||context&&(earlier&&id===collector.lead||ventMode!==1&&collector.ends.includes(id)&&(earlier||id!==collector.ends[0])||ventMode===1&&pos===0&&id==="bore.vent"||error&&id==="clash.vent.e18");
           fade=context&&collector.ends.includes(id)||isBoot&&id!==duct||ventMode===1&&(line||isBoot&&pos===0);
-          highlight=context&&id===collector.lead;
+          highlight=(earlier?context:unit)&&id===collector.lead;
         }
       }else if(mode==="boot"||mode==="body"){
         show=casting||hose||valve||supports||line||id==="ez.centre.intake.plenum";
@@ -244,11 +281,23 @@ export function releaseStudy(panel,root,parts,point,redraw){
         highlight=fastener;
         translate=fastener;
       }
-      if(role==="brass"||id?.startsWith("ez.centre.throttle.pin."))o.renderOrder=0;
+      if(unit||role==="brass"||id?.startsWith("ez.centre.throttle.pin."))o.renderOrder=0;
       o.visible=!!show;o.material=material;
       if(!show)return;
       o.position.copy(base);o.quaternion.copy(orientation);
-      if(line)reach(o,mode==="vent"?Math.min(24,pos):24,earlier);
+      if(unit&&mode==="e18"&&eMode===1&&egr.plug.includes(id)){
+        if(role==="lock"){
+          o.quaternion.setFromAxisAngle(right,Math.min(pos,40)*Math.PI/720);
+          o.position.add(eHinge).sub(eHinge.clone().applyQuaternion(o.quaternion));
+        }
+        o.position.addScaledVector(outward,Math.max(0,pos-40));
+      }
+      if(ePins()&&highlight){
+        o.renderOrder=role==="terminal"?880:881;
+        o.material=role==="terminal"?contactMark:pinMark;
+        return;
+      }
+      if(line)reach(o,mode==="vent"||mode==="e18"?Math.min(24,pos):24,earlier);
       if(translate){
         if(id==="trial.e57.tab"&&mode==="plug"){
           o.quaternion.setFromAxisAngle(axis,Math.min(pos,32)*Math.PI/720);
@@ -266,7 +315,18 @@ export function releaseStudy(panel,root,parts,point,redraw){
     caption(d){
       const value=track.valueAsNumber;
       let title,body;
-      if(mode==="retainer"){
+      if(mode==="e18"){
+        if(ePins()){
+          title="E18 · "+(value+1)+" · "+egr.colors[value];
+          body=eColors[value]+". Gold blade, orange receptacle. Valve face with latch up reads 3 2 1 above 6 5 4. End detail is estimated.";
+        }else if(eMode===1){
+          title=value<=40?"E18 latch · "+(value/4)+"°":"E18 · "+(value-40)+" mm";
+          body="Valve off the engine, branch omitted. Drag to depress the catch and separate the plug. Travel is estimated.";
+        }else{
+          title=prior?"E18 · Earlier lead":"E18 · "+egr.vent[value][0].toFixed(2)+" mm gap";
+          body=prior?"Orange lead cuts through the actuator and loom. Tap Revised to compare.":"Drag the translucent vent hose to check the gap. The E4 lead follows the engine. Socket angle is estimated.";
+        }
+      }else if(mode==="retainer"){
         title="Bolt B · "+value+" mm";
         body=open?"Sleeve and shank exposed. Slide to lift the bolt and washer together. Thread engagement is estimated.":"This bolt holds the boot ear to the bracket. Tap Bracket to see inside. Orange tool shows estimated clearance.";
       }else if(mode==="vent"){

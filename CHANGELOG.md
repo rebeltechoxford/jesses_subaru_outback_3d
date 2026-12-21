@@ -1,5 +1,17 @@
 # Change log
 
+## Phase 06 · EGR actuator and E18 connector · 21 December 2026
+
+[Valve and hose](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18#engine-timing) · [Earlier lead](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=old#engine-timing) · [Latch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=pull&pose=40#engine-timing) · [Separated](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=pull&pose=end#engine-timing) · [Wire colors](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=pins#engine-timing) · [Copper](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=pins&cut=1&pose=2#engine-timing) · [Checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/egr-fit.json)
+
+Private preview published and verified with the existing URL and audience. The earlier E18 lead crossed the actuator by 113.82 mm³ and the LH loom by 195.21 mm³. Both overlaps are gone in the 40-part comparison. The vent stays at least 6.30 mm from the new hardware over 25 sampled positions. Select E18 in Throttle access to compare the lead, release the catch or trace each wire into its socket.
+
+The exported trial passed 565 nearby pair checks, 62 interface checks, 41 latch poses, 21 connector positions and 7,280 coupled steering and suspension poses. With E4 attached to the engine, its closest gap is 6.55 mm in 50 roll poses. Holding E4 stationary causes contact in 11 of 50. Real harness slack and engine travel need verification.
+
+Local and Site checkout tests passed. Chrome checked 390, 1,024 and 1,350 px layouts. The Blender inspection file opened in a separate visible window. Live MCP remained unavailable. The two trial packs now reuse identical embedded images from the engine. Downloaded GLBs retain the full textures. See the [evidence and reproduction steps](documentation/phase06-egr.md).
+
+Phase 06 remains open. The installed 8,442-part assembly is unchanged. Next, inspect the 1,793.27 mm³ overlap between the reference EGR pipe and valve. Check the pipe bore, flange and gasket seats, fasteners, heat clearance and removal path against the manual and photos. Keep the steering return, hose release, crankshaft checklist and Phase 03 watchlist open.
+
 ## Phase 06 · Collector bracket and blow-by hose · 21 December 2026
 
 The 45-part throttle preview now includes the boot support, a sleeved mounting ear, two drilled bosses, bolt shanks, a cored pocket and a hollow blow-by hose. Eight interferences in the previous bracket assembly were resolved in the comparison. The earlier hose contacted the E18 wire at 18 mm of pull. The rerouted hose clears it through all 25 sampled positions. The A1 gauge clears the hose after 12 mm but still hits the resonator until the boot is removed.

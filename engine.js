@@ -263,7 +263,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     span = 8,
     angle = "iso",
     selected,
-    engineBlob,
+    engineBlob, engineSource,
     turning = 0;
   let placeTiming,
     timerAngle = 0;
@@ -693,7 +693,7 @@ export function engineStudy({ scene, side, frame, draw }) {
   const crankAxis = new Vector3(0, 0, -1),
     toThree = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
   const outlet = outletStudy(root, toThree);
-  const release=releaseStudy(panel,root,parts,toThree,(reframe=true)=>{
+  const release=releaseStudy(panel,root,parts,toThree,()=>engineSource,(reframe=true)=>{
     selected=null;
     if(reframe)angle=release.direction();
     update(reframe);
@@ -844,9 +844,8 @@ export function engineStudy({ scene, side, frame, draw }) {
       install.attach(guideAsset.scene);
       const engine = await l.parseAsync(bytes.buffer, "");
       driveSurfaces(engine.scene);
-      engineBlob = $("[data-engine-download]").href = URL.createObjectURL(
-        new Blob([bytes], { type: "model/gltf-binary" }),
-      );
+      engineSource=new Blob([bytes], { type: "model/gltf-binary" });
+      engineBlob = $("[data-engine-download]").href = URL.createObjectURL(engineSource);
       for (const o of [...inner.scene.children]) {
         if (!o.userData.phase06) continue;
         const entry = {
@@ -1075,6 +1074,9 @@ export function engineStudy({ scene, side, frame, draw }) {
     hotFront:[.04,.38,1],
     hotL:[.85,.46,.55],
     hotR:[-.86,.42,.65],
+    releaseEgr:[-.68,.25,-1],
+    releaseCatch:[.72,.49,-1],
+    releaseWires:[-.48,.05,1.22],
     releaseBoot:[-.28,1,-.66],
     releaseBracket:[-.46,.65,.72],
     releaseVent:[.36,.84,.57],
@@ -2335,12 +2337,12 @@ export function engineStudy({ scene, side, frame, draw }) {
       if (releaseView) {
         release.caption(d);
         $("[data-ref]").href=manual+release.manual();
-        photo.href=release.photo()?"https://www.autoparts24.at/item/D_0122_2936184/?pos=24":"https://brillbuy.co.uk/product/subaru-legacy-tribeca-outback-mk4-10-14-36-petrol-throttle--TFBHQkEwMDAwMDAzODIzNDM1NjU";
+        photo.href=release.egr()?"https://baza.drom.ru/moskva/sell_spare_parts/klapan-egr-subaru-legacy-2010-14710aa710-brf-ez36d-g18385885954.html":release.photo()?"https://www.autoparts24.at/item/D_0122_2936184/?pos=24":"https://brillbuy.co.uk/product/subaru-legacy-tribeca-outback-mk4-10-14-36-petrol-throttle--TFBHQkEwMDAwMDAzODIzNDM1NjU";
         photo.textContent="Photo";
         if(release.download())engineLink.href=release.download();
         else engineLink.removeAttribute("href");
-        engineLink.download="release06.glb";
-        review.href="./release-fit.json";
+        engineLink.download=release.egr()?"egr06.glb":"release06.glb";
+        review.href=release.egr()?"./egr-fit.json":"./release-fit.json";
         travel.href="?layer=preheat&preheat=clips#engine-timing";
         travel.removeAttribute("download");
         travel.textContent="Clips";
