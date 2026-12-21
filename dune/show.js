@@ -4,11 +4,42 @@ import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { assemble } from '../anatomy-parts.js'
+import { full } from './chassis.js'
 
-const status = document.getElementById('status'),
-  renderer = new T.WebGLRenderer({ antialias: true, alpha: true })
-renderer.setPixelRatio(Math.min(1.75, devicePixelRatio))
+import { compact } from './compact.js'
+const status = document.getElementById('status')
+const hd = __AUDIT__ || new URLSearchParams(location.search).has('hd')
+const quality = document.getElementById('quality')
+quality.textContent = hd ? 'Use standard' : 'Full detail'
+quality.href = (hd ? './' : '?hd') + location.hash
+function fail(message) {
+  status.textContent = message + ' '
+  const retry = document.createElement('a')
+  retry.href = (hd ? './' : location.pathname) + location.hash
+  retry.textContent = hd ? 'Retry in standard' : 'Retry'
+  retry.onclick = (e) => {
+    if (!hd) {
+      e.preventDefault()
+      location.reload()
+    }
+  }
+  status.append(retry)
+  if (!status.isConnected) document.body.append(status)
+}
+let renderer
+try {
+  renderer = new T.WebGLRenderer({
+    antialias: hd || devicePixelRatio < 1.5,
+    alpha: true,
+  })
+} catch (e) {
+  fail('WebGL 2 unavailable. Open in a 3D-capable browser.')
+  throw e
+}
+renderer.domElement.addEventListener('webglcontextlost', () =>
+  fail('Graphics memory lost.'),
+)
+renderer.setPixelRatio(Math.min(hd ? 1.75 : 1.35, devicePixelRatio))
 renderer.toneMapping = T.ACESFilmicToneMapping
 renderer.toneMappingExposure = 1.14
 document.body.append(renderer.domElement)
@@ -296,60 +327,59 @@ document.querySelectorAll('#modes button').forEach(
 )
 async function build() {
   const loader = new GLTFLoader()
-  const [radioMap, handheldMap, cad, ms, seat, wheel, can, ...models] =
-    await Promise.all([
-      new T.TextureLoader().loadAsync('./id5200.png'),
-      new T.TextureLoader().loadAsync('./midland.jpg'),
-      loadCAD(),
-      assemble([
-        'structure',
-        'frames',
-        'suspension',
-        'motion',
-        'front-mount',
-        'ez36',
-        'drive10',
-        'fuel08',
-        'cooling07',
-        'steering06',
-        'exhaust09',
-        'electric11',
-      ]),
-      ...['bucket', 'sports-steering-wheel', 'jerry-can', ...ids].map((s) =>
-        loader.loadAsync('./' + s + '.glb').then((g) => g.scene),
-      ),
-    ])
-  for (const m of ms) {
-    const { occurrence: id, system, section } = m.userData
-    if (['Body', 'Cabin'].includes(system)) continue
-    if (
-      id.startsWith('p11.') &&
-      !(
-        /^(Battery|Engine fuses|Fan & DRL|Starter)$/.test(section) ||
-        id.startsWith('p11.Structure.') ||
-        /p11.wiring.(charge|battery|starter|engine)/.test(id)
-      )
-    )
-      continue
-    if (id.startsWith('structure.ub.apron') || id.includes('quarter.trim'))
-      continue
-    if (
-      id.startsWith('p06.column.') &&
-      /steering.wheel.rim|airbag|badge|spoke|controls|switch\.|paddle/.test(id)
-    )
-      continue
-    if (id.startsWith('structure.ub.') && m.material.color) {
-      m.material = m.material.clone()
-      m.material.color.multiplyScalar(0.31)
+
+  const missing = []
+  async function attempt(name, fn, fallback) {
+    for (let n = 0; n < 2; n++) {
+      try {
+        return await fn()
+      } catch (err) {
+        if (n === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 500))
+          continue
+        }
+        console.warn(name, err)
+        if (fallback) {
+          missing.push(name)
+          return fallback()
+        }
+        throw Error(name + ' failed to load')
+      }
     }
-    if (id.startsWith('ref.front.LH.') && m.userData.system === 'Wheels') {
-      const spare = m.clone()
-      spare.rotation.z = Math.PI / 2
-      spare.position.set(0.18, 0.27, -2.68)
-      gear.add(spare)
-    }
-    chassis.add(m)
   }
+  await attempt('Chassis', () =>
+    hd ? full(chassis, gear) : compact(chassis, gear),
+  )
+  ready = true
+  draw()
+  status.classList.add('progress')
+  const tasks = [
+    ['Icom', () => new T.TextureLoader().loadAsync('./id5200.png')],
+    ['Midland', () => new T.TextureLoader().loadAsync('./midland.jpg')],
+    ['MoTeC', loadCAD],
+    ...['bucket', 'sports-steering-wheel', 'jerry-can', ...ids].map((name) => [
+      name,
+      () => loader.loadAsync('./' + name + '.glb').then((g) => g.scene),
+      () => new T.Group(),
+    ]),
+  ]
+  const parts = []
+  let next = 0,
+    done = 0
+  const update = () =>
+    (status.textContent = 'Loading gear · ' + done + ' / ' + tasks.length)
+  update()
+  async function worker() {
+    while (next < tasks.length) {
+      const i = next++
+      parts[i] = await attempt(...tasks[i])
+      done++
+      update()
+    }
+  }
+  const jobs = await Promise.allSettled([worker(), worker(), worker()])
+  for (const job of jobs) if (job.status === 'rejected') throw job.reason
+  const [radioMap, handheldMap, cad, seat, wheel, can, ...models] = parts
   for (const s of [-1, 1]) {
     const chair = seat.clone()
     chair.position.copy(V(s * 0.38, 1.43, 0.945))
@@ -402,8 +432,8 @@ async function build() {
     wheel,
   })
   if (__AUDIT__) require('./audit.js').audit(scene, cage, orange)
-  status.remove()
-  ready = true
+  if (missing.length) fail('Missing ' + missing.join(', '))
+  else status.remove()
   const start = [
     'orbit',
     'cockpit',
@@ -420,5 +450,5 @@ async function build() {
 }
 build().catch((e) => {
   console.error(e)
-  status.textContent = 'Model unavailable · Reload to retry'
+  fail(e.message || 'Model unavailable')
 })

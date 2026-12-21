@@ -43,3 +43,9 @@ Run `node dune/build.cjs --audit` and serve dune/build locally. After assembly t
 The final static cage pass compared 244 tube, joint and bead meshes against 5,694 other meshes. After world-space bounds filtering, 259 pairs received triangle-surface checks. There were zero surface crossings. This tests the assembled visual pose only. It does not test internal containment, self-contact at welded joints, clearances through suspension movement, seat or occupant fit, structural loads, weld integrity or the legality of a road conversion.
 
 Browser checks cover desktop and phone camera presets, lights, driver controls, PTT, keypad selections, display changes and gear visibility. The fork is a preview.
+
+## Startup preview
+
+From the fork root, run npm ci --prefix dune and node dune/pack.cjs before node dune/build.cjs. The packer uses the full viewer's part selection and transforms, bakes average base colors and simplifies the chassis from 3,598,538 to 781,970 triangles in 101 batches. Standard mode loads this 4.56 MB file first, then three gear requests at a time. Full detail loads the original textured assembly and remains the basis of the earlier static collision review. Simplification can change clearances and fine features. Standard mode has no independent collision certification.
+
+Chrome desktop and phone layouts passed controls and camera smoke tests. Two deliberately failed chassis responses triggered the retry link and a successful reload. Switching to full detail loaded the original system files.

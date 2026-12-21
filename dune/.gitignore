@@ -2,3 +2,5 @@ build/
 motec.bin
 midland.jpg
 id5200.png
+chassis.bin
+node_modules/

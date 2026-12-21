@@ -69,7 +69,24 @@
       color: white;
       padding: 13px 20px;
       border-radius: 6px;
-      white-space: nowrap;
+      max-width: 86vw;
+      width: max-content;
+      text-align: center;
+      z-index: 5;
+      overflow-wrap: anywhere;
+    }
+    aside.progress {
+      top: 26%;
+      pointer-events: none;
+    }
+    aside a {
+      pointer-events: auto;
+    }
+    #quality {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 0;
+      text-underline-offset: 3px;
     }
     nav {
       bottom: 10vh;
@@ -268,7 +285,13 @@
       <h1>DUNE <em>H6</em></h1>
       <small>3.6R &nbsp; · &nbsp; Flat six &nbsp; · &nbsp; AWD</small>
     </div>
-    <small>02 &nbsp; / &nbsp; Open frame<br /><b>Concept only</b></small>
+    <small
+      >02 &nbsp; / &nbsp; Open frame<br /><b>Concept only</b><br /><a
+        id="quality"
+        href="?hd"
+        >Full detail</a
+      ></small
+    >
   </header>
   <aside id="status">Loading chassis…</aside>
   <nav>
@@ -307,5 +330,5 @@
       >Gear · Grab3D ↗</a
     >
   </footer>
-  <script src="dune.js"></script>
+  <script src="dune.js?v=3"></script>
 </html>

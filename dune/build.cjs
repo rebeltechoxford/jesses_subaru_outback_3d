@@ -6,6 +6,7 @@ fs.mkdirSync(target, { recursive: true })
 for (const name of [
   'index.html',
   'motec.bin',
+  'chassis.bin',
   'midland.jpg',
   'id5200.png',
   ...fs.readdirSync('dune').filter((f) => f.endsWith('.glb')),
