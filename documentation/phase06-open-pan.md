@@ -1,5 +1,7 @@
 # Phase 06 · Open pan, bearing row and filter clearance review
 
+The [installation study](phase06-pan-install.md) replaces the original toroidal cuts with open grooves and tests travel. The 12-site mounting pattern is still open.
+
 This review supersedes the two closed return tubes and the mirrored six-boss row in the [first switch study](phase06-switch.md). It leaves the pressure tap as a hypothesis. [Inspect the open slopes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=drains#engine-oil) or [trace the proposed feed](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=pan&rail=sense#engine-oil).
 
 ## Casting evidence

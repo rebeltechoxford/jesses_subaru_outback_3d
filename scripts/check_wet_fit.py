@@ -15,7 +15,9 @@ report=json.loads(out.read_text())
 fills=load(assets,['ez36-passages'])
 engine=load(assets,['ez36','ez36-valves','ez36-oil','ez36-internals','ez36-timing'])
 neighbors={n:obj[:2] for n,obj in engine.items() if n not in report['castings'] and not n.endswith('.journal.insert')}
-assert len(neighbors)==2758
+assert len(engine)==2785 and len(neighbors)==2775
+assert sum(k.endswith('.chain.land') for k in neighbors)==5
+assert sum('.rod.bolt.' in k for k in neighbors)==12
 assert set(fills)=={'flow.coolant','flow.pressure','flow.return'}
 for n,(p,f,meta) in fills.items():
     part=trimesh.Trimesh(p,f,process=False)
@@ -31,5 +33,5 @@ hits(build({n:m[:2] for n,m in fills.items()}),build(neighbors),pairs,0)
 print('passage contacts',len(pairs),sorted(pairs))
 assert not pairs
 report['installed']={'otherMeshes':len(neighbors),'otherSurfaceContacts':len(pairs),
- 'crankDegrees':0,'note':'Triangle contacts at installed zero. The eight ported assemblies including both cast-in inserts are compared by volume in the casting check.'}
+ 'crankDegrees':0,'note':'Triangle contacts at installed zero. The ten excluded pieces comprise eight casting study parts and two journal inserts.'}
 out.write_text(json.dumps(report,indent=2)+'\n',newline='\n')

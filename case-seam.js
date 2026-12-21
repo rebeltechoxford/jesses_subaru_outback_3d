@@ -243,6 +243,7 @@ export function caseSeam(panel, root, shell, refresh, record) {
   const bench = () =>
     shell.value === "shells"
       ? bearings.bench()
+      : shell.value === "assemble" && assembly.pan ? 0
       : ["lift","assemble"].includes(shell.value)
         ? -Math.PI / 2
         : 0;

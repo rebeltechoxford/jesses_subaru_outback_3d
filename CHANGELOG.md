@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Upper pan travel and transfer grooves · 20 December 2026
+
+All ten transfer grooves caught the block-mounted O-rings during approach. The old round cuts also left about 0.106 mm between the ring and groove at the final position. The revised gallery and upper flange have open grooves with a floor at the modeled free ring height. In Crank install, choose Upper pan for the post-piston study. Inspect the block, gasket, transverse slices and magnified grooves.
+
+The 92 mm study covers 369 positions. All ten swept ring envelopes cleared, 480 floor probes reached the seats and ten 0.5 mm offset controls interfered. The lowest rotating point stayed 17.657 mm above the split plane over 1,441 crank positions. All 2,775 neighboring meshes cleared the passage displays. Both 3,640-position coupled sweeps returned zero wheel contacts and minimum gaps of 94.355 and 84.7503 mm. The build, both regression suites, 369 Blender frames and Chrome checks at 390, 1024 and 1350 px passed.
+
+ME-03440 shows 12 upper pan bolts. The installed export still has 14 side bosses and heads. The approach preview omits the heads and keeps the existing bosses. Neither tested alignment of the diagram supported all twelve trial sites. The casting perimeter, receiver positions, groove dimensions, preload and seal integrity need verification. Phase 16 retains measurement and expert review. The Phase 03 watchlist remains open.
+
+[Upper pan fit and drawing comparison](documentation/phase06-pan-install.md)
+
 ## Phase 06 · Rear seal guide and installer · 20 December 2026
 
 Stage 5 of Crank install now shows the rear seal guide, two opposed fasteners, recessed installer and rigid seal. The cutaway follows the approach through the joined housing. The closest modeled seal-to-guide gap is 0.10 mm. The driver clears the casting by 0.78 mm. These are results for estimated tool shapes.

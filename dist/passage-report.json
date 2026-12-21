@@ -61,9 +61,9 @@
   "units": "mm",
   "netCutDiscrepancyMM3": -2.581,
   "installed": {
-    "otherMeshes": 2758,
+    "otherMeshes": 2775,
     "otherSurfaceContacts": 0,
     "crankDegrees": 0,
-    "note": "Triangle contacts at installed zero. The eight ported assemblies including both cast-in inserts are compared by volume in the casting check."
+    "note": "Triangle contacts at installed zero. The ten excluded pieces comprise eight casting study parts and two journal inserts."
   }
 }

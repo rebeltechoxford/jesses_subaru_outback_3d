@@ -769,7 +769,10 @@ let selected = 0,
   width = 14;
 function fit() {
   const a = cam.right / -cam.bottom;
-  ctrl.maxZoom = document.querySelector(
+  // The transfer groove is only 2–3 mm deep. Preserve true scale in section.
+  ctrl.maxZoom = document.querySelector(".engine-panel:is([data-pan-view=detail],[data-pan-view=section]) [data-pan-views]:not([hidden])")
+    ? 1600
+    : document.querySelector(
     ".anatomy-panel,.gear-panel [data-review]:not([hidden]),.engine-panel :is([data-shell-inspection],[data-piston-inspection],[data-extraction],[data-install]):not([hidden])",
   )
     ? 300

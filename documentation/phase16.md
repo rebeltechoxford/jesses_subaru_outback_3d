@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Upper pan travel and transfer grooves · 20 December 2026
+
+ME-03440 shows 12 upper pan bolts. The installed export still has 14 side bosses and heads. The approach preview omits the heads and keeps the existing bosses. Neither tested alignment of the diagram supported all twelve trial sites. The casting perimeter, receiver positions, groove dimensions, preload and seal integrity need verification. Phase 16 retains measurement and expert review. The Phase 03 watchlist remains open.
+
+See [upper pan checks](phase06-pan-install.md).
+
 ## Phase 06 · Rear seal guide and installer · 20 December 2026
 
 Confirm both tools on measured parts, including the direction of the guide post, center relief, drive plate bolt engagement, driver stop and lip behavior. No verified photos of both exact tools were available. Phase 16 retains the M7 thrust discrepancy, pressure wall, mount contacts, rod tool access, hardware validation and expert review. Phase 03 watchlist stays open. This preview does not authorize service.

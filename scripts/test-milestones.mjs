@@ -1672,7 +1672,7 @@ import { valvePose } from "../valvetrain.mjs";
   const cavities = await load("ez36-passages", 3);
   const audit = JSON.parse(fs.readFileSync("dist/passage-report.json"));
   assert.equal(Object.keys(audit.castings).length, 8);
-  assert.equal(audit.installed.otherMeshes, 2758);
+  assert.equal(audit.installed.otherMeshes, 2775);
   assert.equal(audit.installed.otherSurfaceContacts, 0);
   for (const [name, info] of Object.entries(audit.castings)) {
     assert.ok(engine.has(name) && info.removedMM3 > 0);
@@ -1705,6 +1705,40 @@ import { valvePose } from "../valvetrain.mjs";
 }
 {
   const oil = await load("ez36-oil", 34);
+  {
+    const fit = JSON.parse(fs.readFileSync("dist/pan-install.json"));
+    const slices = JSON.parse(fs.readFileSync("dist/pan-sections.json"));
+    const parts = new Map([...engine, ...inner, ...section, ...seam, ...oil]);
+    const ids = [...fit.fixed, ...fit.pan, ...fit.seals.map(s=>s.id)];
+    assert.equal(new Set(ids).size, 320);
+    assert.ok(ids.every(k => parts.has(k)));
+    assert.equal(fit.steps, 369);
+    assert.equal(fit.angles, 1441);
+    assert.ok(fit.lowest.aboveRailMM > 17);
+    assert.equal(fit.seals.length, 10);
+    assert.equal(slices.length, 10);
+    assert.equal(fit.boltPattern.drawing, 12);
+    assert.equal(fit.boltPattern.legacyHeads.length, 14);
+    const walls = [engine.get("ez.centre.upper.pan.flange"), oil.get("oil.gallery.0")];
+    for (const mesh of walls) mesh.updateMatrixWorld(true);
+    for (const [i,s] of fit.seals.entries()) {
+      const [x,y] = s.centerMM;
+      const R = (s.diameterMM-s.depthMM)/2;
+      assert.ok(s.gapMM<.0001 && s.peakBoundMM3<.001 && s.offAxisMM3>.01);
+      for (let j=0;j<48;j++) {
+        const a = j*Math.PI/24;
+        const ray = new Raycaster(new Vector3((x+R*Math.cos(a))*.001,-.105,-(y+R*Math.sin(a))*.001),new Vector3(0,-1,0));
+        const [hit] = ray.intersectObjects(walls,false);
+        assert.ok(hit && Math.abs(hit.point.y*1000-fit.railMM+s.depthMM)<.001,s.id);
+      }
+      for (const [key,m] of Object.entries(slices[i])) {
+        const heights=m.xyz.filter((_,j)=>j%3===1);
+        assert.ok(key==="block"?Math.min(...heights)>=0:Math.max(...heights)<=0);
+        assert.ok(m.indices.every(index=>index>=0 && index<m.xyz.length/3));
+      }
+    }
+    console.log("Upper pan · 369 approach positions, 480 floor probes and 10 offset controls.");
+  }
   const cores = await load("ez36-galleries", 28);
   const audit = JSON.parse(fs.readFileSync("dist/oil-report.json"));
   assert.equal(audit.transferRings, 10);
@@ -1753,7 +1787,7 @@ import { valvePose } from "../valvetrain.mjs";
 }
 assert.equal(checkedGeometries.size, 1909);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1876044);
+assert.equal(texturedTriangles, 1868776);
 const lands = [...engine.values()].filter(o=>o.userData.chainLand);
 assert.equal(lands.length, 5);
 for (const land of lands) {

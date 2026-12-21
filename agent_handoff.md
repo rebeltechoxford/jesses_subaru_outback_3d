@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Upper pan travel and transfer grooves · 20 December 2026
+
+[Pan approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=joint&ring=1&travel=0#engine-crank) · [Block face](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=block&ring=10&travel=0#engine-crank) · [Gasket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=land&ring=1&travel=0#engine-crank) · [Front transfer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=section&ring=8&travel=90.75#engine-crank) · [Seated groove](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=detail&ring=10&travel=92#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/pan-install.json)
+
+Private preview published and verified. All ten transfer grooves caught the block-mounted O-rings during approach. The old round cuts also left about 0.106 mm between the ring and groove at the final position. The revised gallery and upper flange have open grooves with a floor at the modeled free ring height. In Crank install, choose Upper pan for the post-piston study. Inspect the block, gasket, transverse slices and magnified grooves.
+
+The 92 mm study covers 369 positions. All ten swept ring envelopes cleared, 480 floor probes reached the seats and ten 0.5 mm offset controls interfered. The lowest rotating point stayed 17.657 mm above the split plane over 1,441 crank positions. All 2,775 neighboring meshes cleared the passage displays. Both 3,640-position coupled sweeps returned zero wheel contacts and minimum gaps of 94.355 and 84.7503 mm. The build, both regression suites, 369 Blender frames and Chrome checks at 390, 1024 and 1350 px passed.
+
+ME-03440 shows 12 upper pan bolts. The installed export still has 14 side bosses and heads. The approach preview omits the heads and keeps the existing bosses. Neither tested alignment of the diagram supported all twelve trial sites. The casting perimeter, receiver positions, groove dimensions, preload and seal integrity need verification. Phase 16 retains measurement and expert review. The Phase 03 watchlist remains open.
+
+Next in Phase 06, resolve the 14 versus 12 pan mounts. Use the two projections in documentation/phase06-evidence/pan-pattern.csv and photo 210. Register the front datum, aft transverse row, lugs, case ledges and gasket together. Check actual bolt lengths and fit before deriving shanks or access. Recheck the installed engine, exhaust and both vehicle sweeps. Keep Phase 07 gated on the full Phase 06 review.
+
+[Upper pan fit and drawing comparison](documentation/phase06-pan-install.md)
+
 ## Phase 06 · Rear seal guide and installer · 20 December 2026
 
 [Guide seated](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=guide&travel=24#engine-crank) · [Bolts seated](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=guide&travel=44#engine-crank) · [Driver](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=driver&travel=15#engine-crank) · [Section](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=section&travel=34.5#engine-crank) · [Lip detail](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=lip&travel=33#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/seal-tools.json)

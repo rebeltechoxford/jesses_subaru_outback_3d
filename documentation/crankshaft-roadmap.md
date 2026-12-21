@@ -28,7 +28,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Inspect independent crank placement, RH case approach and seal timing](phase06-crank-installation.md) with original shell identities and assumed support.
 - [x] [Inspect transverse and upper fastener travel](phase06-case-install.md) between RH closure and rear seal installation, including a bare-case socket envelope and washer identities.
 - [x] [Compare estimated guide and installer geometry to ME-00570](phase06-seal-tools.md), checking modeled rear seal reach and alignment on the joined case.
-- [ ] Check upper pan installation travel after piston fitting, including the block O-rings, sealing surfaces and fastener pattern.
+- [x] [Check upper pan travel and the ten transfer grooves](phase06-pan-install.md) after piston fitting. Compare sealing surfaces and the existing fastener layout against the factory views.
+- [ ] Correct the 14 modeled upper pan positions to the 12-site ME-03440 pattern. Reconcile the flange, ledges, sealing path, receiving holes, shanks and tool access.
 - [ ] Verify the actual guide, free ring profiles, casting depth and oil seals on measured parts.
 - [ ] Measure actual reliefs, ring gaps, skirt and pin fit, clip profiles and valve clearances before making fit decisions.
 - [ ] Verify each lip, pocket, opening and feed against a marked loose set and the actual case.

@@ -1,3 +1,4 @@
+import { panInstall } from "./pan-install.js";
 import { sealTools } from "./seal-tools.js";
 import { caseInstall } from "./case-install.js";
 import { isFastenerStage } from "./case-install.mjs";
@@ -22,6 +23,10 @@ export function crankAssembly(panel, root, refresh) {
     .engine-panel[data-seal-tool] .frame-info{min-height:44px;margin-top:5px;font-size:13px}
     .engine-panel[data-seal-tool] [data-crank] select{max-width:100%;flex:1}
     .engine-panel [data-seal-tools] button[aria-pressed=true]{border-color:#ffab58;color:#ffb977;background:#493222}
+    .engine-panel[data-pan-view] .ref-row{margin-top:4px}
+    .engine-panel[data-pan-view] .frame-info{min-height:44px;margin-top:5px;font-size:13px}
+    .engine-panel[data-pan-view] [data-crank] select{max-width:100%;flex:1}
+    .engine-panel [data-pan-views] select{flex:1;min-width:0}
     </style><div class="ref-row frame-actions">
     <select aria-label="Assembly stage" style="min-width:0;flex:1">
       <option value="shaft">1 · Crank into LH</option>
@@ -29,9 +34,20 @@ export function crankAssembly(panel, root, refresh) {
       <option value="main">3 · Main bolts</option>
       <option value="upper">4 · Upper bolts</option>
       <option value="seal">5 · Rear seal</option>
+      <option value="pan">Upper pan</option>
     </select>
     <button type="button" data-assembly-approach>Near seat</button>
     <button type="button" data-assembly-advance>Seat</button>
+  </div>
+  <div class="ref-row frame-actions" data-pan-views hidden>
+    <select data-pan-view aria-label="Pan view">
+     <option value="joint">Approach</option>
+     <option value="block">Block face</option>
+     <option value="land">Gasket</option>
+     <option value="section">Section</option>
+     <option value="detail">Groove</option>
+    </select>
+    <select data-pan-ring aria-label="Transfer ring"></select>
   </div>
   <div class="ref-row frame-actions" data-fasteners hidden>
     <select aria-label="Bolt station" data-fit-site style="min-width:0;flex:1.35"></select>
@@ -60,6 +76,7 @@ export function crankAssembly(panel, root, refresh) {
   const near = el.querySelector("[data-assembly-approach]"),
     advance = el.querySelector("[data-assembly-advance]");
   let pose;
+  const pan = panInstall(root, panel, el, refresh);
   const tools = sealTools(root, panel, el, refresh);
   const bolts = caseInstall(
     panel,
@@ -72,9 +89,12 @@ export function crankAssembly(panel, root, refresh) {
     },
   );
   function set(stage, value, seat, probe = false) {
-    pose = isFastenerStage(stage)
-      ? bolts.set(stage, value, seat, probe)
-      : assemblyPose(report, stage, value);
+    pose =
+      stage === "pan"
+        ? pan.set(value)
+        : isFastenerStage(stage)
+          ? bolts.set(stage, value, seat, probe)
+          : assemblyPose(report, stage, value);
     select.value = pose.stage;
     slider.max = pose.max;
     slider.value = pose.travel;
@@ -88,6 +108,7 @@ export function crankAssembly(panel, root, refresh) {
     near.textContent = pose.travel ? "Start" : "Near seat";
   }
   function reset(params) {
+    pan.reset(params);
     tools.reset(params);
     bolts.reset(params);
     set(
@@ -104,7 +125,7 @@ export function crankAssembly(panel, root, refresh) {
   };
   slider.oninput = () => {
     set(pose.stage, slider.value, pose.row?.site);
-    refresh(!!pose.row || tools.lip);
+    refresh(!!pose.row || tools.lip || (pan.active && pan.follow));
   };
   near.onclick = () => {
     set(
@@ -112,7 +133,7 @@ export function crankAssembly(panel, root, refresh) {
       pose.travel ? 0 : pose.max - (pose.showSeal ? 9.5 : 2),
       pose.row?.site,
     );
-    refresh(!!pose.row || tools.lip);
+    refresh(!!pose.row || tools.lip || (pan.active && pan.follow));
   };
   advance.onclick = () => {
     const next = !pose.remaining;
@@ -120,14 +141,17 @@ export function crankAssembly(panel, root, refresh) {
     else if (tools.setup) {
       tools.drive();
       set("seal", 0);
+    } else if (pan.active) {
+      set("pan", 0);
     } else if (pose.row) {
       const row = bolts.next();
       if (row) set(row.figure ? "main" : "upper", 0, row.site);
       else set("seal", 0);
     } else set({ shaft: "case", case: "main", seal: "shaft" }[pose.stage], 0);
-    refresh(next || !!pose.row || tools.lip);
+    refresh(next || !!pose.row || tools.lip || (pan.active && pan.follow));
   };
   function place(o, id, tint) {
+    if (pan.active) return pan.place(o, id);
     if (tools.section || (tools.setup && id === layout.seal)) return;
     if (bolts.place(o, id, tint, pose)) return;
     const group = groups.get(id);
@@ -138,6 +162,7 @@ export function crankAssembly(panel, root, refresh) {
       o.material = tint(o.material);
   }
   function direction() {
+    if (pan.active) return pan.direction();
     if (tools.active) return tools.direction();
     if (pose.row) return bolts.direction();
     return pose.showSeal
@@ -147,6 +172,7 @@ export function crankAssembly(panel, root, refresh) {
         : [1, 0.55, -0.34];
   }
   function bounds(box, root) {
+    if (pan.active) return pan.bounds(box);
     if (tools.active) return tools.bounds(box);
     if (pose.row) return bolts.bounds(box, root);
     const point = (x, y, z) =>
@@ -159,6 +185,7 @@ export function crankAssembly(panel, root, refresh) {
     else box.expandByPoint(point(-197, 0, 0));
   }
   function describe(selected, manual, review, link) {
+    if (pan.active) return pan.describe(selected, manual, review, link);
     const { stage, remaining } = pose;
     const data = selected?.userData,
       id = data?.occurrence;
@@ -223,8 +250,21 @@ export function crankAssembly(panel, root, refresh) {
     el.hidden = !enabled;
     bolts.controls(enabled, pose);
     tools.controls(enabled, pose);
+    pan.show(enabled, pose);
+    if (pan.active && !pose.remaining) advance.textContent = "Restart";
     if (pose.showSeal && !pose.remaining)
       advance.textContent = tools.setup ? "Driver" : "Restart";
   }
-  return { el, controls, reset, place, direction, bounds, describe };
+  return {
+    el,
+    controls,
+    reset,
+    place,
+    direction,
+    bounds,
+    describe,
+    get pan() {
+      return pose.stage === "pan";
+    },
+  };
 }

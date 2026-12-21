@@ -472,7 +472,13 @@ def pan():
         seat=(x,y,-106-section/2)
         stock.append(bore((x,y,-121),(x,y,-106.06),R+section/2+1.6,64))
         holes.append(bore((x,y,-116.4),(x,y,-105),r))
-        recess.append(torus(seat,R,section/2+.11))
+        # ME-03422 places the rings on the block before the pan arrives.
+        # Leave an open axial approach. A toroidal cutter traps the rigid ring
+        # under a lip and leaves a gap at its base. Estimate a flat groove
+        # floor at the free section height, without simulating squeeze.
+        floor=-106-section
+        recess.append(bore((x,y,floor),(x,y,-105),R+section/2+.15,48)-
+                      bore((x,y,floor-.5),(x,y,-104),R-section/2-.15,48))
         checks['sealSchedule']['oil.ring.'+str(j+1)]=[pn,ID,ID+2*section,section]
         label='Main feed '+str(j+2) if j<6 else ('Front transfer' if j<8 else 'Coolant transfer')+(' RH' if x<0 else ' LH')
         add('ring.'+str(j+1),label+' O-ring','seals','Rubber',torus(seat,R,section/2),'ME-03422 · '+pn)
