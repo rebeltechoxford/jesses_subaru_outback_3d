@@ -1,7 +1,7 @@
 {
   "scope": "Installed preview, estimated geometry. No discharge connection, pressure, seal or service validation.",
   "source": "CO-02659, CO-02377, Subaru 09-83-21R",
-  "installed": 8415,
+  "installed": 8420,
   "parts": [
     "ez.centre.water.pump.bearing",
     "ez.centre.water.pump.body",

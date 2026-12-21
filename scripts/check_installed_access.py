@@ -24,7 +24,7 @@ def assembly():
     retired = {k for entry in manifest.values() for k in entry['retire']}
     removed = {'ref.apron1', 'ref.apron2', 'ref.shield10', 'ref.shield11',
                'ref.shield20', 'ref.shield21'}
-    assert gzip.decompress((ASSETS / 'ez36.bin').read_bytes()) == (ASSETS / 'ez36.glb').read_bytes()
+    assert gzip.decompress((ASSETS / 'ez36.bin').read_bytes() + (ASSETS / 'ez36-tail.bin').read_bytes()) == (ASSETS / 'ez36.glb').read_bytes()
     parts = {}
     for name in (*CHASSIS, *ENGINE, *manifest):
         folder = ASSETS
@@ -66,9 +66,9 @@ def inspect(parts):
     print(len(parts),len(cartridge),len(switch),len(obstacles),len(surroundings),flush=True)
     manifest=json.loads((DIST/'systems/index.json').read_text())
     # Count both the retained model and the system replacements. The
-    # exterior now includes five front mating lands in the 2,795 engine meshes.
+    # exterior now includes five front mating lands in the 2,800 engine meshes.
     assert sum('chainLand' in meta for _,_,meta in parts.values())==5
-    assert len(parts)==3847+2795+sum(m['parts']-len(m['retire']) for m in manifest.values())
+    assert len(parts)==3847+2800+sum(m['parts']-len(m['retire']) for m in manifest.values())
     assert len(cartridge)==14 and len(switch)==6
     moving = build(cartridge)[0]
     tool = bore([-300,0,0],[-269,0,0],43,96)-bore([-296,0,0],[-268,0,0],40.25,96)

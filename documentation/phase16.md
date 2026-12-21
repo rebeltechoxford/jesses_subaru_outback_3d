@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Accessory drive and belt service · 20 December 2026
+
+Phase 06 remains open. Measure the installed drive, especially the estimated 0.01544 mm rotor running gap and 0.08952 mm arm-to-seat gap. Verify ear and fastener profiles, winding layout, rear electronics, compressor internals, tensioner spring and index marks, belt material and tool access. The 30° arm travel and idler-first release are an animation example. The duct, collector cover and in-car tool clearance still need a service check. The separate legacy steering tutorial retains its earlier belt geometry.
+
+See [Accessory drive checks](phase06-accessories.md).
+
 ## Phase 06 · Water pump and thermostat inlet · 20 December 2026
 
 The discharge to the water jacket and the separate return pipe remain unfinished. The casting, vane angles, gasket profile, sleeve, bolt seats and modeled 0.020 mm split between shaft exports need physical checks. The split is a rendering allowance. No coolant flow or seal performance has been verified. Keep the seven pan access restrictions, cooler pad gap, mount and hose motion, crank measurements, device tests and expert review open. Phase 07 remains locked.

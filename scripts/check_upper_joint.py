@@ -16,7 +16,12 @@ cache={}
 def shape(k):
     if k not in cache:
         cache[k]=solid(*items[k][:2])
-        assert len(cache[k].decompose())==1,k
+        # Two separate pads share the LH chain land occurrence in the installed export.
+        pieces=cache[k].decompose()
+        if k=="ez.LH.crankcase.chain.land":
+            assert np.allclose(sorted(s.volume() for s in pieces),[1799.0507,8665.6616],atol=.01)
+        else:
+            assert len(pieces)==1,k
     return cache[k]
 
 def gap(a,b):
@@ -56,7 +61,7 @@ for idx,(y,z) in enumerate([(-171,115.3),(-74.2,108.4),(23.6,108.4),(121.7,113.3
     output["bolts"].append(dict(id=f"U{idx}",yMM=y,zMM=z,bareGapMM=round(min(wall),4),installedBlockers=sorted(blocked)))
 cases=[shape(k) for k in installed]
 limits={}
-for k in ["intake.plenum","throttle.flange","timing.cover","alternator.band.2","stator.bar.21"]:
+for k in ["intake.plenum","throttle.flange","timing.cover","generator.stack","generator.cover.rear"]:
     limits[k]=round(min(c.min_gap(shape("ez.centre."+k),100) for c in cases),5)
     assert limits[k]>0,(k,limits)
 # Isolate the high rear ear from the earlier lower bell joint.

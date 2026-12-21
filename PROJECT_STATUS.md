@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Accessory drive and belt service · 20 December 2026
+
+[Alternator](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=alternator#engine) · [Open windings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=windings#engine) · [A/C compressor](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=compressor#engine) · [Release the belt](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=release#engine) · [Reinstall it](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=reinstall#engine) · [Tensioner and idler](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=tensioner#engine) · [Six ribs and backing](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=belt#engine) · [Full drive](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=route#engine) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/accessory-fit.json)
+
+Private preview published and verified. The installed EZ36 now shows copper through the alternator vents. Open the housing and select Turn to see the claw poles and fans move inside the fixed windings. The compressor has a stepped case, control connector, two line fittings and a drive limiter. The six-rib belt has woven rubber maps and seven steps in each direction, with playback, pause, manual steps and scrubbing.
+
+Checked 1,204 nearby pairs for 119 tagged parts in the 8,420-part assembly. Peak residual overlap was 0.000820 mm³. Screened 361 rotor angles, 61 arm positions and 1,001 belt poses. Three 3,640-pose coupled checks passed for engine, supports and ATF. The installed model, timing and drive controls passed Chrome viewport tests. Both local and staged Site test suites passed. The split engine download reassembles byte for byte.
+
+Phase 06 remains open. Measure the installed drive, especially the estimated 0.01544 mm rotor running gap and 0.08952 mm arm-to-seat gap. Verify ear and fastener profiles, winding layout, rear electronics, compressor internals, tensioner spring and index marks, belt material and tool access. The 30° arm travel and idler-first release are an animation example. The duct, collector cover and in-car tool clearance still need a service check. The separate legacy steering tutorial retains its earlier belt geometry.
+
+Next in Phase 06, verify the pump discharge path to the jacket bridge, then trace CO-02659 items 7–9 separately from the oil cooler hoses. Four trial paths reached the jacket core but crossed the pump back wall and the gallery sleeve. Preserve oil separation and repeat the installed checks. See documentation/phase06-water-pump.md for coordinates and the rebuild order.
+
+[Accessory drive checks](documentation/phase06-accessories.md)
+
 ## Phase 06 · Water pump and thermostat inlet · 20 December 2026
 
 [Watch the impeller](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=impeller#engine-timing) · [Explode the pump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pumpStack#engine-timing) · [Inspect the recess](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pocket#engine-timing) · [LH drive](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=LH#engine-timing) · [Open the thermostat](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50&lift=9#engine-oil) · [Pump checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/water-pump.json)

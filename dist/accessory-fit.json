@@ -1,0 +1,28 @@
+{
+  "scope": "Installed static screen of tagged parts. Chassis by FCL, other solids by volume. Not an in-bay removal test.",
+  "parts": 119,
+  "pairs": 1204,
+  "worstMM3": 0.0008195,
+  "residualMM3": {
+    "ez.centre.steering.pump.pulley / ez.centre.steering.pump.hub": 6.72e-05,
+    "ez.centre.crank.pulley / ez.centre.damper.plate": 1.27e-05,
+    "ez.centre.compressor.shell / ez.centre.upper.gusset.1": 0.0003613,
+    "ez.centre.ac.stub.0 / p12.high": 0.0006283,
+    "ez.centre.ac.stub.1 / p12.low": 0.0002343,
+    "ez.centre.ac.coupler / ez.centre.ac.coupler.ring": 6.86e-05,
+    "ez.centre.generator.cover.front / ez.centre.bracket.eye.4": 0.0002234,
+    "ez.centre.generator.cover.front / ez.centre.upper.ear.0": 0.0008195,
+    "ez.centre.generator.cover.front / ez.centre.upper.ear.1": 0.0007894
+  },
+  "arm": {
+    "samples": 61,
+    "estimatedDegrees": 30,
+    "excluded": [
+      "ez.centre.serpentine.belt",
+      "ez.centre.lever.pivot.1"
+    ],
+    "obstacles": 28,
+    "minimumMM": 0.08952,
+    "nearest": "ez.centre.pivot.fixing.1.seat"
+  }
+}

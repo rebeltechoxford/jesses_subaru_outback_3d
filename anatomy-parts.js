@@ -139,15 +139,17 @@ function label(file, { occurrence, channel, part }) {
   return channel && channel !== "centre" ? channel + " · " + part : part;
 }
 
+import { engineBytes, driveSurfaces } from "./engine-download.js";
+
 async function assemble() {
   const loader = new GLTFLoader();
   const scenes = await Promise.all(
     files.map(async (file) => {
       if (file !== "ez36" && !systems[file])
         return (await loader.loadAsync("./assets/" + file + ".glb")).scene;
-      const response = await fetch(
-        systems[file] ? "./systems/" + file + ".bin" : "./assets/ez36.bin",
-      );
+      if (file === "ez36")
+        return driveSurfaces((await loader.parseAsync((await engineBytes()).buffer, "./assets/")).scene);
+      const response = await fetch("./systems/" + file + ".bin");
       if (!response.ok)
         throw Error(file + " unavailable (" + response.status + ")");
       const bytes = gunzipSync(new Uint8Array(await response.arrayBuffer()));

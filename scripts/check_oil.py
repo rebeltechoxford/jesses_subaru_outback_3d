@@ -13,7 +13,7 @@ report=layout['checks']
 parts=load(assets,['ez36','ez36-timing','ez36-internals','ez36-valves','ez36-oil'])
 cores=load(assets,['ez36-galleries'])
 oil={k for k in parts if k.startswith('oil.')}
-assert len(parts)==2795 and len(cores)==28 and len(oil)==34
+assert len(parts)==2800 and len(cores)==28 and len(oil)==34
 def volume(obj):
     v,f=obj[:2]
     return trimesh.Trimesh(v,f,process=False).volume

@@ -5,7 +5,8 @@ import { pistonStudy } from "./piston-study.js";
 import crownCheck from "./dist/crown-clearance.json";
 import { caseSeam } from "./case-seam.js";
 import { journalStudy } from "./journals.js";
-import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
+import { driveStudy } from "./drive-study.js";
+import { engineBytes, driveSurfaces } from "./engine-download.js";
 import { valvePose } from "./valvetrain.mjs";
 import { valveMotion } from "./thermostat.mjs";
 import { coolerStudy } from "./cooler-study.js";
@@ -791,11 +792,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         cores,
         guideAsset,
       ] = await Promise.all([
-        fetch("./assets/ez36.bin").then(async (response) => {
-          if (!response.ok)
-            throw Error("Engine file unavailable (" + response.status + ")");
-          return gunzipSync(new Uint8Array(await response.arrayBuffer()));
-        }),
+        engineBytes(),
         l.loadAsync("./assets/upstream.glb"),
         l.loadAsync("./assets/abs.glb"),
         study.engineSupports(new Set(roll.structure.map((row) => row.fixed))),
@@ -814,6 +811,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       ]);
       install.attach(guideAsset.scene);
       const engine = await l.parseAsync(bytes.buffer, "");
+      driveSurfaces(engine.scene);
       engineBlob = $("[data-engine-download]").href = URL.createObjectURL(
         new Blob([bytes], { type: "model/gltf-binary" }),
       );
@@ -1006,7 +1004,18 @@ export function engineStudy({ scene, side, frame, draw }) {
       throw err;
     }));
   }
+  const drive = driveStudy(panel, root, (reframe) => {
+    selected = null;
+    if (!reframe) return draw();
+    angle = drive.direction();
+    update();
+  });
   const directions = {
+    weave: [.21,.92,.48],
+    ribs: [-.28,-.9,.55],
+    generator: [.65, .35, 1],
+    compressor: [.88, .62, 1],
+    beltService: [.22,.11,1],
     firing: [0.08, 1, .25],
     returnLH: [0.73, -0.68, -1],
     returnRH: [-0.73, -0.68, -1],
@@ -1121,6 +1130,11 @@ export function engineStudy({ scene, side, frame, draw }) {
       box.expandByPoint(root.localToWorld(toThree([48,-201,-201])));
       box.expandByPoint(root.localToWorld(toThree([158,-142,-115])));
     }
+    if (sel.value === "drive" && ["weave","ribs"].includes(angle)) {
+      box.makeEmpty();
+      box.expandByPoint(root.localToWorld(toThree([15,-281,211])));
+      box.expandByPoint(root.localToWorld(toThree([110,-255,227])));
+    }
     if (box.isEmpty()) return;
     const size = box.getSize(new Vector3()),
       dir = new Vector3(...directions[angle]).normalize();
@@ -1223,6 +1237,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       root.rotation.z = benchAngle;
       root.updateMatrixWorld(true);
     }
+    drive.controls(sel.value === "drive");
     seam.controls(seamView);
     piston.el.hidden = !(jointStudy && shell.value === "piston");
     install.controls(jointStudy && shell.value === "install");
@@ -1332,6 +1347,10 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const p of parts) {
       const { o, base, move, key, orientation } = p;
       p.material ??= o.material;
+      if (sel.value === "drive") {
+        drive.place(p, selected === o ? tint(p.material) : p.material);
+        continue;
+      }
       if (o.userData.occurrence?.startsWith("ez.centre.thermostat."))
         valveMotion(o,o.userData.occurrence,travelMM);
       if (!piston.el.hidden || !extraction.el.hidden || !install.el.hidden) {
@@ -1885,7 +1904,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     $("[data-joint-row]").hidden = !isolated;
     $("[data-upper-row]").hidden = !jointStudy || shell.value !== "upper";
     $("[data-turn]").hidden = jointStudy;
-    split.parentElement.hidden = staticRecess || jointStudy || journals.practicing();
+    split.parentElement.hidden = sel.value === "drive" || staticRecess || jointStudy || journals.practicing();
     for (const b of panel.querySelectorAll("[data-cycle]"))
       b.hidden = inspecting || jointStudy;
     refs.visible = crankView && shell.value === "compare";
@@ -2334,6 +2353,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       finishes.textContent = "Evidence";
       finishes.removeAttribute("download");
     } else engineLink.textContent = "GLB";
+    if (sel.value === "drive") drive.finish(selected, manual);
     if (reframe) fit();
     else draw();
   }
@@ -2381,6 +2401,10 @@ export function engineStudy({ scene, side, frame, draw }) {
           ? "Slice"
           : "Separate";
     const params = new URLSearchParams(location.search);
+    if (sel.value === "drive") {
+      drive.choose(params.get("unit"));
+      angle = drive.direction();
+    }
     if (sel.value === "all" && ["LH", "RH"].includes(params.get("return")))
       angle = "return" + params.get("return");
     if (crankView) {
@@ -2690,6 +2714,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       update(false);
     },
     close() {
+      drive.pause();
       install.pause();
       extraction.pause();
       stopTurn();
