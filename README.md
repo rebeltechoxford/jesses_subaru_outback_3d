@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Throttle access and E57 release · 21 December 2026
+
+[Boot](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release#engine-timing) · [E57 release](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=plug&pose=end#engine-timing) · [Copper and contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=pins&cut=1#engine-timing) · [Original lower RH obstruction](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=bolts&bolt=3&tool=old#engine-timing) · [Straight lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=body&route=straight&pose=end#engine-timing) · [Offset lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=body&pose=end#engine-timing) · [Checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/release-fit.json)
+
+The 36-part throttle access preview adds the intake boot, a hollow resonator, six E57 terminals with removable insulation and a moving latch. Compare both lower bolt obstructions with revised tool access. Straight lifts hit the modeled steering return at 29 mm for the boot and 53 mm for the throttle. Both offset paths reach 180 mm with the hood reference hidden. The installed assembly retains all 8,442 original occurrences.
+
+Phase 06 remains open. The path assumes released bands, bracket and blow-by hose. Both rigid coolant hoses intersect their beads during withdrawal. Verify hose deformation, wire slack, clip and socket reach, real bracket locations, sealing, return line routing and engine travel before promotion. The preview cannot establish safe service access or real clearances.
+
+[Throttle access study](documentation/phase06-release.md)
+
 ## Phase 06 · Throttle coolant circuit and clamp access · 21 December 2026
 
 [Coolant hoses](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat#engine-timing) · [Bore probe](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=core#engine-timing) · [Hose clearance](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=gap#engine-timing) · [Original vapor line](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=oldC#engine-timing) · [Resonator access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=clips&clip=A1#engine-timing) · [Boot access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=clips&clip=C1#engine-timing) · [Audit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/preheat-fit.json)

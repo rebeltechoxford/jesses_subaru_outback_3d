@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Throttle access and E57 release · 21 December 2026
+
+The 36-part throttle access preview adds the intake boot, a hollow resonator, six E57 terminals with removable insulation and a moving latch. Compare both lower bolt obstructions with revised tool access. Straight lifts hit the modeled steering return at 29 mm for the boot and 53 mm for the throttle. Both offset paths reach 180 mm with the hood reference hidden. The installed assembly retains all 8,442 original occurrences.
+
+An independent 64 mm air-path gauge caught the seventh rib projecting into the bend. After trimming, the gauge clears and a 4 mm offset still hits. The trial includes 845 static candidates, 40 interfaces, 33 latch angles, four bolt pairs, 91 plate angles and 50 roll poses. Both 3,640-pose coupled sweeps had zero wheel contacts. Local and Sites checkout tests checked 28,144 mapped triangles. Chrome tested the preview at 390, 1024 and 1350 px. The corrected scene opened in a separate visible Blender window while live MCP was unavailable.
+
+Phase 06 remains open. The path assumes released bands, bracket and blow-by hose. Both rigid coolant hoses intersect their beads during withdrawal. Verify hose deformation, wire slack, clip and socket reach, real bracket locations, sealing, return line routing and engine travel before promotion. The preview cannot establish safe service access or real clearances.
+
+[Throttle access study](documentation/phase06-release.md)
+
 ## Phase 06 · Throttle coolant circuit and clamp access · 21 December 2026
 
 The new comparison connects two throttle hoses to hollow takeoffs in copies of the heater supply and return pipes. A continuous probe now crosses both takeoffs, hoses and the throttle. Four spring bands have selectable 8 and 85 mm gauges. Both throttle-side approaches are obstructed at 85 mm with the intake boot assembly present. All four clear when it is hidden. Red overlays show the shared volumes.

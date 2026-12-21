@@ -3036,3 +3036,51 @@ console.log(
   }
   console.log("Preheater ·",texturedTriangles-heatStart,"mapped triangles, two branch bores, eight seats, four clamp gauges and 7,280 coupled poses.");
 }
+
+{
+  const start=texturedTriangles, study=await load("release06",36);
+  const fit=JSON.parse(fs.readFileSync("dist/release-fit.json"));
+  const context=JSON.parse(fs.readFileSync("dist/release-context.json"));
+  assert.ok(fit.installed===8442 && fit.prototype===study.size && fit.staticPairs>=845);
+  for(const k of [...fit.boot,...fit.connector])assert.ok(study.has(k),k);
+  assert.deepEqual(fit.colors,["BL","BW","YG","Or","LY","W"]);
+  for(const [pair,volume] of Object.entries(fit.contactsMM3)){
+    assert.ok(pair.includes("blow.by.hose") && volume<.01);
+  }
+  assert.ok(Object.keys(fit.seatsMM).length===40 && Math.max(...Object.values(fit.seatsMM))<.09);
+  assert.ok(fit.plugBeforeMM3>240 && fit.sideBoreMM3<.001 && fit.originalBoreMM3>4200);
+  assert.ok(fit.lockedMM3>7 && fit.tabGapMM.length===33 && Math.min(...fit.tabGapMM)>.05);
+  assert.ok(fit.plateMM.length===91 && Math.min(...fit.plateMM)>.13);
+  assert.ok(Object.values(fit.rigidBeadsMM3).every(v=>v>50));
+  for(const [key,gauge] of Object.entries(fit.clamps)){
+    assert.equal(Object.keys(gauge[8]).length,0);
+    assert.equal(Object.keys(gauge[85]).length>0,key.endsWith("1"));
+  }
+  const blocked=mode=>fit.tools.map(t=>Object.keys(t[mode]).length>0);
+  assert.deepEqual(blocked("bootOn"),[true,true,false,true]);
+  assert.deepEqual(blocked("earlier"),[false,false,true,true]);
+  assert.deepEqual(blocked("large"),[false,false,true,false]);
+  for(const [k,n] of Object.entries({plug:18,bolt0:65,bolt1:65,bolt2:65,bolt3:65,bootOffset:268,bodyOffset:278})){
+    assert.ok(fit.paths[k].length===n && fit.paths[k].every(r=>r[3]>0),k);
+  }
+  for(const [k,n] of [["boot",29],["body",53]]){
+    const last=fit.paths[k].at(-1);
+    assert.ok(last[2]===n && last[3]===0 && last[4]==="p06.lines.return.hose");
+    assert.ok(Object.keys(context).some(id=>id.startsWith("clash."+k+".")));
+    assert.equal(fit.paths[k+"Offset"].at(-1)[2],180);
+  }
+  assert.ok(fit.roll.length===50 && fit.roll.every(r=>r.hood>37 && r.returnMM>12 && r.fixed[0]>5));
+  for(const key of ["crank","support"]){
+    const w=fit.wheels[key];
+    assert.ok(w.poses===3640 && w.contactPoses===0 && w.closest.mm>84 && w.spin>40 && w.flex>128);
+    for(const side of ["LH","RH"]){
+      const p=w.partitions[side];
+      assert.ok(p.poses===1820 && p.outboardFaces>0 && p.aboveMM>58 && p.inboardMM>40);
+    }
+  }
+  const {createHash}=await import("node:crypto");
+  for(const name of ["loop06","throttle06","purge06","release06"]){
+    assert.equal(createHash("sha256").update(fs.readFileSync("dist/assets/"+name+".glb")).digest("hex"),fit.wheels[name]);
+  }
+  console.log("Throttle access ·",texturedTriangles-start,"mapped triangles, E57 latch, four bolt pairs, two paths per lift and 7,280 coupled poses.");
+}

@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Throttle access and E57 release · 21 December 2026
+
+Phase 06 remains open. The path assumes released bands, bracket and blow-by hose. Both rigid coolant hoses intersect their beads during withdrawal. Verify hose deformation, wire slack, clip and socket reach, real bracket locations, sealing, return line routing and engine travel before promotion. The preview cannot establish safe service access or real clearances.
+
+See [Throttle access study](phase06-release.md).
+
 ## Phase 06 · Throttle coolant circuit and clamp access · 21 December 2026
 
 Phase 06 remains open. The proposed hoses still overlap the original purge valve and vapor line. The 8,442-part installed model remains unchanged. Confirm nipple pairing, pipe shapes and supports, hose lengths, clamp orientation, tool reach and actual engine travel. No flow, seal, heat, hose strain or repair approval follows from the fit checks. Keep these trials separate from installed geometry.

@@ -97,9 +97,9 @@ export function preheatStudy(panel,root,parts,point,redraw){
       mode=Object.hasOwn(views,view)?view:"fit";
       clamp=Object.hasOwn(fit.gauges,key)?key:"A1";boot=showBoot!=="off";
     },
-    show(on){
-      if(on&&!active&&(state==="idle"||state==="offline"))load();
-      active=on;row.hidden=!on;tools.hidden=!on||mode!=="clips";
+    show(on,passive=false){
+      if((on||passive)&&!active&&(state==="idle"||state==="offline"))load();
+      active=on||passive;row.hidden=!on;tools.hidden=!on||mode!=="clips";
       panel.dataset.preheatPack=state;
       const loaded=on&&state==="ready"&&panel.dataset.throttlePack==="ready";
       probe.visible=loaded&&mode==="core";
