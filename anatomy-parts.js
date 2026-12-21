@@ -45,7 +45,7 @@ const names = {
 };
 
 // Keep motion after suspension. Its refined parts take the original IDs.
-const files = [
+const defaultFiles = [
   "structure",
   "frames",
   "suspension",
@@ -141,7 +141,7 @@ function label(file, { occurrence, channel, part }) {
 
 import { engineBytes, driveSurfaces } from "./engine-download.js";
 
-async function assemble() {
+export async function assemble(files = defaultFiles) {
   const loader = new GLTFLoader();
   const scenes = await Promise.all(
     files.map(async (file) => {

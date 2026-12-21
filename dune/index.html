@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Dune H6 · Open frame</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 54% 36%,#faf6e9,#e5dfce 70%,#cec6b4);font:14px Arial,sans-serif;color:#212822;overflow:hidden}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,nav{position:absolute;left:4vw;right:4vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}header{top:5vh;align-items:start}h1{font:italic 1000 clamp(38px,6vw,92px)/.83 Arial;letter-spacing:-.083em;margin:8px 0 12px}em{color:#dc4618}
+small,aside{font:700 11px/1.6 monospace;text-transform:uppercase;letter-spacing:.13em}aside{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);background:#232b24;color:white;padding:13px 20px;border-radius:6px;white-space:nowrap}nav{bottom:10vh;justify-content:center;gap:12px;flex-wrap:wrap}
+div.controls{display:flex;gap:2px;background:#faf8f1e0;border-radius:25px;padding:4px;box-shadow:0 4px 24px #403a2715}button{pointer-events:auto;border:none;border-radius:25px;background:transparent;color:inherit;padding:11px 16px;font:bold 13px Arial;cursor:pointer}button:hover{background:#ddd6c3}button[aria-pressed=true]{background:#222920;color:white}footer{bottom:3vh;font:12px monospace}a{color:inherit;pointer-events:auto}b{color:#c6451e}header>small{text-align:right}
+@media(max-width:670px){header{top:4vh}small{font-size:9px;letter-spacing:.08em}nav{bottom:9vh;gap:6px}button{padding:9px 12px;font-size:12px}footer{font-size:10px}header>small{max-width:110px}}
+</style><header><div><small>Outback &nbsp;/&nbsp; Experimental build</small><h1>DUNE <em>H6</em></h1><small>3.6R &nbsp; · &nbsp; Flat six &nbsp; · &nbsp; AWD</small></div><small>01 &nbsp; / &nbsp; Open frame<br><b>Concept only</b></small></header>
+<aside id="status">Loading chassis…</aside>
+<nav><div class="controls" id="cameras"><button aria-pressed="true">Orbit</button><button>Cockpit</button><button>Side</button><button>Rear</button></div>
+<div class="controls" id="modes"><button aria-pressed="true">Cage</button><button aria-pressed="true">Gear</button><button>Spin</button></div></nav>
+<footer><span>Drag to orbit · Pinch to zoom</span><a href="https://grab3d.com" rel="noopener" target="_blank">Gear · Grab3D ↗</a></footer><script src="dune.js"></script></html>
