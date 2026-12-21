@@ -85,14 +85,14 @@
     }
   },
   "electric11": {
-    "faces": 114620,
+    "faces": 136222,
     "groups": {
       "Structure": 4,
       "electrical": 224,
       "lighting": 38,
       "wiring": 56
     },
-    "images": 21,
+    "images": 22,
     "materials": 20,
     "parts": 322,
     "phase": "11",

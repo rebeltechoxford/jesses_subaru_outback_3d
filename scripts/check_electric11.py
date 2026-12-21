@@ -36,15 +36,15 @@ assert len(parts)==322
 from passages import solid
 def battery(key):
  return parts['p11.electrical.'+key][0]
-# MT-25 dimensions include both posts, excluding shield, clamps and hold-down.
+# 26-DL dimensions include both posts, excluding shield, clamps and hold-down.
 shell=np.vstack([battery(key) for key in ('battery.case','battery.lid','positive.post','negative.post')])
-assert np.allclose(np.ptp(shell,axis=0),np.array([6+7/8,9+1/16,8])*25.4,atol=.001)
+assert np.allclose(np.ptp(shell,axis=0),np.array([6.8125,8.6875,7.6875])*25.4,atol=.001)
 for sign,dia,y in [('positive',19.5,-394),('negative',17.9,-566)]:
  post=battery(sign+'.post')
  assert np.allclose(np.ptp(post,axis=0)[:2],dia,atol=.002)
  assert np.allclose((post.max(0)+post.min(0))[:2]/2,[426,y],atol=.002)
 assert abs(shell[:,2].min()-battery('lh.battery.cradle')[:,2].max())<.001
-print('Group 25 registered top-post envelope',np.round(np.ptp(shell,axis=0),4))
+print('Group 26 registered top-post envelope',np.round(np.ptp(shell,axis=0),4))
 # Screen battery, clamps, hardware and all three cable exits as closed
 # volumes. Intentional copper lug engagements are the only accepted overlaps.
 battery_solids={k:solid(v,f) for k,(v,f,m) in parts.items()
@@ -56,6 +56,13 @@ accepted={('p11.wiring.'+line,'p11.electrical.'+sign+'.cable.lug') for line,sign
 overlaps={(k,j) for k,x in battery_solids.items() for j,y in battery_solids.items()
           if k>j and (x^y).volume()>.01}
 assert overlaps==accepted,overlaps^accepted
+# Check the closed, assembled boxes, including their covers, in the final GLB.
+panel={k:solid(v,f) for k,(v,f,m) in parts.items()
+ if m["drawing"]=="WI-15 · WI-25393" or k.endswith(("lh.main.fuse.box","main.box.cover"))}
+assert len(panel)==68,len(panel)
+hits={(k,j) for k,x in panel.items() for j,y in panel.items() if k>j and (x^y).volume()>.01}
+assert not hits,hits
+print("Box solids",len(panel),"including covers, checked pairwise")
 from scipy.spatial import cKDTree
 base=load('dist/assets',['structure','frames'])
 panels=np.vstack([base['structure.ub.'+k][0] for k in ['frontPan','heelPan','cargo']])

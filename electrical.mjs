@@ -591,5 +591,8 @@ for (const [id, c] of Object.entries(circuits)) {
   if (!c.paths.length) c.status ||= "No H6 feed identified · verify cavity";
   if (c.amps === null) c.label += " · position only";
 }
+// The white stored tool occupies the front spare area in the owner's photo.
+circuits.S13.label="Stored fuse puller · SBF 13 area";
+circuits.S13.status="Tool storage · approximate location · no powered circuit";
 export const wiring =
   "https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf";

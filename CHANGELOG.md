@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 11 · Owner photo pass · 21 December 2026
+
+Compare the [battery and open panel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Battery%20and%20fuses#anatomy), [fuse positions](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Engine%20fuses#anatomy) and [underhood assembly](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Engine%20bay#anatomy). Toggle In-service finish for a clean comparison. The six references are indexed locally in the ignored .work/photo11/owner-reference.txt. Keep all photographs and stamped identifiers private.
+
+The Duralast 26-DL label supersedes the MT-25 assumption. The preexisting donor case is resized to the Group 26 catalog envelope. Metal retainer and positive boot are included as requested. The reconstructed vent banks, folded handle, revised leads, color-coded post washers, stepped fuse carrier, molded sockets, seven blue relays, gray wiper relay, puller, 120 A link and printed markings remain estimates. The Blender file was regenerated and opened visibly. Its MCP service was unavailable.
+
+Checks passed for 322 electrical objects, 2,278 box pairs, 528 battery pairs, 7,280 battery poses, 50 fixed-pack roll samples, 48 textured markings surfaces and 106 selectable branches. The previous 72 external contact candidates remain. Browser checks included the horn relay pick, both finish settings and phone-width framing. The whole bay is an inspection selection, with closures omitted and incomplete hardware. Read documentation/phase11.md and documentation/underhood-photo-review.md before the next pass.
+
+Next electrical task is to identify the small LH body ground above the panel in photo 2 from the factory ground pages. Preserve the main battery strap until the actual cable is traced. Keep Phase 06 and the Phase 03 watchlist open. Retain the reduced six-hour cadence.
+
 ## Phase 11 · Tap-to-trace electrical preview · 21 December 2026
 
 Open the [underhood panel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Engine%20fuses#anatomy), [fuel pump feed](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&circuit=pump#anatomy), [coil](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&circuit=pump&branch=1#anatomy), [ECU](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=ECU#anatomy) or [battery](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Battery#anatomy). Tap a part, change branches and use Back to box to recover its physical location. The preview includes 24 relays, 85 fuse and link positions, 64 ratings, four ECU plugs and 106 route records. Solid segments follow the model. Dashes denote schematic spans, including shared returns. Use the linked WI sheets for the source circuits.

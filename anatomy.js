@@ -1,4 +1,5 @@
 import { Group, Box3, Vector3, Plane, DoubleSide } from "three";
+import { serviceFinish,underHood } from "./bay-finish.js";
 import { tracer,lid } from "./electrical-trace.mjs";
 import { identify,sectionFor } from "./electrical.mjs";
 import { coolerLines } from "./atf-study.js";
@@ -99,6 +100,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     setSelected(m);cut=cuts.get(m)||null;
     sync(true,true);
   },sub=>showGroup("Electrical",sub),()=>{fit(undefined,true);draw()});
+  const finish=serviceFinish(panel,()=>sync());
   const group = () => (activeGroup ? groups.get(activeGroup) : parts);
   function setSelected(m) {
     const old = selected;
@@ -179,6 +181,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     frame(point, Math.max(0.16, w * 1.23), dir.multiplyScalar(78));
   }
   function sync(refit = false, initial = false) {
+    finish.clear();
     if (atf.active && (activeGroup!=="5-speed automatic" || section.value!=="ATF")) atf.reset();
     for (const m of parts) m.visible = !hidden.has(m);
     if (selected && !selected.visible) setSelected(null);
@@ -228,6 +231,10 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
           " parts visible · Tap a part or choose a system" +
           (cuts.size ? " · " + cuts.size + " sliced" : "")
         : "All parts hidden";
+    if(!selected && activeGroup==="Electrical" && section.value==="Engine bay"){
+      $("strong").textContent="Engine bay · Preview";
+      $(".at-note").textContent="Underhood assemblies · Mounts and routing estimated";
+    }
     const note=atf.sync(cuts.size>0);
     if(note){
       const evidence=study.querySelector("a");
@@ -259,6 +266,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       $("[data-all]").hidden=true;
       $(".at-note").textContent="Circuit preview · "+identify(selected.userData.occurrence).section;
     }
+    finish.show(!tracing&&activeGroup==="Electrical"?section.value:"",parts,original);
     for (const [k, { button, toggle }] of rows) {
       const visible = groups.get(k).filter((m) => m.visible).length;
       button.classList.toggle(
@@ -313,6 +321,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
         ? m.userData.section
         : m.userData.sharedSection;
     const sections = new Set([...members].map(sectionOf).filter(Boolean));
+    if(name==="Electrical"){sections.add("Battery and fuses");sections.add("Engine bay");}
     section.replaceChildren(new window.Option("All sections", ""));
     const order =
       name === "Power steering"
@@ -324,7 +333,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       section.add(
         new window.Option(
           name === "Electrical" && s === "Battery"
-            ? "Battery · Group 25 replacement"
+            ? "Battery · Duralast 26-DL"
             : s[0].toUpperCase() + s.slice(1),
           s,
         ),
@@ -337,6 +346,15 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     if(name==="5-speed automatic" && section.value==="ATF"){
       const list=new Set(atf.begin(parts,view));
       for(const m of parts) if(!list.has(m)) hidden.add(m);
+    } else if(name==="Electrical" && section.value==="Engine bay"){
+      for(const m of parts)if(!underHood(m))hidden.add(m);
+    } else if(name==="Electrical" && section.value==="Battery and fuses"){
+      for(const m of parts){
+        const {system,occurrence:id,section:s}=m.userData;
+        if(system==="Electrical"&&["Battery","Engine fuses","Fan & DRL"].includes(s)&&!lid(id))continue;
+        if(["p11.wiring.battery.link","p11.wiring.battery.earth","p11.wiring.earth.lug.0","p11.wiring.earth.bolt.0"].includes(id))continue;
+        hidden.add(m);
+      }
     } else if (name)
       for (const m of parts)
         if (

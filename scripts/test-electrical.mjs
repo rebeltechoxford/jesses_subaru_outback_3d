@@ -23,6 +23,17 @@ function meta(buf) {
 }
 const pack = meta(glb);
 assert.equal(pack.nodes.length, 322);
+const printed = pack.nodes.filter((n) => n.extras.finish === "Print");
+assert.equal(printed.length, 48);
+assert.equal(printed.filter((n) => n.extras.part.endsWith(" relay")).length, 7);
+for (const n of printed) {
+  const primitive = pack.meshes[n.mesh].primitives[0];
+  assert.ok(Number.isInteger(primitive.attributes.TEXCOORD_0));
+  assert.ok(
+    pack.materials[primitive.material].pbrMetallicRoughness.baseColorTexture,
+  );
+}
+assert.ok(circuits.S13.label.includes("puller") && !circuits.S13.paths.length);
 const fuel = meta(gunzipSync(fs.readFileSync("dist/systems/fuel08.bin")));
 const all = [...pack.nodes, ...fuel.nodes].map((n) => n.extras);
 const ids = new Map(all.map((n) => [n.occurrence, n]));

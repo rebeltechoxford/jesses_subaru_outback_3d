@@ -351,8 +351,11 @@ export function tracer(panel, root, select, back, refit) {
     direction(system, section) {
       if (group.children.length) return new Vector3(0.28, 1, 0.24);
       if (system !== "Electrical") return;
+      if (section === "Engine bay") return new Vector3(0, 0.9, 0.75);
+      if (section === "Battery and fuses") return new Vector3(0.12, 1, 0.39);
+      if (section === "Battery") return new Vector3(0.12, 1, 0.54);
       if (["Engine fuses", "Fan & DRL"].includes(section))
-        return new Vector3(0.01, 1, 0.07);
+        return new Vector3(0, 1, 0.22);
       if (
         section === "Cabin fuses" ||
         section === "ECU" ||
