@@ -1,6 +1,6 @@
 # Phase 11 • Electrical, wiring and lighting
 
-**Engineering preview for the US 2010 Outback 3.6R with navigation.** The 515 objects use the vehicle frame. All remain grade E for position, geometry and finish. Factory connector names and pole counts establish identities. The 3D paths are illustrative. Do not infer wire positions, protective ratings, test points or a repair procedure from this model.
+**Engineering preview for the US 2010 Outback 3.6R with navigation.** The 578 objects use the vehicle frame. All remain grade E for position, geometry and finish. Factory connector names and pole counts establish identities. The 3D paths are illustrative. Do not infer wire positions, protective ratings, test points or a repair procedure from this model.
 
 ## Wipers and cabin panel
 
@@ -9,6 +9,8 @@ The front crank drives two rockers and a synchronizer. Drag the cycle slider or 
 The driver’s lower panel follows WI-16. Twenty-five rated positions have feed and exit references from WI-20/21. The connector and terminal locations within the model are estimates. WI-151/152 and WI-196/197 distinguish B8, B70, B146, B147, B396 and D43. Twelve branches show B478, B479 or B483 returns. The pump relay coil uses B479/4. Its motor circuit is separate. The visible LH eyelet behind the main box has no confirmed circuit. Dashed spans are schematic.
 
 [Subaru 5-21 to 5-24](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/9.%20New%20Car%20Information.pdf#page=149) · [Front wiring](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=149) · [Rear wiring](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=194)
+
+Open [Driver blade](/?system=Electrical&section=Driver%20blade#anatomy) / [Passenger blade](/?system=Electrical&section=Passenger%20blade#anatomy) / [Rear blade](/?system=Electrical&section=Rear%20blade#anatomy) to rotate each assembly on its own. The [2010 owner’s manual](https://www.carmanualsonline.info/subaru-outback-2010-5-g-owners-manual/39) shows the refill, metal spines and retaining claws. The [rear parts diagram](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/body_electronics/wiper_rear.html) distinguishes the frame and rubber. The front covers follow the parked silhouette in the owner photos and a [replacement hybrid blade](https://www.importimageracing.com/products/subaru-oem-19-hybrid-wiper-blade-passenger-side). Exact installed blade models, clip dimensions, spring preload and pin clearances are unverified. The covers and yokes follow the glass as a visual approximation. The model does not solve hinge loads or rubber deformation.
 
 The viewer projects the moving blades onto the registered glass triangles. Each of 361 sampled positions per blade kept the lowest lip vertex 0.05 mm above the modeled surface. This visual offset avoids flicker. It does not establish rubber compression, contact pressure or mounting clearance. The original Blender park shapes use fitted surfaces.
 
@@ -69,7 +71,7 @@ python -B scripts/register_system.py electric11 '["ref.floor","structure.ub.heel
 node scripts/test-electrical.mjs
 ```
 
-The generator writes `blender/systems/Electric11.blend` and `.work/electric11/electric11.glb`. All meshes pass positive-volume, edge and winding checks in Blender. The GLB contains 20 PBR materials with 22 embedded images including the new markings atlas. 316 meshes have UVs. Other parts use solid factors for color, metalness and roughness.
+The generator writes `blender/systems/Electric11.blend` and `.work/electric11/electric11.glb`. All meshes pass positive-volume, edge and winding checks in Blender. The GLB contains 20 PBR materials with 22 embedded images including the new markings atlas. 379 meshes have UVs. Other parts use solid factors for color, metalness and roughness.
 
 ## Contact review
 

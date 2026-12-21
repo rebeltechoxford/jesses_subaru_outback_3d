@@ -1,7 +1,8 @@
 """BR front and hatch drives, park positions and washer circuit, in vehicle mm."""
 import numpy as np
 from math import sin,cos,pi,radians,atan2,acos,hypot
-from passages import M,load,merge,bore
+from passages import M,load,merge,bore,solid
+from manifold3d import triangulate
 
 def populate(add,line,block,cyl,parts,tap,jacket):
     X,Y,Z=np.eye(3)
@@ -85,18 +86,75 @@ def populate(add,line,block,cyl,parts,tap,jacket):
                 sub('ball pin',cyl(pt(x+dx,dy,-150),N,6,38),'Zinc')
                 sub('ball joint',M.sphere(10,16).translate(pt(x+dx,dy,-164)),'Pale nylon')
             def arm(t,offset=0):return plane(x+(mid-x)*t,row*t**1.4,22+6*t+offset)
-            sub('arm base',rail([arm(0),arm(.12),arm(.23)],13))
-            sub('hinge pin',cyl(arm(.23),U,5,29),'Steel')
-            sub('arm beam',rail([arm(t) for t in np.linspace(.22,1,8)],8))
-            sub('spring',rail([arm(t,-9) for t in (.24,.36,.52)],3),'Steel')
-            sub('blade adapter',cyl(plane(mid,row,20),U,11,22))
-            def strip(z,r):
-                return rail([plane(xi,row,z) for xi in np.linspace(mid-L/2,mid+L/2,13)],r)
-            sub('rubber edge',strip(2,1.95),'Rubber')
-            sub('flexor',strip(5,1.55),'Steel')
-            sub('aero cover',strip(11,5.5))
+            # Sweep a closed section through glass coordinates. Each station holds
+            # longitudinal offset, transverse centre, base height, width and rise.
+            def loft(profile,stations):
+                v=[];f=[]
+                profile=np.asarray(profile,float)
+                n=len(profile)
+                for i,(sx,sy,z,w,h) in enumerate(stations):
+                    v.extend(plane(mid+sx,row+sy+y*w,z+u*h) for y,u in profile)
+                    if i:
+                        for j in range(n):
+                            a=(i-1)*n+j;b=(i-1)*n+(j+1)%n
+                            f.extend([(a,b,b+n),(a,b+n,a+n)])
+                caps=triangulate([profile])
+                f.extend(caps[:,::-1]);f.extend(caps+len(v)-n)
+                return solid(v,np.asarray(f)[:,::-1] if rear else f)
+            def strip(profile,a,b,y=0,z=0):
+                return loft(profile,[(s,y,z,1,1) for s in np.linspace(a,b,int(np.ceil((b-a)/10))+1)])
+            flat=[(-.43,0),(.43,0),(.5,.16),(.5,.84),(.43,1),(-.43,1),(-.5,.84),(-.5,.16)]
+            def beam(a,b):
+                return loft(flat,[(midpoint-mid,row*t**1.4-row,16+9*t,22-12*t,11-7*t)
+                    for t in np.linspace(b,a,15) for midpoint in [x+(mid-x)*t]])
+            sub('arm base',beam(0,.23))
+            sub('hinge pin',cyl(arm(.23),U,4,25),'Steel')
+            sub('arm beam',beam(.23,1))
+            sub('spring',rail([arm(t,-9) for t in (.24,.36,.52)],2.6),'Steel')
+            def blade(label,shape,finish='Socket'):
+                sub(label,shape,finish)['blade']=name+' blade'
+            half=L/2
+            # The contact lip, neck, shoulders and spline slots are one refill.
+            refill=[(.32,.05),(.4,1.1),(1.95,3.35),(1.95,3.85),(.46,3.85),
+                    (.46,4.8),(3.55,4.8),(3.55,5.6),(1.55,5.6),(1.55,6.55),
+                    (3.55,6.55),(3.55,7.65),(2.8,8.15)]
+            blade('rubber edge',strip(refill+[(-u,z) for u,z in refill[::-1]],-half,half),'Rubber')
+            claw=[(-5,5.7),(-3.7,5.7),(-3.7,6.5),(-4.2,6.5),(-4.2,8.55),
+                  (4.2,8.55),(4.2,6.5),(3.7,6.5),(3.7,5.7),(5,5.7),(5,9.7),(-5,9.7)]
             for j,sign in enumerate((-1,1)):
-                sub('end cap '+str(j),cyl(plane(mid+sign*(L/2-4),row,10),X,6,10))
+                blade('flexor '+str(j),strip([(-1.15,5.7),(1.15,5.7),(1.15,6.45),(-1.15,6.45)],-half+1,half-1,2.85*sign),'Steel')
+                def segment(profile,points):
+                    return loft(profile,sorted([(sign*s,0,z,w,h) for s,z,w,h in points]))
+                seats=[.28,.88] if rear else [.19,.53,.9]
+                for k,t in enumerate(seats):
+                    u=sign*t*half
+                    blade(f'claw {j} {k}',strip(claw,u-3.6,u+3.6),'Socket' if rear else 'Steel')
+                # A low arched equalizer with an exposed pin at the main bridge.
+                pivot=half*(.58 if rear else .53)
+                blade(f'equalizer {j}',segment(flat,[(half*seats[0]-4,9.65,9.7,2.2),
+                   (pivot-9,13,11,4),(pivot+9,13,11,4),(half*seats[-1]+4,9.65,9.7,2.2)]))
+                if not rear:
+                    blade(f'centre foot {j}',segment(flat,[(pivot-4,9.65,9,3.35),(pivot+4,9.65,9,3.35)]))
+                blade(f'bridge {j}',segment(flat,[(12,17,14,5.6),(pivot*.63,18,13,4.5),(pivot+5,16.95,12,3.4)]))
+                blade(f'yoke rivet {j}',cyl(plane(mid+sign*pivot,row,16.95),U,1.55,13.6),'Zinc')
+                if not rear:
+                    # Open underneath, with a swept, asymmetric leading edge.
+                    shell=[(-.62,0),(-.53,0),(-.39,.49),(-.19,.83),(.22,.83),(.4,.55),(.44,0),
+                           (.52,0),(.48,.64),(.27,.96),(.21,1),(-.22,1),(-.45,.6)]
+                    blade(f'inner spoiler {j}',segment(shell,[(24,9,21,16),(pivot*.72,9,19,15),(pivot,9,17,13.5)]))
+                    blade(f'outer spoiler {j}',segment(shell,[(pivot+1.5,9,17,13.5),(.8*half,8.9,15,9.5),(half-9,8.9,13,5)]))
+                blade(f'end cap {j}',segment(flat,[(half-9,8.2,13,4 if rear else 5.7),(half-3,8.2,12,4),(half,8.2,9,2)]))
+            # Clevis cheeks, cross pin and separate top latch.
+            for j,sign in enumerate((-1,1)):
+                blade(f'adapter cheek {j}',loft(flat,[(s,sign*8,base,3,rise) for s,base,rise in
+                    [(-24,15,7),(-13,13,15),(-7,12,19),(7,12,19),(14,13,14),(24,15,7)]]))
+            blade('adapter pin',cyl(plane(mid,row,21),U,3.1,20),'Steel')
+            blade('blade adapter',loft(flat,[(-15,0,13,13,5),(-9,0,11,13,13.95),(9,0,11,13,13.95),(15,0,13,13,5)])
+                  -cyl(plane(mid,row,21),U,3.15,18))
+            if not rear:
+                blade('lock tab',loft(flat,[(-13,0,27.8,18,2),(-7,0,30.9,18,2.2),(7,0,30.9,18,2.2),(10,0,29.9,17,2.3)]))
+                for j in range(3):
+                    blade(f'grip rib {j}',cyl(plane(mid-5+3*j,row,33.1),U,.52,11),'Rubber')
     section='Washer system'
     tank=np.array([596,-591,600])
     item('Washer tank 4.5 L nominal',block(tank,(135,128,244),24)-block(tank,(129,122,238),21),'Pale nylon')

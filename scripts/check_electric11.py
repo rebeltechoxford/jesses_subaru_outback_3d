@@ -32,7 +32,7 @@ def getAsset(name):
  if not (path/(name+'.glb')).exists():path=Path('dist/assets')
  return load(path,[name])
 parts=getAsset('electric11')
-assert len(parts)==515
+assert len(parts)==578
 from passages import solid
 def battery(key):
  return parts['p11.electrical.'+key][0]

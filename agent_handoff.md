@@ -1,5 +1,11 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 11 · Blade preview · 21 December 2026
+
+The [driver](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Driver%20blade#anatomy), [passenger](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Passenger%20blade#anatomy) and [rear](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Rear%20blade#anatomy) assemblies can be inspected separately. The existing Outback Site deployment succeeded with its audience unchanged. The live Blender MCP session confirmed 578 objects in Electric11 and framed the driver blade.
+
+The 81 blade objects include grooved refills, twin steel strips, claws, yokes, adapters and end caps. Front covers have four sections each. Estimates include covers, fasteners, spring loads and clearances. Glass checks passed at 361 positions per blade, with a 0.05 mm minimum visual gap. Blender volume, battery motion, electrical checks, viewer build, desktop and phone smoke tests and both copies of the test suite passed. The 99 static candidates remain open. Review the cowl, hatch and linkage through motion before claiming mechanical fit. This preview does not close the Phase 03 watchlist or the Phase 05 exterior review.
+
 ## Phase 11 · Wiring, cabin panel and wiper preview · 21 December 2026
 
 [Cabin fuses](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Cabin%20fuses#anatomy) · [Front wipers](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Front%20wipers#anatomy) · [Rear wiper](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Rear%20wiper#anatomy) · [Washers](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Washer%20system#anatomy) · [Fuse support](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Fuse%20support#anatomy). The existing Site deployment succeeded with the prior audience. The Blender bridge was unavailable. The regenerated Electric11 file was opened visibly in Blender.

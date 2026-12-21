@@ -23,7 +23,7 @@ function meta(buf) {
   return JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)));
 }
 const pack = meta(glb);
-assert.equal(pack.nodes.length, 515);
+assert.equal(pack.nodes.length, 578);
 const printed = pack.nodes.filter((n) => n.extras.finish === "Print");
 assert.equal(printed.length, 48);
 assert.equal(printed.filter((n) => n.extras.part.endsWith(" relay")).length, 7);
@@ -56,6 +56,14 @@ for(let deg=0;deg<=360;deg++){
   assert.ok(Math.abs(Math.hypot(k.dx,k.dy)-65)<1e-7);
 }
 assert.deepEqual(all.filter(n=>n.bladeMM).map(n=>n.bladeMM).sort(),[350,475,650]);
+for(const [name,count] of [["Driver",31],["Passenger",31],["Rear",19]]){
+  const group=all.filter(n=>n.blade===name+" blade");
+  assert.equal(group.length,count);
+  assert.ok(group.every(n=>n.sweep===name.toLowerCase()));
+  for(const [type,num] of [["flexor",2],["rubber edge",1],["claw",name==="Rear"?4:6],["spoiler",name==="Rear"?0:4]]){
+    assert.equal(group.filter(n=>n.part.includes(type)).length,num);
+  }
+}
 assert.equal(paths.filter(p=>p.ground).length,12);
 assert.equal(circuits.pump.paths[0].ground,undefined);
 assert.equal(circuits.pump.paths[1].ground.junction,"B479");

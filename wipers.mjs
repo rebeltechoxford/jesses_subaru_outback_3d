@@ -61,7 +61,7 @@ export function makeSweep(ms,rear) {
     if(!sourcePositions.has(pos))sourcePositions.set(pos,pos.clone());
     const source=sourcePositions.get(pos);
     const lip=m.userData.part.endsWith("rubber edge");
-    const flex=/arm|cap|hinge|adapter|spring|rubber|aero|flexor/i.test(m.userData.part);
+    const flex=!!m.userData.blade||/arm|cap|hinge|spring|rubber/i.test(m.userData.part);
     const points=[];
     for(let i=0;i<pos.count;i++){
       const x=source.getX(i)*1000,y=-source.getZ(i)*1000-oy,z=source.getY(i)*1000-oz;

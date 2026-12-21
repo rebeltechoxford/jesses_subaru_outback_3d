@@ -160,8 +160,9 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     const box = new Box3();
     for (const m of list) box.expandByObject(m);
     const point = box.getCenter(new Vector3());
+    const bladeView = activeGroup==="Electrical" && section.value.endsWith(" blade");
     const dir = initial
-      ? (trace.direction(activeGroup,section.value) || atf.direction || new Vector3(1, 0.45, 0.83)).normalize()
+      ? ((bladeView && new Vector3(.46,-.12,section.value==='Rear blade'?-1:1)) || trace.direction(activeGroup,section.value) || atf.direction || new Vector3(1, 0.45, 0.83)).normalize()
       : cam.getWorldDirection(new Vector3()).negate();
     const right = new Vector3().crossVectors(dir, cam.up).normalize(),
       up = new Vector3().crossVectors(right, dir);
@@ -272,6 +273,10 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     }
     const electrical=!tracing&&activeGroup==="Electrical"?section.value:"";
     wipe(electrical,parts);
+    if(!selected && electrical.endsWith(" blade")){
+      const length={"Driver blade":650,"Passenger blade":475,"Rear blade":350}[electrical];
+      $(".at-note").textContent=length+" mm · "+(length===350?"Rear frame":"Hybrid profile")+" · Estimated geometry";
+    }
     if(!selected && ["Front wipers","Rear wiper","Cabin fuses","Washer system","Wiper controls"].includes(electrical)){
       $(".at-note").textContent=({
         "Front wipers":"650 / 475 mm · Drag to turn the crank · Sweep estimated",
@@ -336,7 +341,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
         ? m.userData.section
         : m.userData.sharedSection;
     const sections = new Set([...members].map(sectionOf).filter(Boolean));
-    if(name==="Electrical"){sections.add("Battery and fuses");sections.add("Engine bay");}
+    if(name==="Electrical"){sections.add("Battery and fuses");sections.add("Engine bay");for(const m of members)if(m.userData.blade)sections.add(m.userData.blade);}
     section.replaceChildren(new window.Option("All sections", ""));
     const order =
       name === "Power steering"
@@ -374,7 +379,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       for (const m of parts)
         if (
           !members.has(m) || (name==="Electrical"&&section.value&&lid(m.userData.occurrence)) ||
-          (section.value && sectionOf(m) !== section.value)
+          (section.value && sectionOf(m) !== section.value && m.userData.blade !== section.value)
         )
           hidden.add(m);
     if(name==="Electrical"){

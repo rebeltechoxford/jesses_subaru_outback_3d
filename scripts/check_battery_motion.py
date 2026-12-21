@@ -8,7 +8,7 @@ stage=Path('.work/electric11')
 pack=load(stage,['electric11'])
 parts={k:q for k,q in pack.items() if (' · Battery' in q[2]['drawing'] and 'box' not in k) or
  k in ('p11.wiring.starter.feed','p11.wiring.battery.earth','p11.wiring.battery.link')}
-assert len(parts)==33 and len(pack)==515
+assert len(parts)==33 and len(pack)==578
 engine=load(ASSETS,['ez36','ez36-timing','ez36-valves','ez36-internals','ez36-oil'])
 def pose(axis,deg):
     o,d=axes[axis]

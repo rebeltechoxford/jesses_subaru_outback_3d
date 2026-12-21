@@ -53,7 +53,7 @@ for rear in (False,True):
         prefix='p11.electrical.'+name
         items=[]
         for verts,faces,info in [(v,f,{'occurrence':'ref.hatch.glass' if rear else 'ref.windshield'}),parts[prefix+'.rubber.edge'],parts[prefix+'.pivot.cap']]:
-            items.append([verts.tolist(),faces.tolist(),{k:info[k] for k in ('part','sweep','occurrence','glassFit') if k in info}])
+            items.append([verts.tolist(),faces.tolist(),{k:info[k] for k in ('part','sweep','occurrence','glassFit','blade') if k in info}])
         result=subprocess.check_output(['node','--input-type=module','-e',js],input=json.dumps(dict(rear=rear,items=items)).encode())
         p=np.frombuffer(result,dtype=np.float32).reshape(361,-1,3)
         pts=(p[:,:,[0,2,1]]*[1000,-1000,1000]-o)@R
