@@ -4,9 +4,9 @@ export const circuits = {},
   devices = {},
   points = {};
 const key = (s) => "p11.electrical." + s;
-function device(code, id, label, section, page) {
-  devices[key(id)] = code;
-  circuits[code] = { id: key(id), label, section, page, paths: [] };
+function device(code, id, label, section, page, occurrence = key(id)) {
+  devices[occurrence] = code;
+  circuits[code] = { id: occurrence, label, section, page, paths: [] };
 }
 for (const [letter, amps] of Object.entries(ratings))
   amps.forEach((amps, i) => {
@@ -78,6 +78,27 @@ for (const [code, id, label, g, page] of relays)
   );
 device("motor", "motor.b.stud", "Starter B stud", "Starter", 215);
 device("ECU", "rh.ecm", "Engine ECU · ECM", "ECU", 242);
+for (const code of ["B478","B479","B483"]) {
+  const prefix = "p11.wiring." + code.toLowerCase() + ".";
+  device(code, "housing", code + " · Ground junction", code, code === "B478" ? 25 : 24, prefix + "housing");
+  for (const part of ["terminals","loom.branch"]) devices[prefix + part] = code;
+  points["j" + code.slice(1)] = code.toLowerCase() + ".loom.branch";
+}
+// Connector letters and pin numbers follow WI-20/21, viewed at the harness.
+// One fuse can have several protected exits. Keep them selectable by plug.
+export const ports = {A:"i5", B:"i152", C:"B52", D:"B152", E:"B158", F:"B159", G:"AB35", H:"i193"};
+for (const [letter,code] of Object.entries(ports)) {
+  const root = code.toLowerCase()+".fb.";
+  device(code,root+"plug",code+" · Cabin F/B "+letter,"Cabin fuses",letter<"D"?20:21);
+  devices[key(root+"contacts")] = devices[key(root+"loom")] = code;
+  points["fb"+letter] = root+"loom";
+}
+export const outlets = {
+  F1:"B4 C23", F8:"E1", F9:"E3", F17:"C15", F3:"A9", F29:"C2", F2:"A7 B6", F15:"A13 B2",
+  F7:"B11 C19", F6:"A10 B6", F13:"B14", F20:"A19", F24:"A17 C7", F31:"A1 D7",
+  F4:"A5 B18 C8", F11:"A6 D9", F18:"C16", F5:"A20", F12:"A8 C24 H1 G1", F19:"D4",
+  F25:"H2 G2", F26:"C11", F33:"D3", F22:"A3 C1", F21:"D1 D8",
+};
 const poles = [34, 35, 35, 31];
 poles.forEach((n, i) => {
   const b = "B" + (134 + i);
@@ -149,9 +170,6 @@ Object.assign(points, {
   hornL: [330, -766, 686],
   fogL: [648, -790, 476],
   fogR: [-648, -790, 476],
-  fW: [-210, 55, 953],
-  fWash: [530, -660, 622],
-  rW: [0, 3640, 992],
   console: [0, 955, 761],
   audio: [0, 540, 928],
   cluster: [403, 525, 960],
@@ -209,7 +227,7 @@ add(
   "B515 · W · charging connection",
   "Charge",
 );
-add("Voltage sense", 72, "S1 M2 trunk -dash:0:5 -signal", "B471 pin 2 · WR");
+add("Voltage sense", 72, "S1 M2 trunk -dash:0:5 -maf:3:4 -signal", "B471 pin 2 · WR");
 add("VDC module · MB-1", 17, "S1 S6 abs", "B310 · WR");
 add("VDC module · MB-2", 17, "S1 M9 abs", "B310 · RY");
 add(
@@ -238,12 +256,28 @@ add(
   "i161 7–9 · B",
   "Control",
 );
-for (const [f, t, name] of [
-  ["M29", "fW", "Front wiper · MB-10"],
-  ["M28", "fWash", "Front washer · MB-11"],
-  ["M27", "fWash", "Rear washer · MB-12"],
-])
-  add(name, 17, "S1 wipe " + f + " " + t);
+for (const [code,label,section,page] of [
+  ["B8","Front wiper motor","Front wipers",151],["B70","Combination switch","Wiper controls",151],
+  ["B146","Front pump","Washer system",151],["B147","Rear pump","Washer system",196],
+  ["B396","Level sensor","Washer system",152],["D43","Rear wiper motor","Rear wiper",197],
+]) {
+  const id=code.toLowerCase();
+  device(code,id+".connector",code+" · "+label,section,page);
+  devices[key(id+".contacts")]=code;
+  if (code==="B146"||code==="B147") devices[key(id+".pump.motor")]=code;
+}
+Object.assign(points,{fw:"b8.motor.harness",stalk:"b70.switch.harness",gate:"d43.gate.harness",
+  washF:"b146.lead",washR:"b147.lead",level:"b396.lead"});
+const wipeFeed="S1 wipe M29 "+LH+" ";
+add("Front wiper · MB-10",151,wipeFeed+"fw B8","GW → B8/1 & B70/9 · park supply");
+for(const [mode,pins] of [["Low & mist","8 → B8/3 · RL"],["High","18 → B8/5 · BL"]])
+  add(mode,151,wipeFeed+"stalk B70 -stalk fw B8","B70/"+pins);
+add("Park feedback",151,"B8 -fw stalk B70","B8/4 → B70/17 & B280 A2 · GY","Signal");
+add("Front washer · MB-11",151,"S1 wipe M28 -washF B146","GB → B146/2 · BrR from pin 1 via B70/1");
+add("Rear washer · MB-12",196,"S1 wipe M27 -washR B147","G → B147/2 · Or from pin 1 via B70/10 and B280 A32");
+add("Rear switch",196,"B70 -stalk body","B70/11 GR → B280 A12 · 12 Br → A22","Signal");
+add("Rear motor command",197,"B70 -stalk body -rearL gate D43","BIU A7 → B36/2 → i154/18 → R38/7 → D43/2 · Lg","Signal");
+add("Rear park feedback",197,"D43 -gate rearL body","D43/1 → D34/8 → R332/17 → i1/3 → A6 · LW","Signal");
 for (const [f, t, n] of [
   ["M31", "fogR", "RH fog · B488"],
   ["M30", "fogL", "LH fog · B474"],
@@ -265,8 +299,8 @@ for (const [r, f, l, t, n] of [
     154,
     r + " " + f + " -lamp" + l + " -" + t + l + (r === "hi" ? " drl" : ""),
     r === "hi"
-      ? "Daytime return via B497 and B5 or bypass"
-      : "Low beam return via body junction",
+      ? "Daytime return · WI-156"
+      : "Low beam return",
   );
 for (const [r, pin] of [
   ["lo", "MB-31"],
@@ -456,7 +490,7 @@ coil(
   "Wiper enable",
   17,
   ig + " F26 -dist -dash:5:8 -trunk wipe",
-  "GB · B478 ground",
+  "GB feed",
 );
 for (const [f, n, t] of [
   ["F7", "Meter & body · FB-17", "cluster"],
@@ -513,9 +547,9 @@ add(
 );
 add(
   "Rear wiper · FB-16",
-  20,
-  "S1 wipe M27 " + BOX + " -rearL rW",
-  "Rear washer branch also supplies the cabin panel",
+  197,
+  "S1 wipe M27 " + LH + " dist:0:2 -fbF B159 i152 fbB -rearL gate D43",
+  "B159/9 → i152/15 → i154/9 → R38/6 → D43/3 · D43/4 via D34/3 to body",
 );
 coil(
   "Blower control · FB-38",
@@ -547,7 +581,7 @@ coil(
   "Pump relay · FB-32",
   134,
   ig + " F12 -dist -dash ecu pump",
-  "B220 17–19 · GR → B479 pin 4",
+  "B220 17–19 · GR feed",
 );
 add(
   "ECU ignition supply",
@@ -580,6 +614,45 @@ add(
   "Direct battery cable · motor ground",
   "Motor",
 );
+add("Washer level warning",152,ig+" F5 cluster -level B396","i10/27 → i1/B36 pin 57 → B396/1 · WL");
+for (const p of paths) {
+  const idx=p.steps.findIndex(id=>outlets[id]);
+  if(idx<0)continue;
+  const f=p.steps[idx];
+  const refs=outlets[f].split(" ");
+  const exit=({ "FB-34":"G2","FB-31":"A8","FB-32":"C24","FB-38":"A3" })[p.name.split(" · ")[1]] || refs[0];
+  const letter=exit[0];
+  p.panel={f,refs,exit};
+  for(const l of new Set(refs.map(s=>s[0])))circuits[ports[l]].paths.push(p);
+  p.steps.splice(idx+1,0,ports[letter],"fb"+letter);
+  const entry = {F1:"E6",F8:"E6",F9:"E6",F17:"E6",F3:"E4",F29:"F6",F2:"E8",F15:"E7",F7:"E5",F6:"E5",F13:"E5",F20:"E5",F24:"F7",F31:"F7",F4:"F8",F11:"F8",F18:"F8",F5:"F8",F12:"F8",F19:"F8",F25:"F8",F26:"F8",F33:"F8",F22:"F3",F21:"F2"}[f];
+  p.panel.entry=entry;
+  const at=p.steps.indexOf("dist");
+  if(at>=0)p.steps.splice(at,1,"dist:0:2","-fb"+entry[0],ports[entry[0]]);
+  if (!circuits[ports[entry[0]]].paths.includes(p))circuits[ports[entry[0]]].paths.push(p);
+  if(p.steps.includes("-dist"))p.steps[p.steps.indexOf("-dist")]="-dist:0:2";
+}
+// WI-24/25 ground distribution. A junction may serve unrelated returns.
+// Do not transfer a relay coil ground to its downstream motor.
+function ground(code, name, junction, pin, note, lead = "") {
+  const matches = circuits[code].paths.filter(p => p.name === name);
+  if (matches.length !== 1) throw Error("Unresolved return " + name);
+  const path = matches[0];
+  path.ground = { junction, pin, note, page: circuits[junction].page,
+    steps: [...(lead ? lead.split(" ") : []), "-j" + junction.slice(1)] };
+  circuits[junction].paths.push(path);
+}
+ground("pump", "Pump relay · FB-32", "B479", 4, "B220/19 · black · coil only");
+ground("M30", "LH fog · B474", "B479", 2, "B474/1 · black");
+ground("M31", "RH fog · B488", "B483", 4, "B488/1 · black");
+ground("M29", "Front wiper · MB-10", "B483", 1, "B8/2 · black");
+for(const name of ["Low & mist","High"]) ground("M29",name,"B483",1,"B8/2 · black");
+ground("wipe", "Wiper enable", "B478", 2, "Wiper relay coil · black");
+ground("fan", "Fan module & motors", "B478", 4, "F106/1 → F135/4 → B504/4 · black", "-cross fans:0:4");
+ground("M23", "LH low · B477", "B478", 1, "B477/2 · black/yellow", "dipL");
+ground("M24", "RH low · B487", "B483", 2, "B487/2 · black/yellow", "dipR lampR:0:3");
+for (const [id,name] of [["M25","LH high · B477"],["M26","RH high · B487"]])
+  ground(id, name, "B478", 3, "B497 5–6 or 5–8 via B5 · black/white");
 for (const [key, text] of Object.entries({
   M7: "Other engines · fan feed",
   M8: "Other engines · fan feed",

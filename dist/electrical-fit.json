@@ -1,5 +1,5 @@
 {
-  "sha256": "f3bf8a5acf648c6ce5aaa631cd74327ed97654526b3d13e6634789187cad3e62",
+  "sha256": "d501077ea66453d2ef88ac587d0ec09a25bded25cdb534f07821c7678eafdcfa",
   "scope": "Battery assembly with estimated starter cable flex. Spin is a conservative lateral projection only.",
   "crank": {
     "poses": 3640,
@@ -23,11 +23,11 @@
           636.1333
         ]
       ],
-      "flex": 288.2283,
+      "flex": 288.2368,
       "spin": -116.415,
       "contacts": []
     },
-    "flex": 259.8539,
+    "flex": 259.9394,
     "spin": -116.415,
     "contactPoses": 0,
     "roll": [
@@ -180,11 +180,11 @@
           636.1333
         ]
       ],
-      "flex": 297.0224,
+      "flex": 297.0392,
       "spin": -116.415,
       "contacts": []
     },
-    "flex": 251.1438,
+    "flex": 251.2349,
     "spin": -116.415,
     "contactPoses": 0,
     "roll": [

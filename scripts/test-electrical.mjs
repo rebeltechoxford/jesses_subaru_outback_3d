@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { JSDOM } from "jsdom";
 import { Group, Mesh, BoxGeometry } from "three";
+import { linkage } from "../wipers.mjs";
 import { tracer } from "../electrical-trace.mjs";
 import { devices, circuits, paths, sectionFor } from "../electrical.mjs";
 
@@ -22,7 +23,7 @@ function meta(buf) {
   return JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)));
 }
 const pack = meta(glb);
-assert.equal(pack.nodes.length, 322);
+assert.equal(pack.nodes.length, 515);
 const printed = pack.nodes.filter((n) => n.extras.finish === "Print");
 assert.equal(printed.length, 48);
 assert.equal(printed.filter((n) => n.extras.part.endsWith(" relay")).length, 7);
@@ -37,6 +38,33 @@ assert.ok(circuits.S13.label.includes("puller") && !circuits.S13.paths.length);
 const fuel = meta(gunzipSync(fs.readFileSync("dist/systems/fuel08.bin")));
 const all = [...pack.nodes, ...fuel.nodes].map((n) => n.extras);
 const ids = new Map(all.map((n) => [n.occurrence, n]));
+const lines=all.filter(n=>n.occurrence.startsWith("p11.")&&n.wireMM);
+assert.equal(lines.length,70);
+for(const {wireMM,wireStops,part} of lines){
+  assert.equal(wireStops[0],0,part);
+  assert.equal(wireStops.at(-1),wireMM.length-1,part);
+  assert.ok(wireStops.every((v,i)=>!i||wireStops[i-1]<v),part);
+  assert.ok(wireMM.every(p=>p.length===3&&p.every(Number.isFinite)),part);
+}
+for(const [branch,parent,stop] of [["b478.loom.branch","wiring.fan.power",4],["b479.loom.branch","lighting.lh.combination.lamp.branch",3],["b483.loom.branch","lighting.rh.combination.lamp.branch",3],["pump.branch","wiring.rh.rear.harness",5],["e18.valve.lead","wiring.engine.loom.lh",4],["e4.valve.lead","wiring.engine.loom.lh",5]]){
+  const cable=ids.get("p11."+parent);
+  assert.deepEqual(ids.get("p11.wiring."+branch).wireMM.at(branch==="pump.branch"?0:-1),cable.wireMM[cable.wireStops[stop]]);
+}
+for(let deg=0;deg<=360;deg++){
+  const k=linkage(deg);
+  assert.ok(Math.abs(Math.hypot(k.x-570-k.dx,k.y-k.dy)-169)<1e-7);
+  assert.ok(Math.abs(Math.hypot(k.dx,k.dy)-65)<1e-7);
+}
+assert.deepEqual(all.filter(n=>n.bladeMM).map(n=>n.bladeMM).sort(),[350,475,650]);
+assert.equal(paths.filter(p=>p.ground).length,12);
+assert.equal(circuits.pump.paths[0].ground,undefined);
+assert.equal(circuits.pump.paths[1].ground.junction,"B479");
+assert.equal(circuits.pump.paths[1].ground.pin,4);
+assert.equal(circuits.M29.paths[0].ground.junction,"B483");
+assert.ok(circuits.M28.paths.some(p=>p.steps.includes("B146")));
+assert.ok(circuits.M27.paths.some(p=>p.steps.includes("B147")));
+assert.ok(circuits.M27.paths.some(p=>p.steps.includes("D43")));
+assert.equal(devices["p11.electrical.lh.body.eyelet"],undefined);
 for (const id of Object.keys(devices)) assert.ok(ids.has(id), id);
 const relays = all.filter((n) => n.occurrence.endsWith(".relay"));
 assert.equal(relays.length, 24);
@@ -97,6 +125,7 @@ try {
       assert.ok(
         panel.querySelector("[data-chain]").textContent.includes(p.name),
       );
+      if(p.ground) assert.ok(panel.querySelector("[data-chain]").textContent.includes(p.ground.junction+" / "+p.ground.pin));
       for (const obj of view.group.children) {
         if (obj.isLine2) {
           const a = obj.geometry.getAttribute("instanceStart");

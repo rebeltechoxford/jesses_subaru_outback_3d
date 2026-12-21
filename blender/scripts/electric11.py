@@ -126,9 +126,55 @@ else:
     def tube(pts,r,n=12):
         p=np.array(pts,dtype=float)
         return merge([bore(a,b,r,n) for a,b in zip(p,p[1:])]+[M.sphere(r,n).translate(c) for c in p[1:-1]])
+    def soften(label,pts,r):
+        # Logical waypoints remain stable for trace slices even after tessellation.
+        p=np.array(pts,float)
+        if label.startswith('CAN pair'):return p,list(range(len(p)))
+        samples=[p[0]]
+        stops=[0]
+        for i,(a,b,c) in enumerate(zip(p,p[1:],p[2:]),1):
+            u,v=a-b,c-b
+            la,lb=np.linalg.norm(u),np.linalg.norm(v)
+            trim=min(la*.44,lb*.44,8*r)
+            x,y=b+u*trim/la,b+v*trim/lb
+            steps=2*max(2,int(np.ceil(np.arccos(np.clip(-u@v/la/lb,-1,1))/.45)))
+            stops.append(len(samples)+steps//2)
+            for t in np.linspace(0,1,steps+1):
+                samples.append((1-t)**2*x+2*t*(1-t)*b+t*t*y)
+        stops.append(len(samples))
+        return np.array(samples+[p[-1]]),stops
+    def tap(key,i):
+        cable=parts['p11.'+key]
+        return cable['wireMM'][cable['wireStops'][i]]
+    def jacket(p,r,n=16):
+        # Parallel transport keeps the cross-section circular through the bend.
+        # Union short collars where the local radius would fold a swept ring.
+        unit=lambda a:a/np.linalg.norm(a,axis=-1,keepdims=True)
+        d=unit(np.diff(p,axis=0))
+        if np.any(np.linalg.norm(p[2:]-p[:-2],axis=1) <
+                  2.2*r*np.linalg.norm(np.cross(d[:-1],d[1:]),axis=1)):
+            return tube(p,r,n)
+        tangents=np.vstack((d[0],unit(d[:-1]+d[1:]),d[-1]))
+        u=np.eye(3)[np.argmin(abs(d[0]))]
+        v,f=[],[]
+        for i,(q,t) in enumerate(zip(p,tangents)):
+            u=unit(u-t*(u@t))
+            w=np.cross(t,u)
+            for j in range(n):
+                a=tau*j/n
+                v.append(q+r*(cos(a)*u+sin(a)*w))
+                if i:
+                    x,y=i*n+j,i*n+(j+1)%n
+                    f.extend([[x-n,y-n,x],[y-n,y,x]])
+        k=len(v)-n
+        for j in range(1,n-1):
+            f.extend([[0,j+1,j],[k,k+j,k+j+1]])
+        return solid(v,f)
     def line(label,pts,r=4,finish='Rubber'):
-        add(label,tube(pts,r),finish)
-        parts['p11.'+group+'.'+label.lower().replace(' ','.')]['wireMM']=np.asarray(pts).tolist()
+        curve,stops=soften(label,pts,r)
+        add(label,jacket(curve,r),finish)
+        item=parts['p11.'+group+'.'+label.lower().replace(' ','.')]
+        item.update(wireMM=curve.tolist(),wireStops=stops)
     group='electrical'
     source='WI-15, WI-72, WI-215 · Battery'
     def batt(x,y,z):return np.array((468+x,-480+y,z))
@@ -282,6 +328,36 @@ else:
     add('LH main fan relay',block(mb(185,3,898),(19,20,22),2),'Grey')
     add('LH daytime running light relay',block(mb(201,-21,897),(11,13,20),1),'Grey')
     add('LH auxiliary relay cover',cover(aux))
+    # Photos 1–2. Only the visible portion of the apron is reconstructed.
+    # Neither the bolt nor the cut end of the lead identifies a circuit.
+    source='Owner 1–2 · LH fuse support'
+    p=mb(131,151,873)
+    q=mb(86,175,872)
+    apron=block(p+[-10,12,-2],(114,46,2),.8)
+    apron-=block((415,-149,871),(25,32,6),1)
+    tab=block(p,(95,27,2),.85)+block(p+[0,-16,-4],(95,7,10),1)
+    tab-=block(p+[0,10,0],(24,15,5),1)
+    # Drop flange lands on the rear face, below the removable lid skirt.
+    apron-=cyl(q,Z,3.35,8)
+    for i in [-1,1]:
+        h=p+i*34*X
+        tab-=cyl(h,Z,3.4,6)
+        apron-=cyl(h,Z,3.4,10)
+        bolt=cyl(h-Z*5,Z,3,12)+cyl(h+Z*1.8,Z,7,1.6)+cyl(h+Z*4.6,Z,5.7,4,0,6)
+        bolt-=cyl(h+Z*6.3,Z,2.3,2,0,6)
+        add('Fuse support bolt '+str(i),bolt,'Zinc')
+    apron-=cyl(p+Y*9,Z,4,8)
+    add('LH apron mounting pad',apron,'Steel')
+    add('Fuse support bracket',tab,'Blow')
+    add('Support locating clip',cyl(p+Y*9-Z*3,Z,3.8,4)+cyl(p+Y*9,Z,6.5,2,2),'Grey')
+    add('Yellow witness sleeve',cyl(p-X*34+[-7.8,5.95,6],Z,2.8,10,1.6),'Amber')
+    # Visible eyelet, rolled crimp and lead towards the box. Stop at occlusion.
+    ring=cyl(q+Z,Z,7,2,3.45)+block(q+[-9,0,1],(9,6,2),.7)
+    ring+=cyl(q+[-16,0,3],X,3,9,2.1)
+    add('LH body eyelet',ring,'Zinc')
+    add('LH body earth fastener',cyl(q-Z*4,Z,3,12)+cyl(q+Z*2.8,Z,6.6,1.6)+cyl(q+Z*6,Z,5.8,4.8,0,6),'Zinc')
+    line('LH body lead visible end',[q+[-20.5,0,3],q+[-24,0,3],q+[-28,-4,3],
+         q+[-29,-15,3],q+[-34,-24,2],q+[-42,-29,6],q+[-44,-33,8]],2)
     source='WI-215 · WI-25594 · B14'
     def st(x,y,z):return np.array([185+x,y,636+z])
     add('Starter motor yoke',cyl(st(0,46,0),Y,37,98,32),'Steel')
@@ -330,12 +406,27 @@ else:
     add('B40 diagnostic port',block((410,559,616),(54,27,22),4)-block((410,559,610),(46,20,21),3),'Pale nylon')
     add('Diagnostic port contacts',merge([cyl((410+(i%8-3.5)*5,554+10*(i//8),614),Z,.8,12,0,8) for i in range(16)]),'Zinc')
     source='WI-16 · WI-24813'
-    add('Cabin fuse panel',block((644,508,740),(116,29,102),4),'Socket')
+    add('Cabin fuse panel',block((679,508,740),(166,29,102),4),'Socket')
+    ribs=[]
     for i in range(1,34):
         row,col=(i+1)%7,(i+1)//7
-        fuse('Cabin fuse '+str(i),[619+col*17,528,778-row*12],(13,11,5),i)
+        x,z=648+col*17,778-row*12
+        fuse('Cabin fuse '+str(i),[x,528,z],(13,11,5),i)
+        ribs.append(block((x,525,z),(16,5,9),.6)-block((x,525,z),(13.5,8,6)))
+    add('Cabin blade retainers',merge(ribs),'Pale nylon')
     for i,name in enumerate(('Ignition two','Accessory')):
-        add('Cabin '+name+' relay',block((668,484,774-66*i),(19,19,23),2),'Vapor')
+        add('Cabin '+name+' relay',block((739,484,774-66*i),(19,19,23),2),'Vapor')
+    # WI-16 front is viewed from inside the car. A–H wire counts per WI-20/21.
+    fb=[('i5',20,608,740,1),('i152',20,625,740,1),
+        ('B52',24,692,750,-1),('B152',10,658,721,-1),
+        ('B158',8,714,764,-1),('B159',9,714,717,-1),
+        ('AB35',2,612,746,-1),('i193',2,612,720,-1)]
+    for name,count,x,z,side in fb:
+        y=508+side*14.5
+        h=count*2.1+8
+        add(name+' FB plug',block((x,y+side*8,z),(14,16,h),1.1)
+            +block((x+6,y+side*9,z),(4,7,8),.5),'Grey' if name=='B152' else 'Brown' if name=='B159' else 'Pale nylon')
+        add(name+' FB contacts',merge([cyl((x+2.6*(-1)**i,y+side*17,z+4.2*(i//2-(count//2-1)/2)),Y,.85,2,0,8) for i in range(count)]),'Copper')
     # WI-242 puts B220 beside the passenger-side ECM, separate from the F/B.
     source='WI-16, WI-137, WI-242 · B220'
     add('B220 relay holder',block((-505,445,693),(38,25,132),3),'Socket')
@@ -364,7 +455,7 @@ else:
     add('B515 charge lug',cyl((3,-403,786),Y,10,8,4),'Copper')
     add('B515 stud',cyl((3,-401,786),Y,3.9,19),'Zinc')
     add('Charge boot',cyl((3,-397,786),Y,13,18)-cyl((3,-402,786),Y,11,22)-cyl((4,-388,786),Y,5.4,12),'Positive')
-    line('Charge lead',[[4,-387,786],[40.8,-375.4,827],[28.1,-395.4,854.4],[7,-367,843],[87,-387,875],[286,-377,866],[373,-349,862],[442,-318,857],[492,-312,892],[492,-285,894]],5)
+    line('Charge lead',[[4,-387,786],[40.8,-375.4,827],[41,-390,855],[59,-389,869],[87,-387,875],[286,-377,866],[373,-349,862],[442,-318,857],[492,-312,892],[492,-285,894]],5)
     line('Battery link',[(398,-387,922.0625),(385,-387,922.0625),(381,-374,936),(390,-352,927),(432,-326,895),(454,-309,894),(454,-285,894)],6.1)
     line('Starter feed',[[398,-401,922.0625],[377,-401,922.0625],[329,-388,934],[326,-354,882],[340,-322,851],[334,-70,830],[319.4,22.6,832.8],[285,58,796],[223,139,701],[185,118,685],[185,103,685]],5.5)
     line('B14 start lead',[[185,103,699],[185,122,699],[243,161,761],[370.2,247.5,852.9],[378,245,845]],2.5,'Pale nylon')
@@ -375,15 +466,15 @@ else:
         add('Earth bolt '+str(i),cyl(p,Z,3.9,12)+cyl(np.array(p)+Z*5,Z,6,6,0,6),'Zinc')
     source='WI-234, WI-235, WI-247, WI-248 · WI-25611, WI-25617'
     plug('RH B3 air meter',(-405,-329,927),5,'Socket')
-    line('MAF and temperature branch',[[-405,-319,927],[-346,-248,931],[-316,-165,839],[-308,86,845],[-344,172,803]],4)
-    line('B471 signal',[[-34,-389,785],[-11.3,-377.8,837.4],[-48,-363,857],[-123,-356,880],[-245,-329,850],[-297,-257,797],[-314,-111,837],[-308,86,845]],3)
+    line('MAF and temperature branch',[[-405,-320.5,927],[-346,-248,931],[-316,-165,839],[-308,86,845],[-344,172,803]],4)
+    line('B471 signal',[[-34,-391.5,785],[-11.3,-377.8,837.4],[-48,-363,857],[-123,-356,880],[-245,-329,850],[-297,-257,797],[-314,-111,837],tap('wiring.maf.and.temperature.branch',3)],3)
     plug('B21 engine',(-232,86,780),54,'Socket',3)
     plug('B22 engine',(-150,86,780),16,'Pale nylon',2)
-    line('Engine loom crossover',[(-277,-114,739),(-255,-31,769),(-232,77,780)],7)
-    line('Engine loom LH',[[277,-119,739],[274.3,-126.1,753.5],[254,24,777],[245,47,808.4],[231,108,774],[95,122,775],[-42,123,773],[-150,77,780]],6)
-    line('Engine bulkhead branch',[(-150,96,780),(-211,120,787),(-232,96,780),(-301,168,796),(-344,172,803)],9)
-    line('E4 valve lead',[(105,-19,789),(119,2,763),(145,84,769),(143,119,775)],3)
-    line('E18 valve lead',[[147,-27,798],[159,-15,823],[171,32,827],[211,106,801],[231,108,774]],3)
+    line('Engine loom crossover',[(-277,-114,739),(-255,-31,769),(-232,77.5,780)],7)
+    line('Engine loom LH',[[277,-119,739],[274.3,-126.1,753.5],[254,24,777],[245,47,808.4],[231,108,774],[95,122,775],[-42,123,773],[-150,77.5,780]],6)
+    line('Engine bulkhead branch',[(-150,94.5,780),(-211,120,787),(-232,96,780),(-301,168,796),(-344,172,803)],9)
+    line('E4 valve lead',[(105,-19,789),(119,2,763),(145,84,769),tap('wiring.engine.loom.lh',5)],3)
+    line('E18 valve lead',[[147,-27,798],[159,-15,823],[171,32,827],[211,106,801],tap('wiring.engine.loom.lh',4)],3)
     for sign,bank,x in [(-1,'RH ',-277),(1,'LH ',277)]:
         add(bank+'cam position pickup',cyl((sign*330,-198,700),Z,8,24),'Socket')
         line(bank+'cam lead',[(sign*330,-198,712),(sign*307,-206,731),(x,-221,739)],2.6)
@@ -392,12 +483,12 @@ else:
     line('ECM bulkhead branch',[(-344,172,803),(-373,311,767),(-355,432,722),(-353,512,710),(-410,510,710)],10)
     for i in range(4):
         z=693+(i-1.5)*44
-        line('ECM branch '+str(i),[(-410,490,z),(-410,510,z),(-410,510,710)],5)
+        line('ECM branch '+str(i),[(-410,489.5,z),(-410,510,z),(-410,510,710)],5)
+    line('Cabin distribution',[(407,499,710),(421,526,697),(500,524,688),(577,536,690),(596,512,714)],8)
     for i in [-1,1]:
-        line('TCM branch '+str(i),[(405,507,700+i*32),(406,527,700+i*32),(406,527,710),(407,499,710)],5)
-        line('BIU branch '+str(i),[(539,511,714+i*27),(539,530,714+i*27),(539,536,708),(500,524,688)],5)
-    line('Cabin distribution',[(407,499,710),(421,526,697),(500,524,688),(577,536,690),(586,512,714)],8)
-    line('DLC branch',[(410,559,627),(408,563,654),(461,541,670),(500,524,688)],4)
+        line('TCM branch '+str(i),[(405,506.5,700+i*32),(406,527,700+i*32),(406,527,710),(407,499,710)],5)
+        line('BIU branch '+str(i),[(539,510.5,714+i*27),(539,530,714+i*27),(539,536,708),tap('wiring.cabin.distribution',2)],5)
+    line('DLC branch',[(410,559,627),(408,563,654),(461,541,670),tap('wiring.cabin.distribution',2)],4)
     line('Main box trunk',[[415,-164.5,867],[415,-146,867],[381,-104,836],[378,-52,825],[364,92,836],[341.6,161.9,830],[370.7,246.4,846.4]],9)
     line('Fan harness',[(51,-688,766),(47,-667,736),(-70,-647,728),(-176,-650,736),(-291,-664,737),(-291,-673,766)],4)
     line('Fan power',[[51,-687,763],[59.4,-685.5,753.1],[63,-633,753],[290,-623,708],[337,-613,727],[345,-579,850],[353,-351,917],[366,-309,917],[371,-287,870]],5)
@@ -413,8 +504,8 @@ else:
         for j,(label,x,y,z) in enumerate([('dip',670,-584,804),('main',530,-660,779)]):
             add(B+label+' lamp holder',cyl(c(x,y+8,z),Y,17,23,7),'Socket')
             add(B+label+' dust seal',cyl(c(x,y+4,z),Y,21,10,17),'Rubber')
-            line(B+label+' pigtail',[c(x,y+15,z),c(x,y+28,z),c(608,-569,797)],3.6)
-        line(B+'combination lamp branch',[c(608,-566,797),c(590,-493,805),c(583,-369,878),c(473,-334,962),c(421,-303,960),c(395,-275,945)] + ([(344,-282,921),(344,-235,858),(350.5,-235,858)] if s==1 else [(-356,-245,921)]),4)
+            line(B+label+' pigtail',[c(x,y+15,z),c(x,y+28,z),c(608,-568.5,797)],3.6)
+        line(B+'combination lamp branch',[c(608,-568.5,797),c(590,-493,805),c(583,-369,878),c(473,-334,962),c(421,-303,960),c(395,-275,945)] + ([(344,-282,921),(344,-235,858),(350.5,-235,858)] if s==1 else [(-356,-245,921)]),4)
     source='WI-262, WI-263 · WI-25623'
     for s,B,code in [(1,'LH ','R28'),(-1,'RH ','R26')]:
         plug(B+code,c(660,3544,1007),4,'Pale nylon')
@@ -422,12 +513,39 @@ else:
             z=975+67*j
             add(B+name+' socket',cyl(c(664,3591,z),Y,15,32,7),'Socket')
             add(B+name+' globe',M.sphere(13,24).translate(c(664,3615,z)),'Amber' if not j else 'Pale nylon')
-            line(B+name+' lead',[c(664,3576,z),c(649,3560,z),c(660,3555,1007)],3)
+            line(B+name+' lead',[c(664,3576,z),c(649,3560,z),c(660,3552.5,1007)],3)
         group='wiring'
-        line(B+'rear harness',[c(660,3535,1007),c(654,3427,953),c(645,3138,935),c(718,2816,941),c(725,2301,809),c(603,2040,620),c(603,786,620),c(514,589,640),c(419,524,685)] + ([] if s==1 else [(-410,510,710)]),7)
+        line(B+'rear harness',[c(660,3535.5,1007),c(654,3427,953),c(645,3138,935),c(718,2816,941),c(725,2301,809),c(603,2040,620),c(603,786,620),c(514,589,640),c(419,524,685)] + ([] if s==1 else [(-410,510,710)]),7)
         group='lighting'
     group='wiring'
-    line('Pump branch',[(-603,2040,620),(-491,2075,603),(-277,2108,570),(-250,2202,514)],4)
+    line('Pump branch',[tap('wiring.rh.rear.harness',5),(-491,2075,603),(-277,2108,570),(-250,2203,509)],4)
+    # WI-234/235 identify the harness regions, not mounting coordinates.
+    # Representative five-way natural housings with recessed bus contacts.
+    source='WI-24, WI-25, WI-235 · Ground junctions'
+    for code,center,via,takeoff in [
+        ('B478',[368,-591,755],[347,-609,739],tap('wiring.fan.power',4)),
+        ('B479',[505,-317,934],[482,-332,939],tap('lighting.lh.combination.lamp.branch',3)),
+        ('B483',[-505,-317,934],[-482,-332,939],tap('lighting.rh.combination.lamp.branch',3))]:
+        p=np.array(center)
+        shell=block(p,(25,15,14),1.4)+block(p+Y*7,(8,4,8),1)
+        bus=block(p-Z*1.6,(20.8,2,1),.25)
+        shell-=block(p-Z*1.6,(21,2.2,1.2),.25)
+        for j in range(-2,3):
+            t=p+X*(4.3*j)
+            shell-=block(t+Z*3,(3.25,6.6,9),.35)
+            bus+=block(t+Z,(1.8,1,5),.22)
+        add(code+' housing',shell,'Pale nylon')
+        add(code+' terminals',bus,'Copper')
+        line(code+' loom branch',[p-Z*7,p-Z*15,p-Z*18-X*np.sign(p[0])*18,via,takeoff],3.1)
+    group='electrical'
+    source='WI-16 · WI-24813'
+    for j,(name,count,x,z,side) in enumerate(fb):
+        y=508+side*32.5
+        line(name+' FB loom',[(x,y,z),(x,y+side*16,z),(x-14,y+side*24,672-6*j),
+            (565,y+side*15,668-6*j),(548,534,685),tap('wiring.cabin.distribution',2)],3+count*.08)
+    from wipers11 import populate
+    source='WW-00644/45/61/62 · WI-151–152, 196–197'
+    populate(add,line,block,cyl,parts,tap,jacket)
     # FU-04999 / FU-04961 / FU-05070. Use existing floor curvature so
     # covers seat on their flanges without adding a second complete floor.
     source='FU-04999, FU-04961, FU-05070'
@@ -439,7 +557,7 @@ else:
         inner=cyl(point,Z,r,110,n=71)
         lid=(panel^outer).translate((0,0,2.25))
         if x<0:
-            loom=[(-277,2108,570),(-250,2202,514)]
+            loom=[(-277,2108,570),(-250,2203,509)]
             opening=tube(loom,9,32)
             lid-=opening
             gland=(tube(loom,11,32)-tube(loom,4.4,32)) ^ block((-255,2180,528),(40,45,11))

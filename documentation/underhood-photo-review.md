@@ -2,6 +2,8 @@
 
 Six photos were supplied on 21 December 2026. This index refers to the original sequence. The local paths are listed in the ignored file `.work/photo11/owner-reference.txt`. Use the originals privately. Keep photos, EXIF, barcodes and the stamped identification area out of shipped assets and source control.
 
+The LH apron eyelet, visible wire, fuse support, clip and yellow witness sleeve use photos 1–2. The circuit is unconfirmed. Photos 3, 5 and 6 guide the parked front wiper silhouettes. The hood conceals the pivots and the links.
+
 The observer is standing at the nose. Vehicle LH is on the right of the wide photo. Flash, foreshortening and grime limit color and depth estimates. Align a model camera against at least three fixed points per view before deriving dimensions. Use measured or catalog dimensions to establish scale.
 
 | Photo | Visible evidence | Use and outstanding checks |

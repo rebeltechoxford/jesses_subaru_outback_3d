@@ -85,27 +85,35 @@
     }
   },
   "electric11": {
-    "faces": 136222,
+    "faces": 289284,
     "groups": {
       "Structure": 4,
-      "electrical": 224,
+      "electrical": 408,
       "lighting": 38,
-      "wiring": 56
+      "wiring": 65
     },
     "images": 22,
     "materials": 20,
-    "parts": 322,
+    "parts": 515,
     "phase": "11",
     "retire": [
       "ref.floor",
-      "structure.ub.heelPan"
+      "structure.ub.heelPan",
+      "ref.wiper0",
+      "ref.wiper1",
+      "ref.rear.wiper",
+      "ref.hatch.pivot"
     ],
     "sections": {
       "Structure": [
         ""
       ],
       "electrical": [
-        ""
+        "",
+        "Front wipers",
+        "Rear wiper",
+        "Washer system",
+        "Wiper controls"
       ],
       "lighting": [
         ""

@@ -1,5 +1,13 @@
 # Change log
 
+## Phase 11 · Wiring, cabin panel and wiper preview · 21 December 2026
+
+[Cabin fuses](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Cabin%20fuses#anatomy) · [Front wipers](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Front%20wipers#anatomy) · [Rear wiper](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Rear%20wiper#anatomy) · [Washers](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Washer%20system#anatomy) · [Fuse support](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Fuse%20support#anatomy). The existing Site deployment succeeded with the prior audience. The Blender bridge was unavailable. The regenerated Electric11 file was opened visibly in Blender.
+
+The 515 electrical parts include 70 modeled runs with recorded centerlines, eight F/B plugs, three ground junctions, front crank and synchronizer, hatch drive, B70 switch, B396 sensor, dual pumps and pipes. Four old wiper shapes retired. WI-16, 20–25, 151–152, 196–197 and Subaru New Car Information 5-21 to 5-24 inform these changes. The visible eyelet in photo 2 has no confirmed circuit.
+
+Passed the volume and battery/panel checks, 7,280 battery poses and 50 roll checks, 113 trace branches and 361 crank-link samples. Build, phone and desktop checks and the Site test suite passed. The static screen reports 99 candidates including cowl, hatch, dash, panel and wiring contacts. Full moving clearance, individual wire continuity, parked dimensions, glass contact and washer routing remain open. The wiper geometry and linkage angles are estimates. Keep Phase 03 and 06 open. Next inspect the cowl and hatch mounting seats, the joint clearances and missing return paths.
+
 ## Phase 11 · Owner photo pass · 21 December 2026
 
 Compare the [battery and open panel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Battery%20and%20fuses#anatomy), [fuse positions](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Engine%20fuses#anatomy) and [underhood assembly](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=Electrical&section=Engine%20bay#anatomy). Toggle In-service finish for a clean comparison. The six references are indexed locally in the ignored .work/photo11/owner-reference.txt. Keep all photographs and stamped identifiers private.

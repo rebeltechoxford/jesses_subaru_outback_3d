@@ -10,7 +10,7 @@ import hashlib
 assets=Path('dist/assets')
 new=load(assets,['purge06'])
 tb=load(assets,['throttle06'])
-assert len(a)==8452 and len(new)==22 and len(tb)==25
+assert len(a)==8641 and len(new)==22 and len(tb)==25
 assert new.keys()&a.keys()==original
 e4='p11.wiring.e4.valve.lead'
 E='p08.emissions.egr.'

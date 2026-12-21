@@ -1,6 +1,14 @@
 # Phase 11 • Electrical, wiring and lighting
 
-**Engineering preview for the US 2010 Outback 3.6R with navigation.** The 322 objects use the vehicle frame. All remain grade E for position, geometry and finish. Factory connector names and pole counts establish identities. The 3D paths are illustrative. Do not infer wire positions, protective ratings, test points or a repair procedure from this model.
+**Engineering preview for the US 2010 Outback 3.6R with navigation.** The 515 objects use the vehicle frame. All remain grade E for position, geometry and finish. Factory connector names and pole counts establish identities. The 3D paths are illustrative. Do not infer wire positions, protective ratings, test points or a repair procedure from this model.
+
+## Wipers and cabin panel
+
+The front crank drives two rockers and a synchronizer. Drag the cycle slider or use Wipe and Park. Blade lengths are 650 mm driver, 475 mm passenger and 350 mm rear. The shared reservoir has a 4.5 L factory rating. Pump bodies, level float, nozzles, crank dimensions, park angles and glass contact are reconstructed. The rear sweep is illustrative. The parked body still needs clearance work around the cowl, dashboard, hatch drive, nozzles and spoiler.
+
+The driver’s lower panel follows WI-16. Twenty-five rated positions have feed and exit references from WI-20/21. The connector and terminal locations within the model are estimates. WI-151/152 and WI-196/197 distinguish B8, B70, B146, B147, B396 and D43. Twelve branches show B478, B479 or B483 returns. The pump relay coil uses B479/4. Its motor circuit is separate. The visible LH eyelet behind the main box has no confirmed circuit. Dashed spans are schematic.
+
+[Subaru 5-21 to 5-24](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/9.%20New%20Car%20Information.pdf#page=149) · [Front wiring](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=149) · [Rear wiring](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=194)
 
 ## Owner photo review
 
@@ -16,7 +24,7 @@ Photos 3–6 inform the engine-bay comparison. The alternator has a red charging
 
 Choose Engine fuses, Cabin fuses or a relay group, then tap a component. The branch menu separates load, control and signal paths. Back to box locates the selected component in orange. Trace circuit returns to its route. The ECU section exposes B134 through B137 and the engine-control relay holder B220 has its own section. The route selector also works without a precise tap.
 
-There are 24 relay representations, 85 fuse and link positions and 106 selectable branch records. The US H6 study assigns 64 protective ratings. Empty, alternate-engine and test positions remain distinguishable. WI-15 through WI-21 establish the layouts and feeds. Relay positions within reconstructed carriers and actual vehicle population still need inspection.
+There are 24 relay representations, 85 fuse and link positions and 113 selectable branch records. The US H6 study assigns 64 protective ratings. Empty, alternate-engine and test positions remain distinguishable. WI-15 through WI-21 establish the layouts and feeds. Relay positions within reconstructed carriers and actual vehicle population still need inspection.
 
 Amber shows a supply, blue a control or signal and green a return. A solid line follows the exported centerline of a modeled cable or bundle. A dash bridges a missing section, approximates a load or summarizes a ground path. A chassis return can span the entire vehicle. It does not indicate a dedicated wire. Shared loom sections may carry multiple signals. Pin labels come from the diagrams. This preview cannot establish physical continuity, terminal orientation, wire gauge or safe service steps.
 
@@ -54,14 +62,14 @@ python -B blender/scripts/electric11.py
 blender -b --factory-startup --python-exit-code 1 -P blender/scripts/electric11.py
 python -B scripts/check_electric11.py
 python -B scripts/check_battery_motion.py
-python -B scripts/register_system.py electric11 '["ref.floor","structure.ub.heelPan"]'
+python -B scripts/register_system.py electric11 '["ref.floor","structure.ub.heelPan","ref.wiper0","ref.wiper1","ref.rear.wiper","ref.hatch.pivot"]'
 node scripts/test-electrical.mjs
 ```
 
-The generator writes `blender/systems/Electric11.blend` and `.work/electric11/electric11.glb`. All meshes pass positive-volume, edge and winding checks in Blender. The GLB contains 20 PBR materials with 22 embedded images including the new markings atlas. 194 meshes have UVs. Other parts use solid factors for color, metalness and roughness.
+The generator writes `blender/systems/Electric11.blend` and `.work/electric11/electric11.glb`. All meshes pass positive-volume, edge and winding checks in Blender. The GLB contains 20 PBR materials with 22 embedded images including the new markings atlas. 316 meshes have UVs. Other parts use solid factors for color, metalness and roughness.
 
 ## Contact review
 
 Four exports produced 57, 35, 29 and 30 static external surface candidates. Rerouting eliminated the battery tray strike at the timing cover, branch contacts with brake lines and induction plumbing, and the rear loom crossings of the seat backs and wheelhouses. The last revision seated the RH fan lead in its socket, adding one expected contact.
 
-The test writes `.work/electric11/contacts.json` and uses staged or deployed cooling, fuel and driveline assets. A fifth export added two removable service covers, an apertured heel pan and a lead grommet. [FU-04999, FU-04961 and FU-05070](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=56) show a pump cover with a wired grommet and a separate sender cover. Their shapes, diameters and placement are estimates. The static check now finds 72 candidate pairs, including 46 on the replacement heel pan and 26 at electrical interfaces. All vertices of the superseded reference floor were within 0.001 mm of the three structural pans. The viewer drops that duplicate. The exported lead shows under 0.001 cubic mm interference with each new cover, the grommet and the pan. The service cover clips, fasteners, measured panel overlap and grommet compression remain open. Surface tests omit containment, cable flex, installation motion and production tolerances. The starter-to-bell alignment, terminal depth, relay seating, specific conductor paths, grounds, lamp bucket openings and body supports still need a physical or measured section check. HVAC, later cabin geometry and the coupled vehicle sweep require separate integration review.
+The test writes `.work/electric11/contacts.json` and uses staged or deployed cooling, fuel and driveline assets. A fifth export added two removable service covers, an apertured heel pan and a lead grommet. [FU-04999, FU-04961 and FU-05070](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=56) show a pump cover with a wired grommet and a separate sender cover. Their shapes, diameters and placement are estimates. The static check now finds 99 candidate pairs, including 46 on the replacement heel pan. All vertices of the superseded reference floor were within 0.001 mm of the three structural pans. The viewer drops that duplicate. The exported lead shows under 0.001 cubic mm interference with each new cover, the grommet and the pan. The service cover clips, fasteners, measured panel overlap and grommet compression remain open. Surface tests omit containment, cable flex, installation motion and production tolerances. The starter-to-bell alignment, terminal depth, relay seating, specific conductor paths, grounds, lamp bucket openings and body supports still need a physical or measured section check. HVAC, later cabin geometry and the coupled vehicle sweep require separate integration review.

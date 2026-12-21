@@ -1,4 +1,5 @@
 import { Group, Box3, Vector3, Plane, DoubleSide } from "three";
+import { wiperControls } from "./wipers.mjs";
 import { serviceFinish,underHood } from "./bay-finish.js";
 import { tracer,lid } from "./electrical-trace.mjs";
 import { identify,sectionFor } from "./electrical.mjs";
@@ -100,6 +101,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     setSelected(m);cut=cuts.get(m)||null;
     sync(true,true);
   },sub=>showGroup("Electrical",sub),()=>{fit(undefined,true);draw()});
+  const wipe=wiperControls(panel,draw);
   const finish=serviceFinish(panel,()=>sync());
   const group = () => (activeGroup ? groups.get(activeGroup) : parts);
   function setSelected(m) {
@@ -235,6 +237,8 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       $("strong").textContent="Engine bay · Preview";
       $(".at-note").textContent="Underhood assemblies · Mounts and routing estimated";
     }
+    if(selected?.userData.section==="Fuse support" || (!selected && activeGroup==="Electrical" && section.value==="Fuse support"))
+      $(".at-note").textContent="LH body lead · Visible to the edge of the fuse box. Circuit unconfirmed.";
     const note=atf.sync(cuts.size>0);
     if(note){
       const evidence=study.querySelector("a");
@@ -265,6 +269,17 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       study.hidden=true;
       $("[data-all]").hidden=true;
       $(".at-note").textContent="Circuit preview · "+identify(selected.userData.occurrence).section;
+    }
+    const electrical=!tracing&&activeGroup==="Electrical"?section.value:"";
+    wipe(electrical,parts);
+    if(!selected && ["Front wipers","Rear wiper","Cabin fuses","Washer system","Wiper controls"].includes(electrical)){
+      $(".at-note").textContent=({
+        "Front wipers":"650 / 475 mm · Drag to turn the crank · Sweep estimated",
+        "Rear wiper":"350 mm · Estimated hatch sweep",
+        "Cabin fuses":"Driver’s lower dash · Tap a fuse for its circuit · WI-16",
+        "Washer system":"4.5 L nominal · B146 front · B147 rear · B396 level",
+        "Wiper controls":"B70 · Tap the connector for switch circuits"
+      })[electrical];
     }
     finish.show(!tracing&&activeGroup==="Electrical"?section.value:"",parts,original);
     for (const [k, { button, toggle }] of rows) {
@@ -351,7 +366,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     } else if(name==="Electrical" && section.value==="Battery and fuses"){
       for(const m of parts){
         const {system,occurrence:id,section:s}=m.userData;
-        if(system==="Electrical"&&["Battery","Engine fuses","Fan & DRL"].includes(s)&&!lid(id))continue;
+        if(system==="Electrical"&&["Battery","Engine fuses","Fan & DRL","Fuse support"].includes(s)&&!lid(id))continue;
         if(["p11.wiring.battery.link","p11.wiring.battery.earth","p11.wiring.earth.lug.0","p11.wiring.earth.bolt.0"].includes(id))continue;
         hidden.add(m);
       }
@@ -362,6 +377,13 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
           (section.value && sectionOf(m) !== section.value)
         )
           hidden.add(m);
+    if(name==="Electrical"){
+      if(section.value==="Cabin harness")for(const m of parts)
+        if(m.userData.section==="Cabin fuses"||m.userData.occurrence==="p11.wiring.cabin.distribution")hidden.delete(m);
+      const extra={"Front wipers":["ref.windshield","ref.cowl"],"Rear wiper":["ref.hatch.glass"],
+        "Cabin fuses":["p11.electrical.cabin.ignition.two.relay","p11.electrical.cabin.accessory.relay"]}[section.value];
+      if(extra)for(const m of parts)if(extra.includes(m.userData.occurrence))hidden.delete(m);
+    }
     search.value = "";
     results();
     mobileClose();
@@ -526,9 +548,12 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
           for (const m of parts) {
             const d = m.userData;
             const device=identify(d.occurrence);
+            if(/^B4(78|79|83)$/.test(device?.section))d.system="Electrical";
             if(d.system==="Electrical"){
               d.section=sectionFor(d.occurrence)||d.section;
+              if(d.drawing==="Owner 1–2 · LH fuse support")d.section="Fuse support";
               if(device)d.label=device.label;
+              if(d.occurrence.endsWith(".fb.loom")) d.section="Cabin harness";
             }
             original.set(m, m.material);
             m.searchText = [d.system, d.label, d.occurrence, d.catalogue,device?.paths.map(p=>p.name).join(" ")]
@@ -559,6 +584,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
               ["heater", "fans"].includes(d.section)
             )
               share("HVAC", d.section);
+            if (/^B4(78|79|83)$/.test(d.section)) share("Wiring", d.section);
             if (id.startsWith("p11.Structure."))
               share("Fuel delivery", "Access covers");
             if (id.startsWith("p06.e11.")) {

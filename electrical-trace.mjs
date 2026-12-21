@@ -9,7 +9,7 @@ import {
 import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
-import { circuits, devices, points, wiring } from "./electrical.mjs";
+import { circuits, devices, points, wiring, ports } from "./electrical.mjs";
 
 const local = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
 const key = (id) => "p11.electrical." + id;
@@ -25,10 +25,10 @@ export function tracer(panel, root, select, back, refit) {
   root.add(group);
   ui.style.cssText = "font-size:12px;line-height:1.45;margin-top:6px";
   ui.hidden = true;
-  ui.innerHTML = `<div class="ref-row"><select style="min-width:0;flex:1" data-circuit aria-label="Electrical component"><option value="">Find a fuse, relay or ECU…</option></select><button data-box>Back to box</button></div>
+  ui.innerHTML = `<div class="ref-row"><select style="min-width:0;flex:1" data-circuit aria-label="Electrical component"><option value="">Find fuse, relay, ECU or ground…</option></select><button data-box>Back to box</button></div>
  <div data-route><div class="ref-row"><select style="flex:1;min-width:0" data-branch aria-label="Circuit branch"></select><button data-route-fit>Fit trace</button></div>
- <div data-chain style="font-weight:600"></div><span data-detail></span> <a target="_blank" rel="noopener" style="color:#ffbd80" data-wi></a>
- <div data-legend><span style="color:#ffbf53">● Feed</span> · <span style="color:#7dcfff">● Control / signal</span> · <span style="color:#52eaca">● Return</span><br>Solid follows model · dashed links & ground are schematic</div></div>`;
+ <div data-chain style="font-weight:600"></div><span data-detail></span> <a target="_blank" rel="noopener" style="color:#ffbd80" data-wi></a> <a target="_blank" rel="noopener" style="color:#52eaca" data-ground></a>
+ <div data-legend><span style="color:#ffbf53">● Feed</span> · <span style="color:#7dcfff">● Control / signal</span> · <span style="color:#52eaca">● Return</span><br>Solid follows modeled loom · dashed spans are schematic</div></div>`;
   panel.append(ui);
   const find = (q) => ui.querySelector("[data-" + q + "]"),
     menu = find("circuit"),
@@ -198,6 +198,7 @@ export function tracer(panel, root, select, back, refit) {
     }
     function step(token) {
       const [id, start, end] = token.replace(/^-/, "").split(":");
+      if (id === "drl" && path.steps.some(s => s.startsWith("-beam"))) color = 0x0ce6bb;
       const p = points[id];
       if (circuits[id]) {
         jump(center(add(circuits[id].id)));
@@ -208,13 +209,16 @@ export function tracer(panel, root, select, back, refit) {
         dot(last);
       } else {
         const wire = add(
-          nodes.has("p11.wiring." + p)
+          nodes.has(key(p)) ? key(p) : nodes.has("p11.wiring." + p)
             ? "p11.wiring." + p
             : "p11.lighting." + p,
         );
-        if (start !== undefined) visible.delete(wire);
-        const ps = wire.userData.wireMM
-          .slice(+(start || 0), end ? +end + 1 : undefined)
+        const {wireMM,wireStops} = wire.userData;
+        const first = start === undefined ? 0 : wireStops[+start];
+        const final = end === undefined ? wireMM.length-1 : wireStops[+end];
+        if (!(first < final)) throw Error("Invalid wire section " + token);
+        const ps = wireMM
+          .slice(first, final + 1)
           .map(local);
         if (token.startsWith("-")) ps.reverse();
         jump(ps[0]);
@@ -223,12 +227,21 @@ export function tracer(panel, root, select, back, refit) {
       }
     }
     if (!signal && path.type !== "Motor") step("link");
-    path.steps.forEach(step);
+    const alternate=path.panel?.refs.find(ref=>ports[ref[0]]===code);
+    const route=path.steps.slice();
+    if(alternate){
+      const i=route.indexOf(path.panel.f);
+      route.splice(i+1,2,code,"fb"+alternate[0]);
+    }
+    route.forEach(step);
     if (path.steps.includes("motor")) {
       add(key("starter.motor.yoke"));
       add(key("starter.solenoid"));
     }
     if (path.steps.includes("pumpLine")) {
+      add("p08.fuel.pump.electrical.connection");
+      add("p08.fuel.pump.motor.lead.0");
+      add("p08.fuel.pump.motor.lead.1");
       jump(center(add("p08.fuel.fuel.pump.motor")));
       add("p08.fuel.pump.pickup.strainer");
     }
@@ -246,6 +259,8 @@ export function tracer(panel, root, select, back, refit) {
             "p11.lighting." + side.toLowerCase() + "h." + part + ".lamp.holder",
           );
       }
+    for (const [token,prefix] of [["B8","front.motor."],["D43","hatch.motor."],["B146","b146.pump."],["B147","b147.pump."],["B396","washer.level."]])
+      if (path.steps.includes(token)) for (const [id,m] of nodes) if (id.startsWith(key(prefix)))visible.add(m);
     if (path.steps.at(-1) !== code)
       mark(
         last,
@@ -263,6 +278,15 @@ export function tracer(panel, root, select, back, refit) {
         path.steps.includes("-alt")
       )
         step("-strap");
+      if (path.steps.includes("B146")||path.steps.includes("B147"))
+        ["wash"+(path.steps.includes("B146")?"F":"R"),"trunk","dash:5:8","stalk","B70"].forEach(step);
+      if (path.ground) {
+        const {junction,pin,steps} = path.ground;
+        steps.forEach(step);
+        step(junction);
+        add("p11.wiring." + junction.toLowerCase() + ".terminals");
+        if (code !== junction) mark(last, junction + " / " + pin, "#52eaca");
+      }
       step("-earth");
       jump(center(add(key("negative.post"))));
       dot(last);
@@ -289,7 +313,7 @@ export function tracer(panel, root, select, back, refit) {
         ? "Back to ECU"
         : open === "Starter"
           ? "Locate stud"
-          : "Back to box";
+          : /^B4/.test(open) ? "Locate junction" : /wiper|washer/i.test(open) ? "Locate part" : "Back to box";
     if (suspended && c?.paths.length) find("box").textContent = "Trace circuit";
     find("route").hidden = !c || suspended;
     if (!c) return false;
@@ -312,20 +336,27 @@ export function tracer(panel, root, select, back, refit) {
     );
     branch.value = String(index);
     branch.hidden = find("route-fit").hidden = find("legend").hidden = !p;
-    find("detail").textContent = p?.note || c.status || "";
+    const g = p?.ground, ref = find("ground");
+    ref.hidden = !g;
+    if (g) {
+      ref.href = wiring + "#page=" + (g.page - 2);
+      ref.textContent = "WI-" + g.page + " ↗";
+    }
+    const panelNote = p?.panel ? "F/B " + p.panel.entry + " → " + p.panel.refs.join(", ") : "";
+    find("detail").textContent = [p?.note || c.status, panelNote, g?.note].filter(Boolean).join(" · ");
     const wi = find("wi"),
       page = p?.page || c.page;
     wi.href = wiring + "#page=" + (page - 2);
     wi.textContent = "WI-" + page + " ↗";
     const stops =
-      p?.steps
+      p?.steps.map((x,i)=>p.panel && p.steps[i-1]===p.panel.f && p.panel.refs.some(ref=>ports[ref[0]]===code)?code:x)
         .filter((x) => circuits[x])
         .map((x) => circuits[x].label.split(" · ")[0]) || [];
     find("chain").textContent = !p
       ? ""
       : p.type === "Signal"
         ? [...stops, p.name].join(" → ")
-        : ["B+", ...stops, p.name, "Ground", "B−"].join(" → ");
+        : ["B+", ...stops, p.name, g ? g.junction + " / " + g.pin : "Ground", "B−"].join(" → ");
     if (!p || suspended) return false;
     draw(p, selected);
     return true;
@@ -351,6 +382,10 @@ export function tracer(panel, root, select, back, refit) {
     direction(system, section) {
       if (group.children.length) return new Vector3(0.28, 1, 0.24);
       if (system !== "Electrical") return;
+      if (section === "Fuse support" || /^B4/.test(section)) return new Vector3(.04, 1, .45);
+      if (section === "Front wipers") return new Vector3(0.02, .97, .7);
+      if (section === "Rear wiper") return new Vector3(0, .83, -.9);
+      if (section === "Wiper controls") return new Vector3(0.16, .7, -.9);
       if (section === "Engine bay") return new Vector3(0, 0.9, 0.75);
       if (section === "Battery and fuses") return new Vector3(0.12, 1, 0.39);
       if (section === "Battery") return new Vector3(0.12, 1, 0.54);

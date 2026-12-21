@@ -13,7 +13,7 @@ for name in ['fuel08','drive10','cooling07']:
  d.update({k:(v,f) for k,(v,f,m) in load(path,[name]).items()})
 for n in ('drive10','fuel08','exhaust09'):
  for key in json.loads(Path('dist/systems/index.json').read_text())[n]['retire']:d.pop(key,None)
-for key in ('ref.floor','structure.ub.heelPan'):d.pop(key,None)
+for key in ('ref.floor','structure.ub.heelPan','ref.wiper0','ref.wiper1','ref.rear.wiper','ref.hatch.pivot'):d.pop(key,None)
 bounds={k:np.stack([v.min(0),v.max(0)]) for k,(v,f) in d.items()}
 keys=list(d)
 a,b=np.array(list(bounds.values())).transpose(1,0,2)
@@ -32,7 +32,7 @@ def getAsset(name):
  if not (path/(name+'.glb')).exists():path=Path('dist/assets')
  return load(path,[name])
 parts=getAsset('electric11')
-assert len(parts)==322
+assert len(parts)==515
 from passages import solid
 def battery(key):
  return parts['p11.electrical.'+key][0]
