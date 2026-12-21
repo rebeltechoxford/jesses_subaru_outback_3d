@@ -193,15 +193,21 @@ for j in range(3):
 box('recovery.stay','Reservoir carrier',(333,-706,685),(12,48,25),'Polyamide',2)
 tube('overflow','Overflow + recovery hose',[(226,-777,877),(241,-777,877),(264,-707,877),(317,-696,877),(367,-673,877),(367,-673,838)],4.5,thick=1.25,bend=15)
 drawing='CO-02604';section='hoses'
-for tag,x,xx in [('LH',121,76),('RH',-88,-58)]:
- tube(tag+'.upper',tag+' upper radiator hose',[(x,-720,829.6),(x,-680,829.6),(xx,-642,893),(xx,-559,893)],17.8,thick=3.6,bend=29)
- clamp(tag+'.tankClamp',(x,-708,829.6),Y,17.8)
- clamp(tag+'.engineClamp',(xx,-574,893),Y,17.8)
- tube(tag+'.header',tag+' upper crossover branch',[(xx,-559,893),(xx,-515,893),(9,-515,893)],14,'Aluminum',3)
+# Independent cast head outlets connect to the two radiator sleeves.
+# The fitted profiles are exported by scripts/hot_outlets.py.
+import json
+for key,(v,f) in json.loads((ROOT/'.work/hot06/cooling.json').read_text()).items():
+ side,kind=key[4:].split('.',1)
+ if kind=='in.mouth':
+  bpy.data.objects.remove(bpy.data.objects[key],do_unlink=True)
+  section='radiator'
+  part(key[4:],side+' upper radiator neck','Polyamide',[V(p)-V((0,12,-26)) for p in v],f)
+  section='hoses'
+ elif kind=='upper':part(key[4:],side+' upper radiator hose','Nitrile',v,f)
+ else:part(key[4:],side+(' clamp ear' if 'ear' in kind else ' upper hose clamp'),'Zinc',v,f)
 tube('return','Lower radiator hose',[(243,-720,442.4),(243,-652,442.4),(226,-597,395),(219,-535,395),(219,-496,395)],21,thick=3,bend=38)
 clamp('return.clamp',(243,-707,442.4),Y,21)
 clamp('return.lower',(219,-510,395),Y,21)
-tube('header','Upper crossover pipe',[(99,-48,725),(99,29,725),(99,29,893),(99,-357,893),(9,-455,893),(9,-515,893)],14,'Aluminum',2.8,bend=37)
 section='heater';drawing='CO-02609'
 corrugations('heater',(0,340,790),264,100,27,20,34)
 for i,side in [(-1,'RH'),(1,'LH')]:
@@ -213,5 +219,5 @@ for side,x,y,z,dest in [('LH',147,-27,718,60),('RH',99,35,732,-60)]:
  tube(side+'.heater',side+' heater hose',[(x,y,z),(x,90,z),(dest,205,781),(dest,288,781)],10.5,thick=2.5,bend=38)
  clamp(side+'.outlet',(x,y+17,z),Y,10.5)
 print('Cooling components',len(scene.objects))
-bpy.ops.export_scene.gltf(filepath=str(ROOT/'.work/cooling07/cooling07.glb'),export_format='GLB',export_extras=True,export_yup=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'blender/systems/Cooling07.blend'),compress=True)
+bpy.ops.export_scene.gltf(filepath=str(ROOT/'.work/hot06/new/cooling07.glb'),export_format='GLB',export_extras=True,export_yup=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'.work/hot06/new/Cooling07.blend'),compress=True)

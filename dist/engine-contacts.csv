@@ -235,6 +235,7 @@ ez.LH.cylinder.head,ez.LH.rail.bracket.0,head,intake,air or fuel system
 ez.LH.cylinder.head,ez.LH.rail.bracket.1,head,intake,air or fuel system
 ez.LH.cylinder.head,ez.LH.rear.carrier,head,head,casting or fitted detail
 ez.LH.cylinder.head,ez.centre.chain.case.seal,head,timing,sealing interface
+ez.LH.cylinder.head,ez.centre.head.outlet.LH,head,cooling,plumbing or switch
 ez.LH.cylinder.head,ez.centre.heater.pipe.pad.1,head,cooling,plumbing or switch
 ez.LH.cylinder.head.chain.land,ez.LH.deck,head,case,casting or fitted detail
 ez.LH.cylinder.head.chain.land,ez.LH.head.gasket,head,gasket,sealing interface
@@ -880,6 +881,7 @@ ez.RH.cylinder.head,ez.RH.rail.bracket.0,head,intake,air or fuel system
 ez.RH.cylinder.head,ez.RH.rail.bracket.1,head,intake,air or fuel system
 ez.RH.cylinder.head,ez.RH.rear.carrier,head,head,casting or fitted detail
 ez.RH.cylinder.head,ez.centre.chain.case.seal,head,timing,sealing interface
+ez.RH.cylinder.head,ez.centre.head.outlet.RH,head,cooling,plumbing or switch
 ez.RH.cylinder.head.chain.land,ez.RH.deck,head,case,casting or fitted detail
 ez.RH.cylinder.head.chain.land,ez.RH.head.gasket,head,gasket,sealing interface
 ez.RH.cylinder.head.chain.land,ez.RH.valve.cover,head,valve,casting or fitted detail
@@ -1427,13 +1429,14 @@ ez.centre.compressor.shell,ez.centre.compressor.tie.1,accessories,accessories,ac
 ez.centre.compressor.shell,ez.centre.compressor.tie.2,accessories,accessories,accessory or mount
 ez.centre.compressor.shell,ez.centre.compressor.tie.3,accessories,accessories,accessory or mount
 ez.centre.compressor.shell,ez.centre.compressor.tie.4,accessories,accessories,accessory or mount
+ez.centre.compressor.shell,ez.centre.head.outlet.LH,accessories,cooling,plumbing or switch
 ez.centre.compressor.shell,ez.centre.upper.gusset.1,accessories,accessories,accessory or mount
 ez.centre.converter.tab.0,ez.centre.drive.plate.rim,plate,plate,rear assembly
 ez.centre.converter.tab.2,ez.centre.drive.plate.rim,plate,plate,rear assembly
 ez.centre.converter.tab.4,ez.centre.drive.plate.rim,plate,plate,rear assembly
 ez.centre.converter.tab.6,ez.centre.drive.plate.rim,plate,plate,rear assembly
+ez.centre.coolant.sender,ez.centre.sender.gasket,cooling,cooling,sealing interface
 ez.centre.coolant.sender,ez.centre.sender.plug,cooling,cooling,plumbing or switch
-ez.centre.coolant.sender,ez.centre.water.gallery,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.0,ez.centre.cooler.return,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.1,ez.centre.cooler.return,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.2,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
@@ -1677,6 +1680,7 @@ ez.centre.harness.fixing.0.hex,ez.centre.harness.fixing.0.seat,accessories,acces
 ez.centre.harness.fixing.0.seat,ez.centre.top.harness.stay,accessories,accessories,fastener or seat
 ez.centre.harness.fixing.1.hex,ez.centre.harness.fixing.1.seat,accessories,accessories,fastener or seat
 ez.centre.harness.fixing.1.seat,ez.centre.top.harness.stay,accessories,accessories,fastener or seat
+ez.centre.head.outlet.LH,ez.centre.sender.gasket,cooling,cooling,sealing interface
 ez.centre.heat.exchanger,ez.centre.oil.cooler.plate.0,cooling,cooling,plumbing or switch
 ez.centre.heat.exchanger,ez.centre.oil.cooler.plate.1,cooling,cooling,plumbing or switch
 ez.centre.heat.exchanger,ez.centre.oil.cooler.plate.2,cooling,cooling,plumbing or switch

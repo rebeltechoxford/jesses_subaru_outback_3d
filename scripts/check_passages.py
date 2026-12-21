@@ -21,6 +21,8 @@ for bank in ('LH','RH'):
     original[key]=case_support(bank,original[key]-seat())
     carved[key]+=solid(*current[f'ez.{bank}.journal.insert'][:2])
 cores={k:solid(*obj) for k,obj in data['cores'].items()}
+from hot_outlets import throat
+cores['coolant']+=throat('LH')+throat('RH')
 report={'method':'Compare uncut solids with the installed GLB. Ports are classified where each cutter exits the eight original solids. Dimensions are estimated. No hydraulic or thermal solver.',
         'cores':{},'castings':{},'sharedMM3':{},'units':'mm'}
 for a,b in combinations(cores,2):
@@ -55,7 +57,7 @@ for kind,m in cores.items():
         port=None
         if kind=='coolant':
             if z < -105:port='Block inlet'
-            if z > 93:port='Water outlet'
+            if z > 93:port='Head outlet' if abs(x)>200 else 'Heater supply'
         elif kind=='pressure':
             if z < -105:port='Pan oil supply'
             if abs(x)<20 and -33<z<-27:port='Main bearing saddle'
@@ -68,12 +70,21 @@ for kind,m in cores.items():
         rows.append([kind,port,'LH' if x>0 else 'RH',round(x,3),round(y,3),round(z,3)])
     pieces=len(m.decompose())
     assert pieces=={'return':2,'pressure':7,'coolant':1}[kind]
-    assert len(openings)==dict(pressure=35,coolant=3,**{'return':4})[kind]
+    assert len(openings)==dict(pressure=35,coolant=5,**{'return':4})[kind]
     if kind=='pressure':
         assert openings.count('Main bearing saddle')==7 and openings.count('Cam feed')==16
         assert openings.count('Oil control feed')==4
     # Remove extensions used to cut clean through the terminal faces.
     view=m ^ M.cube([700,400,200]).translate([-350,-200,-106])
+    if kind=='coolant':
+        # The sloping LH roof reaches above the old 94 mm heater cutoff.
+        view+=m ^ M.cube([20,20,6]).translate([200,-164,93])
+        # The two head passages finish at different heights. Trim each
+        # display core to the casting, just inside the fitted outlet.
+        for bank in ('LH','RH'):
+            face=original['ez.'+bank+'.cylinder.head']
+            excess=throat(bank)-face
+            view-=excess.translate([0,0,-.012])
     # Follow the actual stepped cam recess. OCV feeds cross its front edge.
     for sign in [-1,1]:
         for vertical in [-1,1]:

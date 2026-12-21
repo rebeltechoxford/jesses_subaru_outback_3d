@@ -5,6 +5,7 @@ import { pistonStudy } from "./piston-study.js";
 import crownCheck from "./dist/crown-clearance.json";
 import { caseSeam } from "./case-seam.js";
 import { journalStudy } from "./journals.js";
+import { headOutlets } from "./head-outlets.js";
 import { returnStudy } from "./return-study.js";
 import { outletStudy } from "./outlet-study.js";
 import { driveStudy } from "./drive-study.js";
@@ -238,7 +239,7 @@ export function engineStudy({ scene, side, frame, draw }) {
  <div class="ref-row frame-actions"><button data-angle="front">Front</button><button data-angle="rear">Rear</button><button data-angle="left">Left</button><button data-angle="top">Top</button><button data-angle="below">Below</button></div>
  <div class="ref-row"><label for="eng-split">Separate</label><input id="eng-split" style="min-width:40px;flex:2;accent-color:#ffa44c" type="range" min="0" max="100" value="0"><output>0%</output></div>
  <div class="frame-info" aria-live="polite"><div><strong></strong><a data-ref target="_blank" rel="noopener">Manual</a><a href="https://www.ebay.com/itm/316021369811" target="_blank" rel="noopener">Photo</a></div><span></span></div>
- <div class="ref-row frame-actions" data-timing hidden><select aria-label="Timing view" data-plane><option value="all">Complete drive</option><option value="valves">Cams &amp; valves</option><option value="single">One cylinder</option><option value="springs">Springs · cutaway</option><option value="piston">Piston + valves</option><option value="head">Head · cover off</option><option value="ports">Chamber side</option><option value="avcs">AVCS · open</option><option value="open">Engine · cover off</option><option value="installed">Engine · assembled</option><option value="well">Engine · sump off</option><option value="cover">Cover · inside face</option><option value="pan">Pan · inside face</option><option value="crank">Drive + crankshaft</option><option value="stack">Exploded layers</option><option value="main">Crank to idler</option><option value="LH">LH + water pump</option><option value="impeller">Water pump · wet side</option><option value="pumpStack">Water pump · exploded</option><option value="pocket">Water pump · pan recess</option><option value="outlet">Pump · both banks</option><option value="heater">Heater return</option><option value="RH">RH chain</option><option value="pump">Oil pump · cutaway</option><option value="closed">Oil pump · closed</option></select><button data-spin>Turn</button><button data-home>Marks</button></div>
+ <div class="ref-row frame-actions" data-timing hidden><select aria-label="Timing view" data-plane><option value="all">Complete drive</option><option value="valves">Cams &amp; valves</option><option value="single">One cylinder</option><option value="springs">Springs · cutaway</option><option value="piston">Piston + valves</option><option value="head">Head · cover off</option><option value="ports">Chamber side</option><option value="avcs">AVCS · open</option><option value="open">Engine · cover off</option><option value="installed">Engine · assembled</option><option value="well">Engine · sump off</option><option value="cover">Cover · inside face</option><option value="pan">Pan · inside face</option><option value="crank">Drive + crankshaft</option><option value="stack">Exploded layers</option><option value="main">Crank to idler</option><option value="LH">LH + water pump</option><option value="impeller">Water pump · wet side</option><option value="pumpStack">Water pump · exploded</option><option value="pocket">Water pump · pan recess</option><option value="outlet">Pump · both banks</option><option value="headsHot">Head outlets &amp; hoses</option><option value="heater">Heater return</option><option value="RH">RH chain</option><option value="pump">Oil pump · cutaway</option><option value="closed">Oil pump · closed</option></select><button data-spin>Turn</button><button data-home>Marks</button></div>
  <div class="ref-row frame-actions" data-oil hidden><select data-oil-stage aria-label="Oil assembly" style="flex:1.3;min-width:0"><option value="relief">Pump relief</option><option value="bypass">Filter bypass</option><option value="cartridge">Oil filter</option><option value="cooler">Cooler</option><option value="saddle">Cooler saddle</option><option value="hoses">Cooler hoses</option><option value="thermostat">Thermostat</option><option value="pump">Pump &amp; pickup</option><option value="switch">Pressure switch</option><option value="pan">Upper pan</option><option value="drill">Crank drillings</option><option value="seals">Seals</option><option value="system">Whole circuit</option></select><select data-oil-view aria-label="Oil display" style="flex:1;min-width:0"><option value="slice">Section</option><option value="ghost">See inside</option><option value="paths">Paths only</option></select><button data-intact>Uncut</button></div>
  <div class="ref-row frame-actions" data-fluid hidden><select style="flex:1;min-width:0" data-circuit aria-label="Circuit"><option value="all">All passages</option><option value="coolant">Coolant</option><option value="pressure">Pressure oil</option><option value="return">Oil drains</option></select><select style="flex:1;min-width:0" aria-label="Surrounding parts" data-walls><option value="bare">Passages only</option><option value="ghost">Ghost castings</option><option value="liners">Liners</option><option value="solid">Cut castings</option></select><button data-whole>Uncut</button></div>
  <div data-avcs hidden class="ref-row frame-actions"><select data-bank-cylinder aria-label="Cylinder" title="Cylinder" style="min-width:0;flex:1;padding:5px"><option value="1">#1 RH</option><option value="2">#2 LH</option><option value="3">#3 RH</option><option value="4">#4 LH</option><option value="5">#5 RH</option><option value="6">#6 LH</option></select><select data-advance aria-label="Intake advance in crank degrees" title="Intake advance in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">IN +0°</option><option value="5">IN +5°</option><option value="10">IN +10°</option><option value="15">IN +15°</option><option value="20">IN +20°</option><option value="25">IN +25°</option><option value="30">IN +30°</option><option value="35">IN +35°</option><option value="40">IN +40°</option><option value="45">IN +45°</option><option value="50">IN +50°</option></select><select data-retard aria-label="Exhaust retard in crank degrees" title="Exhaust retard in crank degrees" style="min-width:0;flex:1;padding:5px"><option value="0">EX −0°</option><option value="5">EX −5°</option><option value="10">EX −10°</option><option value="15">EX −15°</option><option value="20">EX −20°</option><option value="25">EX −25°</option><option value="30">EX −30°</option><option value="35">EX −35°</option><option value="40">EX −40°</option></select></div>
@@ -689,6 +690,10 @@ export function engineStudy({ scene, side, frame, draw }) {
   const crankAxis = new Vector3(0, 0, -1),
     toThree = ([x, y, z]) => new Vector3(x, z, -y).multiplyScalar(0.001);
   const outlet = outletStudy(root, toThree);
+  const hot = headOutlets(panel,root,parts,toThree,fitReport.crankMM,(reframe)=>{
+    if(reframe){selected=null;angle=hot.direction();}
+    update();
+  });
   const heater = returnStudy(panel, root, toThree, () => {
     selected = null;
     angle = heater.direction();
@@ -1048,6 +1053,10 @@ export function engineStudy({ scene, side, frame, draw }) {
     front: [0, 0.015, 1],
     coolingLines: [-0.44,-0.32,1],
     sprocket: [0.26, 0.24, 1],
+    hotFront:[.04,.38,1],
+    hotL:[.85,.46,.55],
+    hotR:[-.86,.42,.65],
+    senderClose:[.64,.27,1],
     waterRear: [.32,.22,-1],
     returnPipe:[1,.39,.48],
     returnBack:[.35,.24,-1],
@@ -1152,6 +1161,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       box.expandByPoint(root.localToWorld(toThree([-105,-202,-189])));
       box.expandByPoint(root.localToWorld(toThree([136,-50,-92])));
     }
+    if (sel.value === "chains" && plane.value === "headsHot") hot.bounds(box);
     if (sel.value === "chains" && plane.value === "heater") heater.bounds(box);
     if (box.isEmpty()) return;
     const size = box.getSize(new Vector3()),
@@ -1207,6 +1217,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         pocket: "waterPocket",
         outlet: "discharge",
         heater: heater.direction(),
+        headsHot: hot.direction(),
         stack: "iso",
         crank: "iso",
         installed: "iso",
@@ -1338,6 +1349,8 @@ export function engineStudy({ scene, side, frame, draw }) {
     outlet(discharge, timerAngle);
     const returnView=timingView && layer==="heater";
     heater.show(returnView);
+    const headsHot=timingView && layer==="headsHot";
+    hot.show(headsHot);
     $("[data-avcs]").hidden = !detail;
     valves.update(
       timingView ? timerAngle : 0,
@@ -1371,6 +1384,11 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const p of parts) {
       const { o, base, move, key, orientation } = p;
       p.material ??= o.material;
+      if (headsHot) {
+        hot.place(p,selected,tint,ghost);
+        continue;
+      }
+      if (p.key==="hoseStudy") {o.visible=false;continue;}
       if (returnView) {
         heater.place(p,selected,tint,ghost);
         continue;
@@ -1934,7 +1952,7 @@ export function engineStudy({ scene, side, frame, draw }) {
             ". Hypothetical crank-axis roll."
         : desc;
     $("[data-timing]").hidden = !timingView;
-    const staticRecess = returnView || (timingView && layer === "pocket");
+    const staticRecess = headsHot || returnView || (timingView && layer === "pocket");
     $("[data-spin]").hidden = staticRecess;
     $("[data-home]").hidden = staticRecess;
     crankRow.hidden = !crankView || journals.practicing();
@@ -2210,6 +2228,20 @@ export function engineStudy({ scene, side, frame, draw }) {
               cover: "Inner face · AVCS dome pockets and crank seal.",
               pan: "Stamped lower pan · estimated depth and return lip.",
             }[mode];
+      if (headsHot) {
+        const view=hot.caption(d);
+        $("[data-ref]").href=manual+"#page="+(view==="sender"?27:view==="heater"?248:265);
+        photo.href="https://jdmenginedirect.com/cdn/shop/files/IMG_9460_1024x1024.jpg?v=1709308250";
+        engineLink.href=engineBlob;
+        engineLink.download="ez36.glb";
+        review.href="./head-outlets.json";
+        travel.href="?layer=heater#engine-timing";
+        travel.removeAttribute("download");
+        travel.textContent="Return";
+        finishes.href="?layer=outlet#engine-timing";
+        finishes.removeAttribute("download");
+        finishes.textContent="Pump";
+      }
       if (returnView) {
         heater.caption(d);
         $("[data-ref]").href=manual+"#page=247";
@@ -2548,6 +2580,7 @@ export function engineStudy({ scene, side, frame, draw }) {
         ? params.get("layer")
         : "all";
       heater.set(params.get("returnView"));
+      hot.set(params.get("headView"));
       angle = timingAngle(plane.value);
     }
     update();
@@ -2680,8 +2713,9 @@ export function engineStudy({ scene, side, frame, draw }) {
     update(false);
   };
   station.onchange = plane.onchange = () => {
-    if (["pocket","heater"].includes(plane.value)) stopTurn();
+    if (["pocket","heater","headsHot"].includes(plane.value)) stopTurn();
     if (plane.value==="heater") heater.set("route");
+    if (plane.value==="headsHot") hot.set("both");
     selected = null;
     angle = timingAngle(plane.value);
     update();
@@ -2749,7 +2783,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     },
     pick(ray) {
       // Ghosted castings stay visible but never catch the pick.
-      if (sel.value==="chains" && ["outlet","heater"].includes(plane.value)) {
+      if (sel.value==="chains" && ["outlet","heater","headsHot"].includes(plane.value)) {
         selected=ray.intersectObjects(parts.filter(p=>p.o.visible&&!p.o.material.transparent).map(p=>p.o),false)[0]?.object;
         update(false);
         return;

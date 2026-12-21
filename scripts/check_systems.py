@@ -46,11 +46,11 @@ for i,k in enumerate(keys):
         if fcl.collide(obj(k),obj(keys[j]),fcl.CollisionRequest(),fcl.CollisionResult()):
             pairs.append([k,keys[j]])
 Path('.work/system-contacts.json').write_text(json.dumps(pairs,indent=2))
-print(len(items),'meshes',len(retire),'superseded',(3847+2809)+len(items)-len(retire),'total',len(pairs),'cross-system contacts')
+print(len(items),'meshes',len(retire),'superseded',(3847+2812)+len(items)-len(retire),'total',len(pairs),'cross-system contacts')
 for k,j in pairs:print(k,j)
 review=json.loads(Path('documentation/system-contacts.json').read_text())
 assert {tuple(sorted(r)) for r in pairs}=={tuple(sorted(r)) for r in review},'Review changed cross-system contacts'
 for key,limit in [('p08.intake.boot.resonator',5),('p08.emissions.blow.by.hose',15)]:
-    gap=fcl.distance(obj('p07.header'),obj(key),fcl.DistanceRequest(),fcl.DistanceResult())
+    gap=min(fcl.distance(obj('p07.'+side+'.upper'),obj(key),fcl.DistanceRequest(),fcl.DistanceResult()) for side in ('RH','LH'))
     assert gap>=limit,(key,gap)
-    print(key,round(gap,4),'mm from crossover')
+    print(key,round(gap,4),'mm from upper hoses')

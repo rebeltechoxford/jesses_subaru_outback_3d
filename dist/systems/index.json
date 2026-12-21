@@ -1,12 +1,12 @@
 {
   "cooling07": {
-    "faces": 171404,
+    "faces": 187372,
     "groups": {
-      "cooling": 223
+      "cooling": 220
     },
     "images": 0,
     "materials": 12,
-    "parts": 223,
+    "parts": 220,
     "phase": "07",
     "retire": [],
     "sections": {

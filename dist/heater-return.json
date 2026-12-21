@@ -43,7 +43,7 @@
     "ez.centre.heater.pipe.tab.1",
     "ez.centre.heater.return"
   ],
-  "staticPairs": 219,
+  "staticPairs": 218,
   "worstMM3": 0.00087104,
   "seatsMM": {
     "ez.centre.heater.return / ez.centre.heater.bead": 0.0,

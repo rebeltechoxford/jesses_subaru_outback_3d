@@ -28,5 +28,5 @@ RH bore 3,92.0,92,ME-2 nominal
 RH pitch 1,98.4,98.4,secondary EZ36D reference
 RH pitch 2,98.4,98.4,secondary EZ36D reference
 overall width,798.0,,model only / ez.centre.timing.cover to ez.centre.timing.cover
-overall length,554.15,,model only / ez.centre.idler.nut.hex to ez.centre.heater.return
+overall length,622.1501,,model only / ez.centre.idler.nut.hex to ez.centre.water.outlet
 overall height,565.4,,model only / ez.centre.drain.plug.hex to ez.centre.throttle.stay

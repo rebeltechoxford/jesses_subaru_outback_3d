@@ -1,7 +1,9 @@
 circuit,interface,side,cutter_exit_center_x,cutter_exit_center_y,cutter_exit_center_z
 coolant,Block inlet,LH,87.0,-73.0,-107.0
 coolant,Block inlet,RH,-87.0,-73.0,-107.0
-coolant,Water outlet,LH,99.0,104.0,96.0
+coolant,Head outlet,LH,210.0,-154.0,99.088
+coolant,Head outlet,RH,-215.0,-172.0,97.0
+coolant,Heater supply,LH,99.0,104.0,96.0
 pressure,Cam feed,LH,287.797,-167.8,-61.899
 pressure,Cam feed,LH,287.797,-167.8,61.899
 pressure,Cam feed,LH,287.797,-24.6,-61.899

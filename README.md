@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Front cylinder head outlets · 21 December 2026
+
+[Both head outlets](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot#engine-timing) · [LH](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=LH#engine-timing) · [RH](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=RH#engine-timing) · [Temperature sensor](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=sender#engine-timing) · [Heater supply](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=heater#engine-timing) · [Bore probes](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=probe#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/head-outlets.json)
+
+Replaced the provisional rear crossover with two front cylinder head outlets, separate molded upper hoses and four clamped sleeves. The rear chamber now supplies the heater. The upright coolant temperature sensor seats on a separate washer at the LH outlet. The new viewer shows the plumbing against the belt drive and isolates each connection.
+
+Phase 06 remains open. The paths and hose sections are estimates. The RH riser is particularly narrow. Verify the actual separator, head castings, sender and connector, spring clamps, hot hose motion and radiator entrances. The largest modeled change in hose length was 18.90 mm. A clear route does not establish acceptable strain, flow or sealing. Retain the crank, access and mount watchlists.
+
+[Head outlet checks](documentation/phase06-head-outlets.md)
+
 ## Phase 06 · Heater return and mounts · 21 December 2026
 
 [Heater return](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater#engine-timing) · [Connector hose](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater&returnView=inlet#engine-timing) · [Front mount](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater&returnView=front#engine-timing) · [Rear mount](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater&returnView=rear#engine-timing) · [Bore probe](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater&returnView=probe#engine-timing) · [Fit data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/heater-return.json)

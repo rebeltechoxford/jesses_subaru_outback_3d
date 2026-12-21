@@ -1,0 +1,2308 @@
+{
+  "pairs": 245,
+  "residualMM3": {
+    "ez.centre.water.outlet / p07.RH.heater": 9.65e-05,
+    "ez.centre.head.outlet.LH / ez.LH.cylinder.head": 0.0002295,
+    "ez.centre.head.outlet.LH / p07.LH.upper": 0.0006313,
+    "ez.centre.head.outlet.RH / p07.RH.upper": 0.0005877,
+    "p07.LH.tankClamp / p07.LH.tankClamp.ear-1": 0.0001002,
+    "p07.LH.tankClamp / p07.LH.tankClamp.ear1": 0.0001007,
+    "p07.RH.tankClamp / p07.RH.tankClamp.ear-1": 9.99e-05,
+    "p07.RH.tankClamp / p07.RH.tankClamp.ear1": 9.95e-05
+  },
+  "seatsMM": {
+    "ez.centre.water.gallery / ez.LH.crankcase": 7e-06,
+    "ez.centre.water.gallery / ez.centre.water.outlet": 0.0,
+    "ez.centre.water.outlet / ez.centre.hose.bead": 0.0,
+    "ez.centre.water.outlet / p07.RH.heater": 0.0,
+    "ez.centre.coolant.sender / ez.centre.sender.plug": 0.0,
+    "ez.centre.coolant.sender / ez.centre.sender.gasket": 0.0,
+    "ez.centre.sender.gasket / ez.centre.head.outlet.LH": 0.0,
+    "ez.centre.head.outlet.LH / ez.LH.cylinder.head": 0.0,
+    "ez.centre.head.outlet.LH / p07.LH.upper": 0.0,
+    "p07.LH.upper / p07.LH.in.mouth": 0.0,
+    "p07.LH.tankClamp / p07.LH.upper": 0.044869,
+    "p07.LH.tankClamp / p07.LH.tankClamp.ear-1": 0.0,
+    "p07.LH.tankClamp / p07.LH.tankClamp.ear1": 0.0,
+    "p07.LH.engineClamp / p07.LH.upper": 0.009752,
+    "p07.LH.engineClamp / p07.LH.engineClamp.ear-1": 0.0,
+    "p07.LH.engineClamp / p07.LH.engineClamp.ear1": 0.0,
+    "ez.centre.head.outlet.RH / ez.RH.cylinder.head": 0.0,
+    "ez.centre.head.outlet.RH / p07.RH.upper": 0.0,
+    "p07.RH.upper / p07.RH.in.mouth": 0.0,
+    "p07.RH.tankClamp / p07.RH.upper": 0.044849,
+    "p07.RH.tankClamp / p07.RH.tankClamp.ear-1": 0.0,
+    "p07.RH.tankClamp / p07.RH.tankClamp.ear1": 0.0,
+    "p07.RH.engineClamp / p07.RH.upper": 0.00987,
+    "p07.RH.engineClamp / p07.RH.engineClamp.ear-1": 0.0,
+    "p07.RH.engineClamp / p07.RH.engineClamp.ear1": 0.0
+  },
+  "scope": "Estimated geometry. Smooth flex between collars, no pressure, heat or durability validation.",
+  "probes": {
+    "LH": {
+      "radiusMM": 1.6,
+      "offsetOverlapMM3": 597.57108,
+      "jacketOverlapMM3": 597.4761,
+      "points": [
+        [
+          209.83,
+          -110.8,
+          62.07
+        ],
+        [
+          210.0,
+          -154.0,
+          62.0
+        ],
+        [
+          210.0,
+          -154.0,
+          91.0
+        ],
+        [
+          210.0,
+          -154.0,
+          133.0
+        ],
+        [
+          210.0,
+          -197.0,
+          133.0
+        ],
+        [
+          219.0,
+          -241.0,
+          133.0
+        ],
+        [
+          219.0,
+          -280.0,
+          133.0
+        ],
+        [
+          219.0,
+          -295.0,
+          133.0
+        ],
+        [
+          218.8688,
+          -299.07914,
+          133.14272
+        ],
+        [
+          218.48274,
+          -302.89979,
+          133.56266
+        ],
+        [
+          217.85314,
+          -306.47506,
+          134.2475
+        ],
+        [
+          216.99135,
+          -309.81807,
+          135.18492
+        ],
+        [
+          215.90868,
+          -312.94193,
+          136.3626
+        ],
+        [
+          214.61646,
+          -315.85977,
+          137.76822
+        ],
+        [
+          213.12602,
+          -318.58471,
+          139.38945
+        ],
+        [
+          211.44869,
+          -321.12986,
+          141.21398
+        ],
+        [
+          209.59578,
+          -323.50834,
+          143.22948
+        ],
+        [
+          207.57864,
+          -325.73327,
+          145.42364
+        ],
+        [
+          205.40858,
+          -327.81777,
+          147.78414
+        ],
+        [
+          203.09693,
+          -329.77495,
+          150.29864
+        ],
+        [
+          200.65503,
+          -331.61795,
+          152.95484
+        ],
+        [
+          198.09419,
+          -333.35986,
+          155.7404
+        ],
+        [
+          195.42574,
+          -335.01382,
+          158.64302
+        ],
+        [
+          192.66102,
+          -336.59294,
+          161.65036
+        ],
+        [
+          189.81134,
+          -338.11034,
+          164.75011
+        ],
+        [
+          186.88804,
+          -339.57914,
+          167.92995
+        ],
+        [
+          183.90244,
+          -341.01245,
+          171.17755
+        ],
+        [
+          180.86587,
+          -342.4234,
+          174.4806
+        ],
+        [
+          177.78965,
+          -343.82511,
+          177.82677
+        ],
+        [
+          174.68512,
+          -345.23068,
+          181.20374
+        ],
+        [
+          171.56359,
+          -346.65325,
+          184.59919
+        ],
+        [
+          168.43641,
+          -348.10592,
+          188.00081
+        ],
+        [
+          165.31488,
+          -349.60182,
+          191.39626
+        ],
+        [
+          162.21035,
+          -351.15407,
+          194.77323
+        ],
+        [
+          159.13413,
+          -352.77578,
+          198.1194
+        ],
+        [
+          156.09756,
+          -354.48008,
+          201.42245
+        ],
+        [
+          153.11196,
+          -356.28007,
+          204.67005
+        ],
+        [
+          150.18866,
+          -358.18889,
+          207.84989
+        ],
+        [
+          147.33898,
+          -360.21964,
+          210.94964
+        ],
+        [
+          144.57426,
+          -362.38545,
+          213.95698
+        ],
+        [
+          141.90581,
+          -364.69944,
+          216.8596
+        ],
+        [
+          139.34497,
+          -367.17472,
+          219.64516
+        ],
+        [
+          136.90307,
+          -369.82441,
+          222.30136
+        ],
+        [
+          134.59142,
+          -372.66164,
+          224.81586
+        ],
+        [
+          132.42136,
+          -375.69951,
+          227.17636
+        ],
+        [
+          130.40422,
+          -378.95115,
+          229.37052
+        ],
+        [
+          128.55131,
+          -382.42967,
+          231.38602
+        ],
+        [
+          126.87398,
+          -386.1482,
+          233.21055
+        ],
+        [
+          125.38354,
+          -390.11986,
+          234.83178
+        ],
+        [
+          124.09132,
+          -394.35775,
+          236.2374
+        ],
+        [
+          123.00865,
+          -398.87501,
+          237.41508
+        ],
+        [
+          122.14686,
+          -403.68474,
+          238.3525
+        ],
+        [
+          121.51726,
+          -408.80007,
+          239.03734
+        ],
+        [
+          121.1312,
+          -414.23412,
+          239.45728
+        ],
+        [
+          121.0,
+          -420.0,
+          239.6
+        ],
+        [
+          121.0,
+          -453.0,
+          239.6
+        ]
+      ]
+    },
+    "RH": {
+      "radiusMM": 1.6,
+      "offsetOverlapMM3": 306.48315,
+      "jacketOverlapMM3": 317.0273,
+      "points": [
+        [
+          -209.83,
+          -159.8,
+          62.07
+        ],
+        [
+          -215.0,
+          -172.0,
+          62.0
+        ],
+        [
+          -215.0,
+          -172.0,
+          85.0
+        ],
+        [
+          -215.0,
+          -172.0,
+          146.0
+        ],
+        [
+          -248.0,
+          -193.0,
+          146.0
+        ],
+        [
+          -248.0,
+          -280.0,
+          146.0
+        ],
+        [
+          -248.0,
+          -295.0,
+          146.0
+        ],
+        [
+          -247.78579,
+          -299.71051,
+          146.12531
+        ],
+        [
+          -247.15549,
+          -304.14807,
+          146.49404
+        ],
+        [
+          -246.12758,
+          -308.32494,
+          147.09536
+        ],
+        [
+          -244.72057,
+          -312.25336,
+          147.91847
+        ],
+        [
+          -242.95295,
+          -315.9456,
+          148.95252
+        ],
+        [
+          -240.8432,
+          -319.4139,
+          150.18673
+        ],
+        [
+          -238.40983,
+          -322.67051,
+          151.61025
+        ],
+        [
+          -235.67133,
+          -325.72768,
+          153.21227
+        ],
+        [
+          -232.64618,
+          -328.59767,
+          154.98199
+        ],
+        [
+          -229.35288,
+          -331.29273,
+          156.90857
+        ],
+        [
+          -225.80993,
+          -333.82511,
+          158.98119
+        ],
+        [
+          -222.03581,
+          -336.20705,
+          161.18905
+        ],
+        [
+          -218.04903,
+          -338.45082,
+          163.52132
+        ],
+        [
+          -213.86806,
+          -340.56867,
+          165.96718
+        ],
+        [
+          -209.51142,
+          -342.57284,
+          168.51582
+        ],
+        [
+          -204.99758,
+          -344.47559,
+          171.15641
+        ],
+        [
+          -200.34505,
+          -346.28917,
+          173.87815
+        ],
+        [
+          -195.57231,
+          -348.02582,
+          176.6702
+        ],
+        [
+          -190.69786,
+          -349.69781,
+          179.52175
+        ],
+        [
+          -185.74019,
+          -351.31739,
+          182.42199
+        ],
+        [
+          -180.7178,
+          -352.8968,
+          185.36009
+        ],
+        [
+          -175.64917,
+          -354.44829,
+          188.32523
+        ],
+        [
+          -170.55281,
+          -355.98413,
+          191.30661
+        ],
+        [
+          -165.44719,
+          -357.51655,
+          194.29339
+        ],
+        [
+          -160.35083,
+          -359.05782,
+          197.27477
+        ],
+        [
+          -155.2822,
+          -360.62018,
+          200.23991
+        ],
+        [
+          -150.25981,
+          -362.21589,
+          203.17801
+        ],
+        [
+          -145.30214,
+          -363.85719,
+          206.07825
+        ],
+        [
+          -140.42769,
+          -365.55634,
+          208.9298
+        ],
+        [
+          -135.65495,
+          -367.32559,
+          211.72185
+        ],
+        [
+          -131.00242,
+          -369.1772,
+          214.44359
+        ],
+        [
+          -126.48858,
+          -371.1234,
+          217.08418
+        ],
+        [
+          -122.13194,
+          -373.17646,
+          219.63282
+        ],
+        [
+          -117.95097,
+          -375.34863,
+          222.07868
+        ],
+        [
+          -113.96419,
+          -377.65216,
+          224.41095
+        ],
+        [
+          -110.19007,
+          -380.09929,
+          226.61881
+        ],
+        [
+          -106.64712,
+          -382.70229,
+          228.69143
+        ],
+        [
+          -103.35382,
+          -385.4734,
+          230.61801
+        ],
+        [
+          -100.32867,
+          -388.42488,
+          232.38773
+        ],
+        [
+          -97.59017,
+          -391.56897,
+          233.98975
+        ],
+        [
+          -95.1568,
+          -394.91793,
+          235.41327
+        ],
+        [
+          -93.04705,
+          -398.48401,
+          236.64748
+        ],
+        [
+          -91.27943,
+          -402.27946,
+          237.68153
+        ],
+        [
+          -89.87242,
+          -406.31653,
+          238.50464
+        ],
+        [
+          -88.84451,
+          -410.60748,
+          239.10596
+        ],
+        [
+          -88.21421,
+          -415.16455,
+          239.47469
+        ],
+        [
+          -88.0,
+          -420.0,
+          239.6
+        ],
+        [
+          -88.0,
+          -453.0,
+          239.6
+        ]
+      ]
+    },
+    "heater": {
+      "radiusMM": 3.4,
+      "offsetOverlapMM3": 493.11259,
+      "jacketOverlapMM3": 714.4474,
+      "points": [
+        [
+          99.0,
+          104.0,
+          74.0
+        ],
+        [
+          99.0,
+          104.0,
+          112.0
+        ],
+        [
+          99.0,
+          104.0,
+          118.0
+        ],
+        [
+          99.0,
+          104.07093,
+          119.97657
+        ],
+        [
+          99.0,
+          104.28022,
+          121.84378
+        ],
+        [
+          99.0,
+          104.62264,
+          123.60465
+        ],
+        [
+          99.0,
+          105.09295,
+          125.26219
+        ],
+        [
+          99.0,
+          105.68591,
+          126.81944
+        ],
+        [
+          99.0,
+          106.39629,
+          128.27941
+        ],
+        [
+          99.0,
+          107.21886,
+          129.64513
+        ],
+        [
+          99.0,
+          108.14837,
+          130.91961
+        ],
+        [
+          99.0,
+          109.17958,
+          132.10587
+        ],
+        [
+          99.0,
+          110.30727,
+          133.20694
+        ],
+        [
+          99.0,
+          111.5262,
+          134.22584
+        ],
+        [
+          99.0,
+          112.83112,
+          135.16559
+        ],
+        [
+          99.0,
+          114.21681,
+          136.0292
+        ],
+        [
+          99.0,
+          115.67802,
+          136.81971
+        ],
+        [
+          99.0,
+          117.20953,
+          137.54013
+        ],
+        [
+          99.0,
+          118.80608,
+          138.19348
+        ],
+        [
+          99.0,
+          120.46246,
+          138.78279
+        ],
+        [
+          99.0,
+          122.17341,
+          139.31107
+        ],
+        [
+          99.0,
+          123.9337,
+          139.78134
+        ],
+        [
+          99.0,
+          125.73811,
+          140.19664
+        ],
+        [
+          99.0,
+          127.58138,
+          140.55997
+        ],
+        [
+          99.0,
+          129.45829,
+          140.87436
+        ],
+        [
+          99.0,
+          131.3636,
+          141.14283
+        ],
+        [
+          99.0,
+          133.29207,
+          141.3684
+        ],
+        [
+          99.0,
+          135.23846,
+          141.55409
+        ],
+        [
+          99.0,
+          137.19754,
+          141.70293
+        ],
+        [
+          99.0,
+          139.16408,
+          141.81793
+        ],
+        [
+          99.0,
+          141.13283,
+          141.90212
+        ],
+        [
+          99.0,
+          143.09855,
+          141.95851
+        ],
+        [
+          99.0,
+          145.05602,
+          141.99013
+        ],
+        [
+          99.0,
+          147.0,
+          142.0
+        ],
+        [
+          99.0,
+          332.0,
+          142.0
+        ]
+      ]
+    }
+  },
+  "sides": {
+    "LH": {
+      "lengthMM": 286.0798,
+      "targets": 184,
+      "poses": [
+        {
+          "axis": "crank",
+          "deg": -3.0,
+          "fixed": [
+            13.71945,
+            "p07.LH.shroud"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.312,
+          "changeMM": -10.6662
+        },
+        {
+          "axis": "crank",
+          "deg": -2.75,
+          "fixed": [
+            13.71945,
+            "p07.LH.shroud"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.277,
+          "changeMM": -9.7883
+        },
+        {
+          "axis": "crank",
+          "deg": -2.5,
+          "fixed": [
+            13.71945,
+            "p07.LH.shroud"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.243,
+          "changeMM": -8.9082
+        },
+        {
+          "axis": "crank",
+          "deg": -2.25,
+          "fixed": [
+            13.71945,
+            "p07.LH.shroud"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.181,
+          "changeMM": -8.026
+        },
+        {
+          "axis": "crank",
+          "deg": -2.0,
+          "fixed": [
+            13.31072,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.092,
+          "changeMM": -7.1418
+        },
+        {
+          "axis": "crank",
+          "deg": -1.75,
+          "fixed": [
+            12.90889,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.003,
+          "changeMM": -6.2556
+        },
+        {
+          "axis": "crank",
+          "deg": -1.5,
+          "fixed": [
+            12.51212,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.917,
+          "changeMM": -5.3675
+        },
+        {
+          "axis": "crank",
+          "deg": -1.25,
+          "fixed": [
+            12.11866,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.831,
+          "changeMM": -4.4774
+        },
+        {
+          "axis": "crank",
+          "deg": -1.0,
+          "fixed": [
+            11.7285,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.747,
+          "changeMM": -3.5855
+        },
+        {
+          "axis": "crank",
+          "deg": -0.75,
+          "fixed": [
+            11.34163,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.664,
+          "changeMM": -2.6918
+        },
+        {
+          "axis": "crank",
+          "deg": -0.5,
+          "fixed": [
+            10.95804,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.583,
+          "changeMM": -1.7962
+        },
+        {
+          "axis": "crank",
+          "deg": -0.25,
+          "fixed": [
+            10.57773,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.502,
+          "changeMM": -0.899
+        },
+        {
+          "axis": "crank",
+          "deg": 0.0,
+          "fixed": [
+            10.20068,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.423,
+          "changeMM": 0.0
+        },
+        {
+          "axis": "crank",
+          "deg": 0.25,
+          "fixed": [
+            9.83223,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.346,
+          "changeMM": 0.9006
+        },
+        {
+          "axis": "crank",
+          "deg": 0.5,
+          "fixed": [
+            9.47262,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.269,
+          "changeMM": 1.8029
+        },
+        {
+          "axis": "crank",
+          "deg": 0.75,
+          "fixed": [
+            9.10955,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.194,
+          "changeMM": 2.7068
+        },
+        {
+          "axis": "crank",
+          "deg": 1.0,
+          "fixed": [
+            8.74302,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.12,
+          "changeMM": 3.6122
+        },
+        {
+          "axis": "crank",
+          "deg": 1.25,
+          "fixed": [
+            8.37835,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.048,
+          "changeMM": 4.5191
+        },
+        {
+          "axis": "crank",
+          "deg": 1.5,
+          "fixed": [
+            8.02994,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.976,
+          "changeMM": 5.4275
+        },
+        {
+          "axis": "crank",
+          "deg": 1.75,
+          "fixed": [
+            7.68522,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.906,
+          "changeMM": 6.3374
+        },
+        {
+          "axis": "crank",
+          "deg": 2.0,
+          "fixed": [
+            7.34396,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.837,
+          "changeMM": 7.2487
+        },
+        {
+          "axis": "crank",
+          "deg": 2.25,
+          "fixed": [
+            7.00613,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.769,
+          "changeMM": 8.1614
+        },
+        {
+          "axis": "crank",
+          "deg": 2.5,
+          "fixed": [
+            6.6717,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.702,
+          "changeMM": 9.0754
+        },
+        {
+          "axis": "crank",
+          "deg": 2.75,
+          "fixed": [
+            6.34063,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.636,
+          "changeMM": 9.9907
+        },
+        {
+          "axis": "crank",
+          "deg": 3.0,
+          "fixed": [
+            6.01288,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.572,
+          "changeMM": 10.9074
+        },
+        {
+          "axis": "support",
+          "deg": -3.0,
+          "fixed": [
+            13.71945,
+            "p07.LH.shroud"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.58,
+          "changeMM": -15.454
+        },
+        {
+          "axis": "support",
+          "deg": -2.75,
+          "fixed": [
+            13.71945,
+            "p07.LH.shroud"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.514,
+          "changeMM": -14.2086
+        },
+        {
+          "axis": "support",
+          "deg": -2.5,
+          "fixed": [
+            13.51938,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.451,
+          "changeMM": -12.9548
+        },
+        {
+          "axis": "support",
+          "deg": -2.25,
+          "fixed": [
+            13.1899,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.391,
+          "changeMM": -11.6928
+        },
+        {
+          "axis": "support",
+          "deg": -2.0,
+          "fixed": [
+            12.85968,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.333,
+          "changeMM": -10.4228
+        },
+        {
+          "axis": "support",
+          "deg": -1.75,
+          "fixed": [
+            12.5288,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.278,
+          "changeMM": -9.1451
+        },
+        {
+          "axis": "support",
+          "deg": -1.5,
+          "fixed": [
+            12.19735,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.195,
+          "changeMM": -7.8598
+        },
+        {
+          "axis": "support",
+          "deg": -1.25,
+          "fixed": [
+            11.86539,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 33.058,
+          "changeMM": -6.5671
+        },
+        {
+          "axis": "support",
+          "deg": -1.0,
+          "fixed": [
+            11.53301,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.925,
+          "changeMM": -5.2673
+        },
+        {
+          "axis": "support",
+          "deg": -0.75,
+          "fixed": [
+            11.20028,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.794,
+          "changeMM": -3.9605
+        },
+        {
+          "axis": "support",
+          "deg": -0.5,
+          "fixed": [
+            10.86726,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.668,
+          "changeMM": -2.6469
+        },
+        {
+          "axis": "support",
+          "deg": -0.25,
+          "fixed": [
+            10.53404,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.544,
+          "changeMM": -1.3267
+        },
+        {
+          "axis": "support",
+          "deg": 0.0,
+          "fixed": [
+            10.20068,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.423,
+          "changeMM": 0.0
+        },
+        {
+          "axis": "support",
+          "deg": 0.25,
+          "fixed": [
+            9.86927,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.306,
+          "changeMM": 1.3329
+        },
+        {
+          "axis": "support",
+          "deg": 0.5,
+          "fixed": [
+            9.54376,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.191,
+          "changeMM": 2.672
+        },
+        {
+          "axis": "support",
+          "deg": 0.75,
+          "fixed": [
+            9.21444,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 32.079,
+          "changeMM": 4.017
+        },
+        {
+          "axis": "support",
+          "deg": 1.0,
+          "fixed": [
+            8.88042,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.97,
+          "changeMM": 5.3678
+        },
+        {
+          "axis": "support",
+          "deg": 1.25,
+          "fixed": [
+            8.54165,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.864,
+          "changeMM": 6.7242
+        },
+        {
+          "axis": "support",
+          "deg": 1.5,
+          "fixed": [
+            8.19854,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.761,
+          "changeMM": 8.0861
+        },
+        {
+          "axis": "support",
+          "deg": 1.75,
+          "fixed": [
+            7.86475,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.66,
+          "changeMM": 9.4534
+        },
+        {
+          "axis": "support",
+          "deg": 2.0,
+          "fixed": [
+            7.53772,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.562,
+          "changeMM": 10.8259
+        },
+        {
+          "axis": "support",
+          "deg": 2.25,
+          "fixed": [
+            7.21152,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.466,
+          "changeMM": 12.2035
+        },
+        {
+          "axis": "support",
+          "deg": 2.5,
+          "fixed": [
+            6.88619,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.373,
+          "changeMM": 13.5861
+        },
+        {
+          "axis": "support",
+          "deg": 2.75,
+          "fixed": [
+            6.56178,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.282,
+          "changeMM": 14.9734
+        },
+        {
+          "axis": "support",
+          "deg": 3.0,
+          "fixed": [
+            6.23831,
+            "p11.wiring.fan.power"
+          ],
+          "engine": [
+            6.82048,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.82048,
+          "bendMM": 31.194,
+          "changeMM": 16.3655
+        }
+      ]
+    },
+    "RH": {
+      "lengthMM": 319.0638,
+      "targets": 257,
+      "poses": [
+        {
+          "axis": "crank",
+          "deg": -3.0,
+          "fixed": [
+            17.82971,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.109,
+          "changeMM": 11.692
+        },
+        {
+          "axis": "crank",
+          "deg": -2.75,
+          "fixed": [
+            17.82972,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.196,
+          "changeMM": 10.7125
+        },
+        {
+          "axis": "crank",
+          "deg": -2.5,
+          "fixed": [
+            17.82972,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.285,
+          "changeMM": 9.7339
+        },
+        {
+          "axis": "crank",
+          "deg": -2.25,
+          "fixed": [
+            17.82972,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.374,
+          "changeMM": 8.7562
+        },
+        {
+          "axis": "crank",
+          "deg": -2.0,
+          "fixed": [
+            17.82973,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.463,
+          "changeMM": 7.7793
+        },
+        {
+          "axis": "crank",
+          "deg": -1.75,
+          "fixed": [
+            17.82973,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.554,
+          "changeMM": 6.8034
+        },
+        {
+          "axis": "crank",
+          "deg": -1.5,
+          "fixed": [
+            17.82973,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.645,
+          "changeMM": 5.8284
+        },
+        {
+          "axis": "crank",
+          "deg": -1.25,
+          "fixed": [
+            17.82973,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.737,
+          "changeMM": 4.8544
+        },
+        {
+          "axis": "crank",
+          "deg": -1.0,
+          "fixed": [
+            17.82974,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.83,
+          "changeMM": 3.8814
+        },
+        {
+          "axis": "crank",
+          "deg": -0.75,
+          "fixed": [
+            17.82974,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.924,
+          "changeMM": 2.9094
+        },
+        {
+          "axis": "crank",
+          "deg": -0.5,
+          "fixed": [
+            17.82974,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.018,
+          "changeMM": 1.9385
+        },
+        {
+          "axis": "crank",
+          "deg": -0.25,
+          "fixed": [
+            17.82975,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.113,
+          "changeMM": 0.9687
+        },
+        {
+          "axis": "crank",
+          "deg": 0.0,
+          "fixed": [
+            17.82975,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.209,
+          "changeMM": 0.0
+        },
+        {
+          "axis": "crank",
+          "deg": 0.25,
+          "fixed": [
+            17.82975,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.305,
+          "changeMM": -0.9675
+        },
+        {
+          "axis": "crank",
+          "deg": 0.5,
+          "fixed": [
+            17.82975,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.403,
+          "changeMM": -1.9339
+        },
+        {
+          "axis": "crank",
+          "deg": 0.75,
+          "fixed": [
+            17.82976,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.501,
+          "changeMM": -2.899
+        },
+        {
+          "axis": "crank",
+          "deg": 1.0,
+          "fixed": [
+            17.82976,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.599,
+          "changeMM": -3.8629
+        },
+        {
+          "axis": "crank",
+          "deg": 1.25,
+          "fixed": [
+            17.82976,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.699,
+          "changeMM": -4.8255
+        },
+        {
+          "axis": "crank",
+          "deg": 1.5,
+          "fixed": [
+            17.82976,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.799,
+          "changeMM": -5.7868
+        },
+        {
+          "axis": "crank",
+          "deg": 1.75,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.889,
+          "changeMM": -6.7467
+        },
+        {
+          "axis": "crank",
+          "deg": 2.0,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.948,
+          "changeMM": -7.7052
+        },
+        {
+          "axis": "crank",
+          "deg": 2.25,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.008,
+          "changeMM": -8.6623
+        },
+        {
+          "axis": "crank",
+          "deg": 2.5,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.068,
+          "changeMM": -9.618
+        },
+        {
+          "axis": "crank",
+          "deg": 2.75,
+          "fixed": [
+            17.82978,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.13,
+          "changeMM": -10.5722
+        },
+        {
+          "axis": "crank",
+          "deg": 3.0,
+          "fixed": [
+            17.82978,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.192,
+          "changeMM": -11.5248
+        },
+        {
+          "axis": "support",
+          "deg": -3.0,
+          "fixed": [
+            17.82971,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 35.492,
+          "changeMM": 18.898
+        },
+        {
+          "axis": "support",
+          "deg": -2.75,
+          "fixed": [
+            17.82972,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 35.622,
+          "changeMM": 17.312
+        },
+        {
+          "axis": "support",
+          "deg": -2.5,
+          "fixed": [
+            17.82972,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 35.754,
+          "changeMM": 15.7277
+        },
+        {
+          "axis": "support",
+          "deg": -2.25,
+          "fixed": [
+            17.82972,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 35.889,
+          "changeMM": 14.1454
+        },
+        {
+          "axis": "support",
+          "deg": -2.0,
+          "fixed": [
+            17.82973,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.026,
+          "changeMM": 12.565
+        },
+        {
+          "axis": "support",
+          "deg": -1.75,
+          "fixed": [
+            17.82973,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.165,
+          "changeMM": 10.9866
+        },
+        {
+          "axis": "support",
+          "deg": -1.5,
+          "fixed": [
+            17.82973,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.306,
+          "changeMM": 9.4103
+        },
+        {
+          "axis": "support",
+          "deg": -1.25,
+          "fixed": [
+            17.82973,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.45,
+          "changeMM": 7.8362
+        },
+        {
+          "axis": "support",
+          "deg": -1.0,
+          "fixed": [
+            17.82974,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.597,
+          "changeMM": 6.2642
+        },
+        {
+          "axis": "support",
+          "deg": -0.75,
+          "fixed": [
+            17.82974,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.746,
+          "changeMM": 4.6946
+        },
+        {
+          "axis": "support",
+          "deg": -0.5,
+          "fixed": [
+            17.82974,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 36.898,
+          "changeMM": 3.1272
+        },
+        {
+          "axis": "support",
+          "deg": -0.25,
+          "fixed": [
+            17.82975,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.052,
+          "changeMM": 1.5624
+        },
+        {
+          "axis": "support",
+          "deg": 0.0,
+          "fixed": [
+            17.82975,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.209,
+          "changeMM": 0.0
+        },
+        {
+          "axis": "support",
+          "deg": 0.25,
+          "fixed": [
+            17.82975,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.368,
+          "changeMM": -1.5598
+        },
+        {
+          "axis": "support",
+          "deg": 0.5,
+          "fixed": [
+            17.82975,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.531,
+          "changeMM": -3.1169
+        },
+        {
+          "axis": "support",
+          "deg": 0.75,
+          "fixed": [
+            17.82976,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.696,
+          "changeMM": -4.6713
+        },
+        {
+          "axis": "support",
+          "deg": 1.0,
+          "fixed": [
+            17.82976,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.864,
+          "changeMM": -6.2228
+        },
+        {
+          "axis": "support",
+          "deg": 1.25,
+          "fixed": [
+            17.82976,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 37.973,
+          "changeMM": -7.7714
+        },
+        {
+          "axis": "support",
+          "deg": 1.5,
+          "fixed": [
+            17.82976,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.076,
+          "changeMM": -9.317
+        },
+        {
+          "axis": "support",
+          "deg": 1.75,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.181,
+          "changeMM": -10.8595
+        },
+        {
+          "axis": "support",
+          "deg": 2.0,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.289,
+          "changeMM": -12.3987
+        },
+        {
+          "axis": "support",
+          "deg": 2.25,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.4,
+          "changeMM": -13.9347
+        },
+        {
+          "axis": "support",
+          "deg": 2.5,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.513,
+          "changeMM": -15.4673
+        },
+        {
+          "axis": "support",
+          "deg": 2.75,
+          "fixed": [
+            17.82977,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.629,
+          "changeMM": -16.9964
+        },
+        {
+          "axis": "support",
+          "deg": 3.0,
+          "fixed": [
+            17.82978,
+            "p07.jumper"
+          ],
+          "engine": [
+            6.51018,
+            "ez.centre.serpentine.belt"
+          ],
+          "beltMM": 6.51018,
+          "bendMM": 38.748,
+          "changeMM": -18.5218
+        }
+      ]
+    }
+  }
+}

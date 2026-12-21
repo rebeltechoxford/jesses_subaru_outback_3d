@@ -33,8 +33,8 @@ for k,(v,f,m) in a.items():
    else:touch.append((k,j))
 print('Cooling',len(a),'invalid',bad,'external',pairs,len(touch),flush=True)
 def get(k):return a['p07.'+k][0]
-assert len(a)==223 and not bad
-assert set(pairs).issubset({('p07.header','ez.centre.water.outlet'),('p07.LH.heater','ez.centre.heater.return'),('p07.return','ez.centre.lower.water.neck')})
+assert len(a)==220 and not bad
+assert set(pairs).issubset({('p07.RH.heater','ez.centre.water.outlet'),('p07.LH.upper','ez.centre.head.outlet.LH'),('p07.RH.upper','ez.centre.head.outlet.RH'),('p07.LH.heater','ez.centre.heater.return'),('p07.return','ez.centre.lower.water.neck')})
 assert np.allclose(np.ptp(get('core.tubes'),axis=0),[689.8,16,349.2],atol=.001)
 assert np.allclose(np.ptp(get('heater.tubes'),axis=0),[264,27,100],atol=.001)
 print('Core',np.ptp(get('core.tubes'),axis=0))
@@ -57,6 +57,7 @@ for k in a:
  for j in a:
   if k<j and near(k,j,.27) and fcl.distance(col(k),col(j))<.27:
    adj[k].add(j);adj[j].add(k)
+components=[]
 seen=set()
 for k in a:
  if k in seen:continue
@@ -64,4 +65,8 @@ for k in a:
  while stack:
   j=stack.pop();comp.add(j);stack.update(adj[j]-comp)
  seen.update(comp)
- print('component',len(comp),sorted(comp)[:8]);assert len(comp)==len(a)
+ print('component',len(comp),sorted(comp)[:8]);components.append(comp)
+# Separate supply and return at the firewall. No shared radiator header.
+assert len(components)==2
+assert any({'p07.LH.upper','p07.RH.upper','p07.core.tubes'}<=g for g in components)
+assert any({'p07.LH.heater','p07.RH.heater','p07.heater.tubes'}<=g for g in components)

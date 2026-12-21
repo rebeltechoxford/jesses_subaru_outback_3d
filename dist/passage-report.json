@@ -2,24 +2,24 @@
   "method": "Compare uncut solids with the installed GLB. Ports are classified where each cutter exits the eight original solids. Dimensions are estimated. No hydraulic or thermal solver.",
   "cores": {
     "coolant": {
-      "outletsAndInlets": 3,
+      "outletsAndInlets": 5,
       "connectedVolumes": 1,
-      "expectedCutMM3": 448838.117,
-      "numericalResidualMM3": 0.53707,
-      "fillVolumeMM3": 448838.23
+      "expectedCutMM3": 451250.692,
+      "numericalResidualMM3": 0.69526,
+      "fillVolumeMM3": 451250.282
     },
     "pressure": {
       "outletsAndInlets": 35,
       "connectedVolumes": 7,
       "expectedCutMM3": 39972.198,
-      "numericalResidualMM3": 0.20072,
+      "numericalResidualMM3": 0.31814,
       "fillVolumeMM3": 39972.156
     },
     "return": {
       "outletsAndInlets": 4,
       "connectedVolumes": 2,
       "expectedCutMM3": 12244.786,
-      "numericalResidualMM3": 0.05736,
+      "numericalResidualMM3": 0.06519,
       "fillVolumeMM3": 12244.789
     }
   },
@@ -36,7 +36,7 @@
       "removedMM3": 207.439
     },
     "ez.RH.cylinder.head": {
-      "removedMM3": 42841.206
+      "removedMM3": 43660.615
     },
     "ez.LH.crankcase": {
       "removedMM3": 207767.588,
@@ -50,7 +50,7 @@
       "removedMM3": 207.432
     },
     "ez.LH.cylinder.head": {
-      "removedMM3": 42841.035
+      "removedMM3": 44434.921
     }
   },
   "sharedMM3": {
@@ -59,9 +59,9 @@
     "pressure-return": 0.0
   },
   "units": "mm",
-  "netCutDiscrepancyMM3": -2.538,
+  "netCutDiscrepancyMM3": -1.818,
   "installed": {
-    "otherMeshes": 2799,
+    "otherMeshes": 2802,
     "otherSurfaceContacts": 0,
     "crankDegrees": 0,
     "note": "Triangle contacts at installed zero. The ten excluded pieces comprise eight casting study parts and two journal inserts."

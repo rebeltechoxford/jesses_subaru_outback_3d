@@ -51,6 +51,14 @@ server.listen(8352, "127.0.0.1");
         }
         await shot(layer);
       }
+      await panel.locator("[data-plane]").selectOption("headsHot");
+      await p.waitForSelector('.engine-panel[data-hot-pack="ready"]');
+      for(const [view,count] of Object.entries({both:333,LH:188,RH:185,sender:13,heater:3,probe:23})){
+        await panel.locator('[data-hot-mode="'+view+'"]').click();
+        assert.equal(+(await panel.getAttribute("data-visible-count")),count);
+        assert.equal(await panel.getByText("Checks",{exact:true}).getAttribute("href"),"./head-outlets.json");
+        await shot("hot-"+view);
+      }
       await panel.locator("[data-plane]").selectOption("heater");
       assert.ok(!(await panel.locator("[data-spin]").isVisible()));
       for(const view of ["route","inlet","front","rear","probe"]){
@@ -91,7 +99,7 @@ server.listen(8352, "127.0.0.1");
         const total = +(await panel.getAttribute("data-visible-count"));
         // Exterior, crank, valvetrain, timing drive and oil assemblies.
         // Exclude the split case, section replacements and seal tracks.
-        const installed = 1234 + 179 + 422 + 940 + 34;
+        const installed = 1237 + 179 + 422 + 940 + 34;
         if (mode === "installed") assert.equal(total, installed);
         if (mode === "open" || mode === "well")
           assert.ok(total > 1107 && total < installed);
