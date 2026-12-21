@@ -22,7 +22,7 @@ plate={k for k,v in throttle.items() if v[2]['studyRole']=='moving'}
 cast=set(throttle)-mounts-fixed
 hoses={k for k in model if k.startswith(C+'preheat.')}
 blow='p08.emissions.blow.by.hose'
-assert len(a)==8442 and len(trial)==45 and len(boot)==7 and len(connector)==26 and len(cast)==15
+assert len(a)==8452 and len(trial)==45 and len(boot)==7 and len(connector)==26 and len(cast)==15
 @lru_cache(None)
 def m(k):return solid(*model[k][:2])
 @lru_cache(None)

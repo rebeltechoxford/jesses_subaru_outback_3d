@@ -198,7 +198,7 @@ export function structureViewer({
   });
   function labels() {
     if (!active) return;
-    if (onRunning) return;
+    if (onRunning) return running===anatomy?anatomy.labels(art):undefined;
     if (inspectingFrames) return study.labels();
     const canvas = art.querySelector("canvas");
     for (const [e, p] of marks) {

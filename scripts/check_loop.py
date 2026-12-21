@@ -11,7 +11,7 @@ assets=Path('dist/assets')
 trial=load(assets,['loop06'])
 throttle=load(assets,['throttle06'])
 purge=load(assets,['purge06'])
-assert len(a)==8442 and len(trial)==8 and set(trial)&set(a)=={A,R}
+assert len(a)==8452 and len(trial)==8 and set(trial)&set(a)=={A,R}
 revised=trial|throttle|purge
 assert len(set(a)&set(revised))==20
 data=a|revised

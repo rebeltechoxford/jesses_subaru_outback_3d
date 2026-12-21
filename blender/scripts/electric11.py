@@ -33,6 +33,12 @@ if 'bpy' in sys.modules:
         bs.inputs['Roughness'].default_value=rough
         bs.inputs['Metallic'].default_value=metal
         mats[label]=mat
+    for k,c in {'Brown':(.29,.082,.027),'Green':(.03,.42,.14),'Clear':(.74,.73,.65),'Fuse red':(.69,.035,.022)}.items():
+        m=mats['Blade'].copy()
+        m.name=k
+        m.diffuse_color=(*c,1)
+        next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Base Color'].default_value=(*c,1)
+        mats[k]=m
     for sid,it in json.loads(data.read_text()).items():
         v,f=it.pop('mesh')
         mesh=bpy.data.meshes.new(sid)
@@ -59,6 +65,14 @@ if 'bpy' in sys.modules:
         scene.collection.objects.link(obj)
         for key,val in it.items():obj[key]=val
     bpy.ops.export_scene.gltf(filepath=str(tmp/'electric11.glb'),export_extras=True,export_yup=True,export_format='GLB')
+    for area in bpy.context.screen.areas:
+        if area.type=='VIEW_3D':
+            s=area.spaces.active
+            s.overlay.show_overlays=False
+            s.shading.color_type='MATERIAL'
+            s.region_3d.view_location=(.456,-.415,.851)
+            s.region_3d.view_distance=.51
+            s.region_3d.view_rotation=Vector((-.5,.9,-1.6)).to_track_quat('-Z','Y')
     bpy.ops.wm.save_as_mainfile(filepath=str(root/'blender/systems/Electric11.blend'),compress=True)
 else:
     import numpy as np
@@ -87,15 +101,16 @@ else:
         return merge([bore(a,b,r,n) for a,b in zip(p,p[1:])]+[M.sphere(r,n).translate(c) for c in p[1:-1]])
     def line(label,pts,r=4,finish='Rubber'):
         add(label,tube(pts,r),finish)
+        parts['p11.'+group+'.'+label.lower().replace(' ','.')]['wireMM']=np.asarray(pts).tolist()
     group='electrical'
     source='WI-15, WI-72, WI-215 · Battery'
-    def batt(x,y,z):return np.array((456+x,-480+y,z))
+    def batt(x,y,z):return np.array((468+x,-480+y,z))
     from battery25 import donor_components
     fit=donor_components()
     # Interstate MT-25 top-post fitment, height includes both lead posts.
     length,width,height=np.array([9+1/16,6+7/8,8])*25.4
-    cradle=block(batt(6,0,716),(181,248,8),3)
-    for j in [-1,1]:cradle-=cyl(batt(0,j*119,716),Z,3.5,15)
+    cradle=block(batt(0,0,716),(201,248,8),3)
+    for j in [-1,1]:cradle-=cyl(batt(j*94,0,716),Z,3.5,15)
     add('LH battery cradle',cradle,'Steel')
     body=fit('case',batt(0,0,801.5),(166,218,163))
     for j in [-1,1]:
@@ -124,28 +139,49 @@ else:
         add(sign+' pinch bolt',cyl(p+[18,0,8],Y,3,25)+cyl(p+[18,10,8],Y,5,5,0,6),'Steel')
         add(sign+' pinch nut',cyl(p+[18,-9.5,8],Y,5.6,5,3.6,6),'Zinc')
         add(sign+' cable lug',block(p+[29.5,0,8],(10,18,8),2),'Copper')
-        q=batt(0,j*119,814)
-        add('Stay hook '+sign,cyl(q,Z,3,195),'Zinc')
-        add('Stay nut '+sign,cyl(q+Z*95,Z,6,6,3.6,6),'Steel')
+        q=batt(j*94,0,814)
+        add('Stay hook '+sign,cyl(q+Z*2,Z,3,199),'Zinc')
+        add('Stay nut '+sign,cyl(q+Z*98.5,Z,6,6,3.6,6),'Steel')
     add('Positive boot',block(batt(50,-86,915),(52,42,28),5)-block(batt(54,-86,912),(58,36,28),3),'Positive')
-    hold=block(batt(9,0,903),(28,252,6),2)+block(batt(0,0,903),(14,252,6),2)
-    for j in [-1,1]:hold-=cyl(batt(0,j*119,903),Z,3.3,12)
+    hold=block(batt(0,0,906.5),(198,10,6),2)
+    for x in [-72,34]:hold+=block(batt(x,0,902),(17,10,4),1)
+    for j in [-1,1]:hold-=cyl(batt(j*94,0,906.5),Z,3.3,12)
     add('Hold down strap',hold,'Steel')
+    # Turn the long case and both clamps as a unit. LH is +X and aft is +Y.
+    for key,row in parts.items():
+        if key.endswith('cradle'):
+            row['mesh'][0]=(np.array(row['mesh'][0])+Z*18).tolist()
+            continue
+        v,f=row['mesh']
+        row['mesh']=[((np.array(v)-batt(0,0,0))*[-1,-1,1]+batt(0,0,18)).tolist(),f]
     # Main box positions transcribed from WI-25393, x is LH and y aft.
     def mb(u,v,h=887):return np.array([415+(v-670)*.119,-207+(u-609)*.278,h])
     add('LH main fuse box',block(mb(609,670,870),(116,179,34),4),'Socket')
-    add('Main box cover',block(mb(609,670,903),(120,183,40),5)-block(mb(609,670,898),(117,180,43),4))
+    add('Main box cover',block(mb(609,670,903),(120,183,40),5)-block(mb(609,670,898),(117,180,43),4)-block((414,-298,897),(20,13,27),1)-block((366,-298,907),(16,14,40),1))
     source='WI-15 · WI-25393'
     mf=[(1,843,354),(2,843,389)]+[(i,782,749+(i-3)*35) for i in range(3,10)]+[(10,796,1050)]+[(i,590,451+(i-11)*36) for i in range(11,20)]+[(20,446,343),(21,843,551),(22,843,586),(23,803,254),(24,766,254),(25,765,375),(26,765,411),(27,671,758),(28,671,795),(29,671,832),(30,746,1095),(31,709,1095),(32,532,249),(33,495,249),(34,514,698),(35,514,737),(36,838,1095),(37,560,1090),(38,427,249),(39,370,585)]
+    ratings=json.loads((root/'electrical-ratings.json').read_text())
     def fuse(label,p,sz,i):
-        add(label,block(p,sz,.72),['Blade','Positive','Pale nylon','Amber'][i%4])
+        box='F' if label.startswith('Cabin') else 'M' if label.startswith('Main') else 'S'
+        amp=ratings[box][i-1]
+        if amp is None:
+            add(label,block(p,sz,.72)-block(np.array(p)+([0,3,0] if box=='F' else [0,0,3]),np.array(sz)-1.6,.4),'Socket')
+            return
+        color={7.5:'Brown',10:'Fuse red',15:'Blade',20:'Amber',25:'Clear',30:'Green'}.get(amp,'Pale nylon')
+        add(label,block(p,sz,.72),color if box!='S' else 'Grey')
     for i,u,v in mf:
         fuse('Main box fuse '+str(i),mb(u,v,894),(3.5,13,14) if i not in [10,23,24,30,31,32,33,36,37,38] else (8,6,14),i)
     for i,(u,v) in enumerate([(671,545),(484,473),(484,556),(866,748),(866,829),(866,911),(866,992),(590,392),(569,805),(484,805),(552,948),(467,948)],2):
         fuse('Slow blow link '+str(i),mb(u,v,897),(7.5,17,20) if i!=2 else (13,17,20),i)
     for nm,u,v in [('Horn',606,283),('Low beam',691,283),('High beam',778,483),('Tail illumination',484,640),('Power window',691,653),('Rear defogger',824,664),('Wiper',662,922),('Front fog',628,1063)]:
-        add(nm+' relay',block(mb(u,v,901),(7,17,28),1.6),'Vapor')
-    add('Main fusible link',block(mb(370,746,896),(12,17,18),2),'Pale nylon')
+        wide=nm in ('Tail illumination','High beam','Power window','Rear defogger')
+        w,l=(7,29) if wide else (13,18)
+        if nm=='Wiper':w,l=14,31
+        center=mb(u,v,901)
+        item=block(center,(w,l,28),1.1)+block(center+[0,0,-11],(w+.5,l+.5,2.8),.6)
+        item-=block(center+[0,0,14],(w-2,l-3,1.3),.35)
+        add(nm+' relay',item,'Socket')
+    add('Main fusible link',block(mb(370,746,896),(10.6,17,18),2),'Pale nylon')
     for v,nm in [(665,'Battery'),(828,'Generator')]:
         add(nm+' supply stud',cyl(mb(370,v,898),Z,4,22,0,6),'Zinc')
     add('LH auxiliary relay carrier',block((433,-68,865),(73,49,26),4),'Socket')
@@ -183,21 +219,44 @@ else:
             p=np.array([x,y+d/2+12,z+(j-(len(connectors)-1)*.5)*(h/len(connectors))])
             add(name+' '+str(count)+' way plug',block(p,(64,24,23),3),'Pale nylon')
             add(name+' lock',block(p+Z*12.5,(23,17,4),1),'Grey')
-            add(name+' contact array',merge([cyl(p+[(i%18-8.5)*3.14,13,(i//18-.5)*6],Y,.83,2,0,8) for i in range(count)]),'Copper')
+            # H6 connector faces, WI-25520. Preserve the keyed voids on all four rows.
+            rows={'B134':['1111111','1111111111','1111111111','1111100011'],
+                  'B135':['11011111','111111111111','111100110011','111100110011'],
+                  'B136':['1111011','1111111111','11111111111','11100011111'],
+                  'B137':['1111111','1111111111','1111110011','1100110011']}
+            if name in rows:
+                contacts=[cyl(p+[(i-(len(r)-1)/2)*(5 if j else 6.6),13,(1.5-j)*4.7],Y,.86,2,0,12)
+                          for j,r in enumerate(rows[name]) for i,t in enumerate(r) if t=='1']
+                assert len(contacts)==count,name
+            else:contacts=[cyl(p+[(i%18-8.5)*3.14,13,(i//18-.5)*6],Y,.83,2,0,8) for i in range(count)]
+            add(name+' contact array',merge(contacts),'Copper')
     controller('RH ECM',(-410,445,693),(121,41,176),[('B137',31),('B136',35),('B135',35),('B134',34)])
     controller('LH TCM',(405,465,700),(99,35,128),[('B55',35),('B54',35)])
     controller('LH BIU',(539,465,714),(106,43,107),[('B281',35),('B280',34)])
     add('B40 diagnostic port',block((410,559,616),(54,27,22),4)-block((410,559,610),(46,20,21),3),'Pale nylon')
     add('Diagnostic port contacts',merge([cyl((410+(i%8-3.5)*5,554+10*(i//8),614),Z,.8,12,0,8) for i in range(16)]),'Zinc')
     source='WI-16 · WI-24813'
-    add('Cabin fuse panel',block((622,508,740),(116,29,102),4),'Socket')
+    add('Cabin fuse panel',block((644,508,740),(116,29,102),4),'Socket')
     for i in range(1,34):
         row,col=(i+1)%7,(i+1)//7
-        fuse('Cabin fuse '+str(i),[597+col*17,528,778-row*12],(13,11,5),i)
+        fuse('Cabin fuse '+str(i),[619+col*17,528,778-row*12],(13,11,5),i)
     for i,name in enumerate(('Ignition two','Accessory')):
-        add('Cabin '+name+' relay',block((646,484,774-66*i),(19,19,23),2),'Vapor')
+        add('Cabin '+name+' relay',block((668,484,774-66*i),(19,19,23),2),'Vapor')
+    # WI-242 puts B220 beside the passenger-side ECM, separate from the F/B.
+    source='WI-16, WI-137, WI-242 · B220'
+    add('B220 relay holder',block((-505,445,693),(38,25,132),3),'Socket')
     for j,name in enumerate(['Main','Ignition','Air fuel sensor','Throttle','Fuel pump']):
-        add('Cabin '+name+' relay',block([664-j*21,505,677],(20,24,24),2),'Vapor')
+        pos=np.array([-505,470,743-25*j])
+        add('Cabin '+name+' relay',block(pos,(21,25,23),2)+block(pos-Y*10,(23,4,24),1),'Vapor')
+    source='WI-241, WI-242 · start and reverse'
+    add('Start relay carrier',block((500,462,638),(90,23,34),2),'Socket')
+    for j,name in enumerate(['Starter','Inhibitor','Back up light']):
+        add(name+' relay',block((471+j*29,486,638),(23,25,26),2),'Vapor')
+    source='WI-250, WI-251 · instrument panel'
+    add('Instrument relay carrier',block((633,426,648),(95,25,38),3),'Socket')
+    for j,name in enumerate(['Seat heater','Mirror heater','Wiper deicer']):
+        add(name+' relay',block((603+j*30,451,648),(24,25,27),2),'Vapor')
+    add('Blower motor relay',block((-560,468,660),(25,27,28),2),'Vapor')
     group='wiring'
     source='WI-72 · WI-25448 · WI-215'
     def plug(label,pos,count,finish='Grey',rows=1):
@@ -212,10 +271,10 @@ else:
     add('B515 stud',cyl((3,-401,786),Y,3.9,19),'Zinc')
     add('Charge boot',cyl((3,-397,786),Y,13,18)-cyl((3,-402,786),Y,11,20),'Rubber')
     line('Charge lead',[[4,-387,786],[40.8,-375.4,827],[28.1,-395.4,854.4],[7,-367,843],[87,-387,875],[286,-377,866],[373,-349,862],[431,-309,857],[434,-288,865]],5)
-    line('Battery link',[(526,-573,912),(551,-573,912),(554,-568,882),(554,-350,875),(414,-325,863),(414,-288,876)],6.1)
-    line('Starter feed',[[526,-559,912],[547,-556,912],[570,-536,889],[570,-357,832],[340,-322,851],[334,-70,830],[319.4,22.6,832.8],[285,58,796],[223,139,701],[185,118,685],[185,103,685]],5.5)
+    line('Battery link',[(398,-387,930),(385,-387,930),(381,-374,936),(390,-352,927),(393,-322,899),(414,-298,899),(414,-276.5,899)],6.1)
+    line('Starter feed',[[398,-401,930],[377,-401,930],[329,-388,934],[326,-354,882],[340,-322,851],[334,-70,830],[319.4,22.6,832.8],[285,58,796],[223,139,701],[185,118,685],[185,103,685]],5.5)
     line('B14 start lead',[[185,103,699],[185,122,699],[243,161,761],[370.2,247.5,852.9],[378,245,845]],2.5,'Pale nylon')
-    line('Battery earth',[(526,-394,912),(585,-394,912),(590,-335,807),(529,-337,795),(484,-340,750)],6)
+    line('Battery earth',[(398,-566,930),(382,-566,930),(383,-529,948),(409,-496,957),(460,-467,951),(465,-382,948),(455,-355,934),(461,-342,884),(462,-337,803),(484,-340,750)],6)
     line('Engine earth strap',[(484,-340,750),(439,-334,731),(388,-289,696),(355,-285,682)],5,'Steel')
     for i,p in enumerate([(484,-340,750),(355,-285,682)]):
         add('Earth lug '+str(i),cyl(p,Z,10,4,4),'Copper')
@@ -243,9 +302,9 @@ else:
     for i in [-1,1]:
         line('TCM branch '+str(i),[(405,507,700+i*32),(406,527,700+i*32),(406,527,710),(407,499,710)],5)
         line('BIU branch '+str(i),[(539,511,714+i*27),(539,530,714+i*27),(539,536,708),(500,524,688)],5)
-    line('Cabin distribution',[(407,499,710),(421,526,697),(500,524,688),(577,536,690),(610,517,709)],8)
+    line('Cabin distribution',[(407,499,710),(421,526,697),(500,524,688),(577,536,690),(586,512,714)],8)
     line('DLC branch',[(410,559,627),(408,563,654),(461,541,670),(500,524,688)],4)
-    line('Main box trunk',[[415,-126,867],[410,-52,853],[364,92,836],[341.6,161.9,830],[370.7,246.4,846.4]],9)
+    line('Main box trunk',[[415,-126,867],[381,-104,836],[378,-52,825],[364,92,836],[341.6,161.9,830],[370.7,246.4,846.4]],9)
     line('Fan harness',[(51,-688,766),(47,-667,736),(-70,-647,728),(-176,-650,736),(-291,-664,737),(-291,-673,766)],4)
     line('Fan power',[[51,-687,763],[59.4,-685.5,753.1],[63,-633,753],[290,-623,708],[337,-613,727],[345,-579,850],[353,-351,917],[366,-309,917],[371,-287,870]],5)
     source='WI-69 to WI-71 · CAN bus'

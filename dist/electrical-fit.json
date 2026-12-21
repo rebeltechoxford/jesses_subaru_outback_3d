@@ -1,0 +1,318 @@
+{
+  "sha256": "3c016a6d76b10ae9457d773e070f80052515bdeaf6b59e16f7f5ee173fd41a72",
+  "scope": "Battery assembly with estimated starter cable flex. Spin is a conservative lateral projection only.",
+  "crank": {
+    "poses": 3640,
+    "closest": {
+      "side": "LH",
+      "z": 50,
+      "angle": -576,
+      "degrees": -3,
+      "mm": 148.0296,
+      "source": "p11.electrical.lh.battery.cradle",
+      "target": "ref.front.LH.sipes",
+      "points": [
+        [
+          567.2321,
+          -357.268,
+          731.268
+        ],
+        [
+          639.6745,
+          -270.0083,
+          636.1333
+        ]
+      ],
+      "flex": 288.2283,
+      "spin": -116.415,
+      "contacts": []
+    },
+    "flex": 259.8539,
+    "spin": -116.415,
+    "contactPoses": 0,
+    "roll": [
+      [
+        -3.0,
+        5.25077,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -2.75,
+        6.4067,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -2.5,
+        7.55704,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -2.25,
+        8.70177,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -2.0,
+        9.84087,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -1.75,
+        10.97433,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -1.5,
+        12.10211,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -1.25,
+        13.2242,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -1.0,
+        14.34058,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -0.75,
+        15.45122,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -0.5,
+        16.55611,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -0.25,
+        17.65522,
+        "ez.centre.timing.cover"
+      ],
+      [
+        0.0,
+        18.74853,
+        "ez.centre.timing.cover"
+      ],
+      [
+        0.25,
+        19.83602,
+        "ez.centre.timing.cover"
+      ],
+      [
+        0.5,
+        20.91767,
+        "ez.centre.timing.cover"
+      ],
+      [
+        0.75,
+        21.99346,
+        "ez.centre.timing.cover"
+      ],
+      [
+        1.0,
+        23.06337,
+        "ez.centre.timing.cover"
+      ],
+      [
+        1.25,
+        24.12738,
+        "ez.centre.timing.cover"
+      ],
+      [
+        1.5,
+        25.18546,
+        "ez.centre.timing.cover"
+      ],
+      [
+        1.75,
+        26.23761,
+        "ez.centre.timing.cover"
+      ],
+      [
+        2.0,
+        27.28379,
+        "ez.centre.timing.cover"
+      ],
+      [
+        2.25,
+        28.32399,
+        "ez.centre.timing.cover"
+      ],
+      [
+        2.5,
+        28.88237,
+        "ez.centre.oil.filler.cap"
+      ],
+      [
+        2.75,
+        28.13547,
+        "ez.centre.oil.filler.cap"
+      ],
+      [
+        3.0,
+        27.39501,
+        "ez.centre.oil.filler.cap"
+      ]
+    ]
+  },
+  "support": {
+    "poses": 3640,
+    "closest": {
+      "side": "LH",
+      "z": 50,
+      "angle": -576,
+      "degrees": -3,
+      "mm": 148.0296,
+      "source": "p11.electrical.lh.battery.cradle",
+      "target": "ref.front.LH.sipes",
+      "points": [
+        [
+          567.2321,
+          -357.268,
+          731.268
+        ],
+        [
+          639.6745,
+          -270.0083,
+          636.1333
+        ]
+      ],
+      "flex": 297.0224,
+      "spin": -116.415,
+      "contacts": []
+    },
+    "flex": 251.1438,
+    "spin": -116.415,
+    "contactPoses": 0,
+    "roll": [
+      [
+        -3.0,
+        9.78889,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -2.75,
+        10.58346,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -2.5,
+        11.36936,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -2.25,
+        12.14659,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -2.0,
+        12.91511,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -1.75,
+        13.67493,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -1.5,
+        14.42602,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -1.25,
+        15.16837,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -1.0,
+        15.90196,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -0.75,
+        16.62679,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -0.5,
+        17.34283,
+        "ez.centre.timing.cover"
+      ],
+      [
+        -0.25,
+        18.05008,
+        "ez.centre.timing.cover"
+      ],
+      [
+        0.0,
+        18.74853,
+        "ez.centre.timing.cover"
+      ],
+      [
+        0.25,
+        19.43607,
+        "ez.LH.cylinder.head.chain.land"
+      ],
+      [
+        0.5,
+        20.11474,
+        "ez.LH.cylinder.head.chain.land"
+      ],
+      [
+        0.75,
+        20.78456,
+        "ez.LH.cylinder.head.chain.land"
+      ],
+      [
+        1.0,
+        21.44549,
+        "ez.LH.cylinder.head.chain.land"
+      ],
+      [
+        1.25,
+        22.09754,
+        "ez.LH.cylinder.head.chain.land"
+      ],
+      [
+        1.5,
+        22.74068,
+        "ez.LH.cylinder.head.chain.land"
+      ],
+      [
+        1.75,
+        23.37491,
+        "ez.LH.cylinder.head.chain.land"
+      ],
+      [
+        2.0,
+        24.00655,
+        "ez.LH.cylinder.head.chain.land"
+      ],
+      [
+        2.25,
+        22.51532,
+        "ez.centre.oil.filler.cap"
+      ],
+      [
+        2.5,
+        20.97276,
+        "ez.centre.oil.filler.cap"
+      ],
+      [
+        2.75,
+        19.43925,
+        "ez.centre.oil.filler.cap"
+      ],
+      [
+        3.0,
+        17.91541,
+        "ez.centre.oil.filler.cap"
+      ]
+    ]
+  }
+}

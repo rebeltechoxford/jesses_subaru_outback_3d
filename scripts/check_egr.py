@@ -8,7 +8,7 @@ import fcl,hashlib
 assets=Path('dist/assets')
 parent=load(assets,['throttle06','purge06','loop06','release06'])
 trial=load(assets,['egr06'])
-assert len(a)==8442 and len(trial)==40 and set(a)&set(trial)=={lead,act}
+assert len(a)==8452 and len(trial)==40 and set(a)&set(trial)=={lead,act}
 model=a|parent|trial
 for i in range(7):model.pop(I+'bellows.fold.'+str(i))
 def group(roles):return {k for k,(_,_,meta) in trial.items() if meta['studyRole'] in roles}

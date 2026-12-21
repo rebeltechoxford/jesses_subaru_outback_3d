@@ -73,7 +73,7 @@ def sensitivity(engine,vehicle):
 def installed():
     from check_installed_access import assembly,ENGINE
     a={k:(v+crank,f,d) for k,(v,f,d) in assembly().items()}
-    assert len(a)==8442
+    assert len(a)==8452
     return a
 
 def static(a):

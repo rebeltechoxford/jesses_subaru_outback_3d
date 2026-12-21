@@ -1,4 +1,6 @@
 import { Group, Box3, Vector3, Plane, DoubleSide } from "three";
+import { tracer,lid } from "./electrical-trace.mjs";
+import { identify,sectionFor } from "./electrical.mjs";
 import { coolerLines } from "./atf-study.js";
 import { reviewModes } from "./tool-review.js";
 import { accessStudy } from "./oil-access.js";
@@ -91,6 +93,12 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   root.visible = false;
   root.scale.setScalar(10);
   scene.add(root);
+  const trace=tracer(panel,root,m=>{
+    access.close();mobileClose();
+    hidden.delete(m);
+    setSelected(m);cut=cuts.get(m)||null;
+    sync(true,true);
+  },sub=>showGroup("Electrical",sub),()=>{fit(undefined,true);draw()});
   const group = () => (activeGroup ? groups.get(activeGroup) : parts);
   function setSelected(m) {
     const old = selected;
@@ -139,6 +147,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   }
   function fit(list = parts.filter((m) => m.visible), initial = false) {
     if (!list.length) return;
+    if(trace.active && list.length>1)list=[...list,trace.group];
     if (atf.closeup && list.length>1) {
       span=.94;
       frame(new Vector3(3.85,4.56,4.63),1.1,new Vector3(0,0,-78));
@@ -148,7 +157,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     for (const m of list) box.expandByObject(m);
     const point = box.getCenter(new Vector3());
     const dir = initial
-      ? (atf.direction || new Vector3(1, 0.45, 0.83)).normalize()
+      ? (trace.direction(activeGroup,section.value) || atf.direction || new Vector3(1, 0.45, 0.83)).normalize()
       : cam.getWorldDirection(new Vector3()).negate();
     const right = new Vector3().crossVectors(dir, cam.up).normalize(),
       up = new Vector3().crossVectors(right, dir);
@@ -243,6 +252,13 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       $("input").value = cut.depth;
       $("[data-flip]").classList.toggle("on", cut.sign === -1);
     }
+    const tracing=trace.sync(selected,activeGroup,section.value);
+    if(tracing){
+      shadow.visible=contact.visible=false;
+      study.hidden=true;
+      $("[data-all]").hidden=true;
+      $(".at-note").textContent="Circuit preview · "+identify(selected.userData.occurrence).section;
+    }
     for (const [k, { button, toggle }] of rows) {
       const visible = groups.get(k).filter((m) => m.visible).length;
       button.classList.toggle(
@@ -255,10 +271,10 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       toggle.classList.toggle("off", !visible);
     }
     if (search.value) results();
-    if (refit)
+    if (refit||tracing)
       fit(
         parts.filter((m) => m.visible),
-        initial,
+        initial||tracing,
       );
     draw();
   }
@@ -324,7 +340,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     } else if (name)
       for (const m of parts)
         if (
-          !members.has(m) ||
+          !members.has(m) || (name==="Electrical"&&section.value&&lid(m.userData.occurrence)) ||
           (section.value && sectionOf(m) !== section.value)
         )
           hidden.add(m);
@@ -364,10 +380,11 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
         mobileClose();
         activeGroup = "";
         hidden.delete(m);
+        trace.resume();
         setSelected(m);
         cut = cuts.get(m) || null;
         sync();
-        fit([m]);
+        if(!trace.active)fit([m]);
       };
       t.innerHTML = eye(!hidden.has(m));
       t.title = (hidden.has(m) ? "Show " : "Hide ") + m.userData.label;
@@ -447,12 +464,14 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     sync();
   };
   $("[data-all]").onclick = () => {
+    trace.suspend();
     hidden.clear();
     activeGroup = "";
     sync(true);
   };
   $("[data-only]").onclick = () => {
     if (!selected) return showGroup(activeGroup, section.value);
+    trace.suspend();
     for (const m of parts) if (m !== selected) hidden.add(m);
     sync(true);
   };
@@ -474,6 +493,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   return {
     nav,
     panel,
+    labels:art=>trace.labels(art,cam),
     fit: () => {
       if (!access.active) fit();
     },
@@ -484,10 +504,16 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
       return (ready ??= loadAnatomy()
         .then((ms) => {
           parts = ms;
+          trace.attach(ms);
           for (const m of parts) {
             const d = m.userData;
+            const device=identify(d.occurrence);
+            if(d.system==="Electrical"){
+              d.section=sectionFor(d.occurrence)||d.section;
+              if(device)d.label=device.label;
+            }
             original.set(m, m.material);
-            m.searchText = [d.system, d.label, d.occurrence, d.catalogue]
+            m.searchText = [d.system, d.label, d.occurrence, d.catalogue,device?.paths.map(p=>p.name).join(" ")]
               .join(" ")
               .toLowerCase();
             if (!groups.has(d.system)) groups.set(d.system, []);
@@ -574,6 +600,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
           ? "Power steering"
           : params.get("system");
       if (groups.has(group)) showGroup(group, params.get("section"),params.get("atf"));
+      if(params.has("circuit"))trace.choose(params.get("circuit"),params.get("branch")||0);
       const key = params.get("access");
       if (
         [
@@ -588,6 +615,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
         inspectAccess(key);
     },
     close() {
+      trace.cleanLabels();
       atf.reset();
       access.close();
       root.visible = false;
@@ -606,10 +634,13 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
             !cuts.has(object) ||
             cuts.get(object).plane.distanceToPoint(point) >= -1e-6,
         );
+      if(hit)trace.resume();
+      if(trace.active&&hit)hidden.delete(hit.object);
+      const leaving=trace.active&&!identify(hit?.object.userData.occurrence);
       setSelected(hit?.object || null);
       cut =
         cuts.get(selected) || (!selected ? [...cuts.values()].at(-1) : null);
-      sync();
+      sync(leaving,true);
     },
   };
 }

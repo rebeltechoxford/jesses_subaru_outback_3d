@@ -7,7 +7,7 @@ import fcl
 import pipe06 as p
 assets=Path('dist/assets')
 proto=load(p.D,['pipe06'])
-assert len(a)==8442 and len(proto)==67
+assert len(a)==8452 and len(proto)==67
 model=a|load(assets,['throttle06','purge06','loop06','release06'])|proto
 for i in range(7):model.pop(I+'bellows.fold.'+str(i))
 @lru_cache(None)

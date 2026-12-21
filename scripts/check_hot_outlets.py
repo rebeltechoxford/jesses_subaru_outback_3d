@@ -13,7 +13,7 @@ from scipy.spatial import cKDTree
 from numpy.linalg import norm
 
 def fit():
-    assert len(a)==8442 and not set(a).intersection(['p07.header','p07.RH.header','p07.LH.header'])
+    assert len(a)==8452 and not set(a).intersection(['p07.header','p07.RH.header','p07.LH.header'])
     pairs=set()
     residual={}
     for k in engine+hoses:

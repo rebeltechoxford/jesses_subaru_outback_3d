@@ -32,17 +32,17 @@ def getAsset(name):
  if not (path/(name+'.glb')).exists():path=Path('dist/assets')
  return load(path,[name])
 parts=getAsset('electric11')
-assert len(parts)==312
+assert len(parts)==322
 from passages import solid
 def battery(key):
  return parts['p11.electrical.'+key][0]
 # MT-25 dimensions include both posts, excluding shield, clamps and hold-down.
 shell=np.vstack([battery(key) for key in ('battery.case','battery.lid','positive.post','negative.post')])
 assert np.allclose(np.ptp(shell,axis=0),np.array([6+7/8,9+1/16,8])*25.4,atol=.001)
-for sign,dia,y in [('positive',19.5,-566),('negative',17.9,-394)]:
+for sign,dia,y in [('positive',19.5,-394),('negative',17.9,-566)]:
  post=battery(sign+'.post')
  assert np.allclose(np.ptp(post,axis=0)[:2],dia,atol=.002)
- assert np.allclose((post.max(0)+post.min(0))[:2]/2,[498,y],atol=.002)
+ assert np.allclose((post.max(0)+post.min(0))[:2]/2,[426,y],atol=.002)
 assert abs(shell[:,2].min()-battery('lh.battery.cradle')[:,2].max())<.001
 print('Group 25 registered top-post envelope',np.round(np.ptp(shell,axis=0),4))
 # Screen battery, clamps, hardware and all three cable exits as closed
