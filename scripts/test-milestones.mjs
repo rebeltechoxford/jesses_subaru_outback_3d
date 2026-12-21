@@ -2956,3 +2956,40 @@ console.log(
   }
   console.log("Throttle study · 25 parts, 91 angles, 50 rolls and 7,280 coupled poses.");
 }
+
+// Engine-side purge comparison. Keep the old hose as a fixed control.
+{
+  const p=await load("purge06",22);
+  const t=JSON.parse(fs.readFileSync("dist/purge-fit.json"));
+  const id="p08.emissions.purge.";
+  assert.equal(p.get(id+"lead.0").material.name,"EZ36 / Purge YL");
+  assert.equal(p.get(id+"lead.1").material.name,"EZ36 / Purge RG");
+  assert.equal(Object.keys(t.beforeMM3).length,11);
+  assert.ok(t.installed===8442 && t.pairs===184 && t.worstInternalMM3<.001);
+  assert.ok(Object.keys(t.seatsMM).length===30 && Math.max(...Object.values(t.seatsMM))<.2);
+  for(const k of ["A","B"]){
+    const r=t.routes[k];
+    assert.ok(r.bendMM>9 && r.overlapMM3<.001 && r.displacedMM3>5);
+  }
+  assert.equal(t.toolMM.length,2);
+  assert.deepEqual(Object.keys(t.accessMM3.driver),[id+"vapor.hose"]);
+  assert.deepEqual(t.accessMM3.withdrawal,{});
+  for(const [q,name,mm] of [[t.candidate,"nipple",5.4233],[t.hose,"manifold.hose",9.1583]]){
+    assert.equal(q.fixed,id+name);
+    assert.equal(q.engine,"ez.centre.throttle.flange");
+    assert.ok(Math.abs(q.mm-mm)<.001);
+  }
+  assert.ok(t.roll.length===50 && t.roll.every(r=>r.fixed[0]>11 && Math.abs(r.oldMounted-1.3322)<.001));
+  assert.equal(t.roll.filter(r=>r.egrFixed[0]<=0).length,15);
+  assert.ok(Math.abs(Math.min(...t.roll.map(r=>r.oldFixed[0]))-.38857)<.001);
+  for(const label of ["crank","support"]){
+    const w=t.wheels[label];
+    assert.ok(w.poses===3640 && w.contactPoses===0 && w.closest.mm>0 && w.spin>0 && w.flex>0);
+  }
+  const {createHash}=await import("node:crypto");
+  for(const name of ["throttle06","purge06"]){
+    const hash=createHash("sha256").update(fs.readFileSync("dist/assets/"+name+".glb")).digest("hex");
+    assert.equal(hash,t.wheels[name]);
+  }
+  console.log("Purge study · 22 parts, 30 joints, two passages, 50 rolls and 7,280 coupled poses.");
+}

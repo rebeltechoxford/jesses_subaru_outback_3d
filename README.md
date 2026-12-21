@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Purge valve and hose clearance · 21 December 2026
+
+[Purge valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge#engine-timing) · [Old hose motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=roll#engine-timing) · [Clearances](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=gap#engine-timing) · [Bolt access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=driver#engine-timing) · [E4 contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=copper#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/purge-fit.json)
+
+The earlier 0.39 mm gap came from holding the original manifold hose fixed while the proposed throttle rolled. With both ends attached to the engine, that gap stays at 1.33 mm. A separate 22-part purge assembly now gives 5.42 mm from its nipple to the trial throttle flange and 9.16 mm from hose B to the flange. Compare both roll assumptions, trace the two passages and inspect the E4 terminals and copper. The installed model stays unchanged.
+
+Phase 06 remains open. The trial bends differ from EC-02614. Port positions, nipple and pipe coordinates, mounting boss, bolt access, clips and wire thickness need direct confirmation. The trial ends at a pipe stub and leaves the original downstream vapor line conflicts with EGR, fuel hardware and the charge line unresolved. No strain, flow, thermal or service validation. Keep both candidate assemblies separate.
+
+[Purge valve study](documentation/phase06-purge.md)
+
 ## Phase 06 · Throttle and preheat fit study · 21 December 2026
 
 [Throttle study](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=throttle&plate=35#engine-timing) · [Plate and shaft](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=throttle&air=shaft&plate=80#engine-timing) · [Coolant ports](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=throttle&air=ports#engine-timing) · [Installed comparison](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=headsHot&headView=throttle&air=installed#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/throttle-fit.json)

@@ -1,8 +1,14 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Purge valve and hose clearance · 21 December 2026
+
+Phase 06 remains open. The trial bends differ from EC-02614. Port positions, nipple and pipe coordinates, mounting boss, bolt access, clips and wire thickness need direct confirmation. The trial ends at a pipe stub and leaves the original downstream vapor line conflicts with EGR, fuel hardware and the charge line unresolved. No strain, flow, thermal or service validation. Keep both candidate assemblies separate.
+
+See [Purge valve study](phase06-purge.md).
+
 ## Phase 06 · Throttle and preheat fit study · 21 December 2026
 
-Phase 06 remains open. The narrowest simulated gap is 0.39 mm between the flange and the purge hose at +3° about the crank. Confirm which end of the purge hose follows the manifold, check real hose deformation and verify the port locations, bends, clamps and bracket seats before promoting the study. The illustrated 0–90° motion and the internal coolant path are estimates.
+Phase 06 remains open. The 0.39 mm result used a fixed hose. The follow-up study gives 1.33 mm for rigid attachment. Verify the actual routing, check real hose deformation and verify the port locations, bends, clamps and bracket seats before promoting the study. The illustrated 0–90° motion and the internal coolant path are estimates.
 
 See [Throttle fit study](phase06-throttle.md).
 

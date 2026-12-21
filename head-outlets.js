@@ -64,12 +64,12 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
   }
   return {
     set(v,view,air,plate){e8.set(view);throttle.set(air,plate);mode=Object.hasOwn(modes,v)?v:"both";},
-    show(on) {
+    show(on,withPurge=false) {
       if(on&&!active&&["idle","offline"].includes(state))load();
       active=on;
       row.hidden=!on;
       e8.show(on&&mode==="sender");
-      throttle.show(on&&mode==="throttle");
+      throttle.show(withPurge||(on&&mode==="throttle"),withPurge);
       traces.visible=on&&mode==="probe";
       panel.dataset.hotPack=state;
       for(const b of row.children) {
@@ -92,7 +92,7 @@ export function headOutlets(panel, root, parts, point, crank, redraw) {
     },
     place({o,key,base,orientation,material},selected,tint,ghost) {
       if(mode==="throttle")return throttle.place({o,key,base,orientation,material},selected,tint,ghost);
-      if(key==="throttleStudy"){o.visible=false;return;}
+      if(key==="throttleStudy"||key==="purgeStudy"||key==="purgeContext"){o.visible=false;return;}
       const id=o.userData.occurrence||"";
       const bank=mode==="sender"?"LH":mode;
       const either=mode==="both"||mode==="probe";

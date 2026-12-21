@@ -1,0 +1,3043 @@
+{
+  "accessMM3": {
+    "driver": {
+      "p08.emissions.purge.vapor.hose": 220.41888
+    },
+    "withdrawal": {}
+  },
+  "toolMM": [
+    [
+      [
+        99.0,
+        162.1,
+        236.5
+      ],
+      [
+        99.0,
+        205.1,
+        236.5
+      ],
+      8.15
+    ],
+    [
+      [
+        99.0,
+        202.1,
+        236.5
+      ],
+      [
+        99.0,
+        295.1,
+        236.5
+      ],
+      5
+    ]
+  ],
+  "axes": {
+    "crank": {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "unit": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "support": {
+      "center": [
+        0.0,
+        -354.0,
+        -180.0
+      ],
+      "unit": [
+        0.0,
+        0.9998390456139309,
+        -0.017941094331843502
+      ]
+    }
+  },
+  "scope": "Engine-side comparison only. Both hoses move with the engine. Pipe ends at the modeled stub. No flow, pressure or actual strain validation.",
+  "installed": 8442,
+  "beforeMM3": {
+    "p08.emissions.purge.control.solenoid.valve / p08.emissions.egr.valve": 354.66275,
+    "p08.emissions.purge.control.solenoid.valve / p08.emissions.egr.actuator": 1207.701,
+    "p08.emissions.purge.manifold.hose / ez.centre.intake.plenum": 0.00164,
+    "p08.emissions.purge.terminal / p11.wiring.e4.valve.lead": 13.5209,
+    "p08.emissions.purge.vapor.hose / p08.fuel.fuel.pulsation.damper": 940.42561,
+    "p08.emissions.purge.vapor.hose / p08.fuel.damper.seam": 55.38264,
+    "p08.emissions.purge.vapor.hose / p08.fuel.feed.hose": 596.25297,
+    "p08.emissions.purge.vapor.hose / p08.emissions.canister.charge": 40.82482,
+    "p08.emissions.purge.vapor.hose / p08.emissions.egr.actuator": 2072.78209,
+    "p08.emissions.purge.control.solenoid.valve / p08.emissions.purge.terminal": 1445.85851,
+    "p08.emissions.purge.control.solenoid.valve / p08.emissions.purge.vapor.hose": 379.06061
+  },
+  "parts": 22,
+  "pairs": 184,
+  "worstInternalMM3": 5.8e-06,
+  "seatsMM": {
+    "p08.emissions.purge.control.solenoid.valve / p08.emissions.purge.terminal": 0.0,
+    "p08.emissions.purge.control.solenoid.valve / p08.emissions.purge.vapor.hose": 0.048871,
+    "p08.emissions.purge.control.solenoid.valve / p08.emissions.purge.manifold.hose": 0.04881,
+    "p08.emissions.purge.control.solenoid.valve / p08.emissions.purge.bracket": 0.029951,
+    "p08.emissions.purge.vapor.hose / p08.emissions.purge.pipe": 0.036971,
+    "p08.emissions.purge.manifold.hose / p08.emissions.purge.nipple": 0.049041,
+    "p08.emissions.purge.nipple / ez.centre.intake.plenum": 0.0,
+    "p08.emissions.purge.clip / ez.centre.throttle.stay": 0.0,
+    "p08.emissions.purge.clip / p08.emissions.purge.pipe": 0.044427,
+    "p08.emissions.purge.bracket / p08.emissions.purge.bolt": 0.0,
+    "p08.emissions.purge.bracket / p08.emissions.purge.pad": 0.0,
+    "p08.emissions.purge.pad / ez.LH.intake.runner.2": 0.0,
+    "p08.emissions.purge.plug / p08.emissions.purge.terminal": 0.06,
+    "p08.emissions.purge.wrap / p11.wiring.e4.valve.lead": 0.0,
+    "p08.emissions.purge.terminal / p08.emissions.purge.blade.0": 0.0,
+    "p08.emissions.purge.blade.0 / p08.emissions.purge.slot.0": 0.040002,
+    "p08.emissions.purge.slot.0 / p08.emissions.purge.copper.0": 0.0,
+    "p08.emissions.purge.copper.0 / p08.emissions.purge.lead.0": 0.009839,
+    "p08.emissions.purge.lead.0 / p08.emissions.purge.wrap": 0.009992,
+    "p08.emissions.purge.plug / p08.emissions.purge.slot.0": 0.049993,
+    "p08.emissions.purge.plug / p08.emissions.purge.seal.0": 0.0,
+    "p08.emissions.purge.seal.0 / p08.emissions.purge.lead.0": 0.043694,
+    "p08.emissions.purge.terminal / p08.emissions.purge.blade.1": 0.0,
+    "p08.emissions.purge.blade.1 / p08.emissions.purge.slot.1": 0.039995,
+    "p08.emissions.purge.slot.1 / p08.emissions.purge.copper.1": 0.0,
+    "p08.emissions.purge.copper.1 / p08.emissions.purge.lead.1": 0.009871,
+    "p08.emissions.purge.lead.1 / p08.emissions.purge.wrap": 0.009988,
+    "p08.emissions.purge.plug / p08.emissions.purge.slot.1": 0.049993,
+    "p08.emissions.purge.plug / p08.emissions.purge.seal.1": 0.0,
+    "p08.emissions.purge.seal.1 / p08.emissions.purge.lead.1": 0.156571
+  },
+  "originalHose": {
+    "mm": 1.3322,
+    "engine": "ez.centre.throttle.flange",
+    "fixed": "p08.emissions.purge.manifold.hose",
+    "localMM": [
+      [
+        42.8913,
+        162.0,
+        194.5
+      ],
+      [
+        42.8913,
+        160.8286,
+        193.8655
+      ]
+    ],
+    "contacts": []
+  },
+  "candidate": {
+    "mm": 5.4233,
+    "engine": "ez.centre.throttle.flange",
+    "fixed": "p08.emissions.purge.nipple",
+    "localMM": [
+      [
+        41.2766,
+        162.0,
+        194.5
+      ],
+      [
+        41.2766,
+        160.285,
+        189.355
+      ]
+    ],
+    "contacts": []
+  },
+  "hose": {
+    "mm": 9.1583,
+    "engine": "ez.centre.throttle.flange",
+    "fixed": "p08.emissions.purge.manifold.hose",
+    "localMM": [
+      [
+        43.1768,
+        170.4472,
+        194.5
+      ],
+      [
+        43.1768,
+        170.4472,
+        185.3417
+      ]
+    ],
+    "contacts": []
+  },
+  "egr": {
+    "mm": 6.4429,
+    "engine": "p08.emissions.purge.plug",
+    "fixed": "p08.emissions.egr.valve",
+    "localMM": [
+      [
+        117.95,
+        210.35,
+        209.15
+      ],
+      [
+        122.9304,
+        210.35,
+        205.0626
+      ]
+    ],
+    "contacts": []
+  },
+  "followers": [
+    "p08.emissions.egr.actuator",
+    "p08.emissions.egr.inlet",
+    "p08.emissions.egr.pipe",
+    "p08.emissions.egr.valve",
+    "p11.wiring.e4.valve.lead"
+  ],
+  "roll": [
+    {
+      "axis": "crank",
+      "deg": -3.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        18.35423,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          53.0,
+          162.0,
+          194.5
+        ],
+        [
+          53.0751,
+          159.8308,
+          193.1947
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        2.53278,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        16.19017,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -2.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        19.00686,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          52.2279,
+          162.0,
+          194.5
+        ],
+        [
+          52.2279,
+          159.873,
+          193.3465
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        2.41961,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        15.55838,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -2.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        19.68374,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          51.3761,
+          162.0,
+          194.5
+        ],
+        [
+          51.3761,
+          159.9676,
+          193.3981
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        2.31187,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        14.94154,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -2.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        20.38381,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          50.525,
+          162.0,
+          194.5
+        ],
+        [
+          50.525,
+          160.0607,
+          193.4487
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        2.20591,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        14.34363,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -2.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        21.10469,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          49.6746,
+          162.0,
+          194.5
+        ],
+        [
+          49.6746,
+          160.1522,
+          193.4985
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        2.10174,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        13.76711,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -1.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        21.83513,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          48.8247,
+          162.0,
+          194.5
+        ],
+        [
+          48.8247,
+          160.2422,
+          193.5474
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.99935,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        13.20912,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -1.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        22.57528,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          47.9755,
+          162.0,
+          194.5
+        ],
+        [
+          47.9755,
+          160.3306,
+          193.5954
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.89873,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        12.61952,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -1.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        23.33136,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          47.1268,
+          162.0,
+          194.5
+        ],
+        [
+          47.1268,
+          160.4175,
+          193.6426
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.79989,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        11.59223,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -1.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        24.09324,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          46.2787,
+          162.0,
+          194.5
+        ],
+        [
+          46.2787,
+          160.5028,
+          193.6889
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.70282,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        10.56406,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -0.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        24.86437,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          45.4311,
+          162.0,
+          194.5
+        ],
+        [
+          45.4311,
+          160.5866,
+          193.7343
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.60751,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        9.53501,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -0.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        24.72981,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          44.584,
+          162.0,
+          194.5
+        ],
+        [
+          44.584,
+          160.6688,
+          193.7789
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.51397,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        8.50512,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": -0.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        23.75379,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          43.7374,
+          162.0,
+          194.5
+        ],
+        [
+          43.7374,
+          160.7495,
+          193.8226
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.4222,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        7.47439,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 0.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        22.77825,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          42.8913,
+          162.0,
+          194.5
+        ],
+        [
+          42.8913,
+          160.8286,
+          193.8655
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.33218,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        6.44286,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 0.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        21.80352,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          42.0456,
+          162.0,
+          194.5
+        ],
+        [
+          42.0456,
+          160.9062,
+          193.9075
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.24392,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        5.41054,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 0.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        20.83,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          41.2004,
+          162.0,
+          194.5
+        ],
+        [
+          41.2004,
+          160.9823,
+          193.9487
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.15742,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        4.37744,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 0.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        19.85817,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          40.3555,
+          162.0,
+          194.5
+        ],
+        [
+          40.3555,
+          161.0568,
+          193.9891
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.07267,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        3.3436,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 1.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        18.8884,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          39.5111,
+          162.0,
+          194.5
+        ],
+        [
+          39.5111,
+          161.1298,
+          194.0286
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.98967,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        2.30902,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 1.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        17.91709,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          38.667,
+          162.0,
+          194.5
+        ],
+        [
+          38.667,
+          161.2013,
+          194.0672
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.90843,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        1.27373,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 1.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        16.9468,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          37.8232,
+          162.0,
+          194.5
+        ],
+        [
+          37.8232,
+          161.2712,
+          194.1051
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.82893,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.23775,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 1.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        15.98057,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          36.9797,
+          162.0,
+          194.5
+        ],
+        [
+          36.9797,
+          161.3396,
+          194.1421
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.75118,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 2.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        15.01958,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          36.1366,
+          162.0,
+          194.5
+        ],
+        [
+          36.1366,
+          161.4064,
+          194.1783
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.67517,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 2.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        14.06533,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          35.2937,
+          162.0,
+          194.5
+        ],
+        [
+          35.2937,
+          161.4717,
+          194.2136
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.60091,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 2.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        13.11975,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          34.4511,
+          162.0,
+          194.5
+        ],
+        [
+          34.4511,
+          161.5355,
+          194.2481
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.52839,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 2.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        12.18537,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          33.6087,
+          162.0,
+          194.5
+        ],
+        [
+          33.6087,
+          161.5977,
+          194.2819
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.45761,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "crank",
+      "deg": 3.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        11.2653,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          32.7666,
+          162.0,
+          194.5
+        ],
+        [
+          32.7666,
+          161.6584,
+          194.3147
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.38857,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -3.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        11.33581,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          53.0,
+          162.0,
+          194.5
+        ],
+        [
+          59.5025,
+          158.0963,
+          191.837
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        8.03823,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        23.48023,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -2.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        12.45568,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          53.0,
+          162.0,
+          194.5
+        ],
+        [
+          57.8397,
+          158.1009,
+          192.093
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        6.66478,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        22.06674,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -2.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        13.6772,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          53.0,
+          162.0,
+          194.5
+        ],
+        [
+          56.829,
+          158.7391,
+          192.5664
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        5.38824,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        20.68117,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -2.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        14.91141,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          53.0,
+          162.0,
+          194.5
+        ],
+        [
+          55.9287,
+          159.5116,
+          193.0372
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        4.11205,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        19.33212,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -2.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        16.15192,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          53.0,
+          162.0,
+          194.5
+        ],
+        [
+          54.2823,
+          159.61,
+          193.1603
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        3.02514,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        18.02347,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -1.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        17.39762,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          53.0,
+          162.0,
+          194.5
+        ],
+        [
+          53.6547,
+          159.9588,
+          193.374
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        2.42132,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        16.73981,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -1.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        18.67688,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          52.9284,
+          162.0,
+          194.5
+        ],
+        [
+          52.9284,
+          160.2861,
+          193.5713
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.9493,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        15.5171,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -1.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        20.02483,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          51.2541,
+          162.0,
+          194.5
+        ],
+        [
+          51.2541,
+          160.3844,
+          193.6247
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.83745,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        14.35928,
+        "p08.emissions.egr.inlet"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -1.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        21.39657,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          49.5805,
+          162.0,
+          194.5
+        ],
+        [
+          49.5805,
+          160.4796,
+          193.6763
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.72921,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        13.16676,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -0.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        22.81157,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          47.9074,
+          162.0,
+          194.5
+        ],
+        [
+          47.9074,
+          160.5716,
+          193.7262
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.62456,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        11.45825,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -0.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        24.25502,
+        "p08.intake.boot.resonator"
+      ],
+      "witness": [
+        [
+          46.2349,
+          162.0,
+          194.5
+        ],
+        [
+          46.2349,
+          160.6604,
+          193.7743
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.52351,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        9.78252,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": -0.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        23.90565,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          44.5629,
+          162.0,
+          194.5
+        ],
+        [
+          44.5629,
+          160.7461,
+          193.8208
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.42605,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        8.11425,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 0.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        22.77825,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          42.8913,
+          162.0,
+          194.5
+        ],
+        [
+          42.8913,
+          160.8286,
+          193.8655
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.33218,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        6.44286,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 0.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        21.67618,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          41.2202,
+          162.0,
+          194.5
+        ],
+        [
+          41.2202,
+          160.908,
+          193.9085
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.2419,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        4.76793,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 0.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        20.59814,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          39.5494,
+          162.0,
+          194.5
+        ],
+        [
+          39.5494,
+          160.9843,
+          193.9498
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.1552,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        3.08993,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 0.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        19.54364,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          37.879,
+          162.0,
+          194.5
+        ],
+        [
+          37.879,
+          161.0573,
+          193.9893
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        1.07209,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        1.40892,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 1.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        18.52848,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          36.2089,
+          162.0,
+          194.5
+        ],
+        [
+          36.2089,
+          161.1273,
+          194.0272
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.99256,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 1.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        17.55985,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          34.5391,
+          162.0,
+          194.5
+        ],
+        [
+          34.5391,
+          161.1941,
+          194.0633
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.91662,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 1.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        16.64292,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          32.8694,
+          162.0,
+          194.5
+        ],
+        [
+          32.8694,
+          161.2577,
+          194.0978
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.84425,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 1.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        15.73432,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          31.2,
+          162.0,
+          194.5
+        ],
+        [
+          31.2,
+          161.3182,
+          194.1305
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.77546,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 2.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        14.81792,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          29.5307,
+          162.0,
+          194.5
+        ],
+        [
+          29.5307,
+          161.3756,
+          194.1616
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.71025,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 2.25,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        13.894,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          27.8614,
+          162.0,
+          194.5
+        ],
+        [
+          27.8614,
+          161.4298,
+          194.1909
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.64861,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 2.5,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        12.97144,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          26.1923,
+          162.0,
+          194.5
+        ],
+        [
+          26.1923,
+          161.4808,
+          194.2185
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.59056,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 2.75,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        12.08801,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          24.5231,
+          162.0,
+          194.5
+        ],
+        [
+          24.5231,
+          161.5288,
+          194.2444
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.53608,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    },
+    {
+      "axis": "support",
+      "deg": 3.0,
+      "relative": [
+        5.4233,
+        "ez.centre.throttle.flange"
+      ],
+      "fixed": [
+        11.22258,
+        "p08.emissions.blow.by.hose"
+      ],
+      "witness": [
+        [
+          22.854,
+          162.0,
+          194.5
+        ],
+        [
+          22.854,
+          161.5735,
+          194.2687
+        ]
+      ],
+      "oldMounted": 1.33218,
+      "oldFixed": [
+        0.48518,
+        "ez.centre.throttle.flange"
+      ],
+      "egrFixed": [
+        0.0,
+        "p08.emissions.egr.valve"
+      ]
+    }
+  ],
+  "routes": {
+    "B": {
+      "points": [
+        [
+          88.0,
+          190.0,
+          216.0
+        ],
+        [
+          88.0,
+          197.0,
+          216.0
+        ],
+        [
+          88.0,
+          206.0,
+          216.0
+        ],
+        [
+          88.0069,
+          207.4594,
+          215.922
+        ],
+        [
+          88.0249,
+          208.9218,
+          215.6938
+        ],
+        [
+          88.0505,
+          210.3747,
+          215.324
+        ],
+        [
+          88.0798,
+          211.8057,
+          214.8212
+        ],
+        [
+          88.1092,
+          213.2025,
+          214.194
+        ],
+        [
+          88.1349,
+          214.5525,
+          213.4509
+        ],
+        [
+          88.1531,
+          215.8433,
+          212.6006
+        ],
+        [
+          88.1603,
+          217.0626,
+          211.6517
+        ],
+        [
+          88.1525,
+          218.198,
+          210.6128
+        ],
+        [
+          88.1262,
+          219.2369,
+          209.4924
+        ],
+        [
+          88.0776,
+          220.1671,
+          208.2991
+        ],
+        [
+          88.0029,
+          220.976,
+          207.0416
+        ],
+        [
+          87.8984,
+          221.6546,
+          205.7287
+        ],
+        [
+          87.76,
+          222.208,
+          204.3694
+        ],
+        [
+          87.5837,
+          222.6456,
+          202.9733
+        ],
+        [
+          87.3653,
+          222.9766,
+          201.5497
+        ],
+        [
+          87.1007,
+          223.2102,
+          200.1081
+        ],
+        [
+          86.7859,
+          223.3556,
+          198.6578
+        ],
+        [
+          86.4166,
+          223.4221,
+          197.2083
+        ],
+        [
+          85.9888,
+          223.4189,
+          195.769
+        ],
+        [
+          85.4985,
+          223.3553,
+          194.3493
+        ],
+        [
+          84.9414,
+          223.2404,
+          192.9585
+        ],
+        [
+          84.3135,
+          223.0836,
+          191.6062
+        ],
+        [
+          83.611,
+          222.8938,
+          190.3014
+        ],
+        [
+          82.8352,
+          222.6747,
+          189.0485
+        ],
+        [
+          81.9925,
+          222.4253,
+          187.8476
+        ],
+        [
+          81.0891,
+          222.1443,
+          186.6986
+        ],
+        [
+          80.1315,
+          221.8308,
+          185.6014
+        ],
+        [
+          79.1259,
+          221.4834,
+          184.5559
+        ],
+        [
+          78.0789,
+          221.1009,
+          183.5621
+        ],
+        [
+          76.9966,
+          220.6823,
+          182.6198
+        ],
+        [
+          75.8856,
+          220.2263,
+          181.7289
+        ],
+        [
+          74.7522,
+          219.7317,
+          180.8895
+        ],
+        [
+          73.6027,
+          219.1975,
+          180.1013
+        ],
+        [
+          72.4436,
+          218.6223,
+          179.3642
+        ],
+        [
+          71.2811,
+          218.005,
+          178.6783
+        ],
+        [
+          70.1217,
+          217.3444,
+          178.0434
+        ],
+        [
+          68.9717,
+          216.6394,
+          177.4594
+        ],
+        [
+          67.8375,
+          215.8888,
+          176.9262
+        ],
+        [
+          66.7237,
+          215.0922,
+          176.4433
+        ],
+        [
+          65.6303,
+          214.2515,
+          176.009
+        ],
+        [
+          64.5565,
+          213.3688,
+          175.6216
+        ],
+        [
+          63.5016,
+          212.4462,
+          175.279
+        ],
+        [
+          62.4648,
+          211.486,
+          174.9795
+        ],
+        [
+          61.4454,
+          210.4903,
+          174.7212
+        ],
+        [
+          60.4426,
+          209.4612,
+          174.5023
+        ],
+        [
+          59.4556,
+          208.401,
+          174.3209
+        ],
+        [
+          58.4837,
+          207.3117,
+          174.1751
+        ],
+        [
+          57.5262,
+          206.1956,
+          174.0631
+        ],
+        [
+          56.5823,
+          205.0549,
+          173.9831
+        ],
+        [
+          55.6512,
+          203.8916,
+          173.9331
+        ],
+        [
+          54.7322,
+          202.7079,
+          173.9114
+        ],
+        [
+          53.8246,
+          201.5061,
+          173.9161
+        ],
+        [
+          52.9275,
+          200.2882,
+          173.9453
+        ],
+        [
+          52.0402,
+          199.0565,
+          173.9971
+        ],
+        [
+          51.163,
+          197.8127,
+          174.0701
+        ],
+        [
+          50.3003,
+          196.5578,
+          174.1644
+        ],
+        [
+          49.458,
+          195.2919,
+          174.2803
+        ],
+        [
+          48.6418,
+          194.0154,
+          174.4186
+        ],
+        [
+          47.8577,
+          192.7287,
+          174.5795
+        ],
+        [
+          47.1113,
+          191.4321,
+          174.7638
+        ],
+        [
+          46.4084,
+          190.126,
+          174.9719
+        ],
+        [
+          45.7549,
+          188.8107,
+          175.2042
+        ],
+        [
+          45.1566,
+          187.4866,
+          175.4614
+        ],
+        [
+          44.6192,
+          186.1541,
+          175.7439
+        ],
+        [
+          44.1486,
+          184.8133,
+          176.0523
+        ],
+        [
+          43.7506,
+          183.4648,
+          176.3871
+        ],
+        [
+          43.4309,
+          182.1089,
+          176.7487
+        ],
+        [
+          43.1954,
+          180.7459,
+          177.1377
+        ],
+        [
+          43.0498,
+          179.3761,
+          177.5546
+        ],
+        [
+          43.0,
+          178.0,
+          178.0
+        ],
+        [
+          43.0,
+          169.0,
+          181.0
+        ],
+        [
+          43.0,
+          157.6158,
+          184.7947
+        ]
+      ],
+      "bendMM": 13.2504,
+      "overlapMM3": 0.0,
+      "displacedMM3": 246.8553
+    },
+    "A": {
+      "points": [
+        [
+          74.0,
+          190.0,
+          216.0
+        ],
+        [
+          74.0,
+          197.0,
+          216.0
+        ],
+        [
+          74.0,
+          207.0,
+          216.0
+        ],
+        [
+          74.0169,
+          207.7586,
+          216.0242
+        ],
+        [
+          74.0669,
+          208.5099,
+          216.095
+        ],
+        [
+          74.1492,
+          209.2529,
+          216.21
+        ],
+        [
+          74.2627,
+          209.9867,
+          216.3668
+        ],
+        [
+          74.4064,
+          210.7101,
+          216.5629
+        ],
+        [
+          74.5795,
+          211.4221,
+          216.7958
+        ],
+        [
+          74.7809,
+          212.1217,
+          217.0631
+        ],
+        [
+          75.0097,
+          212.8078,
+          217.3624
+        ],
+        [
+          75.2649,
+          213.4795,
+          217.6911
+        ],
+        [
+          75.5457,
+          214.1356,
+          218.0468
+        ],
+        [
+          75.8509,
+          214.7752,
+          218.427
+        ],
+        [
+          76.1797,
+          215.3972,
+          218.8294
+        ],
+        [
+          76.5311,
+          216.0006,
+          219.2514
+        ],
+        [
+          76.9041,
+          216.5843,
+          219.6906
+        ],
+        [
+          77.2978,
+          217.1473,
+          220.1444
+        ],
+        [
+          77.7112,
+          217.6885,
+          220.6106
+        ],
+        [
+          78.1434,
+          218.207,
+          221.0865
+        ],
+        [
+          78.5933,
+          218.7016,
+          221.5698
+        ],
+        [
+          79.0601,
+          219.1714,
+          222.058
+        ],
+        [
+          79.5428,
+          219.6154,
+          222.5486
+        ],
+        [
+          80.0404,
+          220.0324,
+          223.0392
+        ],
+        [
+          80.552,
+          220.4218,
+          223.5277
+        ],
+        [
+          81.0773,
+          220.7845,
+          224.0131
+        ],
+        [
+          81.6158,
+          221.1213,
+          224.4948
+        ],
+        [
+          82.1671,
+          221.4333,
+          224.9721
+        ],
+        [
+          82.7309,
+          221.7214,
+          225.4442
+        ],
+        [
+          83.3067,
+          221.9867,
+          225.9105
+        ],
+        [
+          83.8942,
+          222.23,
+          226.3702
+        ],
+        [
+          84.4929,
+          222.4524,
+          226.8227
+        ],
+        [
+          85.1025,
+          222.6548,
+          227.2673
+        ],
+        [
+          85.7227,
+          222.8383,
+          227.7033
+        ],
+        [
+          86.3529,
+          223.0038,
+          228.13
+        ],
+        [
+          86.9928,
+          223.1523,
+          228.5466
+        ],
+        [
+          87.642,
+          223.2848,
+          228.9525
+        ],
+        [
+          88.3002,
+          223.4023,
+          229.347
+        ],
+        [
+          88.9668,
+          223.5057,
+          229.7294
+        ],
+        [
+          89.6417,
+          223.596,
+          230.0989
+        ],
+        [
+          90.3243,
+          223.6742,
+          230.455
+        ],
+        [
+          91.0142,
+          223.7413,
+          230.7968
+        ],
+        [
+          91.7112,
+          223.7983,
+          231.1238
+        ],
+        [
+          92.4147,
+          223.8462,
+          231.4351
+        ],
+        [
+          93.1244,
+          223.8858,
+          231.7301
+        ],
+        [
+          93.8399,
+          223.9183,
+          232.0082
+        ],
+        [
+          94.5608,
+          223.9446,
+          232.2685
+        ],
+        [
+          95.2867,
+          223.9656,
+          232.5104
+        ],
+        [
+          96.0173,
+          223.9825,
+          232.7333
+        ],
+        [
+          96.7521,
+          223.996,
+          232.9363
+        ],
+        [
+          97.4908,
+          224.0072,
+          233.119
+        ],
+        [
+          98.233,
+          224.0166,
+          233.2816
+        ],
+        [
+          98.9786,
+          224.0242,
+          233.4253
+        ],
+        [
+          99.7272,
+          224.0302,
+          233.5513
+        ],
+        [
+          100.4788,
+          224.0347,
+          233.6604
+        ],
+        [
+          101.233,
+          224.0378,
+          233.7539
+        ],
+        [
+          101.9896,
+          224.0397,
+          233.8329
+        ],
+        [
+          102.7484,
+          224.0404,
+          233.8984
+        ],
+        [
+          103.5092,
+          224.0402,
+          233.9515
+        ],
+        [
+          104.2717,
+          224.039,
+          233.9932
+        ],
+        [
+          105.0357,
+          224.0371,
+          234.0248
+        ],
+        [
+          105.801,
+          224.0346,
+          234.0472
+        ],
+        [
+          106.5673,
+          224.0316,
+          234.0616
+        ],
+        [
+          107.3344,
+          224.0281,
+          234.069
+        ],
+        [
+          108.1022,
+          224.0245,
+          234.0706
+        ],
+        [
+          108.8702,
+          224.0207,
+          234.0674
+        ],
+        [
+          109.6384,
+          224.0168,
+          234.0605
+        ],
+        [
+          110.4065,
+          224.0131,
+          234.0509
+        ],
+        [
+          111.1743,
+          224.0096,
+          234.0399
+        ],
+        [
+          111.9415,
+          224.0065,
+          234.0284
+        ],
+        [
+          112.7079,
+          224.0038,
+          234.0176
+        ],
+        [
+          113.4732,
+          224.0018,
+          234.0086
+        ],
+        [
+          114.2374,
+          224.0005,
+          234.0023
+        ],
+        [
+          115.0,
+          224.0,
+          234.0
+        ],
+        [
+          123.0,
+          224.0,
+          234.0
+        ],
+        [
+          132.0,
+          224.0,
+          234.0
+        ],
+        [
+          132.91,
+          223.9708,
+          233.9993
+        ],
+        [
+          133.8095,
+          223.8862,
+          233.9973
+        ],
+        [
+          134.6993,
+          223.7506,
+          233.9942
+        ],
+        [
+          135.5804,
+          223.5683,
+          233.9904
+        ],
+        [
+          136.4538,
+          223.3439,
+          233.9859
+        ],
+        [
+          137.3205,
+          223.0815,
+          233.9811
+        ],
+        [
+          138.1812,
+          222.7858,
+          233.9761
+        ],
+        [
+          139.0371,
+          222.461,
+          233.9713
+        ],
+        [
+          139.8891,
+          222.1116,
+          233.9667
+        ],
+        [
+          140.738,
+          221.7419,
+          233.9628
+        ],
+        [
+          141.585,
+          221.3565,
+          233.9596
+        ],
+        [
+          142.4308,
+          220.9595,
+          233.9575
+        ],
+        [
+          143.2765,
+          220.5555,
+          233.9566
+        ],
+        [
+          144.123,
+          220.1489,
+          233.9572
+        ],
+        [
+          144.9712,
+          219.7441,
+          233.9595
+        ],
+        [
+          145.8222,
+          219.3454,
+          233.9637
+        ],
+        [
+          146.6768,
+          218.9572,
+          233.9702
+        ],
+        [
+          147.536,
+          218.584,
+          233.979
+        ],
+        [
+          148.4008,
+          218.2301,
+          233.9905
+        ],
+        [
+          149.2721,
+          217.9,
+          234.0048
+        ],
+        [
+          150.1503,
+          217.5962,
+          234.0222
+        ],
+        [
+          151.035,
+          217.3185,
+          234.043
+        ],
+        [
+          151.9258,
+          217.0665,
+          234.0674
+        ],
+        [
+          152.8221,
+          216.8396,
+          234.0956
+        ],
+        [
+          153.7235,
+          216.6374,
+          234.1279
+        ],
+        [
+          154.6294,
+          216.4594,
+          234.1645
+        ],
+        [
+          155.5395,
+          216.305,
+          234.2058
+        ],
+        [
+          156.4531,
+          216.1738,
+          234.2518
+        ],
+        [
+          157.3699,
+          216.0653,
+          234.3029
+        ],
+        [
+          158.2893,
+          215.979,
+          234.3594
+        ],
+        [
+          159.2109,
+          215.9144,
+          234.4214
+        ],
+        [
+          160.1341,
+          215.871,
+          234.4892
+        ],
+        [
+          161.0585,
+          215.8484,
+          234.5631
+        ],
+        [
+          161.9836,
+          215.846,
+          234.6434
+        ],
+        [
+          162.9089,
+          215.8633,
+          234.7301
+        ],
+        [
+          163.834,
+          215.8999,
+          234.8237
+        ],
+        [
+          164.7582,
+          215.9552,
+          234.9243
+        ],
+        [
+          165.6813,
+          216.0288,
+          235.0322
+        ],
+        [
+          166.6025,
+          216.1202,
+          235.1477
+        ],
+        [
+          167.5216,
+          216.2289,
+          235.2709
+        ],
+        [
+          168.438,
+          216.3544,
+          235.4022
+        ],
+        [
+          169.3511,
+          216.4962,
+          235.5418
+        ],
+        [
+          170.2606,
+          216.6538,
+          235.6898
+        ],
+        [
+          171.1659,
+          216.8267,
+          235.8467
+        ],
+        [
+          172.0666,
+          217.0144,
+          236.0126
+        ],
+        [
+          172.9623,
+          217.2163,
+          236.1875
+        ],
+        [
+          173.8534,
+          217.4307,
+          236.3703
+        ],
+        [
+          174.7403,
+          217.656,
+          236.5599
+        ],
+        [
+          175.6235,
+          217.8906,
+          236.755
+        ],
+        [
+          176.5034,
+          218.1327,
+          236.9544
+        ],
+        [
+          177.3804,
+          218.3807,
+          237.1569
+        ],
+        [
+          178.255,
+          218.6329,
+          237.3614
+        ],
+        [
+          179.1276,
+          218.8876,
+          237.5665
+        ],
+        [
+          179.9987,
+          219.1433,
+          237.7711
+        ],
+        [
+          180.8687,
+          219.3981,
+          237.9741
+        ],
+        [
+          181.7381,
+          219.6504,
+          238.174
+        ],
+        [
+          182.6072,
+          219.8986,
+          238.3699
+        ],
+        [
+          183.4766,
+          220.1409,
+          238.5604
+        ],
+        [
+          184.3466,
+          220.3758,
+          238.7443
+        ],
+        [
+          185.2177,
+          220.6015,
+          238.9205
+        ],
+        [
+          186.0904,
+          220.8163,
+          239.0877
+        ],
+        [
+          186.9651,
+          221.0186,
+          239.2447
+        ],
+        [
+          187.8423,
+          221.2067,
+          239.3903
+        ],
+        [
+          188.7223,
+          221.379,
+          239.5233
+        ],
+        [
+          189.6056,
+          221.5337,
+          239.6425
+        ],
+        [
+          190.4927,
+          221.6692,
+          239.7467
+        ],
+        [
+          191.384,
+          221.7838,
+          239.8347
+        ],
+        [
+          192.2799,
+          221.8759,
+          239.9052
+        ],
+        [
+          193.1809,
+          221.9437,
+          239.9571
+        ],
+        [
+          194.0875,
+          221.9857,
+          239.9891
+        ],
+        [
+          195.0,
+          222.0,
+          240.0
+        ],
+        [
+          205.0,
+          222.0,
+          240.0
+        ]
+      ],
+      "bendMM": 9.7037,
+      "overlapMM3": 0.0,
+      "displacedMM3": 69.2924
+    }
+  },
+  "wheels": {
+    "crank": {
+      "poses": 3640,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": 3,
+        "mm": 94.355,
+        "source": "ez.LH.ignition.coil.1",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            393.6117,
+            -223.5227,
+            549.3442
+          ],
+          [
+            485.6075,
+            -223.5227,
+            528.3762
+          ]
+        ],
+        "flex": 138.2875,
+        "spin": 49.655,
+        "contacts": []
+      },
+      "flex": 132.8828,
+      "spin": 49.497,
+      "contactPoses": 0
+    },
+    "support": {
+      "poses": 3640,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": 3,
+        "mm": 84.7503,
+        "source": "ez.LH.ignition.coil.1",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            403.4051,
+            -222.7913,
+            549.0912
+          ],
+          [
+            486.0401,
+            -222.8694,
+            530.2744
+          ]
+        ],
+        "flex": 129.7742,
+        "spin": 40.072,
+        "contacts": []
+      },
+      "flex": 128.4305,
+      "spin": 40.072,
+      "contactPoses": 0
+    },
+    "purge06": "1e55723f2111270abcb53ae0c7cb3cfb1eeec0e84b749e53bda86750405c2498",
+    "throttle06": "0cfc0a86e2c9f26ce683d2115419db27f17f19a30f4c641194448c5558ac5654"
+  }
+}

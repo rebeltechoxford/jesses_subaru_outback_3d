@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Purge valve and hose clearance · 21 December 2026
+
+The earlier 0.39 mm gap came from holding the original manifold hose fixed while the proposed throttle rolled. With both ends attached to the engine, that gap stays at 1.33 mm. A separate 22-part purge assembly now gives 5.42 mm from its nipple to the trial throttle flange and 9.16 mm from hose B to the flange. Compare both roll assumptions, trace the two passages and inspect the E4 terminals and copper. The installed model stays unchanged.
+
+Eleven original overlap flags. No replacement pair over 0.001 mm³ in 184 nearby external and 231 internal checks. All 30 seats within 0.157 mm. Two clear 1.38 mm radius probes with blocked offset controls. Both roll axes sampled at 25 angles each. Both 3,640-pose wheel sweeps clear. Purge, throttle and timing checked in Chrome at 390, 1024 and 1350 px. Local and Sites checkout tests passed. Blender 4.5.3 opened a separate visible scene. Live MCP was unavailable.
+
+Phase 06 remains open. The trial bends differ from EC-02614. Port positions, nipple and pipe coordinates, mounting boss, bolt access, clips and wire thickness need direct confirmation. The trial ends at a pipe stub and leaves the original downstream vapor line conflicts with EGR, fuel hardware and the charge line unresolved. No strain, flow, thermal or service validation. Keep both candidate assemblies separate.
+
+[Purge valve study](documentation/phase06-purge.md)
+
 ## Phase 06 · Throttle and preheat fit study · 21 December 2026
 
 The 14 installed throttle pieces have eight overlapping pairs. A separate 25-part comparison removes those overlaps and adds the missing flange seal, six connector pins, plate screws and two hollow preheat fittings. The original 8,442-part assembly stays in place while the hose routes are unresolved.

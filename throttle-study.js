@@ -46,17 +46,17 @@ export function throttleStudy(panel,row,root,parts,point,redraw){
       mode=["installed","shaft","ports"].includes(view)?view:"assembly";
       slide.value=String(Math.max(0,Math.min(90,Math.round(Number(angle)||0))));
     },
-    show(on){
+    show(on,passive=false){
       if(on&&!active&&["idle","offline"].includes(state))load();
       active=on;
       panel.dataset.throttlePack=state;
-      controls.hidden=!on;
+      controls.hidden=!on||passive;
       slide.disabled=mode==="installed"||mode==="ports"||state!=="ready";
       for(const b of buttons){
         b.classList.toggle("on",mode===b.dataset.air);
         b.setAttribute("aria-pressed",String(mode===b.dataset.air));
       }
-      core.visible=on&&mode==="ports"&&state==="ready";
+      core.visible=on&&!passive&&mode==="ports"&&state==="ready";
     },
     direction(){return mode==="ports"?"throttlePorts":mode==="shaft"?"throttleShaft":"throttleRear";},
     limits(){

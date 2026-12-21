@@ -33,6 +33,6 @@ The probe only demonstrates geometric continuity between the tube ends. The blue
 3. Run `python scripts/check_throttle_sweep.py` then `python scripts/check_throttle.py` with the cached system assets available. The sweeps replace the 14 entries in memory. The [fit report](../dist/throttle-fit.json) records both the baseline and the local trial.
 4. Run `npm run build`, `npm test` and `node scripts/test-throttle.cjs`. Check the installed engine count after exiting the comparison.
 
-Phase 06 remains open. The narrowest simulated gap is 0.39 mm between the flange and the purge hose at +3° about the crank. Confirm which end of the purge hose follows the manifold, check real hose deformation and verify the port locations, bends, clamps and bracket seats before promoting the study. The illustrated 0–90° motion and the internal coolant path are estimates.
+Phase 06 remains open. The original 0.39 mm result assumed the purge hose was stationary at +3° about the crank. The [follow-up comparison](phase06-purge.md) places both ends on the engine and gives 1.33 mm. Check real hose deformation, port locations, bends, clamps and bracket seats before promoting the study. The illustrated 0–90° motion and the internal coolant path are estimates.
 
-Next in Phase 06, trace the two throttle hoses to the pipe and the Fig. 035 connection, verify purge hose movement, then check all four clamp seats and access. Keep the E75 sensor, crankshaft and mount checks open.
+Next in Phase 06, trace the two throttle hoses to the pipe and the Fig. 035 connection, confirm the physical purge route, then check all four clamp seats and access. Keep the E75 sensor, crankshaft and mount checks open.
