@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Pump discharge to both banks · 20 December 2026
+
+[Trace the split](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=outlet#engine-timing) · [Inspect the recess](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pocket#engine-timing) · [Impeller](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=impeller#engine-timing) · [Outlet checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/water-pump.json)
+
+Connected the pump pocket to the coolant bridge in the installed upper pan and its gallery casting. The new timing view shows the clearance probe through the two bank ports. Tap Turn to follow the route. The direction markers illustrate the branch split.
+
+The pump to bridge centerline, bore, casting stock and wall allowance remain estimates. Verify against a sectioned 3.6 L pan. Trace the actual separator, both head paths, block restrictions and the return pipe. No coolant flow, pressure, thermal, sealing or service validation. Keep the crank, mount, access and accessory watchlists open. Phase 07 stays locked.
+
+[Pump discharge checks](documentation/phase06-pump-outlet.md)
+
 ## Phase 06 · Accessory drive and belt service · 20 December 2026
 
 [Alternator](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=alternator#engine) · [Open windings](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=windings#engine) · [A/C compressor](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=compressor#engine) · [Release the belt](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=release#engine) · [Reinstall it](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=reinstall#engine) · [Tensioner and idler](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=tensioner#engine) · [Six ribs and backing](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=belt#engine) · [Full drive](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?detail=drive&unit=route#engine) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/accessory-fit.json)

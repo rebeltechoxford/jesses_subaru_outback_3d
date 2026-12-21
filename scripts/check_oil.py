@@ -27,6 +27,7 @@ mounts.update(json.loads(Path('.work/sump06/sump.json').read_text()))
 mounts.update(json.loads(Path('.work/saddle06/saddle.json').read_text()))
 mounts.update(json.loads(Path('.work/water06/water.json').read_text()))
 mounts.update(json.loads(Path('.work/pump06/water.json').read_text()))
+mounts.update(json.loads(Path('.work/outlet06/water.json').read_text()))
 for k,raw in {**recuts,**{k:v['mesh'] for k,v in layout['added'].items()}}.items():
     raw=mounts.get(k,raw)
     m=solid(*parts[k][:2])

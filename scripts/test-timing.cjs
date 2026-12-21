@@ -38,13 +38,13 @@ server.listen(8352, "127.0.0.1");
       };
       await p.goto("http://127.0.0.1:8352/?layer=impeller&cycle=60#engine-timing");
       await panel.locator("[data-plane]").waitFor();
-      for (const layer of ["impeller","pumpStack","pocket"]) {
+      for (const layer of ["impeller","pumpStack","pocket","outlet"]) {
         await panel.locator("[data-plane]").selectOption(layer);
-        assert.equal(+(await panel.getAttribute("data-visible-count")),layer==="pocket" ? 4 : layer==="impeller" ? 9 : 15);
+        assert.equal(+(await panel.getAttribute("data-visible-count")),["pocket","outlet"].includes(layer) ? 4 : layer==="impeller" ? 9 : 15);
         assert.equal(await panel.getByText("Checks",{exact:true}).getAttribute("href"),"./water-pump.json");
         if(layer!=="pocket"){
           await panel.locator("#eng-split").fill("135");
-          assert.match(await panel.innerText(),/-135°/);
+          assert.match(await panel.innerText(),layer==="outlet"?/Split to both banks/:/-135°/);
           await press("Turn");
           await p.waitForFunction(()=>+document.querySelector(".engine-panel").dataset.cycle>146);
           await press("Turn");

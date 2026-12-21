@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Pump discharge to both banks · 20 December 2026
+
+Connected the pump pocket to the coolant bridge in the installed upper pan and its gallery casting. The new timing view shows the clearance probe through the two bank ports. Tap Turn to follow the route. The direction markers illustrate the branch split.
+
+A 4.2 mm radius probe cleared both outlets to the block. Screened 28 gallery cores and three passage volumes, including pressure and drain isolation. The outlet probe cleared the closest oil path by 13.47 mm. Intentional 4 mm offsets hit both walls. Pump and timing checks passed 721 crank positions. The engine, support and ATF checks each passed 3,640 coupled poses. The independent case review found zero contacts in 360 poses. Local and Site checkout tests passed. Chrome checks covered timing and cooler views at 1,350, 1,024 and 390 px, plus the full assembly at 1,350 and 390 px.
+
+The pump to bridge centerline, bore, casting stock and wall allowance remain estimates. Verify against a sectioned 3.6 L pan. Trace the actual separator, both head paths, block restrictions and the return pipe. No coolant flow, pressure, thermal, sealing or service validation. Keep the crank, mount, access and accessory watchlists open. Phase 07 stays locked.
+
+[Pump discharge checks](documentation/phase06-pump-outlet.md)
+
 ## Phase 06 · Accessory drive and belt service · 20 December 2026
 
 The installed EZ36 now shows copper through the alternator vents. Open the housing and select Turn to see the claw poles and fans move inside the fixed windings. The compressor has a stepped case, control connector, two line fittings and a drive limiter. The six-rib belt has woven rubber maps and seven steps in each direction, with playback, pause, manual steps and scrubbing.

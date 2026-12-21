@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Pump discharge to both banks · 20 December 2026
+
+The pump to bridge centerline, bore, casting stock and wall allowance remain estimates. Verify against a sectioned 3.6 L pan. Trace the actual separator, both head paths, block restrictions and the return pipe. No coolant flow, pressure, thermal, sealing or service validation. Keep the crank, mount, access and accessory watchlists open. Phase 07 stays locked.
+
+See [Pump discharge checks](phase06-pump-outlet.md).
+
 ## Phase 06 · Accessory drive and belt service · 20 December 2026
 
 Phase 06 remains open. Measure the installed drive, especially the estimated 0.01544 mm rotor running gap and 0.08952 mm arm-to-seat gap. Verify ear and fastener profiles, winding layout, rear electronics, compressor internals, tensioner spring and index marks, belt material and tool access. The 30° arm travel and idler-first release are an animation example. The duct, collector cover and in-car tool clearance still need a service check. The separate legacy steering tutorial retains its earlier belt geometry.

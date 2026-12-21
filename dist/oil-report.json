@@ -729,7 +729,7 @@
     "Bearing supply": 0.000162,
     "Pump to cooler": 5.7e-05,
     "Front sensing rail": 8e-06,
-    "Jacket bridge": 0.000458,
+    "Jacket bridge": 0.000912,
     "Pickup to pump": 3.2e-05
   },
   "hardOverlaps": 0,

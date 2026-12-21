@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Pump discharge to both banks · 20 December 2026
+
+[Subaru 104-H6, December 2009, 3.6 L pump photos 223–225](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=74) · [3.6 L parallel cooling diagram 232](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=80) · [2010 US H6 CO-02659](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=247) · [Subaru pump bulletin 09-83-21R](https://static.nhtsa.gov/odi/tsbs/2022/MC-10209924-0001.pdf#page=3)
+
+[Pump discharge checks](documentation/phase06-pump-outlet.md)
+
 ## Phase 06 · Accessory drive and belt service · 20 December 2026
 
 [Subaru ME(H6DO)-48, belt route, clockwise release and inspection](https://www.jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=156) · [Compressor AC-3](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/7.%20Body%20Section.pdf#page=2) · [Subaru 23700AA620](https://www.subarupartsdeal.com/parts/subaru-alternator-assembly~23700aa620.html) · [AS-PL A5141 photos](https://as-pl.com/en/p/A5141) · [Pulley cross-reference](https://www.jnelectric.com/400-48261-alternator) · [Compressor catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/heater_air_conditioner/compressor.html) · [TSE14C photos](https://www.usacparts.com/product/new-denso-oem-a-c-compressor-tse14c-outback-legacy-73111aj000-73111aj00a-73111aj040-73111aj04a/) · [Bando belt listing](https://www.partsgeek.com/catalog/2010/subaru/outback/drive_belts/accessory_drive_belt.html)

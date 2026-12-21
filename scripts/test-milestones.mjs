@@ -1808,6 +1808,18 @@ import { valvePose } from "../valvetrain.mjs";
     assert.ok(pump.parts.every(k=>engine.has(k)));
     assert.equal(pump.seats.length,18);
     assert.ok(pump.sealMM2>514 && pump.unsupportedMM2.every(n=>n<.001));
+    const discharge=pump.discharge;
+    assert.equal(discharge.cores,31);
+    assert.ok(discharge.lobe.xzMM.length>60 && discharge.lobe.obstructionMM3<.001);
+    assert.ok(discharge.lobe.probeOverlapMM3>90);
+    assert.ok(discharge.bridgeMM3>350 && discharge.oilGapMM>10 && discharge.obstructionMM3<.001);
+    assert.ok(discharge.routeMM.length===4 && discharge.probeRadiusMM<discharge.estimatedRadiusMM);
+    for (const side of ["RH","LH"]) {
+      const bank=discharge.banks[side];
+      assert.ok(bank.probeOverlapMM3>50 && bank.jacketMM3>300 && bank.obstructionMM3<.001);
+    }
+    for(const part of ["ez.centre.upper.oil.pan","oil.gallery.0"])
+      assert.ok(discharge.offsetOverlapMM3[part]>50);
     assert.ok(pump.guardMM3>1000 && pump.missingMM3<.001 && pump.withoutLandMM3>400);
     assert.ok(pump.shiftedSealMM3>50 && pump.offsetShaftMM3>1);
     assert.ok(pump.shaftJoinMM<.021 && pump.shaftJoinMM>.019);
@@ -1955,7 +1967,7 @@ import { valvePose } from "../valvetrain.mjs";
 }
 assert.equal(checkedGeometries.size, 1924);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 2173636);
+assert.equal(texturedTriangles, 2174714);
 const lands = [...engine.values()].filter(o=>o.userData.chainLand);
 assert.equal(lands.length, 5);
 for (const land of lands) {

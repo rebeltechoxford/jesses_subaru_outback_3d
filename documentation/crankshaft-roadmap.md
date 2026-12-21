@@ -39,7 +39,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [ ] Measure the ATF case ports, bracket seats, hose bends, clearances and clamp locations. Recheck the steering hose with actual motion data.
 - [x] [Check thermostat motion from cold through the 9 mm minimum](phase06-thermostat.md) against the installed housing, stem, spring and guide. Confirm the old web blocks the capsule and the corrected valve passes an inlet gauge.
 - [x] [Build the pump and open the thermostat inlet](phase06-water-pump.md). Check the six seats, full gasket footprint, surrounding wall, valve passage, reverse impeller motion and clearance to the drive.
-- [ ] Resolve the pump discharge to the jacket bridge and model the separate return pipe and hose. Recheck fluid separation, casting thickness and wet-side continuity. Confirm the actual pump version and seal groove.
+- [x] [Model the pump discharge to the jacket bridge](phase06-pump-outlet.md). Probe both bank connections and check for interference with pressure and drain passages in the installed assembly.
+- [ ] Measure the actual pump discharge and separator geometry. Model the separate return pipe and hose. Recheck fluid separation, casting thickness and wet-side continuity. Confirm the actual pump version and seal groove.
 - [ ] Verify the cooler hose fits, hidden water passage, pump connection, cover screw engagement and hot valve travel. Check actual hose and clamp dimensions.
 - [ ] Verify the actual guide, free ring profiles, casting depth and oil seals on measured parts.
 - [ ] Measure actual reliefs, ring gaps, skirt and pin fit, clip profiles and valve clearances before making fit decisions.

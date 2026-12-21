@@ -6,7 +6,8 @@ assert bpy.app.background
 root=Path(__file__).resolve().parents[2]
 valve_only='--thermostat' in sys.argv
 pump_only='--water-pump' in sys.argv
-stage=root/('.work/pump06' if pump_only else '.work/thermo06' if valve_only else '.work/water06')
+outlet='--outlet' in sys.argv
+stage=root/('.work/outlet06' if outlet else '.work/pump06' if pump_only else '.work/thermo06' if valve_only else '.work/water06')
 dest=stage/'new'
 dest.mkdir(exist_ok=True)
 layout=json.loads((stage/'water.json').read_text())
@@ -129,7 +130,7 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
         m.update()
         count+=1
     print(source,'revised',count,'objects',len(scene.objects),flush=True)
-    assert count==(13 if pump_only else 3 if valve_only else 37 if exterior else 1)
+    assert count==(1 if outlet else 13 if pump_only else 3 if valve_only else 37 if exterior else 1)
     bpy.context.view_layer.update()
     bpy.ops.export_scene.gltf(filepath=str(dest/(output+'.glb')),use_active_scene=True,export_extras=True,export_yup=True,export_format='GLB')
     bpy.ops.wm.save_as_mainfile(filepath=str(dest/(source+'.blend')),compress=True,copy=True,relative_remap=False)
