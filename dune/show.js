@@ -8,10 +8,17 @@ import { full } from './chassis.js'
 
 import { compact } from './compact.js'
 const status = document.getElementById('status')
-const hd = __AUDIT__ || new URLSearchParams(location.search).has('hd')
+const options = new URLSearchParams(location.search)
+const safe = !__AUDIT__ && options.has('safe')
+const hd = __AUDIT__ || (!safe && options.has('hd'))
+if (safe) document.body.classList.add('safe')
 const quality = document.getElementById('quality')
-quality.textContent = hd ? 'Use standard' : 'Full detail'
-quality.href = (hd ? './' : '?hd') + location.hash
+quality.textContent = safe
+  ? 'Load cockpit & gear'
+  : hd
+    ? 'Use standard'
+    : 'Full detail'
+quality.href = (hd || safe ? './' : '?hd') + location.hash
 function fail(message) {
   status.textContent = message + ' '
   const retry = document.createElement('a')
@@ -24,12 +31,19 @@ function fail(message) {
     }
   }
   status.append(retry)
+  if (!safe) {
+    const low = document.createElement('a')
+    low.textContent = 'Chassis only'
+    low.href = '?safe'
+    status.append(' · ', low)
+  }
   if (!status.isConnected) document.body.append(status)
 }
 let renderer
 try {
   renderer = new T.WebGLRenderer({
-    antialias: hd || devicePixelRatio < 1.5,
+    antialias: !safe && (hd || devicePixelRatio < 1.5),
+    powerPreference: hd ? 'default' : 'low-power',
     alpha: true,
   })
 } catch (e) {
@@ -39,19 +53,22 @@ try {
 renderer.domElement.addEventListener('webglcontextlost', () =>
   fail('Graphics memory lost.'),
 )
-renderer.setPixelRatio(Math.min(hd ? 1.75 : 1.35, devicePixelRatio))
+renderer.setPixelRatio(Math.min(safe ? 1 : hd ? 1.75 : 1.25, devicePixelRatio))
 renderer.toneMapping = T.ACESFilmicToneMapping
 renderer.toneMappingExposure = 1.14
 document.body.append(renderer.domElement)
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(32, 1, 0.025, 45),
   orbit = new OrbitControls(camera, renderer.domElement)
-scene.environment = new T.PMREMGenerator(renderer).fromScene(
-  new RoomEnvironment(),
-  0.04,
-).texture
+if (!safe) {
+  const environment = new RoomEnvironment()
+  const pmrem = new T.PMREMGenerator(renderer)
+  scene.environment = pmrem.fromScene(environment, 0.04).texture
+  pmrem.dispose()
+  environment.dispose()
+}
 scene.environmentIntensity = 0.72
-scene.add(new T.HemisphereLight(0xfff6eb, 0xc7a27b, 0.96))
+scene.add(new T.HemisphereLight(0xfff6eb, 0xc7a27b, safe ? 2.1 : 0.96))
 const sun = new T.DirectionalLight(0xfff6e6, 2.25)
 sun.position.set(4, 7, 3)
 scene.add(sun)
@@ -276,7 +293,7 @@ function view(i) {
     const distance = Math.max(
       [8.1, 3.75, 8.2, 8.8][i] *
         Math.min(1.27, 1 + 0.23 * Math.max(0, camera.aspect - 1.45)),
-      [8, 4.35, 9.4, 8.3][i] / camera.aspect,
+      [8.25, 4.35, 10.65, 8.3][i] / camera.aspect,
     )
     camera.position.copy(target).addScaledVector(dir, distance)
     orbit.target.copy(target)
@@ -352,14 +369,18 @@ async function build() {
   )
   ready = true
   draw()
+  if (safe) {
+    status.remove()
+    return
+  }
   status.classList.add('progress')
   const tasks = [
-    ['Icom', () => new T.TextureLoader().loadAsync('./id5200.png')],
-    ['Midland', () => new T.TextureLoader().loadAsync('./midland.jpg')],
+    ['Icom', () => new T.TextureLoader().loadAsync('./id5200.png?v=4')],
+    ['Midland', () => new T.TextureLoader().loadAsync('./midland.jpg?v=4')],
     ['MoTeC', loadCAD],
     ...['bucket', 'sports-steering-wheel', 'jerry-can', ...ids].map((name) => [
       name,
-      () => loader.loadAsync('./' + name + '.glb').then((g) => g.scene),
+      () => loader.loadAsync('./' + name + '.glb?v=4').then((g) => g.scene),
       () => new T.Group(),
     ]),
   ]
@@ -377,7 +398,7 @@ async function build() {
       update()
     }
   }
-  const jobs = await Promise.allSettled([worker(), worker(), worker()])
+  const jobs = await Promise.allSettled([worker(), worker()])
   for (const job of jobs) if (job.status === 'rejected') throw job.reason
   const [radioMap, handheldMap, cad, seat, wheel, can, ...models] = parts
   for (const s of [-1, 1]) {
@@ -430,6 +451,7 @@ async function build() {
     orange,
     draw,
     wheel,
+    hd,
   })
   if (__AUDIT__) require('./audit.js').audit(scene, cage, orange)
   if (missing.length) fail('Missing ' + missing.join(', '))

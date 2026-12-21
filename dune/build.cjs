@@ -3,14 +3,7 @@ const fs = require('node:fs'),
   path = require('node:path')
 const target = path.resolve('dune/build')
 fs.mkdirSync(target, { recursive: true })
-for (const name of [
-  'index.html',
-  'motec.bin',
-  'chassis.bin',
-  'midland.jpg',
-  'id5200.png',
-  ...fs.readdirSync('dune').filter((f) => f.endsWith('.glb')),
-])
+for (const name of ['index.html', 'motec.bin', 'chassis.bin'])
   fs.copyFileSync('dune/' + name, target + '/' + name)
 for (const dir of ['assets', 'systems']) {
   fs.mkdirSync(target + '/' + dir, { recursive: true })
@@ -34,6 +27,10 @@ for (const dir of ['assets', 'systems']) {
       ])
     fs.copyFileSync('dist/' + dir + '/' + file, target + '/' + dir + '/' + file)
 }
+require('./textures.cjs')(target).catch((err) => {
+  console.error(err)
+  process.exitCode = 1
+})
 const audit = process.argv.includes('--audit')
 require('esbuild').buildSync({
   define: { __AUDIT__: String(audit) },

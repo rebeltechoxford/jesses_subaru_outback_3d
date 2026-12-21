@@ -82,6 +82,13 @@
     aside a {
       pointer-events: auto;
     }
+    body.safe #cameras button:nth-child(2),
+    body.safe #cameras button:nth-child(n + 5),
+    body.safe #equipment,
+    body.safe #modes button:last-child,
+    body.safe #hand {
+      display: none;
+    }
     #quality {
       display: inline-block;
       margin-top: 6px;
@@ -330,5 +337,5 @@
       >Gear · Grab3D ↗</a
     >
   </footer>
-  <script src="dune.js?v=3"></script>
+  <script src="dune.js?v=4"></script>
 </html>

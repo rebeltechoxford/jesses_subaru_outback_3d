@@ -55,6 +55,7 @@ export function outfit({
   orange,
   draw,
   wheel,
+  hd,
 }) {
   const stock = Object.fromEntries(ids.map((k, i) => [k, models[i]]))
   for (const [id, y] of [
@@ -412,11 +413,11 @@ export function outfit({
     b.onkeyup = b.onblur = () => hold(false)
   })
   shift(0)
-  welds(cage, orange)
+  welds(cage, orange, hd)
 }
 
 // Scalloped mesh around each tube near its junctions.
-function welds(cage, orange) {
+function welds(cage, orange, hd) {
   const bead = new T.MeshStandardMaterial({
     color: 0xb09174,
     metalness: 0.8,
@@ -427,7 +428,12 @@ function welds(cage, orange) {
       continue
     const { height, radiusTop: r } = part.geometry.parameters
     for (const s of [-1, 1]) {
-      const g = new T.TorusGeometry(r - 0.00035, 0.0025, 9, 144),
+      const g = new T.TorusGeometry(
+          r - 0.00035,
+          0.0025,
+          hd ? 9 : 5,
+          hd ? 144 : 72,
+        ),
         p = g.attributes.position
       for (let i = 0; i < p.count; i++) {
         const a = Math.atan2(p.getY(i), p.getX(i)),

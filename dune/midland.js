@@ -1,8 +1,8 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
-// Projection coordinates are on an 800-square reference grid. The original
-// full resolution texture is sampled directly, including the raised details.
+// Projection coordinates are on an 800-square reference grid. The web
+// texture is sampled directly, including the raised details.
 export function handheld({ gear, mat, mesh, tex }) {
   const rubber = mat(0x17181a, 0.14, 0.65),
     rim = mat(0x323437, 0.27, 0.48)

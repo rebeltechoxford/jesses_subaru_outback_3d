@@ -22,7 +22,13 @@ export async function compact(chassis, gear) {
         3,
       ),
     )
-    g.setIndex(new T.BufferAttribute(indices, 1))
+    // A view into the inflation buffer would pin the entire file in RAM.
+    g.setIndex(
+      new T.BufferAttribute(
+        np / 3 <= 65535 ? new Uint16Array(indices) : indices.slice(),
+        1,
+      ),
+    )
     g.computeVertexNormals()
     groups[spare].add(
       new T.Mesh(
