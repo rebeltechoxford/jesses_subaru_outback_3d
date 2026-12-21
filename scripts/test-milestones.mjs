@@ -1161,7 +1161,7 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-const engine = await load("ez36", 1209);
+const engine = await load("ez36", 1220);
 const finishes = new Set();
 for (const [id, mesh] of engine) {
   const data = mesh.userData;
@@ -1260,7 +1260,7 @@ for (const name of [
 ])
   assert.ok(engine.has("ez.centre." + name), name);
 console.log(
-  "Phase 05 · 1209 exterior parts, six 92 mm bores, 17 mapped finishes.",
+  "Phase 05 · 1220 exterior parts, six 92 mm bores, 17 mapped finishes.",
 );
 
 const contacts = fs
@@ -1269,7 +1269,7 @@ const contacts = fs
   .split(/\r?\n/)
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2227);
+assert.equal(contacts.length, 2247);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1316,7 +1316,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 35);
 assert.equal(coverRows.length, 35);
-assert.equal(engineFit.installedMeshes, 2784);
+assert.equal(engineFit.installedMeshes, 2795);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1535,6 +1535,8 @@ const timingParts = await load("ez36-timing", 940);
     const o = timingParts.get("tm." + name);
     return { o, base: o.position.clone(), orientation: o.quaternion.clone() };
   };
+  const blade = engine.get("ez.centre.water.pump.impeller");
+  const impeller = {o:blade,base:blade.position.clone(),orientation:blade.quaternion.clone()};
   const pins = ["main", "LH", "RH"].map((k) => getPart(k + ".pin.0"));
   const gears = [
     "main.crank.wheel",
@@ -1559,6 +1561,13 @@ const timingParts = await load("ez36-timing", 940);
       close(q.z, -Math.sin((d * Math.PI) / 360));
       close(q.w, Math.cos((d * Math.PI) / 360));
     });
+    motion(impeller,index,"all");
+    const gear=gears.at(-1);
+    close(blade.quaternion.angleTo(gear.o.quaternion),0);
+    // The sprocket uses a local origin, while the blade is authored
+    // in engine coordinates. Compare the transformed axis in world space.
+    const center=gear.base.clone().applyQuaternion(blade.quaternion).add(blade.position);
+    close(center.distanceTo(gear.o.position),0);
     assert.ok(values.slice(-3).every((x) => x > 0));
   });
   console.log(
@@ -1672,7 +1681,7 @@ import { valvePose } from "../valvetrain.mjs";
   const cavities = await load("ez36-passages", 3);
   const audit = JSON.parse(fs.readFileSync("dist/passage-report.json"));
   assert.equal(Object.keys(audit.castings).length, 8);
-  assert.equal(audit.installed.otherMeshes, 2774);
+  assert.equal(audit.installed.otherMeshes, 2785);
   assert.equal(audit.installed.otherSurfaceContacts, 0);
   for (const [name, info] of Object.entries(audit.castings)) {
     assert.ok(engine.has(name) && info.removedMM3 > 0);
@@ -1719,10 +1728,10 @@ import { valvePose } from "../valvetrain.mjs";
     assert.equal(slices.length, 10);
     assert.equal(fit.boltPattern.drawing, 12);
     const water = JSON.parse(fs.readFileSync("dist/water-fit.json"));
-    assert.equal(water.installed,8404);
+    assert.equal(water.installed,8415);
     assert.equal(new Set(water.checked).size,39);
     assert.equal(water.contacts.length,42);
-    assert.ok(water.candidates===389 && water.jacketIntersectionMM3>100);
+    assert.ok(water.candidates===416 && water.jacketIntersectionMM3>100);
     assert.ok(Math.max(...Object.values(water.residualMM3))<.02);
     assert.equal(Object.keys(water.gauges).length,5);
     assert.ok(Object.values(water.gauges).every(g=>g.obstructionMM3<.001 && g.offsetMM3>1));
@@ -1782,7 +1791,20 @@ import { valvePose } from "../valvetrain.mjs";
     assert.ok(valve.oldWebMM3>120 && valve.offsetStemMM3>5);
     assert.ok(valve.throughValve.coldMM3["ez.centre.thermostat.poppet"]>10);
     assert.deepEqual(valve.throughValve.at9MM3,{});
-    assert.ok(valve.pumpStudy.unresolved && valve.pumpStudy.blockedMM3["ez.centre.thermostat.seat"]>80);
+    assert.deepEqual(valve.pumpStudy.blockedMM3,{});
+    assert.deepEqual(valve.pumpStudy.at9MM3,{});
+    assert.ok(valve.pumpStudy.coldMM3["ez.centre.thermostat.poppet"]>1);
+    const pump=JSON.parse(fs.readFileSync("dist/water-pump.json"));
+    assert.equal(pump.installed,water.installed);
+    assert.equal(pump.parts.length,11);
+    assert.ok(pump.parts.every(k=>engine.has(k)));
+    assert.equal(pump.seats.length,18);
+    assert.ok(pump.sealMM2>514 && pump.unsupportedMM2.every(n=>n<.001));
+    assert.ok(pump.guardMM3>1000 && pump.missingMM3<.001 && pump.withoutLandMM3>400);
+    assert.ok(pump.shiftedSealMM3>50 && pump.offsetShaftMM3>1);
+    assert.ok(pump.shaftJoinMM<.021 && pump.shaftJoinMM>.019);
+    assert.equal(pump.sweep.length,721);
+    assert.ok(pump.sweep.every(([d,a,b,c],i)=>d===i && a>.012 && b>1.59 && c>.75));
     const { valveMotion }=await import("../thermostat.mjs");
     const thermo=k=>engine.get("ez.centre.thermostat."+k);
     const coldMesh=["poppet","spring","capsule","stem","cage"].map(thermo);
@@ -1818,7 +1840,7 @@ import { valvePose } from "../valvetrain.mjs";
     }
     const sump = JSON.parse(fs.readFileSync("dist/sump-fit.json"));
     assert.equal(sump.sites.length, 13);
-    assert.equal(sump.installed, 8404);
+    assert.equal(sump.installed, 8415);
     assert.equal(sump.positions, 369);
     assert.equal(sump.moving.length, 10);
     assert.equal(sump.fixed.length, 82);
@@ -1923,9 +1945,9 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1908);
+assert.equal(checkedGeometries.size, 1919);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1966748);
+assert.equal(texturedTriangles, 1982892);
 const lands = [...engine.values()].filter(o=>o.userData.chainLand);
 assert.equal(lands.length, 5);
 for (const land of lands) {
@@ -2136,7 +2158,7 @@ const finishRows = fs
   .split(/\r?\n/)
   .slice(1);
 // Include the case, drive, crank and valvetrain finishes.
-assert.equal(finishRows.length, 232);
+assert.equal(finishRows.length, 233);
 assert.equal(
   finishRows.filter((r) => r.startsWith("ez36-internals,")).length,
   10,
@@ -2271,6 +2293,8 @@ const kin = crankKinematics(crankRef);
   const inspection = JSON.parse(fs.readFileSync("dist/chain-lands.json"));
   assert.ok(inspection.baselineMissingMM2 > 7800 && inspection.missingMM2 < .001);
   assert.equal(inspection.openings.length, 6);
+  assert.equal(inspection.waterPump.holesMM2.length,6);
+  assert.ok(inspection.waterPump.portMM2>1100);
   assert.deepEqual(inspection.landChecks.map(s=>s.part).sort(),
     lands.map(o=>o.userData.occurrence).sort());
   assert.equal(caps.samples, 3006);
@@ -2782,7 +2806,7 @@ console.log(
   "Phase 06 · 179 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
-assert.equal(caseFit.installedMeshes, 1243);
+assert.equal(caseFit.installedMeshes, 1254);
 assert.deepEqual(caseFit.installedContacts, []);
 assert.deepEqual(
   caseFit.shaftJoints.map((j) => j.planeMM),

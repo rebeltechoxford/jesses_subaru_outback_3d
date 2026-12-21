@@ -19,7 +19,7 @@ def pose(lift):
 
 def passages(cold,opened):
     # A continuous 2.7 mm diameter gauge threads the lifted poppet edge.
-    # The second, hypothetical route tests what blocks a pump connection.
+    # The full path continues through the new pump inlet.
     def obstruction(gauge,moving):
         blocked={}
         for k in near(gauge):
@@ -33,20 +33,22 @@ def passages(cold,opened):
     assert set(shut)=={T+'poppet'} and shut[T+'poppet']>10 and not clear,(shut,clear)
     lo,hi=np.array(p('tm.LH.water.shaft').bounding_box()).reshape(2,3)
     x,_,z=(lo+hi)/2
-    axis=[x,hi[1],z]
-    link=[[128,-145,-156],[x,-145,-156],[x,-145,z],axis]
+    # Recheck the former blind web, stopping the 6 mm gauge just
+    # upstream of the impeller. A smaller path passes the cage rim.
+    link=[[128,-145,-156],[x,-145,-156],[x,-145,z],[x,-166,z]]
     blocked=obstruction(pipe(3,*link),opened)
-    land=WALL+'.chain.land'
-    assert set(blocked)=={T+'seat',WALL,land},blocked
-    # This is a keep-out survey, not a measured impeller or an approved cut.
-    survey=[]
-    for radius in [15,20,25]:
-        hits=obstruction(bore(axis,[x,-152,z],radius,64),opened)
-        assert {WALL,land}.issubset(hits)
-        survey.append(dict(radiusMM=radius,overlapMM3=hits))
+    assert not blocked,blocked
+    full=route+[[143,-145,-175.5],[143,-145,-177],[126,-145,-177],[126,-145,-156]]+link[1:]
+    # Extend across the front of the boss into the side lobe, on the
+    # chamber side of the new rear wall at Y=-165.
+    full.extend([[x-16,-166,z+16],[x-16,-170,z+16]])
+    clearFull=obstruction(pipe(.49,*full),opened)
+    closedFull=obstruction(pipe(.49,*full),cold)
+    assert not clearFull and set(closedFull)=={T+'poppet'},(clearFull,closedFull)
     return dict(throughValve=dict(pathMM=route,radiusMM=1.35,coldMM3=shut,at9MM3=clear),
-        pumpStudy=dict(unresolved=True,trialPathMM=link,radiusMM=3,blockedMM3=blocked,
-                       envelopeEndY_MM=-152,spindleSurvey=survey))
+        pumpStudy=dict(trialPathMM=link,radiusMM=3,blockedMM3=blocked,
+            inletMM=full,gaugeRadiusMM=.49,coldMM3=closedFull,at9MM3=clearFull,
+            pending='Check actual sizes, heater return and discharge to the water jacket.'))
 
 def check():
     states=[]

@@ -63,7 +63,7 @@ for file in sorted(assets):
   rows.append([file.stem,m['name'],usage[i],width,'Map' if 'baseColorTexture' in q else 'Factor',round(metal,4),round(rough,4),'Estimated'])
 # Include both the installed solids and the dedicated split-face study.
 if systems:assert seen==set(json.loads(Path('dist/systems/index.json').read_text()))
-else:assert len(seen)==22 and mapped==1908
+else:assert len(seen)==22 and mapped==1919
 with open('dist/systems/materials.csv' if systems else 'dist/materials.csv','w',encoding='utf-8',newline='') as out:
  writer=csv.writer(out,lineterminator='\n')
  writer.writerow(['Asset','Finish','Mesh primitives','Normal and packed map width (px)','Base color','Mean metallic','Mean roughness','Appearance'])

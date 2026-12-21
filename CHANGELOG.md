@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Water pump and thermostat inlet · 20 December 2026
+
+The previous 3 mm wall blocked the thermostat outlet. Rebuilt that part of the upper pan and its front mating surface. Added a recessed pump housing, grooved orange seal, bearing sleeve, shaft seal, eight-vane impeller and six bolts to the installed model. The impeller follows the LH sprocket in reverse. The timing viewer has wet-side, exploded and pan recess views.
+
+The 8,415-part assembly passed 82 local pump pair checks, 18 seating checks and 721 crank positions. Both gasket faces have full projected support. A 6 mm diameter gauge clears the new inlet elbow. A separate 0.98 mm gauge reaches the pump inlet from the radiator neck at 9 mm lift and stops at the cold poppet. Rechecked both 3,640-pose wheel sweeps, 50 ATF roll states, 37 valve positions and 1,982,892 textured triangles. Tested timing at 390, 1024 and 1350 pixels and the full model at 390 and 1350 pixels in Chrome.
+
+The discharge to the water jacket and the separate return pipe remain unfinished. The casting, vane angles, gasket profile, sleeve, bolt seats and modeled 0.020 mm split between shaft exports need physical checks. The split is a rendering allowance. No coolant flow or seal performance has been verified. Keep the seven pan access restrictions, cooler pad gap, mount and hose motion, crank measurements, device tests and expert review open. Phase 07 remains locked.
+
+[Water pump checks](documentation/phase06-water-pump.md)
+
 ## Phase 06 · Thermostat travel · 20 December 2026
 
 The old thermostat looked seated but its 8 mm cage opening blocked the 12 mm capsule as soon as the valve moved. Rebuilt the guide, capsule and spindle in the installed engine. In Oil system → Thermostat, drag the lift control or switch between Cold and 95 °C min. The spring, poppet, capsule and section faces move together.

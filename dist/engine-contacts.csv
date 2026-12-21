@@ -2224,5 +2224,25 @@ ez.centre.upper.mount.0.hex,ez.centre.upper.mount.0.seat,accessories,accessories
 ez.centre.upper.mount.1.hex,ez.centre.upper.mount.1.seat,accessories,accessories,fastener or seat
 ez.centre.upper.oil.pan,ez.centre.upper.oil.pan.chain.land,oil,oil,casting or fitted detail
 ez.centre.upper.oil.pan,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.upper.oil.pan,ez.centre.water.pump.bolt.1,oil,cooling,plumbing or switch
+ez.centre.upper.oil.pan,ez.centre.water.pump.bolt.2,oil,cooling,plumbing or switch
+ez.centre.upper.oil.pan,ez.centre.water.pump.bolt.3,oil,cooling,plumbing or switch
+ez.centre.upper.oil.pan,ez.centre.water.pump.bolt.4,oil,cooling,plumbing or switch
+ez.centre.upper.oil.pan,ez.centre.water.pump.bolt.5,oil,cooling,plumbing or switch
+ez.centre.upper.oil.pan,ez.centre.water.pump.bolt.6,oil,cooling,plumbing or switch
 ez.centre.upper.oil.pan.chain.land,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.upper.oil.pan.chain.land,ez.centre.water.pump.body,oil,cooling,plumbing or switch
+ez.centre.upper.oil.pan.chain.land,ez.centre.water.pump.gasket,oil,cooling,sealing interface
 ez.centre.water.gallery,ez.centre.water.outlet,cooling,cooling,plumbing or switch
+ez.centre.water.pump.bearing,ez.centre.water.pump.body,cooling,cooling,plumbing or switch
+ez.centre.water.pump.bearing,ez.centre.water.pump.impeller,cooling,cooling,plumbing or switch
+ez.centre.water.pump.bearing,ez.centre.water.pump.seal,cooling,cooling,sealing interface
+ez.centre.water.pump.body,ez.centre.water.pump.bolt.1,cooling,cooling,plumbing or switch
+ez.centre.water.pump.body,ez.centre.water.pump.bolt.2,cooling,cooling,plumbing or switch
+ez.centre.water.pump.body,ez.centre.water.pump.bolt.3,cooling,cooling,plumbing or switch
+ez.centre.water.pump.body,ez.centre.water.pump.bolt.4,cooling,cooling,plumbing or switch
+ez.centre.water.pump.body,ez.centre.water.pump.bolt.5,cooling,cooling,plumbing or switch
+ez.centre.water.pump.body,ez.centre.water.pump.bolt.6,cooling,cooling,plumbing or switch
+ez.centre.water.pump.body,ez.centre.water.pump.gasket,cooling,cooling,sealing interface
+ez.centre.water.pump.body,ez.centre.water.pump.seal,cooling,cooling,sealing interface
+ez.centre.water.pump.impeller,ez.centre.water.pump.seal,cooling,cooling,sealing interface

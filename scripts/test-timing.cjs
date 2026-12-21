@@ -30,12 +30,27 @@ server.listen(8352, "127.0.0.1");
       const shot = async (mode) => {
         await p.waitForTimeout(330);
         await p.screenshot({
-          path: "screenshots/timing-" + mode + "-" + width + ".png",
+          path: (process.env.JOURNAL_SHOTS || "screenshots") + "/timing-" + mode + "-" + width + ".png",
         });
         assert.ok(
           await panel.evaluate((e) => e.scrollWidth <= e.clientWidth + 2),
         );
       };
+      await p.goto("http://127.0.0.1:8352/?layer=impeller&cycle=60#engine-timing");
+      await panel.locator("[data-plane]").waitFor();
+      for (const layer of ["impeller","pumpStack","pocket"]) {
+        await panel.locator("[data-plane]").selectOption(layer);
+        assert.equal(+(await panel.getAttribute("data-visible-count")),layer==="pocket" ? 4 : layer==="impeller" ? 9 : 15);
+        assert.equal(await panel.getByText("Checks",{exact:true}).getAttribute("href"),"./water-pump.json");
+        if(layer!=="pocket"){
+          await panel.locator("#eng-split").fill("135");
+          assert.match(await panel.innerText(),/-135°/);
+          await press("Turn");
+          await p.waitForFunction(()=>+document.querySelector(".engine-panel").dataset.cycle>146);
+          await press("Turn");
+        }
+        await shot(layer);
+      }
       await p.goto("http://127.0.0.1:8352/?cycle=60#engine-timing");
       await panel.locator("[data-plane]").waitFor();
       assert.equal(await panel.getAttribute("data-timing-count"), "940");
@@ -68,12 +83,12 @@ server.listen(8352, "127.0.0.1");
         const total = +(await panel.getAttribute("data-visible-count"));
         // Exterior, crank, valvetrain, timing drive and oil assemblies.
         // Exclude the split case, section replacements and seal tracks.
-        const installed = 1192 + 179 + 422 + 940 + 34;
+        const installed = 1220 + 179 + 422 + 940 + 34;
         if (mode === "installed") assert.equal(total, installed);
         if (mode === "open" || mode === "well")
           assert.ok(total > 1107 && total < installed);
         if (mode === "pan" || mode === "cover")
-          assert.equal(total, mode === "pan" ? 34 : 135);
+          assert.equal(total, mode === "pan" ? 35 : 135);
         else assert.ok(+(await panel.getAttribute("data-timing-count")) > 10);
         if (width === 1350 || mode === "pump" || mode === "open")
           await shot(mode);

@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Water pump and thermostat inlet · 20 December 2026
+
+[Watch the impeller](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=impeller#engine-timing) · [Explode the pump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pumpStack#engine-timing) · [Inspect the recess](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pocket#engine-timing) · [LH drive](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=LH#engine-timing) · [Open the thermostat](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50&lift=9#engine-oil) · [Pump checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/water-pump.json)
+
+The previous 3 mm wall blocked the thermostat outlet. Rebuilt that part of the upper pan and its front mating surface. Added a recessed pump housing, grooved orange seal, bearing sleeve, shaft seal, eight-vane impeller and six bolts to the installed model. The impeller follows the LH sprocket in reverse. The timing viewer has wet-side, exploded and pan recess views.
+
+The discharge to the water jacket and the separate return pipe remain unfinished. The casting, vane angles, gasket profile, sleeve, bolt seats and modeled 0.020 mm split between shaft exports need physical checks. The split is a rendering allowance. No coolant flow or seal performance has been verified. Keep the seven pan access restrictions, cooler pad gap, mount and hose motion, crank measurements, device tests and expert review open. Phase 07 remains locked.
+
+[Water pump checks](documentation/phase06-water-pump.md)
+
 ## Phase 06 · Thermostat travel · 20 December 2026
 
 [Cold valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50&lift=0#engine-oil) · [Half travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50&lift=4.5#engine-oil) · [Minimum full lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50&lift=9#engine-oil) · [See inside](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=ghost&lift=9#engine-oil) · [Travel checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/thermostat-fit.json)

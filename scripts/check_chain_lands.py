@@ -34,6 +34,8 @@ def check():
     for k,(v,f,d) in p.items():
         if not k.startswith('ez.') or v[:,1].min()>-180.98 or v[:,1].max()<-180.98 or v[:,2].min()>140:
             continue
+        # Check the cast apertures before the pump and screws fill them.
+        if k.startswith(CENTRE+'water.pump.'):continue
         shape=area(solid(v,f).rotate((-90,0,0)),180.98)
         after.append(shape)
         if k not in lands:
@@ -43,7 +45,17 @@ def check():
     report['missingMM2']=(film-covered).area
     assert report['baselineMissingMM2']>7800 and report['missingMM2']<.001
     holes=[h for h in (perim-covered).geoms if h.area>.01]
-    assert len(holes)==6
+    from water_pump import sites,chamber,ax
+    assert len(holes)==13,len(holes)
+    from shapely.geometry import Point
+    fasteners=[]
+    for x,z in sites:
+        h=next(h for h in holes if h.contains(Point(x,z)))
+        assert abs(np.sqrt(h.area/np.pi)-2.51)<.01
+        fasteners.append(round(h.area,5))
+    volute=next(h for h in holes if h.contains(Point(*ax)))
+    assert abs(volute.area-chamber().offset(-.04).area())<.01
+    report['waterPump']=dict(portMM2=volute.area,holesMM2=fasteners)
     for x,z,r in [(0,0,34),(0,-153.89,18.5)]+[(x,z,21.5) for x in (-329.457,329.457) for z in (-57,57)]:
         h=min(holes,key=lambda a:np.linalg.norm(np.array(a.centroid.coords[0])-[x,z]))
         assert np.linalg.norm(np.array(h.centroid.coords[0])-[x,z])<.3

@@ -52,6 +52,11 @@ def make(parts):
               [(0,0,34.5),(0,-153.89,18.5)]+
               [(x,z,21.5) for x in (-329.457,329.457) for z in (-57,57)]]
     body-=merge(openings)
+    if CENTRE+'water.pump.body' in parts:
+        from water_pump import cuts
+        # Keep a small lip at the rear transition so already bored pan
+        # faces do not create coincident slivers after GLB quantization.
+        body-=cuts(.04)
     for k,(v,f,d) in parts.items():
         if TAG in d or v[:,1].min()>=-177 or v[:,1].max()<=-180.9999 or v[:,2].min()>108.1:
             continue

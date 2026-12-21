@@ -5,12 +5,13 @@ from mathutils import Vector
 assert bpy.app.background
 root=Path(__file__).resolve().parents[2]
 valve_only='--thermostat' in sys.argv
-stage=root/('.work/thermo06' if valve_only else '.work/water06')
+pump_only='--water-pump' in sys.argv
+stage=root/('.work/pump06' if pump_only else '.work/thermo06' if valve_only else '.work/water06')
 dest=stage/'new'
 dest.mkdir(exist_ok=True)
 layout=json.loads((stage/'water.json').read_text())
 for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
-    if valve_only and source!='EngineExterior':continue
+    if (valve_only or pump_only) and source!='EngineExterior':continue
     if '--oil-only' in sys.argv and source!='EngineOil':continue
     bpy.ops.wm.open_mainfile(filepath=str(root/('blender/systems/'+source+'.blend')))
     scene=bpy.context.scene
@@ -23,6 +24,12 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
         if key not in objects:
             k=key.removeprefix('ez.centre.')
             label,finish={
+                'water.pump.body':('Water pump housing','Cast aluminium'),
+                'water.pump.gasket':('Water pump gasket','Black elastomer'),
+                'water.pump.bearing':('Pump bearing sleeve','Ground steel'),
+                'water.pump.seal':('Pump shaft seal','Black elastomer'),
+                'water.pump.impeller':('Water pump impeller','Cover alloy'),
+                **{f'water.pump.bolt.{i}':(f'Water pump bolt {i}','Plated hardware') for i in range(1,7)},
                 'cooler.crossover.elbow':('LH cooler hose','Black elastomer'),
                 'thermostat.gasket':('Thermostat gasket','Black elastomer'),
                 'thermostat.flange':('Thermostat valve seat','Bright steel'),
@@ -45,6 +52,30 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
                 moveMM=[68.,-49.,-26.] if k.startswith('thermostat') else [0.,-95.,-25.]).items():obj[attr]=value
             objects[key]=obj
         o=objects[key]
+        if key=='ez.centre.water.pump.gasket':
+            # 09-83-21R, p.3. Retain the rubber normal and roughness maps.
+            import numpy as np
+            mat=bpy.data.materials['EZ36 / Black elastomer'].copy()
+            if o.active_material.name=='EZ36 / Water pump seal orange':
+                o.active_material.name='Retired pump seal'
+            mat.name='EZ36 / Water pump seal orange'
+            mat['basis']='Subaru bulletin 09-83-21R, example 1. Replacement gasket color estimated.'
+            bsdf=next(node for node in mat.node_tree.nodes if node.type=='BSDF_PRINCIPLED')
+            sampler=bsdf.inputs['Base Color'].links[0].from_node
+            src=sampler.image
+            w,h=src.size
+            pixels=np.empty(w*h*4,dtype=np.float32)
+            src.pixels.foreach_get(pixels)
+            tone=pixels.reshape(-1,4)
+            gain=np.clip(tone[:,0]/.0144,.55,1.4)
+            tone[:,:3]=np.clip(gain[:,None],[.88],[1.12])*[.76,.335,.175]
+            image=bpy.data.images.new('Pump gasket · orange elastomer',width=w,height=h,alpha=False)
+            image.pixels.foreach_set(pixels)
+            image.update()
+            image.pack()
+            sampler.image=image
+            o.data.materials[0]=mat
+            o['finish']=mat.name
         verts,faces=data
         m=o.data
         m.clear_geometry()
@@ -80,6 +111,15 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
                                   ((c-a).dot(u)/.003,1-max(height/.003,.00001))]):
                         uv.data[j].uv=t
         tag=' LU-02562 / CO-02659. Ports, routes and fastening dimensions estimated.'
+        if pump_only:
+            tag=' CO-02659 / CO-02377 / 09-83-21R. Reconstructed pocket and pump dimensions.'
+            if key.startswith('ez.centre.water.pump.'):
+                o['drawing']='CO-02377'
+                o['moveMM']=[0.,-85.,0.]
+                if key.endswith('impeller'):
+                    o['channel']='LH'
+                    o['orbit']='water'
+                    o['rate']=-1.
         if key.startswith('ez.centre.thermostat.') and valve_only:
             tag=' CO-02420. Minimum 9 mm lift at 95 C. Guide, stem and cage dimensions estimated.'
         for suffix,label in [('cooler.return','Aft cooler elbow'),('cooler.supply','Front cooler hose'),
@@ -89,7 +129,7 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
         m.update()
         count+=1
     print(source,'revised',count,'objects',len(scene.objects),flush=True)
-    assert count==(3 if valve_only else 37 if exterior else 1)
+    assert count==(13 if pump_only else 3 if valve_only else 37 if exterior else 1)
     bpy.context.view_layer.update()
     bpy.ops.export_scene.gltf(filepath=str(dest/(output+'.glb')),use_active_scene=True,export_extras=True,export_yup=True,export_format='GLB')
     bpy.ops.wm.save_as_mainfile(filepath=str(dest/(source+'.blend')),compress=True,copy=True,relative_remap=False)

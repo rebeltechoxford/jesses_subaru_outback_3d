@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Water pump and thermostat inlet · 20 December 2026
+
+The discharge to the water jacket and the separate return pipe remain unfinished. The casting, vane angles, gasket profile, sleeve, bolt seats and modeled 0.020 mm split between shaft exports need physical checks. The split is a rendering allowance. No coolant flow or seal performance has been verified. Keep the seven pan access restrictions, cooler pad gap, mount and hose motion, crank measurements, device tests and expert review open. Phase 07 remains locked.
+
+See [Water pump checks](phase06-water-pump.md).
+
 ## Phase 06 · Thermostat travel · 20 December 2026
 
 The valve geometry is estimated. A probe still meets a 3 mm blind wall behind the thermostat. The pump body, water passage and return pipe require a separate fit check. Verify actual lift, pin engagement, spring and cage sizes on a loose part. Keep the seven upper pan access restrictions, cooler pad clearance, mount motion, hose uncertainty, crankshaft measurements, physical device testing and expert review open. Phase 07 stays locked.

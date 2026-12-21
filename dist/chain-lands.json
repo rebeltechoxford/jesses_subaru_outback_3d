@@ -64,16 +64,18 @@
     },
     {
       "part": "ez.centre.upper.oil.pan.chain.land",
-      "volumeMM3": 104694.09787892946,
+      "volumeMM3": 100199.6737890502,
       "nearbyOverlapMM3": {
         "ez.LH.crankcase": 0.0,
         "ez.RH.crankcase": 0.0,
         "ez.centre.upper.pan.flange": 0.004796,
-        "ez.centre.upper.oil.pan": 0.013557,
-        "ez.centre.lower.pan.land": 0.007965,
+        "ez.centre.upper.oil.pan": 0.002655,
+        "ez.centre.lower.pan.land": 7.1e-05,
         "ez.centre.cooler.mount": 0.000678,
         "ez.centre.pressure.port": 0.0,
         "ez.centre.chain.case.seal": 0.0,
+        "ez.centre.water.pump.body": 0.0,
+        "ez.centre.water.pump.gasket": 0.0,
         "ez.RH.cylinder.head.chain.land": 0.0,
         "ez.LH.cylinder.head.chain.land": 0.0,
         "ez.RH.crankcase.chain.land": 0.0,
@@ -83,6 +85,17 @@
   ],
   "baselineMissingMM2": 8072.906320990158,
   "missingMM2": 1.3756952063460048e-05,
+  "waterPump": {
+    "portMM2": 1283.8299273416621,
+    "holesMM2": [
+      19.66542,
+      19.66542,
+      19.66543,
+      19.66539,
+      19.66541,
+      19.66543
+    ]
+  },
   "openings": [
     "crank",
     "pump",

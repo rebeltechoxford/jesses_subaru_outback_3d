@@ -50,7 +50,7 @@ old=build({'ref.shield01':(wall,faces)})
 previous={}
 hits(exterior,old,previous,0)
 d.update(load('dist/assets',['ez36-internals','ez36-timing','ez36-valves','ez36-oil']))
-assert len(d)==2784
+assert len(d)==2795
 summary['installedMeshes']=len(d)
 base=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})
 # Retain the 28 historical rows even when parts clear the obsolete plane.

@@ -1,6 +1,6 @@
 {
   "scope": "Lower pan rigid preview. Reconstructed dimensions, clearances and installed bead. No sealing, service or tool approval.",
-  "installed": 8404,
+  "installed": 8415,
   "changed": 50,
   "withdrawalMM": 22,
   "strokeMM": 92,
@@ -271,5 +271,5 @@
     ],
     "scope": "All three RH pad rays meet the backing. See cooler-fit.json for port checks. Physical sealing remains unverified."
   },
-  "maxJoinResidueMM3": 0.013557
+  "maxJoinResidueMM3": 0.010157
 }
