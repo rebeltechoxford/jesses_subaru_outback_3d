@@ -106,6 +106,7 @@ for z in (-188,-184,-181):
     shell=[x for x in hits(WALL,z,-159) if x<0]
     interface.append(dict(zMM=z,plateEndMM=round(edge,5),
                           splitMM=round(shell[0]-edge,5) if shell else None))
+    assert shell and abs(shell[0]-edge)<.0001,(z,edge,shell)
 # Underside figure picks in the 572 px wide page render. Normalize using
 # the modeled extreme axes, not a claimed physical scale for the drawing.
 pixels=[(300,730),(255,726),(233,685),(218,638),(220,598),(225,559),(264,541),(331,541),(376,572),(376,613),(375,653),(363,690),(343,726)]
@@ -117,7 +118,7 @@ out=dict(scope="Lower pan rigid preview. Reconstructed dimensions, clearances an
          moving=sorted(body),fixed=sorted(fix),sites=sites,beadAreaMM2=round(bead.area(),3),
          pumpMinMM=round(min(gaps),5),screenFloorMM=round(p(PAN).min_gap(p('tm.pump.screen'),20),5),
          coolerReview=dict(yMM=-159,sections=interface,
-           scope="Separate upper casting interface. A null split has no facing RH wall on that ray. Review the pad and transfer bores before signoff."),
+           scope="All three RH pad rays meet the backing. See cooler-fit.json for port checks. Physical sealing remains unverified."),
          maxJoinResidueMM3=round(max(maxima.values()),6))
 print({k:v for k,v in out.items() if not isinstance(v,list)})
 Path('dist/sump-fit.json').write_text(json.dumps(out,indent=2)+'\n',newline='\n')

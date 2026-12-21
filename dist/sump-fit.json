@@ -255,21 +255,21 @@
     "sections": [
       {
         "zMM": -188,
-        "plateEndMM": -129.00002,
-        "splitMM": 0.02002
+        "plateEndMM": -129.00001,
+        "splitMM": 0.0
       },
       {
         "zMM": -184,
-        "plateEndMM": -129.00002,
-        "splitMM": 0.02002
+        "plateEndMM": -129.00001,
+        "splitMM": 0.0
       },
       {
         "zMM": -181,
-        "plateEndMM": -129.00002,
-        "splitMM": null
+        "plateEndMM": -129.00001,
+        "splitMM": 0.0
       }
     ],
-    "scope": "Separate upper casting interface. A null split has no facing RH wall on that ray. Review the pad and transfer bores before signoff."
+    "scope": "All three RH pad rays meet the backing. See cooler-fit.json for port checks. Physical sealing remains unverified."
   },
-  "maxJoinResidueMM3": 0.012688
+  "maxJoinResidueMM3": 0.012335
 }

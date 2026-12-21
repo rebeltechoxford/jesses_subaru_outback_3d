@@ -32,7 +32,9 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Rebuild the 12-site upper pan pattern](phase06-pan-mounts.md), including the ledges, sealing path, receiving holes, shanks and a stripped versus installed access test.
 - [ ] Confirm physical mount locations, thread engagement and actual driver access. Resolve the seven installed restrictions in the prerequisite model.
 - [x] [Partition the lower pan land and inspect the sump](phase06-sump.md) against LU-02377 and ME-03441. Check the bead, drain, magnet, all thirteen mounts and the approach past the pickup.
-- [ ] Resolve the cooler pad split and check continuity around gallery, pump and cooler openings. Confirm the lower pressing, mounting coordinates and actual installed seal against measured parts.
+- [x] [Rebuild the cooler pad and check the gallery and pump openings](phase06-cooler-pad.md). Test the three original rays, backing, ring projections and offset controls.
+- [ ] Confirm the lower pressing, mount locations, cooler pad clearance and installed seals against measured parts.
+- [ ] Resolve the cooler hose end assignments, jacket path, crossover brackets and thermostat interfaces against the underside and exploded views.
 - [ ] Verify the actual guide, free ring profiles, casting depth and oil seals on measured parts.
 - [ ] Measure actual reliefs, ring gaps, skirt and pin fit, clip profiles and valve clearances before making fit decisions.
 - [ ] Verify each lip, pocket, opening and feed against a marked loose set and the actual case.

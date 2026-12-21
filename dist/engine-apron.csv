@@ -2,7 +2,7 @@ engine_piece,retired_surface,nearest_cover_piece,gap_mm,installed_contacts
 ez.centre.cooler.connector,ref.shield01,structure.ub.apron.hem,176.0652,0
 ez.centre.cooler.mount,ref.shield01,structure.ub.apron.hem,148.0362,0
 ez.centre.cooler.o.ring,ref.shield01,structure.ub.apron.hem,153.9858,0
-ez.centre.cooler.return,ref.shield01,structure.ub.apron.hem,104.1727,0
+ez.centre.cooler.return,ref.shield01,structure.ub.apron.hem,91.8368,0
 ez.centre.filter.base,ref.shield01,structure.ub.apron.hem,148.0899,0
 ez.centre.filter.gasket,ref.shield01,structure.ub.apron.hem,152.1502,0
 ez.centre.filter.rolled.edge,ref.shield01,structure.ub.apron.hem,146.0659,0
@@ -10,7 +10,7 @@ ez.centre.heat.exchanger,ref.shield01,structure.ub.apron.hem,150.167,0
 ez.centre.lower.oil.pan,ref.shield01,structure.ub.apron.hem,137.1645,0
 ez.centre.lower.pan.land,ref.shield01,structure.ub.apron.hem,155.3033,0
 ez.centre.lower.water.neck,ref.shield01,structure.ub.apron.hem,129.2631,0
-ez.centre.oil.cooler.plate.0,ref.shield01,structure.ub.apron.hem,148.9163,0
+ez.centre.oil.cooler.plate.0,ref.shield01,structure.ub.apron.hem,148.9162,0
 ez.centre.oil.cooler.plate.1,ref.shield01,structure.ub.apron.hem,148.809,0
 ez.centre.oil.cooler.plate.2,ref.shield01,structure.ub.apron.hem,148.7041,0
 ez.centre.oil.cooler.plate.3,ref.shield01,structure.ub.apron.hem,148.6013,0

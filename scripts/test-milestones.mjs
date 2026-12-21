@@ -1269,7 +1269,7 @@ const contacts = fs
   .split(/\r?\n/)
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2227);
+assert.equal(contacts.length, 2222);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1718,6 +1718,26 @@ import { valvePose } from "../valvetrain.mjs";
     assert.equal(fit.seals.length, 10);
     assert.equal(slices.length, 10);
     assert.equal(fit.boltPattern.drawing, 12);
+    const cooler = JSON.parse(fs.readFileSync("dist/cooler-fit.json"));
+    assert.equal(cooler.sections.length, 26);
+    assert.ok(cooler.sections.every(s => s.missingMM2 < .001));
+    assert.equal(cooler.rays.length, 3);
+    assert.ok(cooler.rays.every(r => Number.isFinite(r.splitMM) && Math.abs(r.splitMM)<.0001));
+    assert.deepEqual(cooler.ringChecks.map(r=>r.bands), [2,1]);
+    assert.ok(cooler.ringChecks.every(r=>r.unsupportedMM2<.001 && r.gapMM<.0001));
+    assert.equal(cooler.ports.length, 2);
+    assert.ok(cooler.ports.every(p => p.missingMM3<.001 && p.offsetOverlapMM3>30));
+    assert.ok(cooler.pumpPort.offsetOverlapMM3>10);
+    assert.ok(Math.min(...Object.values(cooler.coverGapsMM))>.05);
+    const cuts=JSON.parse(fs.readFileSync("dist/cooler-cuts.json"));
+    for (const y of [152,159]) {
+      assert.ok(cuts[y].some(c=>c.tag==="pad"));
+      assert.ok(cuts[y].some(c=>c.tag==="casting"));
+      for(const c of cuts[y]) {
+        assert.ok(c.triangles.length>0 && c.triangles.length%3===0);
+        assert.ok(c.triangles.every(i=>i>=0 && i<c.xy.length/2));
+      }
+    }
     const sump = JSON.parse(fs.readFileSync("dist/sump-fit.json"));
     assert.equal(sump.sites.length, 13);
     assert.equal(sump.installed, 8362);
@@ -1827,7 +1847,7 @@ import { valvePose } from "../valvetrain.mjs";
 }
 assert.equal(checkedGeometries.size, 1892);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1928696);
+assert.equal(texturedTriangles, 1943104);
 const lands = [...engine.values()].filter(o=>o.userData.chainLand);
 assert.equal(lands.length, 5);
 for (const land of lands) {

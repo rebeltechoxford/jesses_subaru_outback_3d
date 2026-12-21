@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Cooler pad and oil ports · 20 December 2026
+
+The tight pad-to-cover gap needs physical confirmation. The new hose study retains provisional end assignments. LU-02562 and photo 209 suggest a short aft elbow and a forward crossover connection. The water stub ends inside the pad. Crossover supports and LH thermostat parts still overlap. Do not use these routes for service. Seal compression, internal dimensions, pressure performance, physical access, device tests and expert review remain open. Keep the Phase 03 watchlist.
+
+See [cooler interface checks](phase06-cooler-pad.md).
+
 ## Phase 06 · Lower pan, pickup and drain · 20 December 2026
 
 A separate upper casting check found a 0.02002 mm modeled split at the cooler pad on two rays and no facing wall on a third. The saddle and ports need a section review. The stamping, seated seal, holes, magnet, tool access and threads are estimated. The largest lower bolt deviation from the normalized drawing is 8.15 mm. Seven upper approaches remain obstructed. Actual sealing, support, device and expert review remain open. Preserve the Phase 03 watchlist.

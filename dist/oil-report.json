@@ -715,7 +715,7 @@
   "maxObstructionMM3": {
     "Water stack": 0.00117,
     "Oil stack": 0.0,
-    "Supply to cooler": 0.0,
+    "Supply to cooler": 0.003853,
     "Filtered return": 0.0,
     "Relief feed": 0.001345,
     "Return window": 5.5e-05,
@@ -733,6 +733,6 @@
     "Pickup to pump": 3.2e-05
   },
   "hardOverlaps": 0,
-  "boundsCandidates": 222,
+  "boundsCandidates": 221,
   "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Physical pairs exclude display volumes. maxObstructionMM3 independently checks each non-crank passage against physical parts. No hydraulic seal or pressure test."
 }

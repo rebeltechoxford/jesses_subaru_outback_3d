@@ -1487,7 +1487,6 @@ ez.centre.cap.legend,ez.centre.oil.filler.cap,cap,cap,oil controls
 ez.centre.cap.spigot,ez.centre.cap.thread,cap,cap,oil controls
 ez.centre.cap.spigot,ez.centre.oil.filler.cap,cap,cap,oil controls
 ez.centre.chain.case.seal,ez.centre.cooler.mount,timing,cooling,sealing interface
-ez.centre.chain.case.seal,ez.centre.cooler.supply,timing,cooling,sealing interface
 ez.centre.chain.case.seal,ez.centre.lower.water.neck,timing,cooling,sealing interface
 ez.centre.chain.case.seal,ez.centre.thermostat.housing,timing,cooling,sealing interface
 ez.centre.chain.case.seal,ez.centre.thermostat.seat,timing,cooling,sealing interface
@@ -1625,7 +1624,6 @@ ez.centre.coolant.sender,ez.centre.sender.plug,cooling,cooling,plumbing or switc
 ez.centre.coolant.sender,ez.centre.water.gallery,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.0,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
 ez.centre.cooler.clip.1,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
-ez.centre.cooler.clip.1,ez.centre.timing.cover,cooling,timing,plumbing or switch
 ez.centre.cooler.connector,ez.centre.heat.exchanger,cooling,cooling,plumbing or switch
 ez.centre.cooler.crossover,ez.centre.cooler.return,cooling,cooling,plumbing or switch
 ez.centre.cooler.crossover,ez.centre.pipe.clamp.0,cooling,cooling,plumbing or switch
@@ -1638,12 +1636,9 @@ ez.centre.cooler.crossover,ez.centre.upper.oil.pan,cooling,oil,plumbing or switc
 ez.centre.cooler.mount,ez.centre.cooler.o.ring,cooling,cooling,sealing interface
 ez.centre.cooler.mount,ez.centre.cooler.supply,cooling,cooling,plumbing or switch
 ez.centre.cooler.mount,ez.centre.lower.pan.land,cooling,oil,plumbing or switch
-ez.centre.cooler.mount,ez.centre.timing.cover,cooling,timing,plumbing or switch
 ez.centre.cooler.mount,ez.centre.upper.oil.pan,cooling,oil,plumbing or switch
 ez.centre.cooler.mount,ez.centre.upper.oil.pan.chain.land,cooling,oil,plumbing or switch
 ez.centre.cooler.o.ring,ez.centre.heat.exchanger,cooling,cooling,sealing interface
-ez.centre.cooler.return,ez.centre.timing.cover,cooling,timing,plumbing or switch
-ez.centre.cooler.supply,ez.centre.timing.cover,cooling,timing,plumbing or switch
 ez.centre.cover.screw.0.hex,ez.centre.cover.screw.0.seat,timing,timing,fastener or seat
 ez.centre.cover.screw.1.hex,ez.centre.cover.screw.1.seat,timing,timing,fastener or seat
 ez.centre.cover.screw.10.hex,ez.centre.cover.screw.10.seat,timing,timing,fastener or seat

@@ -24,6 +24,7 @@ rear=json.loads(Path('.work/station06/rear.json').read_text())
 recuts={k:v for k,v in layout['changes'].items() if k not in rear}
 mounts=json.loads(Path('.work/panbolt06/mounts.json').read_text())
 mounts.update(json.loads(Path('.work/sump06/sump.json').read_text()))
+mounts.update(json.loads(Path('.work/saddle06/saddle.json').read_text()))
 for k,raw in {**recuts,**{k:v['mesh'] for k,v in layout['added'].items()}}.items():
     raw=mounts.get(k,raw)
     m=solid(*parts[k][:2])

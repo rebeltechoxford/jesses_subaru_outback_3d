@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Cooler pad and oil ports · 20 December 2026
+
+[Oil ports](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=50#engine-oil) · [Three backing checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=45#engine-oil) · [See inside](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=ghost#engine-oil) · [Hose study](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=hoses#engine-oil) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/cooler-fit.json)
+
+Closed the two 0.02002 mm splits and the missing wall at the RH cooler pad. A second 0.020 mm stand-off at the seal groove was corrected. The machined step now surrounds the filtered return without blocking the feed. The cooler sections show oil direction, coolant and all three old gap locations. Rerouted the hose studies clear of the timing cover, trimmed the two bands and separated all eight fins from the exchanger body.
+
+The tight pad-to-cover gap needs physical confirmation. The new hose study retains provisional end assignments. LU-02562 and photo 209 suggest a short aft elbow and a forward crossover connection. The water stub ends inside the pad. Crossover supports and LH thermostat parts still overlap. Do not use these routes for service. Seal compression, internal dimensions, pressure performance, physical access, device tests and expert review remain open. Keep the Phase 03 watchlist.
+
+[Cooler pad and oil ports](documentation/phase06-cooler-pad.md)
+
 ## Phase 06 · Lower pan, pickup and drain · 20 December 2026
 
 [Lower pan travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=sump&travel=0#engine-crank) · [Inside the sump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=inside&travel=22#engine-crank) · [13 lower bolts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=lower&bolt=1&travel=22#engine-crank) · [Open drain](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=drain&travel=0#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/sump-fit.json)

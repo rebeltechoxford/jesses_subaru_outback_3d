@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Cooler pad and oil ports · 20 December 2026
+
+[Oil ports](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=50#engine-oil) · [Three backing checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=45#engine-oil) · [See inside](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=ghost#engine-oil) · [Hose study](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=hoses#engine-oil) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/cooler-fit.json)
+
+Private preview published and verified. Closed the two 0.02002 mm splits and the missing wall at the RH cooler pad. A second 0.020 mm stand-off at the seal groove was corrected. The machined step now surrounds the filtered return without blocking the feed. The cooler sections show oil direction, coolant and all three old gap locations. Rerouted the hose studies clear of the timing cover, trimmed the two bands and separated all eight fins from the exchanger body.
+
+The 8,362-part registered model passed 26 backing sections, both continuous passage checks and the pump shaft opening test. Both ring lips and the opposite face have support in the model. The minimum pad-to-cover gap is only 0.077 mm. The two hose gaps are 2.340 and 0.705 mm. Both 3,640-position coupled sweeps, 721 timing positions, the 360-angle case test, 4,326 crank samples, material audit and 390, 1024 and 1350 px Chrome checks passed.
+
+The tight pad-to-cover gap needs physical confirmation. The new hose study retains provisional end assignments. LU-02562 and photo 209 suggest a short aft elbow and a forward crossover connection. The water stub ends inside the pad. Crossover supports and LH thermostat parts still overlap. Do not use these routes for service. Seal compression, internal dimensions, pressure performance, physical access, device tests and expert review remain open. Keep the Phase 03 watchlist.
+
+Next in Phase 06, reconcile both cooler hose ends with the enlarged underside view LU-02562, exploded LU-02508 and photo 209. Trace each connection from the exchanger to the actual water pipe and jacket. Resolve the crossover, its two brackets, LH thermostat seat, lower neck and cover intersections. Preserve the RH saddle, port gauges and O-ring contact checks. Read documentation/phase06-cooler-pad.md before regenerating. Phase 07 remains gated.
+
+[Cooler pad and oil ports](documentation/phase06-cooler-pad.md)
+
 ## Phase 06 · Lower pan, pickup and drain · 20 December 2026
 
 [Lower pan travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=sump&travel=0#engine-crank) · [Inside the sump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=inside&travel=22#engine-crank) · [13 lower bolts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=lower&bolt=1&travel=22#engine-crank) · [Open drain](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=drain&travel=0#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/sump-fit.json)
