@@ -1,5 +1,13 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · EGR tube geometry checkpoint · 21 December 2026
+
+Local trial only. The installed pipe intersected the valve by 1,793.27 mm³ and the LH head by 5,167.58 mm³. Both measure zero in the 67-part Blender export. No other screened overlap exceeded 0.001 mm³. The forward-facing actuator corrects the direction assumed in the earlier E18 preview. The installed assembly and [private preview](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18#engine-timing) remain unchanged.
+
+Straight withdrawal first hits E4 at 11 mm for the inner valve flange bolt and 15 mm for the pipe. The outer mounting bolt meets the heater return at 21 mm. Next, inspect the E4 branch and upper flange orientation against the drawings before changing the removal path. Keep work to one small task per run. Full motion checks, tool access and publication remain pending.
+
+[Evidence and reproduction](documentation/phase06-pipe.md)
+
 ## Phase 06 · EGR actuator and E18 connector · 21 December 2026
 
 [Valve and hose](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18#engine-timing) · [Earlier lead](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=old#engine-timing) · [Latch](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=pull&pose=40#engine-timing) · [Separated](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=pull&pose=end#engine-timing) · [Wire colors](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=pins#engine-timing) · [Copper](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=e18&e18=pins&cut=1&pose=2#engine-timing) · [Checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/egr-fit.json)

@@ -41,10 +41,13 @@ def spin_certificate(parts,side,origin,axis):
     assert len(x)==len(z)==1820 and nfaces>0
     return dict(poses=len(x),outboardFaces=nfaces,aboveMM=round(min(z),4),inboardMM=round(min(x),4))
 names=['purge06','throttle06','loop06','release06']
+withPipe='--pipe' in sys.argv
 withE18='--e18' in sys.argv
+assert not (withE18 and withPipe)
+if withPipe:names.append('pipe06')
 if withE18:names.append('egr06')
 def stamps():
-    return {name:hashlib.sha256((Path(ASSETS)/(name+'.glb')).read_bytes()).hexdigest() for name in names}
+    return {name:hashlib.sha256(((Path('.work/pipe06') if name=='pipe06' else Path(ASSETS))/(name+'.glb')).read_bytes()).hexdigest() for name in names}
 initial=stamps()
 parts=load(ASSETS,['ez36','ez36-internals','ez36-timing','ez36-valves','ez36-oil'])
 new=load(ASSETS,['throttle06'])
@@ -63,6 +66,10 @@ if withE18:
     egr=load(ASSETS,['egr06'])
     assert len(egr)==40 and not parts.keys()&egr.keys()
     parts.update(egr)
+if withPipe:
+    pipe=load('.work/pipe06',['pipe06'])
+    assert len(pipe)==67 and parts.keys()&pipe.keys()=={'ez.LH.cylinder.head','ez.centre.intake.plenum'}
+    parts.update(pipe)
 body=current_structure(ASSETS)
 hydraulic=load(ASSETS,['abs'])
 both={}
@@ -85,4 +92,4 @@ for label,(origin,axis) in axes.items():
     assert not result['contactPoses'] and min(result['closest']['mm'],result['flex'],result['spin'])>0
 assert initial==stamps()
 both.update(initial)
-(Path('.work/egr06' if withE18 else '.work/release06')/'sweeps.json').write_text(json.dumps(both))
+(Path('.work/pipe06' if withPipe else '.work/egr06' if withE18 else '.work/release06')/'sweeps.json').write_text(json.dumps(both))
