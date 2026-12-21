@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Case bolt travel and socket access · 20 December 2026
+
+The 2010 H6 service manual [ME-03432](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=210) identifies the fourteen transverse positions and [ME-03433](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=212) marks the five upper locations. [Subaru 104-H6 page 73](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73) distinguishes the rear two washers. [Photo 221](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=74) shows the split casting. The probe size, approach distances and fit numbers come from the reconstruction.
+
+[Case bolt studies and test results](documentation/phase06-case-install.md)
+
 ## Phase 06 · Crank placement, case closure and rear seal · 20 December 2026
 
 The 2010 US H6 service manual [ME-101](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=209) identifies the supporting half, [ME-102–103](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=210) shows the joint and transverse pattern, and [ME-104](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=212) places the new seal after the fasteners. [Subaru 104-H6 photos 219 and 220](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=73) show the exposed shaft and its throws. These references establish sequence and identity. The model supplies all travel distances and reported gaps.

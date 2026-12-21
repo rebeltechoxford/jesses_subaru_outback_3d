@@ -1,5 +1,7 @@
 # Phase 06 · Crankshaft installation into the stripped case
 
+The [case bolt study](phase06-case-install.md) adds two stages between RH closure and seal installation. The original three-stage results below describe the stripped mechanism. The seal view now includes the fitted fasteners.
+
 20 December 2026 · February 2010 US Outback 3.6R Limited · Engineering preview
 
 [Crank install](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=0#engine-crank) · [LH web minimum](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=74.25#engine-crank) · [RH approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=case&travel=186.5#engine-crank) · [Rear seal contact](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=34.5#engine-crank) · [Seated model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=44#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crank-assembly.json)

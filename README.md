@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Case bolt travel and socket access · 20 December 2026
+
+[M4 inlay](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M4.high&view=head&travel=238#engine-crank) · [M7 plain washer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&view=head&travel=238#engine-crank) · [Socket envelope](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&socket=1#engine-crank) · [Upper bolt U5](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=upper&seat=U5&travel=180#engine-crank) · [Case overview](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&travel=99&view=block#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-install.json)
+
+Crank install now places fourteen transverse stacks and five upper bolts between RH case closure and the rear seal. Section follows each bolt along the bore. Head exposes the washer and rubber inlay or the plain M7 washer. Case shows the other seated stacks. Socket OD shows a translucent 18.5 mm outside envelope. Upper labels run front to rear and imply no tightening order.
+
+The straight rigid paths assume a supported bare case. Verify the actual socket, engagement, washer stack, inlay compression, thread profiles and tightening stages before service use. Installed accessories obstruct four upper paths in the earlier check. Phase 16 retains the M7 thrust discrepancy, seal and guide dimensions, pressure wall, mount contacts, six blocked rod tool paths, physical device validation and expert review. The Phase 03 watchlist remains open.
+
+[Case bolt studies and test results](documentation/phase06-case-install.md)
+
 ## Phase 06 · Crank placement, case closure and rear seal · 20 December 2026
 
 [Crank install](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=0#engine-crank) · [LH web minimum](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=74.25#engine-crank) · [RH approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=case&travel=186.5#engine-crank) · [Rear seal contact](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=34.5#engine-crank) · [Seated model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=44#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crank-assembly.json)

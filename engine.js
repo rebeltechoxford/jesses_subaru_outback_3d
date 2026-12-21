@@ -612,7 +612,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     if (reframe) angle = "piston";
     update(reframe);
   });
-  const seam = caseSeam(panel, shell, (reframe) => {
+  const seam = caseSeam(panel, root, shell, (reframe) => {
     selected = null;
     if (reframe) angle = shell.value;
     update(reframe);

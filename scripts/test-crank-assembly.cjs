@@ -54,8 +54,58 @@ server.listen(8356, "127.0.0.1");
       for (const [name, count, limit, pg] of [
         ["shaft", 56, 120, 209],
         ["case", 83, 240, 210],
-        ["seal", 84, 44, 212],
+        ["seal", 129, 44, 212],
       ]) {
+        if (name === "seal") {
+          const rows = require("../dist/case-install.json").positions;
+          const view = panel.getByLabel("Bolt view"),
+            site = panel.getByLabel("Bolt station"),
+            probe = panel.locator("[data-fit-socket]");
+          for (const row of rows) {
+            assert.equal(
+              await stage.inputValue(),
+              row.figure ? "main" : "upper",
+            );
+            assert.equal(await site.inputValue(), row.site);
+            assert.equal(await range.inputValue(), "0");
+            const count = row.ids.length;
+            assert.equal(
+              await panel.getAttribute("data-seam-count"),
+              String(count),
+            );
+            assert.ok(
+              (await panel.locator("[data-ref]").getAttribute("href")).endsWith(
+                "page=" + (row.figure ? 210 : 212),
+              ),
+            );
+            if (["M4.high", "M7.low", "U5"].includes(row.site)) {
+              await snap("start" + row.site, count);
+              await range.fill("180");
+              await snap("insert" + row.site, count);
+              await view.selectOption("block");
+              await snap("whole" + row.site, row.figure ? 123 : 128);
+              await view.selectOption("section");
+            }
+            await click(next);
+            assert.equal(await range.inputValue(), String(row.travelMM));
+            await click(probe);
+            assert.equal(await panel.getAttribute("data-fit-probe"), "true");
+            assert.match(
+              await panel.locator(".frame-info span").innerText(),
+              /modeled gap/,
+            );
+            if (["M4.high", "M7.low", "U5"].includes(row.site)) {
+              await snap("probe" + row.site, count);
+              await view.selectOption("head");
+              await snap("head" + row.site, count);
+              await click(probe);
+              await snap("seat" + row.site, count);
+              await view.selectOption("section");
+            }
+            await click(next);
+          }
+          assert.equal(await panel.getAttribute("data-fit-site"), null);
+        }
         assert.equal(await stage.inputValue(), name);
         assert.equal(await range.inputValue(), "0");
         assert.equal(await range.getAttribute("max"), String(limit));
@@ -96,7 +146,7 @@ server.listen(8356, "127.0.0.1");
       assert.ok(await panel.locator("[data-turn]").isVisible());
       await mode.selectOption("assemble");
       await stage.selectOption("seal");
-      await snap("sealFromMenu", 84);
+      await snap("sealFromMenu", 129);
       await page.goto(base + "&stage=case&travel=186.5#engine-crank");
       await stage.waitFor();
       assert.equal(await stage.inputValue(), "case");
@@ -108,12 +158,23 @@ server.listen(8356, "127.0.0.1");
         await range.getAttribute("aria-valuetext"),
         "9.5 mm to seat",
       );
-      await snap("sealLink", 84);
+      await snap("sealLink", 129);
+      await page.goto(
+        base + "&stage=main&seat=M7.low&socket=1&view=head#engine-crank",
+      );
+      await stage.waitFor();
+      assert.equal(await panel.getAttribute("data-fit-site"), "M7.low");
+      assert.equal(await panel.getAttribute("data-fit-probe"), "true");
+      await snap("socketLink", 2);
+      await panel.getByLabel("Bolt station").selectOption("M1.low");
+      await snap("changedBolt", 3);
+      await mode.selectOption("open");
+      assert.equal(await panel.getAttribute("data-fit-probe"), null);
       assert.deepEqual(errors, []);
       await page.close();
       console.log(
         width,
-        "three assembly views, seating, contact transitions, reset, lift and direct links passed",
+        "five assembly views, 19 bolts and socket paths, seating, contact transitions, reset, lift and direct links passed",
       );
     }
   } finally {

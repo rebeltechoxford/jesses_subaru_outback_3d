@@ -26,7 +26,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Verify interrupted practice and recovery](phase06-recovery.md) across both trays, the journal and installation views in the same browser profile.
 - [x] [Review and restore exported journal files](phase06-journal-restore.md) across browser profiles, verifying field and part identities before replacing readings.
 - [x] [Inspect independent crank placement, RH case approach and seal timing](phase06-crank-installation.md) with original shell identities and assumed support.
-- [ ] Validate transverse and upper fastener travel between RH closure and rear seal installation, including tool access and washer identities.
+- [x] [Inspect transverse and upper fastener travel](phase06-case-install.md) between RH closure and rear seal installation, including a bare-case socket envelope and washer identities.
+- [ ] Compare guide and installer geometry to ME-00570, checking rear seal reach and alignment on the joined case.
 - [ ] Verify the actual guide, free ring profiles, casting depth and oil seals on measured parts.
 - [ ] Measure actual reliefs, ring gaps, skirt and pin fit, clip profiles and valve clearances before making fit decisions.
 - [ ] Verify each lip, pocket, opening and feed against a marked loose set and the actual case.

@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Case bolt travel and socket access · 20 December 2026
+
+The straight rigid paths assume a supported bare case. Verify the actual socket, engagement, washer stack, inlay compression, thread profiles and tightening stages before service use. Installed accessories obstruct four upper paths in the earlier check. Phase 16 retains the M7 thrust discrepancy, seal and guide dimensions, pressure wall, mount contacts, six blocked rod tool paths, physical device validation and expert review. The Phase 03 watchlist remains open.
+
+See [case fastener checks](phase06-case-install.md).
+
 ## Phase 06 · Crank placement, case closure and rear seal · 20 December 2026
 
 Support, crank orientation, shell retention, liquid gasket, fastener installation, seal guide, driver and lip deformation remain outside this study. The 0.04 mm M7 gap is a modeled separation. Confirm thrust location, actual clearances, rear oil wall, rod tool paths, mount limits and sealing on physical parts in Phase 16. Physical device checks, synchronization, expert review and Phase 03 watchlist items remain open.

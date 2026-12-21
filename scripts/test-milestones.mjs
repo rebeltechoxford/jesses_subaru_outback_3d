@@ -1810,6 +1810,54 @@ for (const land of lands) {
 }
 {
   const seats = JSON.parse(fs.readFileSync("dist/case-joint.json")).seats;
+  {
+    const {casePose,fastenerOffset}=await import("../case-install.mjs");
+    const report=JSON.parse(fs.readFileSync("dist/case-install.json"));
+    const cuts=JSON.parse(fs.readFileSync("dist/case-install-sections.json"));
+    const rows=report.positions;
+    const drawing=["M4.high","M4.low","M3.high","M5.low","M3.low","M5.high","M2.low","M6.high","M2.high","M6.low","M1.high","M7.low","M1.low","M7.high"];
+    assert.deepEqual(rows.map(row=>row.site),[...drawing,"U1","U2","U3","U4","U5"]);
+    assert.equal(new Set(rows.flatMap(row=>row.ids)).size,45);
+    assert.equal(casePose(report,"main","U4",999).row.site,"M4.high");
+    assert.equal(casePose(report,"upper","M7.low",-1).travel,0);
+    assert.equal(casePose(report,"upper","U3",0,true).remaining,0);
+    let count=0;
+    for(const row of rows){
+      const stage=row.site.startsWith("U")?"upper":"main";
+      assert.equal(row.figure,stage==="upper"?null:drawing.indexOf(row.site)+1);
+      assert.equal(row.washer,stage==="upper"?"flange":row.site.startsWith("M7.")?"plain":"inlay");
+      assert.equal(row.ids.length,{flange:1,plain:2,inlay:3}[row.washer]);
+      for (const id of row.ids) {
+        const part=engine.get(id);
+        assert.equal(part.userData.caseSeat||part.userData.upperSeat,row.site);
+        if(!id.endsWith(".bolt"))assert.ok(cuts[row.site].some(face=>face.id===id));
+      }
+      for(const face of cuts[row.site]){
+        assert.ok(face.xyz.length>0 && face.xyz.length%3===0);
+        assert.ok(face.indices.length>0 && face.indices.length%3===0);
+        assert.ok(face.indices.every(i=>i>=0 && i<face.xyz.length/3));
+        assert.ok(face.xyz.every((v,i)=>Number.isInteger(v) && (i%3!==1 || v>=0)));
+      }
+      assert.ok(row.toolGapMM>.2 && row.installedGapMM>.2);
+      assert.ok(row.peakMM3<.01 && row.negativeMM3>.001);
+      assert.equal(row.travelMM,(row.samples-1)*report.stepMM);
+      assert.equal(fastenerOffset(row,{stage:"shaft"},false),null);
+      assert.equal(fastenerOffset(row,{stage:"case"},false),null);
+      assert.equal(fastenerOffset(row,{stage:"seal"},false),0);
+      for(let i=0;i<row.samples;i++){
+        const pose=casePose(report,stage,row.site,i*report.stepMM);
+        for(const target of rows){
+          const expected=target===row?row.travelMM-i*.25:stage==="main" && !target.figure?null:0;
+          assert.equal(fastenerOffset(target,pose,false),expected);
+          assert.equal(fastenerOffset(target,pose,true),row===target?expected:null);
+        }
+        count++;
+      }
+    }
+    assert.equal(count,18087);
+    assert.equal(count,report.samples);
+    console.log("Case installation · 19 sites, 45 parts, 18,087 positions and 19 off-axis controls.");
+  }
   assert.equal(new Set(seats.map((s) => s.site)).size, 14);
   assert.equal(seats.filter((s) => s.inlay).length, 12);
   for (const s of seats) {

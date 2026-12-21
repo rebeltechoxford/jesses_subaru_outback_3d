@@ -1,23 +1,41 @@
+import { caseInstall } from "./case-install.js";
+import { isFastenerStage } from "./case-install.mjs";
 import { Vector3 } from "three";
 import { liftGroups, placeLift } from "./crank-lift.mjs";
 import { assemblyPose, assemblyVisible } from "./crank-assembly.mjs";
 import layout from "./dist/crank-lift.json";
 import report from "./dist/crank-assembly.json";
 
-export function crankAssembly(panel, refresh) {
+export function crankAssembly(panel, root, refresh) {
   const groups = liftGroups(layout);
   const bearings = new Map(report.shells.map((row) => [row.id, row]));
   const el = document.createElement("div");
   el.hidden = true;
   el.dataset.assemblyControls = "";
-  el.innerHTML = `<div class="ref-row frame-actions">
+  el.innerHTML = `<style>
+    .engine-panel[data-fit-site] .ref-row{margin-top:4px}
+    .engine-panel[data-fit-site] .frame-info{min-height:44px;margin-top:5px;font-size:13px}
+    .engine-panel[data-fit-site] [data-crank] select{max-width:100%;flex:1}
+    .engine-panel[data-fit-site] [data-fasteners] select{padding-left:5px}
+    </style><div class="ref-row frame-actions">
     <select aria-label="Assembly stage" style="min-width:0;flex:1">
       <option value="shaft">1 · Crank into LH</option>
       <option value="case">2 · Join RH</option>
-      <option value="seal">3 · New rear seal</option>
+      <option value="main">3 · Main bolts</option>
+      <option value="upper">4 · Upper bolts</option>
+      <option value="seal">5 · Rear seal</option>
     </select>
     <button type="button" data-assembly-approach>Near seat</button>
     <button type="button" data-assembly-advance>Seat</button>
+  </div>
+  <div class="ref-row frame-actions" data-fasteners hidden>
+    <select aria-label="Bolt station" data-fit-site style="min-width:0;flex:1.35"></select>
+    <select aria-label="Bolt view" data-fit-view style="min-width:0;flex:1">
+      <option value="section">Section</option>
+      <option value="head">Head</option>
+      <option value="block">Case</option>
+    </select>
+    <button type="button" data-fit-socket>Socket OD</button>
   </div>
   <div class="ref-row">
     <label for="assembly-mm">Travel</label>
@@ -30,8 +48,20 @@ export function crankAssembly(panel, refresh) {
   const near = el.querySelector("[data-assembly-approach]"),
     advance = el.querySelector("[data-assembly-advance]");
   let pose;
-  function set(stage, value) {
-    pose = assemblyPose(report, stage, value);
+  const bolts = caseInstall(
+    panel,
+    root,
+    el,
+    refresh,
+    (stage, value, seat, probe, reframe) => {
+      set(stage, value, seat, probe);
+      refresh(reframe);
+    },
+  );
+  function set(stage, value, seat, probe = false) {
+    pose = isFastenerStage(stage)
+      ? bolts.set(stage, value, seat, probe)
+      : assemblyPose(report, stage, value);
     select.value = pose.stage;
     slider.max = pose.max;
     slider.value = pose.travel;
@@ -45,7 +75,13 @@ export function crankAssembly(panel, refresh) {
     near.textContent = pose.travel ? "Start" : "Near seat";
   }
   function reset(params) {
-    set(params.get("stage"), params.get("travel"));
+    bolts.reset(params);
+    set(
+      params.get("stage"),
+      params.get("travel"),
+      params.get("seat"),
+      params.get("socket") === "1",
+    );
   }
   set("shaft", 0);
   select.onchange = () => {
@@ -53,21 +89,29 @@ export function crankAssembly(panel, refresh) {
     refresh(true);
   };
   slider.oninput = () => {
-    set(pose.stage, slider.value);
-    refresh(false);
+    set(pose.stage, slider.value, pose.row?.site);
+    refresh(!!pose.row);
   };
   near.onclick = () => {
-    set(pose.stage, pose.travel ? 0 : pose.max - (pose.showSeal ? 9.5 : 2));
-    refresh(false);
+    set(
+      pose.stage,
+      pose.travel ? 0 : pose.max - (pose.showSeal ? 9.5 : 2),
+      pose.row?.site,
+    );
+    refresh(!!pose.row);
   };
   advance.onclick = () => {
     const next = !pose.remaining;
-    if (next)
-      set({ shaft: "case", case: "seal", seal: "shaft" }[pose.stage], 0);
-    else set(pose.stage, pose.max);
-    refresh(next);
+    if (!next) set(pose.stage, pose.max, pose.row?.site);
+    else if (pose.row) {
+      const row = bolts.next();
+      if (row) set(row.figure ? "main" : "upper", 0, row.site);
+      else set("seal", 0);
+    } else set({ shaft: "case", case: "main", seal: "shaft" }[pose.stage], 0);
+    refresh(next || !!pose.row);
   };
   function place(o, id, tint) {
+    if (bolts.place(o, id, tint, pose)) return;
     const group = groups.get(id);
     o.visible = assemblyVisible(group, pose);
     if (!o.visible) return;
@@ -76,6 +120,7 @@ export function crankAssembly(panel, refresh) {
       o.material = tint(o.material);
   }
   function direction() {
+    if (pose.row) return bolts.direction();
     return pose.showSeal
       ? [0.68, 0.24, -1]
       : pose.showRH
@@ -83,6 +128,7 @@ export function crankAssembly(panel, refresh) {
         : [1, 0.55, -0.34];
   }
   function bounds(box, root) {
+    if (pose.row) return bolts.bounds(box, root);
     const point = (x, y, z) =>
       root.localToWorld(new Vector3(x, y, z).multiplyScalar(0.001));
     if (pose.showSeal) {
@@ -107,7 +153,9 @@ export function crankAssembly(panel, refresh) {
     } else if (stage === "case") {
       title = "RH case · " + offset;
       caption =
-        "Crank seated. Seven RH shells move with the case. Sealant and fastening omitted.";
+        "Crank seated. Seven RH shells move with the case. Sealant omitted.";
+    } else if (pose.row) {
+      [title, caption] = bolts.caption();
     } else {
       title = "Rear seal · " + offset;
       const state =
@@ -137,11 +185,17 @@ export function crankAssembly(panel, refresh) {
     info.querySelector("strong").textContent = title;
     info.querySelector("span").textContent = caption;
     panel.querySelector("[data-ref]").href =
-      manual + "#page=" + { shaft: 209, case: 210, seal: 212 }[stage];
-    review.href = "./crank-assembly.json";
+      manual +
+      "#page=" +
+      { shaft: 209, case: 210, main: 210, upper: 212, seal: 212 }[stage];
+    review.href = pose.row ? "./case-install.json" : "./crank-assembly.json";
     review.textContent = "Fit checks";
     link.href = "./assets/ez36-internals.glb";
     link.download = "ez36-internals.glb";
   }
-  return { el, reset, place, direction, bounds, describe };
+  function controls(enabled) {
+    el.hidden = !enabled;
+    bolts.controls(enabled, pose);
+  }
+  return { el, controls, reset, place, direction, bounds, describe };
 }

@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Case bolt travel and socket access · 20 December 2026
+
+Crank install now places fourteen transverse stacks and five upper bolts between RH case closure and the rear seal. Section follows each bolt along the bore. Head exposes the washer and rubber inlay or the plain M7 washer. Case shows the other seated stacks. Socket OD shows a translucent 18.5 mm outside envelope. Upper labels run front to rear and imply no tightening order.
+
+All 18,087 sampled positions passed in the stripped case. Moving each bolt sideways by 0.35 mm produced interference at all 19 sites. The minimum modeled socket gap was 0.240 mm for the main group, 0.589 mm at U1–U4 and 1.950 mm at U5. Both 3,640-state coupled sweeps returned zero wheel contacts and minimum gaps of 94.355 and 84.7503 mm. Build, local and Site regression suites, 57 Blender key positions and Chrome at 390, 1024 and 1350 px passed.
+
+The straight rigid paths assume a supported bare case. Verify the actual socket, engagement, washer stack, inlay compression, thread profiles and tightening stages before service use. Installed accessories obstruct four upper paths in the earlier check. Phase 16 retains the M7 thrust discrepancy, seal and guide dimensions, pressure wall, mount contacts, six blocked rod tool paths, physical device validation and expert review. The Phase 03 watchlist remains open.
+
+[Case bolt studies and test results](documentation/phase06-case-install.md)
+
 ## Phase 06 · Crank placement, case closure and rear seal · 20 December 2026
 
 Crank install uses three separate studies. The crank approaches seven LH shells with the RH bank and seal absent. The RH bank carries its seven shells to the joint. A new rear seal approaches the joined case after the assumed fastening stage. The seal was present during case separation in the earlier removal study. Simply replaying that sequence backwards would introduce it too early.

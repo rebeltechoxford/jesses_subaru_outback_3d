@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Case bolt travel and socket access · 20 December 2026
+
+[M4 inlay](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M4.high&view=head&travel=238#engine-crank) · [M7 plain washer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&view=head&travel=238#engine-crank) · [Socket envelope](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&socket=1#engine-crank) · [Upper bolt U5](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=upper&seat=U5&travel=180#engine-crank) · [Case overview](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&travel=99&view=block#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-install.json)
+
+Private preview published and verified. Crank install now places fourteen transverse stacks and five upper bolts between RH case closure and the rear seal. Section follows each bolt along the bore. Head exposes the washer and rubber inlay or the plain M7 washer. Case shows the other seated stacks. Socket OD shows a translucent 18.5 mm outside envelope. Upper labels run front to rear and imply no tightening order.
+
+All 18,087 sampled positions passed in the stripped case. Moving each bolt sideways by 0.35 mm produced interference at all 19 sites. The minimum modeled socket gap was 0.240 mm for the main group, 0.589 mm at U1–U4 and 1.950 mm at U5. Both 3,640-state coupled sweeps returned zero wheel contacts and minimum gaps of 94.355 and 84.7503 mm. Build, local and Site regression suites, 57 Blender key positions and Chrome at 390, 1024 and 1350 px passed.
+
+The straight rigid paths assume a supported bare case. Verify the actual socket, engagement, washer stack, inlay compression, thread profiles and tightening stages before service use. Installed accessories obstruct four upper paths in the earlier check. Phase 16 retains the M7 thrust discrepancy, seal and guide dimensions, pressure wall, mount contacts, six blocked rod tool paths, physical device validation and expert review. The Phase 03 watchlist remains open.
+
+Next in Phase 06, inspect the rear seal guide and installer against ME-00570 and tool photos. Check how the guide locates on the shaft and how the driver reaches the joined housing. Study reach and clearance independently of lip deformation. Keep unknown dimensions explicit. Continue the Phase 06 acceptance review before starting Phase 07. Document and pause if the remaining checks require physical evidence or expert review.
+
+[Case bolt studies and test results](documentation/phase06-case-install.md)
+
 ## Phase 06 · Crank placement, case closure and rear seal · 20 December 2026
 
 [Crank install](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=0#engine-crank) · [LH web minimum](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=74.25#engine-crank) · [RH approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=case&travel=186.5#engine-crank) · [Rear seal contact](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=34.5#engine-crank) · [Seated model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=44#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crank-assembly.json)
