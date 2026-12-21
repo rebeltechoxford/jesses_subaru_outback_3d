@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Throttle coolant circuit and clamp access · 21 December 2026
+
+The new comparison connects two throttle hoses to hollow takeoffs in copies of the heater supply and return pipes. A continuous probe now crosses both takeoffs, hoses and the throttle. Four spring bands have selectable 8 and 85 mm gauges. Both throttle-side approaches are obstructed at 85 mm with the intake boot assembly present. All four clear when it is hidden. Red overlays show the shared volumes.
+
+Checked 267 surrounding and 404 comparison pairs, eight new seats and eight retained interfaces. The trial route clears the revised purge hose by 1.41 mm. Roll checks gave 2.24 mm to the cabin heater hose and 2.42 mm in a separate fixed E4 wire test. Both 3,640-pose steering and suspension sweeps passed. An independent section test found two wall crossings on all 9,792 radial samples. All 91,596 mapped triangles passed UV checks. Local and Sites checkout tests passed. Chrome checked at 390, 1024 and 1350 px. Blender opened a separate visible scene without the unavailable live MCP connection.
+
+Phase 06 remains open. The proposed hoses still overlap the original purge valve and vapor line. The 8,442-part installed model remains unchanged. Confirm nipple pairing, pipe shapes and supports, hose lengths, clamp orientation, tool reach and actual engine travel. No flow, seal, heat, hose strain or repair approval follows from the fit checks. Keep these trials separate from installed geometry.
+
+[Throttle coolant study](documentation/phase06-preheat.md)
+
 ## Phase 06 · Purge valve and hose clearance · 21 December 2026
 
 The earlier 0.39 mm gap came from holding the original manifold hose fixed while the proposed throttle rolled. With both ends attached to the engine, that gap stays at 1.33 mm. A separate 22-part purge assembly now gives 5.42 mm from its nipple to the trial throttle flange and 9.16 mm from hose B to the flange. Compare both roll assumptions, trace the two passages and inspect the E4 terminals and copper. The installed model stays unchanged.

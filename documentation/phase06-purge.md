@@ -44,4 +44,4 @@ Chrome passed the purge, throttle and timing suites at all three viewport widths
 
 Phase 06 remains open. The trial bends differ from EC-02614. Port positions, nipple and pipe coordinates, mounting boss, bolt access, clips and wire thickness need direct confirmation. The trial ends at a pipe stub and leaves the original downstream vapor line conflicts with EGR, fuel hardware and the charge line unresolved. No strain, flow, thermal or service validation. Keep both candidate assemblies separate.
 
-Next, trace the two throttle preheat hoses 21204AB130 and 99078AA280 to the water pipes. Verify pairing, supports and clearance before adopting the throttle. Keep the crankshaft acceptance checklist and Phase 03 watchlist open.
+The [follow-up preheat comparison](phase06-preheat.md) tests both takeoffs. The original valve and vapor hose obstruct those trial paths. Confirm the actual routes and supports before adopting either assembly. Keep the crankshaft acceptance checklist and Phase 03 watchlist open.

@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Throttle coolant circuit and clamp access · 21 December 2026
+
+[Coolant hoses](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat#engine-timing) · [Bore probe](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=core#engine-timing) · [Hose clearance](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=gap#engine-timing) · [Original vapor line](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=oldC#engine-timing) · [Resonator access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=clips&clip=A1#engine-timing) · [Boot access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=clips&clip=C1#engine-timing) · [Audit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/preheat-fit.json)
+
+The new comparison connects two throttle hoses to hollow takeoffs in copies of the heater supply and return pipes. A continuous probe now crosses both takeoffs, hoses and the throttle. Four spring bands have selectable 8 and 85 mm gauges. Both throttle-side approaches are obstructed at 85 mm with the intake boot assembly present. All four clear when it is hidden. Red overlays show the shared volumes.
+
+Phase 06 remains open. The proposed hoses still overlap the original purge valve and vapor line. The 8,442-part installed model remains unchanged. Confirm nipple pairing, pipe shapes and supports, hose lengths, clamp orientation, tool reach and actual engine travel. No flow, seal, heat, hose strain or repair approval follows from the fit checks. Keep these trials separate from installed geometry.
+
+[Throttle coolant study](documentation/phase06-preheat.md)
+
 ## Phase 06 · Purge valve and hose clearance · 21 December 2026
 
 [Purge valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge#engine-timing) · [Old hose motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=roll#engine-timing) · [Clearances](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=gap#engine-timing) · [Bolt access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=driver#engine-timing) · [E4 contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=copper#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/purge-fit.json)

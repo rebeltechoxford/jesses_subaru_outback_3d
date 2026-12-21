@@ -2993,3 +2993,46 @@ console.log(
   }
   console.log("Purge study · 22 parts, 30 joints, two passages, 50 rolls and 7,280 coupled poses.");
 }
+
+// Keep the two comparison takeoffs out of the installed engine until confirmed.
+{
+  const heatStart=texturedTriangles;
+  const heat=await load("loop06",8);
+  const fit=JSON.parse(fs.readFileSync("dist/preheat-fit.json"));
+  const context=JSON.parse(fs.readFileSync("dist/preheat-context.json"));
+  assert.ok(fit.installed===8442 && fit.parts===heat.size);
+  assert.equal([...heat.keys()].filter(k=>engine.has(k)).length,2);
+  assert.equal(Object.keys(fit.installedInterferencesMM3).length,2);
+  assert.equal(Object.keys(fit.parentSeatsMM).length,8);
+  assert.ok(Object.values(fit.parentSeatsMM).every(([a,b])=>Math.abs(a-b)<.001 && b<.01));
+  assert.ok(fit.outerPairs===267 && fit.comparisonPairs===404 && fit.worstMM3<.001);
+  assert.ok(Object.keys(fit.seatsMM).length===8 && Math.max(...Object.values(fit.seatsMM))<.06);
+  for(const leg of ["A","C"]){
+    const {branch,hose,minBendMM}=fit.routes[leg];
+    assert.ok(engine.has(branch)&&heat.has(branch)&&!engine.has(hose));
+    assert.equal(heat.get(hose).material.name,"EZ36 / Preheater EPDM");
+    assert.ok(context["hit."+hose][1].length && fit.originalBlockageMM3[branch]>5 && minBendMM>10);
+    for(const n of [1,2]){
+      const j=fit.gauges[leg+n];
+      assert.ok(heat.has(j.id)&&j.tipMM>.2&&j.tipMM<.3);
+      assert.equal(Object.keys(j[85]).length>0,n===1);
+      assert.equal(Object.keys(j[8]).length>0,leg==="C"&&n===1);
+      for(const reach of [8,85])for(const k in j[reach]){
+        assert.ok(k.startsWith("p08.intake.") && context[k]);
+        assert.ok(context["tool."+leg+n+"."+reach+"."+k][1].length);
+      }
+    }
+  }
+  assert.ok(fit.passMM3<.001 && fit.offsetMM3>50 && fit.line.length>200);
+  assert.ok(fit.local.mm>1.4 && fit.local.fixed==="p08.emissions.purge.manifold.hose");
+  assert.ok(fit.roll.length===50 && fit.roll.every(r=>r.fixed[0]>2 && r.leadFixed[0]>2));
+  for(const key of ["crank","support"]){
+    const w=fit.wheels[key];
+    assert.ok(w.poses===3640 && w.contactPoses===0 && w.closest.mm>0 && w.spin>0 && w.flex>0);
+  }
+  const {createHash}=await import("node:crypto");
+  for(const name of ["loop06","throttle06","purge06"]){
+    assert.equal(createHash("sha256").update(fs.readFileSync("dist/assets/"+name+".glb")).digest("hex"),fit.wheels[name]);
+  }
+  console.log("Preheater ·",texturedTriangles-heatStart,"mapped triangles, two branch bores, eight seats, four clamp gauges and 7,280 coupled poses.");
+}

@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Throttle coolant circuit and clamp access · 21 December 2026
+
+Phase 06 remains open. The proposed hoses still overlap the original purge valve and vapor line. The 8,442-part installed model remains unchanged. Confirm nipple pairing, pipe shapes and supports, hose lengths, clamp orientation, tool reach and actual engine travel. No flow, seal, heat, hose strain or repair approval follows from the fit checks. Keep these trials separate from installed geometry.
+
+See [Throttle coolant study](phase06-preheat.md).
+
 ## Phase 06 · Purge valve and hose clearance · 21 December 2026
 
 Phase 06 remains open. The trial bends differ from EC-02614. Port positions, nipple and pipe coordinates, mounting boss, bolt access, clips and wire thickness need direct confirmation. The trial ends at a pipe stub and leaves the original downstream vapor line conflicts with EGR, fuel hardware and the charge line unresolved. No strain, flow, thermal or service validation. Keep both candidate assemblies separate.

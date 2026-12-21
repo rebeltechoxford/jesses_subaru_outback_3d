@@ -129,9 +129,9 @@ export function purgeStudy(panel,root,parts,point,redraw) {
   }
   return {
     set(k){mode=Object.hasOwn(modes,k)?k:"fit";rollAxis="crank";mounted=false;slider.value=3;},
-    show(on){
-      if(on&&!active&&["idle","offline"].includes(state))fetchPurge();
-      active=on;
+    show(on,passive=false){
+      if((on||passive)&&!active&&["idle","offline"].includes(state))fetchPurge();
+      active=on||passive;
       panel.dataset.purgePack=state;
       bar.hidden=!on;
       compare.hidden=!on||mode!=="roll";

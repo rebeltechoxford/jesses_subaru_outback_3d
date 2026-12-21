@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Throttle coolant circuit and clamp access · 21 December 2026
+
+[Coolant hoses](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat#engine-timing) · [Bore probe](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=core#engine-timing) · [Hose clearance](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=gap#engine-timing) · [Original vapor line](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=oldC#engine-timing) · [Resonator access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=clips&clip=A1#engine-timing) · [Boot access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=preheat&preheat=clips&clip=C1#engine-timing) · [Audit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/preheat-fit.json)
+
+Private preview published and verified. The new comparison connects two throttle hoses to hollow takeoffs in copies of the heater supply and return pipes. A continuous probe now crosses both takeoffs, hoses and the throttle. Four spring bands have selectable 8 and 85 mm gauges. Both throttle-side approaches are obstructed at 85 mm with the intake boot assembly present. All four clear when it is hidden. Red overlays show the shared volumes.
+
+Checked 267 surrounding and 404 comparison pairs, eight new seats and eight retained interfaces. The trial route clears the revised purge hose by 1.41 mm. Roll checks gave 2.24 mm to the cabin heater hose and 2.42 mm in a separate fixed E4 wire test. Both 3,640-pose steering and suspension sweeps passed. An independent section test found two wall crossings on all 9,792 radial samples. All 91,596 mapped triangles passed UV checks. Local and Sites checkout tests passed. Chrome checked at 390, 1024 and 1350 px. Blender opened a separate visible scene without the unavailable live MCP connection.
+
+Phase 06 remains open. The proposed hoses still overlap the original purge valve and vapor line. The 8,442-part installed model remains unchanged. Confirm nipple pairing, pipe shapes and supports, hose lengths, clamp orientation, tool reach and actual engine travel. No flow, seal, heat, hose strain or repair approval follows from the fit checks. Keep these trials separate from installed geometry.
+
+Next in Phase 06, check the intake boot, resonator and connector removal prerequisites against FU-05046 and FU-05047. Test the four throttle bolt approaches and removal path with hoses released. Keep the downstream purge routing, crankshaft acceptance checklist and Phase 03 watchlist open.
+
+[Throttle coolant study](documentation/phase06-preheat.md)
+
 ## Phase 06 · Purge valve and hose clearance · 21 December 2026
 
 [Purge valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge#engine-timing) · [Old hose motion](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=roll#engine-timing) · [Clearances](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=gap#engine-timing) · [Bolt access](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=driver#engine-timing) · [E4 contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=purge&purge=copper#engine-timing) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/purge-fit.json)

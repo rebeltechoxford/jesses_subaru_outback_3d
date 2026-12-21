@@ -35,4 +35,4 @@ The probe only demonstrates geometric continuity between the tube ends. The blue
 
 Phase 06 remains open. The original 0.39 mm result assumed the purge hose was stationary at +3° about the crank. The [follow-up comparison](phase06-purge.md) places both ends on the engine and gives 1.33 mm. Check real hose deformation, port locations, bends, clamps and bracket seats before promoting the study. The illustrated 0–90° motion and the internal coolant path are estimates.
 
-Next in Phase 06, trace the two throttle hoses to the pipe and the Fig. 035 connection, confirm the physical purge route, then check all four clamp seats and access. Keep the E75 sensor, crankshaft and mount checks open.
+The [coolant comparison](phase06-preheat.md) traces the two proposed takeoffs and checks the four seats. Verify the actual hose assignments and purge route before merging these trials. Keep the E75 sensor, crankshaft and mount checks open.
