@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Twelve upper pan mounts · 20 December 2026
+
+[Bolt map](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=bolts&bolt=1&travel=45#engine-crank) · [Bolt travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=seat&bolt=1&travel=18.25#engine-crank) · [Rear well](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=seat&bolt=2&travel=45#engine-crank) · [Cooler interference](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=bolts&bolt=9&travel=45#engine-crank) · [Gasket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=land&bolt=1&travel=0#engine-crank) · [Access report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/pan-mounts.json)
+
+The installed engine now has all twelve upper pan sites in ME-03440 order. Replaced the fourteen side stacks with hollow supports and socket bolts. Added matching case receivers, four rear access wells and a revised sealing path. In Crank install choose Upper pan, then Bolt map or Bolt detail. Select a site to see its access warning.
+
+Straight approaches to sites 3, 5, 7 and 9–12 meet the level switch hardware, exhaust, cooler, water neck or ATF lines with the engine installed. The largest projection discrepancy is 15 mm at site 9. Coordinates, seat depths, drive recesses, smooth shanks and a 10 mm tool envelope are estimates. The lower land overlaps the wall within the segmented casting. Sealing, thread engagement, physical access and expert review remain open. Phase 03 watchlist retained.
+
+[Upper pan mounts and access](documentation/phase06-pan-mounts.md)
+
 ## Phase 06 · Upper pan travel and transfer grooves · 20 December 2026
 
 [Pan approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=joint&ring=1&travel=0#engine-crank) · [Block face](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=block&ring=10&travel=0#engine-crank) · [Gasket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=land&ring=1&travel=0#engine-crank) · [Front transfer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=section&ring=8&travel=90.75#engine-crank) · [Seated groove](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=detail&ring=10&travel=92#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/pan-install.json)

@@ -55,15 +55,15 @@ server.listen(8361, "127.0.0.1");
         assert.equal(await stage.inputValue(), "pan");
       };
       await load("pan=joint&travel=0");
-      await snap("approach", 320);
+      await snap("approach", 318);
       await click(near);
       assert.equal(await range.inputValue(), "90");
-      await snap("approachNear", 320);
+      await snap("approachNear", 318);
       await view.selectOption("block");
       await ring.selectOption("10");
       await snap("block", 277);
       await view.selectOption("land");
-      await snap("gasket", 43);
+      await snap("gasket", 41);
       await view.selectOption("section");
       await snap("section", 0);
       await click(next);
@@ -91,11 +91,43 @@ server.listen(8361, "127.0.0.1");
       assert.equal(await panel.getAttribute("data-pan-view"), null);
       await load("pan=block&ring=7&travel=0");
       await snap("ringsLink", 277);
+      const bolt = panel.getByLabel("Upper pan bolt");
+      await view.selectOption("bolts");
+      await snap("boltMap", 330);
+      assert.equal(await range.inputValue(), "45");
+      await view.selectOption("seat");
+      await snap("firstBolt", 330);
+      for (let j = 1; j <= 12; j++) {
+        assert.equal(await bolt.inputValue(), String(j));
+        await range.fill("18.25");
+        if ([1, 2, 9].includes(j)) await snap("travel" + j, 330);
+        await click(next);
+        assert.equal(await range.inputValue(), "45");
+        if ([2, 3, 9, 12].includes(j)) await snap("bolt" + j, 330);
+        assert.equal(
+          (await panel.locator(".frame-info span").innerText()).includes(
+            "blocked",
+          ),
+          [3, 5, 7, 9, 10, 11, 12].includes(j),
+        );
+        await click(next);
+        assert.equal(await range.inputValue(), "0");
+      }
+      await view.selectOption("joint");
+      assert.equal(await range.inputValue(), "92");
+      await snap("seatedPan", 318);
+      await load("pan=bolts&bolt=9&travel=45");
+      await snap("mapLink", 330);
+      assert.equal(await bolt.inputValue(), "9");
+      await load("pan=seat&bolt=4&travel=24");
+      await snap("rearLink", 330);
+      assert.equal(await bolt.inputValue(), "4");
+      assert.equal(await range.inputValue(), "24");
       assert.deepEqual(errors, []);
       await page.close();
       console.log(
         width,
-        "upper pan, land, 10 ring sections, travel and direct links passed",
+        "upper pan, land, 10 ring sections, twelve bolt sites, travel and direct links passed",
       );
     }
   } finally {

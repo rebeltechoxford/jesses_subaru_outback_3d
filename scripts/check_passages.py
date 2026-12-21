@@ -15,9 +15,10 @@ cut_case(original,pitch,root,load,solid,bore,merge)
 for bank in ('LH','RH'):original[f'ez.{bank}.cylinder.head']=head_blank(bank)
 carved={k:solid(*current[k][:2]) for k in original}
 from rear_joint import seat
+from pan_mounts import case_support
 for bank in ('LH','RH'):
     key=f'ez.{bank}.crankcase'
-    original[key]-=seat()
+    original[key]=case_support(bank,original[key]-seat())
     carved[key]+=solid(*current[f'ez.{bank}.journal.insert'][:2])
 cores={k:solid(*obj) for k,obj in data['cores'].items()}
 report={'method':'Compare uncut solids with the installed GLB. Ports are classified where each cutter exits the eight original solids. Dimensions are estimated. No hydraulic or thermal solver.',

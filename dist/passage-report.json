@@ -5,14 +5,14 @@
       "outletsAndInlets": 3,
       "connectedVolumes": 1,
       "expectedCutMM3": 448838.117,
-      "numericalResidualMM3": 0.53709,
+      "numericalResidualMM3": 0.53707,
       "fillVolumeMM3": 448838.23
     },
     "pressure": {
       "outletsAndInlets": 35,
       "connectedVolumes": 7,
       "expectedCutMM3": 39972.198,
-      "numericalResidualMM3": 0.20073,
+      "numericalResidualMM3": 0.20072,
       "fillVolumeMM3": 39972.156
     },
     "return": {
@@ -25,7 +25,7 @@
   },
   "castings": {
     "ez.RH.crankcase": {
-      "removedMM3": 203723.253,
+      "removedMM3": 203723.281,
       "caseMatched": true
     },
     "ez.RH.deck": {
@@ -39,7 +39,7 @@
       "removedMM3": 42841.206
     },
     "ez.LH.crankcase": {
-      "removedMM3": 207767.573,
+      "removedMM3": 207767.588,
       "caseMatched": true
     },
     "ez.LH.deck": {
@@ -59,9 +59,9 @@
     "pressure-return": 0.0
   },
   "units": "mm",
-  "netCutDiscrepancyMM3": -2.581,
+  "netCutDiscrepancyMM3": -2.538,
   "installed": {
-    "otherMeshes": 2775,
+    "otherMeshes": 2757,
     "otherSurfaceContacts": 0,
     "crankDegrees": 0,
     "note": "Triangle contacts at installed zero. The ten excluded pieces comprise eight casting study parts and two journal inserts."

@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Twelve upper pan mounts · 20 December 2026
+
+The installed engine now has all twelve upper pan sites in ME-03440 order. Replaced the fourteen side stacks with hollow supports and socket bolts. Added matching case receivers, four rear access wells and a revised sealing path. In Crank install choose Upper pan, then Bolt map or Bolt detail. Select a site to see its access warning.
+
+All 2,172 sampled bolt positions cleared in the stripped model. Each of twelve off-axis controls failed as expected. The 8,361-part installed study found seven obstructed straight approaches. Ten O-ring paths, 369 pan positions, 480 groove probes and 4,326 crank samples passed. The 520-position fit run and both 3,640-position coupled sweeps reported zero wheel contacts. Coupled minimum gaps were 94.355 and 84.7503 mm. The build, both regression suites, Blender inspection and Chrome at 390, 1024 and 1350 px passed.
+
+Straight approaches to sites 3, 5, 7 and 9–12 meet the level switch hardware, exhaust, cooler, water neck or ATF lines with the engine installed. The largest projection discrepancy is 15 mm at site 9. Coordinates, seat depths, drive recesses, smooth shanks and a 10 mm tool envelope are estimates. The lower land overlaps the wall within the segmented casting. Sealing, thread engagement, physical access and expert review remain open. Phase 03 watchlist retained.
+
+[Upper pan mounts and access](documentation/phase06-pan-mounts.md)
+
 ## Phase 06 · Upper pan travel and transfer grooves · 20 December 2026
 
 All ten transfer grooves caught the block-mounted O-rings during approach. The old round cuts also left about 0.106 mm between the ring and groove at the final position. The revised gallery and upper flange have open grooves with a floor at the modeled free ring height. In Crank install, choose Upper pan for the post-piston study. Inspect the block, gasket, transverse slices and magnified grooves.

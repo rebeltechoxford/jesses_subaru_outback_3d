@@ -46,8 +46,11 @@ export function crankAssembly(panel, root, refresh) {
      <option value="land">Gasket</option>
      <option value="section">Section</option>
      <option value="detail">Groove</option>
+     <option value="bolts">Bolt map</option>
+     <option value="seat">Bolt detail</option>
     </select>
     <select data-pan-ring aria-label="Transfer ring"></select>
+    <select data-pan-site aria-label="Upper pan bolt" hidden></select>
   </div>
   <div class="ref-row frame-actions" data-fasteners hidden>
     <select aria-label="Bolt station" data-fit-site style="min-width:0;flex:1.35"></select>
@@ -76,7 +79,9 @@ export function crankAssembly(panel, root, refresh) {
   const near = el.querySelector("[data-assembly-approach]"),
     advance = el.querySelector("[data-assembly-advance]");
   let pose;
-  const pan = panInstall(root, panel, el, refresh);
+  const pan = panInstall(root, panel, el, refresh, (value) =>
+    set("pan", value),
+  );
   const tools = sealTools(root, panel, el, refresh);
   const bolts = caseInstall(
     panel,
@@ -142,6 +147,7 @@ export function crankAssembly(panel, root, refresh) {
       tools.drive();
       set("seal", 0);
     } else if (pan.active) {
+      pan.next();
       set("pan", 0);
     } else if (pose.row) {
       const row = bolts.next();
@@ -251,7 +257,8 @@ export function crankAssembly(panel, root, refresh) {
     bolts.controls(enabled, pose);
     tools.controls(enabled, pose);
     pan.show(enabled, pose);
-    if (pan.active && !pose.remaining) advance.textContent = "Restart";
+    if (pan.active && !pose.remaining)
+      advance.textContent = pan.canAdvance ? "Next bolt" : "Restart";
     if (pose.showSeal && !pose.remaining)
       advance.textContent = tools.setup ? "Driver" : "Restart";
   }

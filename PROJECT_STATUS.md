@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Twelve upper pan mounts · 20 December 2026
+
+[Bolt map](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=bolts&bolt=1&travel=45#engine-crank) · [Bolt travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=seat&bolt=1&travel=18.25#engine-crank) · [Rear well](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=seat&bolt=2&travel=45#engine-crank) · [Cooler interference](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=bolts&bolt=9&travel=45#engine-crank) · [Gasket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=land&bolt=1&travel=0#engine-crank) · [Access report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/pan-mounts.json)
+
+Private preview published and verified. The installed engine now has all twelve upper pan sites in ME-03440 order. Replaced the fourteen side stacks with hollow supports and socket bolts. Added matching case receivers, four rear access wells and a revised sealing path. In Crank install choose Upper pan, then Bolt map or Bolt detail. Select a site to see its access warning.
+
+All 2,172 sampled bolt positions cleared in the stripped model. Each of twelve off-axis controls failed as expected. The 8,361-part installed study found seven obstructed straight approaches. Ten O-ring paths, 369 pan positions, 480 groove probes and 4,326 crank samples passed. The 520-position fit run and both 3,640-position coupled sweeps reported zero wheel contacts. Coupled minimum gaps were 94.355 and 84.7503 mm. The build, both regression suites, Blender inspection and Chrome at 390, 1024 and 1350 px passed.
+
+Straight approaches to sites 3, 5, 7 and 9–12 meet the level switch hardware, exhaust, cooler, water neck or ATF lines with the engine installed. The largest projection discrepancy is 15 mm at site 9. Coordinates, seat depths, drive recesses, smooth shanks and a 10 mm tool envelope are estimates. The lower land overlaps the wall within the segmented casting. Sealing, thread engagement, physical access and expert review remain open. Phase 03 watchlist retained.
+
+Next in Phase 06, inspect the lower sump joint against LU-02377 and ME-03441 on ME-108. Separate the modeled upper casting skins at the lower land and ribs, check for gaps, verify the stamped lip, drain, magnet and 13 lower fasteners, and test approach with the pickup in place. Preserve the upper pan rework when regenerating the engine. Read documentation/phase06-pan-mounts.md first. Keep Phase 07 gated on the full acceptance review.
+
+[Upper pan mounts and access](documentation/phase06-pan-mounts.md)
+
 ## Phase 06 · Upper pan travel and transfer grooves · 20 December 2026
 
 [Pan approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=joint&ring=1&travel=0#engine-crank) · [Block face](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=block&ring=10&travel=0#engine-crank) · [Gasket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=land&ring=1&travel=0#engine-crank) · [Front transfer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=section&ring=8&travel=90.75#engine-crank) · [Seated groove](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=detail&ring=10&travel=92#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/pan-install.json)

@@ -11,15 +11,16 @@ a=load(D/'assets',['ez36','ez36-case','ez36-seam','ez36-internals','ez36-oil'])
 @lru_cache(None)
 def mesh(k):return solid(*a[k][:2])
 C='ez.centre.'
-body=[k for k in a if k.startswith(('oil.bed.', 'oil.gallery.', 'seam.pan.',C+'pan.rib.',C+'sump.lug.')) or k in [C+x for x in ('upper.pan.flange','upper.oil.pan','upper.oil.pan.chain.land','lower.pan.land','pressure.port','pressure.boss','cooler.mount','bell.seat.8','bell.seat.9')]]
+body=[k for k in a if k.startswith(('oil.bed.', 'oil.gallery.', 'seam.pan.',C+'pan.rib.',C+'pan.mount.')) or k in [C+x for x in ('upper.pan.flange','upper.oil.pan','upper.oil.pan.chain.land','lower.pan.land','pressure.port','pressure.boss','cooler.mount','bell.seat.8','bell.seat.9')]]
 rings=['oil.ring.'+str(i) for i in range(1,11)]
 
 layout=json.loads((D/'crank-lift.json').read_text())
 fixed=set(layout['lower']+layout['upper']+layout['shaft']+[layout['seal']])|{
     k for k,(_,_,m) in a.items() if m.get('caseSeat') or m.get('upperSeat') or k.startswith('ezi.')}
 bead='oil.panSeal'
+body=[k for k in body if not k.endswith('.bolt')]
 body.append(bead)
-assert len(fixed)==267 and len(body)==43
+assert len(fixed)==267 and len(body)==41
 # The half-space bound separates the whole stroke, including the bead.
 top=max(float(a[k][0][:,2].max()) for k in body)
 bottom=min(float(a[k][0][:,2].min()) for k in fixed)
@@ -50,8 +51,8 @@ report=dict(scope='Rigid preview. Grooves and stroke estimated. No squeeze, torq
            travelMM=92,stepMM=.25,steps=len(travel),railMM=round(top,5),fixed=sorted(fixed),
            pan=sorted(body),angles=1441,lowest=dict(body=part,angle=angle,aboveRailMM=round(gap,5)),
            seals=[],boltPattern=dict(figure='ME-03440',drawing=12,
-             legacyHeads=sorted(k for k in a if k.startswith(C+'flange.') and k.endswith('.hex'))))
-assert len(report['boltPattern']['legacyHeads'])==14,'Reconcile the old fastener pattern'
+             bolts=[C+f'pan.mount.{i}.bolt' for i in range(1,13)]))
+assert all(k in a for k in report['boltPattern']['bolts'])
 print(report['lowest'],flush=True)
 banks=[mesh('case06.'+side+'.casting') for side in ('LH','RH')]
 block=banks[0]+banks[1]

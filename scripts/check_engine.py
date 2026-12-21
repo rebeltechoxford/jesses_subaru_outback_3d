@@ -27,7 +27,7 @@ contacts={}
 hits(build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()}),build({n:(v,f) for n,(v,f,m) in h.items()}),contacts,0)
 print(len(contacts),sorted(contacts)[:17])
 
-assert not bad and len(seen)==len(d)==1210
+assert not bad and len(seen)==len(d)==1192
 assert set(contacts)=={('ez.'+side+'.exhaust.mounting.face','h6.'+side+'.port.'+str(j)+'.fire.ring') for side in ['LH','RH'] for j in [1,2,3]}
 for side in ['LH','RH']:
     for j in [1,2,3]:
@@ -145,7 +145,10 @@ for side,k in [('LH',1),('RH',-1)]:
     record(side+' block to deck',deck.max(),202,'ME-110 standard')
     record(side+' head thickness',np.ptp(head),124,'ME-92 standard',.05)
     record(side+' gasket stack',head.min()-deck.max(),1.2,'estimated')
-    assert abs(deck.min()-(k*part('crankcase')[:,0]).max())<.01
+    # The upper pan ears project beyond the lower casting below the deck.
+    case=part('crankcase')
+    face=case[case[:,2]>=part('deck')[:,2].min()-.001]
+    assert abs(deck.min()-(k*face[:,0]).max())<.01
     centers=[]
     for j in range(1,4):
         v=part('cylinder.liner.'+str(j))

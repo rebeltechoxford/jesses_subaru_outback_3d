@@ -26,7 +26,15 @@ centers={}
 for k,(verts,_,_) in a.items():
     if k.startswith('ez.centre.flange.') and k.endswith('.hex'):
         centers[k]=(verts.min(0)+verts.max(0))[:2]/2
-assert len(centers)==14
+legacy=bool(centers)
+if not legacy:
+    # Keep the original comparison intact. For the revised casting, compare
+    # corresponding IDs directly and sample support outside each drilled bore.
+    for i in range(1,13):
+        k=f'ez.centre.pan.mount.{i}.bolt'
+        v=a[k][0]
+        centers[k]=(v.min(0)+v.max(0))[:2]/2
+assert len(centers)==(14 if legacy else 12)
 case=mesh('ez.LH.crankcase')+mesh('ez.RH.crankcase')
 block=case.slice(-105.95)
 land=mesh('ez.centre.upper.pan.flange').slice(-106.75)
@@ -36,8 +44,13 @@ for i,(u,v) in enumerate(picks,1):
     for datum,label in [(408,'outline'),(314+44/scale,'feed')]:
         x,y=plan(u,v,datum)
         nearest=min(centers,key=lambda k:hypot(*(centers[k]-[x,y])))
+        if not legacy:nearest=f'ez.centre.pan.mount.{i}.bolt'
         # Illustrative 8 mm disk, not a dimension sourced for the bolt.
         pad=CrossSection.circle(4,64).translate([x,y])
+        if not legacy:
+            pad=(CrossSection.circle(7,64)-CrossSection.circle(4.6,64)).translate(centers[nearest])
+            assert (pad-block).area()<.01 and (pad-land).area()<.01
+            assert (pad^bead).area()<.001
         rows.append(dict(site=i,datum=label,u=u,v=v,xMM=round(x,2),yMM=round(y,2),
             nearest=nearest,distanceMM=round(hypot(*(centers[nearest]-[x,y])),2),
             blockSupportPct=round(100*(pad^block).area()/pad.area(),2),
@@ -48,7 +61,8 @@ for key in ['outline','feed']:
     print(key,'supported',[r['site'] for r in items if min(r['blockSupportPct'],r['flangeSupportPct'])>99.99],
           'on bead',[r['site'] for r in items if r['onSealMM2']>.001],
           'nearest range', min(r['distanceMM'] for r in items),max(r['distanceMM'] for r in items))
-with Path('documentation/phase06-evidence/pan-pattern.csv').open('w',newline='') as stream:
+filename='pan-pattern.csv' if legacy else 'pan-registered.csv'
+with (Path('documentation/phase06-evidence')/filename).open('w',newline='') as stream:
     w=csv.DictWriter(stream,fieldnames=rows[0].keys(),lineterminator='\n')
     w.writeheader()
     w.writerows(rows)

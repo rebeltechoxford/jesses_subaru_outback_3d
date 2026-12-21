@@ -1,0 +1,188 @@
+{
+  "scope": "ME-03440 order. 800408100 candidate. 40 mm nominal, smooth shank. Reconstructed seats and 10 mm driver envelope. No tightening or service approval.",
+  "installed": 8361,
+  "strokeMM": 45,
+  "stepMM": 0.25,
+  "positions": 2172,
+  "sites": [
+    {
+      "site": 1,
+      "id": "ez.centre.pan.mount.1.bolt",
+      "boss": "ez.centre.pan.mount.1.boss",
+      "centerMM": [
+        -139,
+        60
+      ],
+      "seatMM": -129,
+      "caseDepthMM": 17,
+      "offAxisMM3": 51.1954,
+      "installedObstacles": []
+    },
+    {
+      "site": 2,
+      "id": "ez.centre.pan.mount.2.bolt",
+      "boss": "ez.centre.pan.mount.2.boss",
+      "centerMM": [
+        20,
+        161
+      ],
+      "seatMM": -135,
+      "caseDepthMM": 11,
+      "offAxisMM3": 32.5771,
+      "installedObstacles": []
+    },
+    {
+      "site": 3,
+      "id": "ez.centre.pan.mount.3.bolt",
+      "boss": "ez.centre.pan.mount.3.boss",
+      "centerMM": [
+        139,
+        60
+      ],
+      "seatMM": -129,
+      "caseDepthMM": 17,
+      "offAxisMM3": 51.1954,
+      "installedObstacles": [
+        "ez.centre.level.switch.1.hex",
+        "ez.centre.level.switch.1.seat"
+      ]
+    },
+    {
+      "site": 4,
+      "id": "ez.centre.pan.mount.4.bolt",
+      "boss": "ez.centre.pan.mount.4.boss",
+      "centerMM": [
+        -42,
+        161
+      ],
+      "seatMM": -135,
+      "caseDepthMM": 11,
+      "offAxisMM3": 32.5772,
+      "installedObstacles": []
+    },
+    {
+      "site": 5,
+      "id": "ez.centre.pan.mount.5.bolt",
+      "boss": "ez.centre.pan.mount.5.boss",
+      "centerMM": [
+        -164,
+        -45
+      ],
+      "seatMM": -129,
+      "caseDepthMM": 17,
+      "offAxisMM3": 51.1955,
+      "installedObstacles": [
+        "h6.RH.collector",
+        "h6.RH.collector.lower"
+      ]
+    },
+    {
+      "site": 6,
+      "id": "ez.centre.pan.mount.6.bolt",
+      "boss": "ez.centre.pan.mount.6.boss",
+      "centerMM": [
+        121,
+        161
+      ],
+      "seatMM": -135,
+      "caseDepthMM": 11,
+      "offAxisMM3": 32.5773,
+      "installedObstacles": []
+    },
+    {
+      "site": 7,
+      "id": "ez.centre.pan.mount.7.bolt",
+      "boss": "ez.centre.pan.mount.7.boss",
+      "centerMM": [
+        166,
+        -45
+      ],
+      "seatMM": -129,
+      "caseDepthMM": 17,
+      "offAxisMM3": 51.1955,
+      "installedObstacles": [
+        "h6.LH.collector",
+        "h6.LH.collector.lower"
+      ]
+    },
+    {
+      "site": 8,
+      "id": "ez.centre.pan.mount.8.bolt",
+      "boss": "ez.centre.pan.mount.8.boss",
+      "centerMM": [
+        -121,
+        161
+      ],
+      "seatMM": -135,
+      "caseDepthMM": 11,
+      "offAxisMM3": 32.5772,
+      "installedObstacles": []
+    },
+    {
+      "site": 9,
+      "id": "ez.centre.pan.mount.9.bolt",
+      "boss": "ez.centre.pan.mount.9.boss",
+      "centerMM": [
+        -186,
+        -168
+      ],
+      "seatMM": -125,
+      "caseDepthMM": 21,
+      "offAxisMM3": 63.6077,
+      "installedObstacles": [
+        "ez.centre.cooler.connector",
+        "ez.centre.cooler.return",
+        "ez.centre.heat.exchanger",
+        "ez.centre.oil.cooler.plate.2",
+        "ez.centre.oil.cooler.plate.3",
+        "p10.ATF.centre.ATF.cooler.supply"
+      ]
+    },
+    {
+      "site": 10,
+      "id": "ez.centre.pan.mount.10.bolt",
+      "boss": "ez.centre.pan.mount.10.boss",
+      "centerMM": [
+        151,
+        193
+      ],
+      "seatMM": -129,
+      "caseDepthMM": 17,
+      "offAxisMM3": 51.1956,
+      "installedObstacles": [
+        "h6.LH.pipe.upper"
+      ]
+    },
+    {
+      "site": 11,
+      "id": "ez.centre.pan.mount.11.bolt",
+      "boss": "ez.centre.pan.mount.11.boss",
+      "centerMM": [
+        190,
+        -143
+      ],
+      "seatMM": -129,
+      "caseDepthMM": 17,
+      "offAxisMM3": 51.1959,
+      "installedObstacles": [
+        "ez.centre.lower.water.neck",
+        "p10.ATF.centre.ATF.cooler.return"
+      ]
+    },
+    {
+      "site": 12,
+      "id": "ez.centre.pan.mount.12.bolt",
+      "boss": "ez.centre.pan.mount.12.boss",
+      "centerMM": [
+        -153,
+        193
+      ],
+      "seatMM": -129,
+      "caseDepthMM": 17,
+      "offAxisMM3": 51.1957,
+      "installedObstacles": [
+        "h6.RH.pipe.upper"
+      ]
+    }
+  ]
+}

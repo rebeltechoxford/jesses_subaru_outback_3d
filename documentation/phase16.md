@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Twelve upper pan mounts · 20 December 2026
+
+Straight approaches to sites 3, 5, 7 and 9–12 meet the level switch hardware, exhaust, cooler, water neck or ATF lines with the engine installed. The largest projection discrepancy is 15 mm at site 9. Coordinates, seat depths, drive recesses, smooth shanks and a 10 mm tool envelope are estimates. The lower land overlaps the wall within the segmented casting. Sealing, thread engagement, physical access and expert review remain open. Phase 03 watchlist retained.
+
+See [mounting pattern checks](phase06-pan-mounts.md).
+
 ## Phase 06 · Upper pan travel and transfer grooves · 20 December 2026
 
 ME-03440 shows 12 upper pan bolts. The installed export still has 14 side bosses and heads. The approach preview omits the heads and keeps the existing bosses. Neither tested alignment of the diagram supported all twelve trial sites. The casting perimeter, receiver positions, groove dimensions, preload and seal integrity need verification. Phase 16 retains measurement and expert review. The Phase 03 watchlist remains open.

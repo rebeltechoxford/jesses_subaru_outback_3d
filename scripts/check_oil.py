@@ -13,7 +13,7 @@ report=layout['checks']
 parts=load(assets,['ez36','ez36-timing','ez36-internals','ez36-valves','ez36-oil'])
 cores=load(assets,['ez36-galleries'])
 oil={k for k in parts if k.startswith('oil.')}
-assert len(parts)==2785 and len(cores)==28 and len(oil)==34
+assert len(parts)==2767 and len(cores)==28 and len(oil)==34
 def volume(obj):
     v,f=obj[:2]
     return trimesh.Trimesh(v,f,process=False).volume
@@ -22,7 +22,9 @@ def volume(obj):
 # rear_joint.py. Their bead/solid contacts are tested in check_rear_joint.
 rear=json.loads(Path('.work/station06/rear.json').read_text())
 recuts={k:v for k,v in layout['changes'].items() if k not in rear}
+mounts=json.loads(Path('.work/panbolt06/mounts.json').read_text())
 for k,raw in {**recuts,**{k:v['mesh'] for k,v in layout['added'].items()}}.items():
+    raw=mounts.get(k,raw)
     m=solid(*parts[k][:2])
     assert abs(m.volume()-volume(raw))<max(.003,.000025*m.volume()),k
 for k,(v,f,d) in cores.items():

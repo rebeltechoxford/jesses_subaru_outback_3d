@@ -1770,35 +1770,6 @@ ez.centre.filter.base,ez.centre.filter.rolled.edge,filter,filter,casting or fitt
 ez.centre.filter.base,ez.centre.threaded.insert,filter,filter,casting or fitted detail
 ez.centre.filter.gasket,ez.centre.heat.exchanger,filter,cooling,sealing interface
 ez.centre.filter.rolled.edge,ez.centre.spin.on.filter,filter,filter,casting or fitted detail
-ez.centre.flange.-1.0.hex,ez.centre.flange.-1.0.seat,oil,oil,fastener or seat
-ez.centre.flange.-1.0.seat,ez.centre.sump.lug.-1.0,oil,oil,fastener or seat
-ez.centre.flange.-1.1.hex,ez.centre.flange.-1.1.seat,oil,oil,fastener or seat
-ez.centre.flange.-1.1.seat,ez.centre.sump.lug.-1.1,oil,oil,fastener or seat
-ez.centre.flange.-1.2.hex,ez.centre.flange.-1.2.seat,oil,oil,fastener or seat
-ez.centre.flange.-1.2.seat,ez.centre.sump.lug.-1.2,oil,oil,fastener or seat
-ez.centre.flange.-1.3.hex,ez.centre.flange.-1.3.seat,oil,oil,fastener or seat
-ez.centre.flange.-1.3.seat,ez.centre.sump.lug.-1.3,oil,oil,fastener or seat
-ez.centre.flange.-1.4.hex,ez.centre.flange.-1.4.seat,oil,oil,fastener or seat
-ez.centre.flange.-1.4.seat,ez.centre.sump.lug.-1.4,oil,oil,fastener or seat
-ez.centre.flange.-1.5.hex,ez.centre.flange.-1.5.seat,oil,oil,fastener or seat
-ez.centre.flange.-1.5.seat,ez.centre.sump.lug.-1.5,oil,oil,fastener or seat
-ez.centre.flange.-1.6.hex,ez.centre.flange.-1.6.seat,oil,oil,fastener or seat
-ez.centre.flange.-1.6.seat,ez.centre.sump.lug.-1.6,oil,oil,fastener or seat
-ez.centre.flange.1.0.hex,ez.centre.flange.1.0.seat,oil,oil,fastener or seat
-ez.centre.flange.1.0.seat,ez.centre.sump.lug.1.0,oil,oil,fastener or seat
-ez.centre.flange.1.1.hex,ez.centre.flange.1.1.seat,oil,oil,fastener or seat
-ez.centre.flange.1.1.seat,ez.centre.sump.lug.1.1,oil,oil,fastener or seat
-ez.centre.flange.1.2.hex,ez.centre.flange.1.2.seat,oil,oil,fastener or seat
-ez.centre.flange.1.2.seat,ez.centre.sump.lug.1.2,oil,oil,fastener or seat
-ez.centre.flange.1.3.hex,ez.centre.flange.1.3.seat,oil,oil,fastener or seat
-ez.centre.flange.1.3.seat,ez.centre.sump.lug.1.3,oil,oil,fastener or seat
-ez.centre.flange.1.3.seat,ez.centre.upper.oil.pan,oil,oil,fastener or seat
-ez.centre.flange.1.4.hex,ez.centre.flange.1.4.seat,oil,oil,fastener or seat
-ez.centre.flange.1.4.seat,ez.centre.sump.lug.1.4,oil,oil,fastener or seat
-ez.centre.flange.1.5.hex,ez.centre.flange.1.5.seat,oil,oil,fastener or seat
-ez.centre.flange.1.5.seat,ez.centre.sump.lug.1.5,oil,oil,fastener or seat
-ez.centre.flange.1.6.hex,ez.centre.flange.1.6.seat,oil,oil,fastener or seat
-ez.centre.flange.1.6.seat,ez.centre.sump.lug.1.6,oil,oil,fastener or seat
 ez.centre.front.mount,ez.centre.front.mount.-32.5.seat,hardware,hardware,fastener or seat
 ez.centre.front.mount,ez.centre.front.mount.32.5.seat,hardware,hardware,fastener or seat
 ez.centre.front.mount,ez.centre.timing.cover,hardware,timing,accessory or mount
@@ -1934,6 +1905,10 @@ ez.centre.lower.oil.pan,ez.centre.sump.pressing.0,sump,sump,casting or fitted de
 ez.centre.lower.oil.pan,ez.centre.sump.pressing.1,sump,sump,casting or fitted detail
 ez.centre.lower.oil.pan,ez.centre.sump.pressing.2,sump,sump,casting or fitted detail
 ez.centre.lower.oil.pan,ez.centre.upper.oil.pan.chain.land,sump,oil,casting or fitted detail
+ez.centre.lower.pan.land,ez.centre.pan.mount.2.boss,oil,oil,casting or fitted detail
+ez.centre.lower.pan.land,ez.centre.pan.mount.4.boss,oil,oil,casting or fitted detail
+ez.centre.lower.pan.land,ez.centre.pan.mount.6.boss,oil,oil,casting or fitted detail
+ez.centre.lower.pan.land,ez.centre.pan.mount.8.boss,oil,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.pan.rib.-1.0,oil,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.pan.rib.-1.1,oil,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.pan.rib.-1.2,oil,oil,casting or fitted detail
@@ -1960,16 +1935,38 @@ ez.centre.neck.buttress,ez.centre.timing.cover,filler,timing,oil controls
 ez.centre.oil.pressure.switch,ez.centre.pressure.boss,service,service,plumbing or switch
 ez.centre.oil.pressure.switch,ez.centre.pressure.connector,service,service,plumbing or switch
 ez.centre.oil.seal,ez.centre.timing.cover,timing,timing,sealing interface
+ez.centre.pan.mount.1.bolt,ez.centre.pan.mount.1.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.1.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.10.bolt,ez.centre.pan.mount.10.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.10.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.11.bolt,ez.centre.pan.mount.11.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.11.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.12.bolt,ez.centre.pan.mount.12.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.12.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.2.bolt,ez.centre.pan.mount.2.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.2.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.3.bolt,ez.centre.pan.mount.3.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.3.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.4.bolt,ez.centre.pan.mount.4.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.4.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.5.bolt,ez.centre.pan.mount.5.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.5.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.6.bolt,ez.centre.pan.mount.6.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.6.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.7.bolt,ez.centre.pan.mount.7.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.7.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.8.bolt,ez.centre.pan.mount.8.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.8.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
+ez.centre.pan.mount.9.bolt,ez.centre.pan.mount.9.boss,oil,oil,casting or fitted detail
+ez.centre.pan.mount.9.boss,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.0,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.0,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.1,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.1,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.2,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.2,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.pan.rib.-1.3,ez.centre.sump.lug.-1.4,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.3,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.3,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.pan.rib.-1.4,ez.centre.sump.lug.-1.4,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.4,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.-1.4,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.0,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
@@ -1978,10 +1975,8 @@ ez.centre.pan.rib.1.1,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.1,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.2,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.2,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.pan.rib.1.3,ez.centre.sump.lug.1.4,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.3,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.3,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.pan.rib.1.4,ez.centre.sump.lug.1.4,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.4,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.pan.rib.1.4,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
 ez.centre.pipe.clamp.0,ez.centre.pipe.foot.0,cooling,cooling,plumbing or switch
@@ -2188,29 +2183,6 @@ ez.centre.sump.6.hex,ez.centre.sump.6.seat,sump,sump,fastener or seat
 ez.centre.sump.7.hex,ez.centre.sump.7.seat,sump,sump,fastener or seat
 ez.centre.sump.8.hex,ez.centre.sump.8.seat,sump,sump,fastener or seat
 ez.centre.sump.9.hex,ez.centre.sump.9.seat,sump,sump,fastener or seat
-ez.centre.sump.lug.-1.0,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.0,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.1,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.2,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.3,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.3,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.4,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.4,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.5,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.-1.6,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.0,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.0,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.1,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.1,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.2,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.2,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.3,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.3,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.4,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.4,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.5,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.5,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
-ez.centre.sump.lug.1.6,ez.centre.upper.pan.flange,oil,oil,casting or fitted detail
 ez.centre.sump.seal,ez.centre.upper.oil.pan.chain.land,oil,oil,sealing interface
 ez.centre.tension.arm,ez.centre.tensioner.shaft,accessories,drive,shaft interface
 ez.centre.tension.arm,ez.centre.timing.cover,accessories,timing,accessory or mount

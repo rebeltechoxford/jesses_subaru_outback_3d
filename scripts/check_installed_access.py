@@ -66,9 +66,9 @@ def inspect(parts):
     print(len(parts),len(cartridge),len(switch),len(obstacles),len(surroundings),flush=True)
     manifest=json.loads((DIST/'systems/index.json').read_text())
     # Count both the retained model and the system replacements. The
-    # exterior now includes five front mating lands in the 2,785 engine meshes.
+    # exterior now includes five front mating lands in the 2,767 engine meshes.
     assert sum('chainLand' in meta for _,_,meta in parts.values())==5
-    assert len(parts)==3847+2785+sum(m['parts']-len(m['retire']) for m in manifest.values())
+    assert len(parts)==3847+2767+sum(m['parts']-len(m['retire']) for m in manifest.values())
     assert len(cartridge)==14 and len(switch)==6
     moving = build(cartridge)[0]
     tool = bore([-300,0,0],[-269,0,0],43,96)-bore([-296,0,0],[-268,0,0],40.25,96)

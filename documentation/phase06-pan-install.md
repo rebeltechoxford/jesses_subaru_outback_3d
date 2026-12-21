@@ -1,5 +1,7 @@
 # Phase 06 · Upper oil pan fit after piston installation
 
+The [twelve-site revision](phase06-pan-mounts.md) supersedes the 14-position comparison below. It also updates the installed flange, bead and case. The transfer groove findings stand.
+
 20 December 2026 · February 2010 US Outback 3.6R Limited · Engineering preview
 
 [Pan approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=joint&ring=1&travel=0#engine-crank) · [Block face](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=block&ring=10&travel=0#engine-crank) · [Gasket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=land&ring=1&travel=0#engine-crank) · [Front transfer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=section&ring=8&travel=90.75#engine-crank) · [Seated groove](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=detail&ring=10&travel=92#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/pan-install.json)
