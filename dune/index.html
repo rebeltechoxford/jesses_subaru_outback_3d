@@ -239,6 +239,11 @@
         bottom: 6vh;
       }
     }
+    body:not(.inside) #hand {
+      left: auto;
+      right: 4vw;
+      top: 13vh;
+    }
     #hand {
       position: absolute;
       top: 5vh;
@@ -247,6 +252,11 @@
       color: #222920;
     }
     @media (max-width: 820px) {
+      body:not(.inside) #hand {
+        left: auto;
+        right: 4vw;
+        top: 13vh;
+      }
       #hand {
         top: 12vh;
       }

@@ -179,11 +179,23 @@ function view(i) {
           : 32
   if (i === 8) camera.fov = 56
   const radio = document.getElementById('hand')
-  radio.hidden = i !== 5 && i !== 8
-  radio.textContent = i === 5 ? 'Midland ↗' : 'Icom ↗'
-  radio.onclick = () => view(i === 5 ? 8 : 5)
+  radio.hidden = ![3, 5, 8, 9].includes(i)
+  if (i === 9)
+    camera.fov = Math.max(
+      46,
+      (2 * Math.atan(0.34 / camera.aspect) * 180) / Math.PI,
+    )
+  radio.textContent =
+    i === 3
+      ? 'Antennas ↗'
+      : i === 9
+        ? 'Rear view ↗'
+        : i === 5
+          ? 'Midland ↗'
+          : 'Icom ↗'
+  radio.onclick = () => view(i === 3 ? 9 : i === 9 ? 3 : i === 5 ? 8 : 5)
   camera.updateProjectionMatrix()
-  document.getElementById('drive').hidden = i < 4
+  document.getElementById('drive').hidden = i < 4 || i === 9
   document.body.classList.toggle('inside', i > 3)
   if (i >= 4) {
     orbit.minDistance = 0.07
@@ -209,6 +221,10 @@ function view(i) {
       orbit.target.copy(V(-0.268, 0.87, 0.985))
       camera.position.copy(V(-0.259, 1.133, 1.009))
     }
+    if (i === 9) {
+      orbit.target.copy(V(0.06, 2.811, 1.322))
+      camera.position.copy(V(1.44, 4.014, 1.967))
+    }
     if (spin) document.querySelector('#spin').click()
     if (!gear.visible) document.querySelector('#equipment').click()
     orbit.update()
@@ -217,8 +233,8 @@ function view(i) {
     const target = [
       V(0, 1.3, 0.77),
       V(0.21, 1.23, 0.91),
-      V(0, 1.3, 0.8),
-      V(0, 1.42, 0.8),
+      V(0, 1.3, 0.934),
+      V(0, 1.42, 0.967),
     ][i]
     const dir = [
       V(0.94, -1, 0.49),
@@ -227,7 +243,7 @@ function view(i) {
       V(-0.78, 1, 0.58),
     ][i].normalize()
     const distance = Math.max(
-      [8.1, 3.75, 8, 8.1][i] *
+      [8.1, 3.75, 8.2, 8.8][i] *
         Math.min(1.27, 1 + 0.23 * Math.max(0, camera.aspect - 1.45)),
       [8, 4.35, 9.4, 8.3][i] / camera.aspect,
     )
@@ -280,8 +296,9 @@ document.querySelectorAll('#modes button').forEach(
 )
 async function build() {
   const loader = new GLTFLoader()
-  const [handheldMap, cad, ms, seat, wheel, can, ...models] = await Promise.all(
-    [
+  const [radioMap, handheldMap, cad, ms, seat, wheel, can, ...models] =
+    await Promise.all([
+      new T.TextureLoader().loadAsync('./id5200.png'),
       new T.TextureLoader().loadAsync('./midland.jpg'),
       loadCAD(),
       assemble([
@@ -301,8 +318,7 @@ async function build() {
       ...['bucket', 'sports-steering-wheel', 'jerry-can', ...ids].map((s) =>
         loader.loadAsync('./' + s + '.glb').then((g) => g.scene),
       ),
-    ],
-  )
+    ])
   for (const m of ms) {
     const { occurrence: id, system, section } = m.userData
     if (['Body', 'Cabin'].includes(system)) continue
@@ -366,6 +382,7 @@ async function build() {
       gear,
     )
   outfit({
+    radioMap,
     handheldMap,
     cad,
     camera,
@@ -397,6 +414,7 @@ async function build() {
     'dash',
     'keys',
     'midland',
+    'aerials',
   ].indexOf(location.hash.slice(1))
   view(Math.max(0, start))
 }

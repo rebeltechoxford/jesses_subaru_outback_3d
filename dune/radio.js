@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 
 // Vehicle axes in metres. The two case sizes exclude knobs and connectors.
 export function icom({
+  radioMap,
   gear,
   mesh,
   mat,
@@ -17,101 +18,134 @@ export function icom({
     key = mat(0x36393d, 0.25, 0.38)
   const block = (p, w, d, h, r, m = shell) =>
     mesh(gear, new RoundedBoxGeometry(w, h, d, 3, r), m, p)
-  block([0, 0.785, 0.953], 0.15, 0.151, 0.04, 0.004)
+  for (const sign of [-1, 1]) {
+    block([0.077 * sign, 0.85, 0.868], 0.004, 0.063, 0.057, 0.001, graphite)
+    block([0.056 * sign, 0.853, 0.8465], 0.022, 0.04, 0.003, 0.001, black)
+  }
+  // ID-5200A chassis and remote control head.
+  block([0, 0.806, 0.868], 0.15, 0.1715, 0.04, 0.004)
   for (let i = -8; i <= 8; i++)
-    block([i * 0.008, 0.715, 0.976], 0.004, 0.028, 0.011, 0.001, graphite)
-  block([0, 0.874, 0.953], 0.15, 0.0272, 0.05, 0.006)
-  block([0, 0.888, 0.957], 0.099, 0.004, 0.031, 0.002, black)
-  const lcd = face([0, 0.8902, 0.957], 0.093, 0.026, 950, 260)
-  function display(tx) {
-    const c = lcd.ctx
-    c.fillStyle = tx ? '#ffae6e' : '#d4e6cf'
-    c.fillRect(0, 0, 950, 260)
-    c.fillStyle = '#1a2924'
-    c.textAlign = 'left'
-    for (const i of [0, 1]) {
-      const x = 16 + i * 475
-      c.font = 'bold 37px monospace'
-      c.fillText(
-        i ? 'FM   DUP  TONE' : tx ? 'TX    MAIN    FM' : 'RX    MAIN    FM',
-        x,
-        48,
-      )
-      c.font = 'bold 110px monospace'
-      c.fillText(i ? '446.000' : '146.520', x, 170)
-      for (let j = 0; j < 20; j++) c.fillRect(x + j * 19, 202, 14, 16 + j)
+    block([i * 0.008, 0.728, 0.891], 0.004, 0.028, 0.011, 0.001, graphite)
+  block([0, 0.874, 0.953], 0.163, 0.0241, 0.0835, 0.006)
+  const s = 0.163 / 956,
+    h = 0.0835 / 490
+  const photo = new T.MeshBasicMaterial({ map: radioMap, toneMapped: false })
+  radioMap.colorSpace = T.SRGBColorSpace
+  radioMap.anisotropy = 8
+  function relief(outline, d, depth) {
+    const path = new T.Shape(
+      outline.map(([x, y]) => new T.Vector2((x - 601) * s, (619 - y) * h)),
+    )
+    const g = new T.ExtrudeGeometry(path, { bevelEnabled: false, depth })
+    const { position: p, uv } = g.attributes
+    for (let j = 0; j < p.count; j++)
+      uv.setXY(j, (601 + p.getX(j) / s) / 1200, (581 + p.getY(j) / h) / 1200)
+    mesh(gear, g, [photo, shell], [0, 0.8861 + d, 0.953]).rotation.y = Math.PI
+  }
+  relief(
+    [
+      [128, 465],
+      [146, 420],
+      [175, 399],
+      [295, 379],
+      [910, 379],
+      [1030, 400],
+      [1061, 426],
+      [1075, 465],
+      [1075, 795],
+      [1057, 824],
+      [1012, 853],
+      [928, 863],
+      [251, 863],
+      [162, 839],
+      [126, 803],
+    ],
+    -0.002,
+    0.0022,
+  )
+  for (const [u, v, r] of [
+    [201, 504, 53],
+    [998, 504, 53],
+    [202, 796, 58],
+    [1000, 796, 58],
+  ]) {
+    const circle = (radius) =>
+      Array.from({ length: 64 }, (_, j) => {
+        const a = (j * Math.PI) / 32
+        return [u + radius * Math.sin(a), v + radius * Math.cos(a)]
+      })
+    relief(circle(r), 0, 0.009)
+    for (let j = 0; j < 48; j++) {
+      const a = (j * Math.PI) / 24,
+        x = (601 - u + r * Math.sin(a)) * s,
+        z = 0.953 + (619 - v + r * Math.cos(a)) * h
+      rod([x, 0.887, z], [x, 0.894, z], 0.00037, key)
     }
-    lcd.tex.needsUpdate = true
+    if (v === 504) relief(circle(33), 0.009, 0.005)
+  }
+  for (const [u, v, w, b] of [
+    [201, 606, 91, 39],
+    [997, 606, 89, 37],
+    [997, 669, 88, 39],
+    ...[372, 485, 600, 715, 828].map((u) => [u, 816, 96, 60]),
+  ])
+    relief(
+      [
+        [-1, -1],
+        [1, -1],
+        [1, 1],
+        [-1, 1],
+      ].map(([i, j]) => [u + (w * i) / 2, v + (b * j) / 2]),
+      0,
+      0.002,
+    )
+  const info = face([0, 0.8866, 0.9649], 0.098, 0.04, 580, 238)
+  const display = (tx) => {
+    const c = info.ctx
+    c.clearRect(0, 0, 580, 238)
+    c.fillStyle = '#050608'
+    c.fillRect(5, 112, 269, 95)
+    c.fillRect(297, 144, 279, 82)
+    c.fillStyle = '#eee'
+    c.font = '26px Arial'
+    c.fillText('Kirkland B', 45, 144)
+    c.fillText('445.550', 45, 190)
+    c.font = '38px Arial'
+    c.fillText('146.010', 302, 191)
+    if (tx) {
+      c.fillStyle = '#cb281e'
+      c.fillRect(3, 0, 72, 34)
+      c.fillStyle = 'white'
+      c.font = 'bold 26px Arial'
+      c.fillText('TX', 18, 27)
+      c.fillStyle = '#ff512c'
+      for (let j = 0; j < 16; j++) c.fillRect(300 + j * 13, 214, 9, 14)
+    }
+    info.tex.needsUpdate = true
   }
   display(false)
-  const label = (p, w, h, text) => {
-    const { ctx: c, tex } = face(p, w, h, 176, 80)
-    c.fillStyle = '#eee'
-    c.textAlign = 'center'
-    c.font = 'bold 57px Arial'
-    c.fillText(text, 88, 60, 165)
-    tex.needsUpdate = true
-  }
-  for (const s of [-1, 1]) {
-    for (const [x, z, r, d] of [
-      [0.052, 0.935, 0.008, 0.016],
-      [0.054, 0.96, 0.005, 0.012],
-      [0.03, 0.935, 0.004, 0.008],
-    ]) {
-      rod([s * x, 0.886, z], [s * x, 0.89 + d, z], r, black)
-      rod([s * x, 0.89 + d, z], [s * x, 0.891 + d, z], r * 0.79, key)
-      for (let j = 0; j < 16; j++) {
-        const a = (j * Math.PI) / 8
-        rod(
-          [s * x + Math.cos(a) * r, 0.891, z + Math.sin(a) * r],
-          [s * x + Math.cos(a) * r, 0.889 + d, z + Math.sin(a) * r],
-          0.00051,
-          graphite,
-        )
-      }
-    }
-    for (let i = 0; i < 3; i++) {
-      const z = 0.969 - 0.009 * i
-      block([s * 0.066, 0.889, z], 0.011, 0.004, 0.0065, 0.001, key)
-      label([s * 0.066, 0.8911, z], 0.009, 0.004, ['MAIN', 'V/M', 'CALL'][i])
-    }
-  }
-  for (let j = -2; j <= 2; j++) {
-    block([j * 0.011, 0.889, 0.935], 0.0095, 0.004, 0.0065, 0.001, key)
-    label(
-      [j * 0.011, 0.8911, 0.935],
-      0.009,
-      0.004,
-      ['LOW', 'MONI', 'MENU', 'MW', 'SCAN'][j + 2],
-    )
-  }
-  label([0.066, 0.888, 0.937], 0.014, 0.006, 'ICOM')
-  // HM-207, hanger and strain reliefs
   const x = -0.16
-  block([x, 0.853, 0.939], 0.044, 0.053, 0.042, 0.004, alloy)
-  block([x, 0.889, 0.939], 0.059, 0.029, 0.094, 0.012, black)
-  block([x, 0.903, 0.941], 0.055, 0.009, 0.086, 0.007, shell)
-  block([x, 0.893, 0.895], 0.041, 0.023, 0.023, 0.006, black)
-  const ptt = block([x + 0.03, 0.891, 0.957], 0.007, 0.017, 0.032, 0.003, key)
-  for (const [row, names] of [
-    'VFO MR CALL',
-    '▲ F-1 F-2',
-    '▼ CLR ENT',
-    '1 2 3 A',
-    '4 5 6 B',
-    '7 8 9 C',
-    '* 0 # D',
-  ].entries()) {
-    const keys = names.split(' ')
-    keys.forEach((text, j) => {
-      const u = x + (0.5 - (j + 0.5) / keys.length) * 0.046,
-        z = 0.974 - row * 0.0103 - (row >= 3 ? 0.004 : 0),
-        w = 0.041 / keys.length
-      block([u, 0.908, z], w, 0.004, 0.0074, 0.0015, key)
-      label([u, 0.9103, z], w * 0.87, 0.005, text)
-    })
-  }
-  label([x, 0.9079, 0.899], 0.029, 0.006, 'ICOM  HM-207')
+  // HM-232 hand mic on a separate clip.
+  block([x, 0.853, 0.94], 0.044, 0.053, 0.043, 0.004, alloy)
+  block([x, 0.889, 0.943], 0.062, 0.036, 0.079, 0.014, black)
+  block([x, 0.893, 0.918], 0.051, 0.033, 0.054, 0.011, shell)
+  block([x, 0.905, 0.953], 0.054, 0.011, 0.053, 0.005, key)
+  for (let i = 0; i < 5; i++)
+    block(
+      [x, 0.911, 0.963 - 0.0067 * i],
+      0.038 - 0.0012 * i,
+      0.0026,
+      0.003,
+      0.001,
+      black,
+    )
+  block([x, 0.893, 0.894], 0.025, 0.025, 0.021, 0.006, black)
+  const ptt = block([x + 0.03, 0.891, 0.95], 0.007, 0.018, 0.037, 0.003, key)
+  const logo = face([x, 0.9113, 0.974], 0.032, 0.009, 256, 72)
+  logo.ctx.fillStyle = '#eee'
+  logo.ctx.font = 'bold 55px Arial'
+  logo.ctx.textAlign = 'center'
+  logo.ctx.fillText('ICOM', 128, 57)
   for (let i = 0; i < 6; i++)
     rod(
       [x, 0.893, 0.887 - i * 0.003],
@@ -119,12 +153,12 @@ export function icom({
       0.009 - 0.0006 * i,
       black,
     )
-  const plug = [-0.066, 0.859, 0.928]
+  const plug = [-0.061, 0.895, 0.868]
   block(plug, 0.014, 0.017, 0.018, 0.002, black)
   const curve = new T.CatmullRomCurve3(
     [
-      [-0.066, 0.859, 0.92],
-      [-0.084, 0.881, 0.9],
+      [-0.061, 0.903, 0.868],
+      [-0.088, 0.919, 0.867],
       [-0.119, 0.91, 0.823],
       [-0.148, 0.941, 0.72],
       [-0.194, 0.948, 0.649],

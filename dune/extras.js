@@ -1,4 +1,5 @@
 import { handheld } from './midland.js'
+import { aerials } from './aerials.js'
 import { icom } from './radio.js'
 import { motec } from './motec.js'
 import * as T from 'three'
@@ -36,6 +37,7 @@ function trim(model, keep) {
   })
 }
 export function outfit({
+  radioMap,
   handheldMap,
   cad,
   camera,
@@ -277,8 +279,9 @@ export function outfit({
   place('car-pedals', [0.457, 0.688, 0.437], 0.94, Math.PI, 0x888888)
   slab([0.095, 0.765, 0.948], 1.036, 0.123, 0.177, mat(0x393c3c, 0.19, 0.66))
   slab([0.095, 0.821, 1.038], 1.047, 0.084, 0.014, black)
-  slab([0, 0.849, 0.876], 0.153, 0.046, 0.087)
-  slab([0, 0.86, 0.922], 0.15, 0.055, 0.011, black)
+  aerials({ mesh, gear, V, rod, slab, mat, alloy, black })
+  slab([0, 0.849, 0.836], 0.157, 0.083, 0.018)
+  slab([0, 0.845, 0.913], 0.15, 0.033, 0.018, black)
   for (const x of [-0.36, 0.52]) rod([x, 0.745, 0.863], [x, 0.694, 0.39], 0.018)
   function face(p, w, h, W, H, circle = false) {
     const c = document.createElement('canvas')
@@ -305,6 +308,7 @@ export function outfit({
     return { obj, tex, ctx: c.getContext('2d') }
   }
   const transmit = icom({
+    radioMap,
     gear,
     mesh,
     mat,
