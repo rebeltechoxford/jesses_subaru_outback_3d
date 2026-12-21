@@ -1,19 +1,11 @@
 [
   [
     "p07.LH.atf",
-    "p10.ATF.centre.ATF.cooler.return"
-  ],
-  [
-    "p07.LH.atf",
-    "p10.ATF.centre.Radiator.union.1"
+    "p10.ATF.centre.Radiator.hose.1"
   ],
   [
     "p07.RH.atf",
-    "p10.ATF.centre.ATF.cooler.supply"
-  ],
-  [
-    "p07.RH.atf",
-    "p10.ATF.centre.Radiator.union.0"
+    "p10.ATF.centre.Radiator.hose.0"
   ],
   [
     "p07.LH.socket",

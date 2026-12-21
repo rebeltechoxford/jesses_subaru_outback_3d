@@ -1,6 +1,6 @@
 const inventory = require("../dist/systems/index.json");
 const count =
-  6627 +
+  3847 + 2784 +
   Object.values(inventory).reduce((t, s) => t + s.parts - s.retire.length, 0);
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
@@ -28,7 +28,7 @@ server.listen(8341, "127.0.0.1");
       const snap = async (label) => {
         await p.waitForTimeout(300);
         await p.screenshot({
-          path: "screenshots/anatomy-" + label + "-" + width + ".png",
+          path: (process.env.JOURNAL_SHOTS || "screenshots") + "/anatomy-" + label + "-" + width + ".png",
         });
       };
       await p.goto("http://127.0.0.1:8341/");
@@ -66,7 +66,8 @@ server.listen(8341, "127.0.0.1");
         .locator(".at-layers")
         .getByRole("button", { name: "Engine", exact: true })
         .click();
-      assert.match(await panel.innerText(), /2,794/);
+      // Engine assembly plus six pressure switch circuit and eight steering pump parts.
+      assert.match(await panel.innerText(), /2,798/);
       await snap("engine");
       const section = panel.locator("[data-section]");
       await section.selectOption("Oil pressure switch");

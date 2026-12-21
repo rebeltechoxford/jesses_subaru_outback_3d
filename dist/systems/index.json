@@ -20,18 +20,18 @@
     }
   },
   "drive10": {
-    "faces": 208952,
+    "faces": 310374,
     "groups": {
       "Brakes": 4,
       "Structure": 8,
       "Suspension": 4,
       "differential": 85,
       "drivetrain": 148,
-      "transmission": 521
+      "transmission": 547
     },
-    "images": 30,
-    "materials": 10,
-    "parts": 770,
+    "images": 33,
+    "materials": 12,
+    "parts": 796,
     "phase": "10",
     "retire": [
       "structure.LH.rail",

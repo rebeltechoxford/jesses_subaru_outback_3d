@@ -1,0 +1,872 @@
+{
+  "installation": 8404,
+  "candidates": 342,
+  "maxResidueMM3": 0.0012423,
+  "joints": [
+    [
+      "p10.ATF.centre.Radiator.hose.0",
+      "p07.RH.atf"
+    ],
+    [
+      "p10.ATF.centre.Radiator.hose.0",
+      "p10.ATF.centre.Radiator.union.0"
+    ],
+    [
+      "p10.ATF.centre.Radiator.hose.0",
+      "p10.ATF.centre.Hose.clip.01"
+    ],
+    [
+      "p10.ATF.centre.Radiator.hose.0",
+      "p10.ATF.centre.ATF.cooler.supply"
+    ],
+    [
+      "p10.ATF.centre.Radiator.union.0",
+      "p10.ATF.centre.Hose.crimp.00"
+    ],
+    [
+      "p10.ATF.centre.Radiator.union.0",
+      "p10.ATF.centre.Hose.crimp.01"
+    ],
+    [
+      "p10.ATF.centre.Radiator.hose.1",
+      "p07.LH.atf"
+    ],
+    [
+      "p10.ATF.centre.Radiator.hose.1",
+      "p10.ATF.centre.Radiator.union.1"
+    ],
+    [
+      "p10.ATF.centre.Radiator.hose.1",
+      "p10.ATF.centre.Hose.clip.11"
+    ],
+    [
+      "p10.ATF.centre.Radiator.hose.1",
+      "p10.ATF.centre.ATF.cooler.return"
+    ],
+    [
+      "p10.ATF.centre.Radiator.union.1",
+      "p10.ATF.centre.Hose.crimp.10"
+    ],
+    [
+      "p10.ATF.centre.Radiator.union.1",
+      "p10.ATF.centre.Hose.crimp.11"
+    ],
+    [
+      "p10.ATF.centre.ATF.cooler.supply",
+      "p10.ATF.centre.Transmission.hose.0"
+    ],
+    [
+      "p10.ATF.centre.ATF.cooler.supply",
+      "p10.ATF.centre.Rail.bracket.0"
+    ],
+    [
+      "p10.ATF.centre.ATF.cooler.supply",
+      "p10.ATF.centre.Rail.bracket.1"
+    ],
+    [
+      "p10.ATF.centre.ATF.cooler.supply",
+      "p10.ATF.centre.Rail.bracket.2"
+    ],
+    [
+      "p10.ATF.centre.ATF.cooler.return",
+      "p10.ATF.centre.Transmission.hose.1"
+    ],
+    [
+      "p10.ATF.centre.ATF.cooler.return",
+      "p10.ATF.centre.Rail.bracket.0"
+    ],
+    [
+      "p10.ATF.centre.ATF.cooler.return",
+      "p10.ATF.centre.Rail.bracket.1"
+    ],
+    [
+      "p10.ATF.centre.ATF.cooler.return",
+      "p10.ATF.centre.Rail.bracket.2"
+    ],
+    [
+      "p10.ATF.centre.Transmission.hose.0",
+      "p10.ATF.centre.Hose.clip.40"
+    ],
+    [
+      "p10.ATF.centre.Transmission.hose.0",
+      "p10.ATF.centre.Hose.clip.41"
+    ],
+    [
+      "p10.ATF.centre.Transmission.hose.0",
+      "p10.ATF.centre.ATF.case.elbow.0"
+    ],
+    [
+      "p10.ATF.centre.Transmission.hose.1",
+      "p10.ATF.centre.Hose.clip.50"
+    ],
+    [
+      "p10.ATF.centre.Transmission.hose.1",
+      "p10.ATF.centre.Hose.clip.51"
+    ],
+    [
+      "p10.ATF.centre.Transmission.hose.1",
+      "p10.ATF.centre.ATF.case.elbow.1"
+    ],
+    [
+      "p10.ATF.centre.ATF.case.elbow.0",
+      "p10.ATF.centre.Seal.washer.00"
+    ],
+    [
+      "p10.ATF.centre.ATF.case.elbow.0",
+      "p10.ATF.centre.Seal.washer.01"
+    ],
+    [
+      "p10.ATF.centre.Case.pad.0",
+      "p10.Case.centre.Converter.bell"
+    ],
+    [
+      "p10.ATF.centre.Case.pad.0",
+      "p10.ATF.centre.Seal.washer.00"
+    ],
+    [
+      "p10.ATF.centre.Case.pad.0",
+      "p10.ATF.centre.Union.screw.0"
+    ],
+    [
+      "p10.ATF.centre.Seal.washer.01",
+      "p10.ATF.centre.Union.screw.0"
+    ],
+    [
+      "p10.ATF.centre.ATF.case.elbow.1",
+      "p10.ATF.centre.Seal.washer.10"
+    ],
+    [
+      "p10.ATF.centre.ATF.case.elbow.1",
+      "p10.ATF.centre.Seal.washer.11"
+    ],
+    [
+      "p10.ATF.centre.Case.pad.1",
+      "p10.Case.centre.Transmission.barrel"
+    ],
+    [
+      "p10.ATF.centre.Case.pad.1",
+      "p10.ATF.centre.Seal.washer.10"
+    ],
+    [
+      "p10.ATF.centre.Case.pad.1",
+      "p10.ATF.centre.Union.screw.1"
+    ],
+    [
+      "p10.ATF.centre.Seal.washer.11",
+      "p10.ATF.centre.Union.screw.1"
+    ],
+    [
+      "p10.ATF.centre.Rail.bracket.0",
+      "structure.ub.LH.longeron"
+    ],
+    [
+      "p10.ATF.centre.Rail.bracket.0",
+      "p10.ATF.centre.Rail.bolt.0"
+    ],
+    [
+      "p10.ATF.centre.Rail.bracket.1",
+      "structure.ub.LH.longeron"
+    ],
+    [
+      "p10.ATF.centre.Rail.bracket.1",
+      "p10.ATF.centre.Rail.bolt.1"
+    ],
+    [
+      "p10.ATF.centre.Rail.bracket.2",
+      "structure.ub.LH.longeron"
+    ],
+    [
+      "p10.ATF.centre.Rail.bracket.2",
+      "p10.ATF.centre.Rail.bolt.2"
+    ]
+  ],
+  "probes": [
+    {
+      "joint": [
+        "p07.RH.atf",
+        "p10.ATF.centre.Radiator.hose.0"
+      ],
+      "center": [
+        -245.0,
+        -693.0,
+        463.5
+      ],
+      "obstructionMM3": 0.0,
+      "offsetMM3": 123.01553
+    },
+    {
+      "joint": [
+        "p10.ATF.centre.Radiator.hose.0",
+        "p10.ATF.centre.ATF.cooler.supply"
+      ],
+      "center": [
+        365,
+        -567,
+        454
+      ],
+      "obstructionMM3": 0.0,
+      "offsetMM3": 100.61965
+    },
+    {
+      "joint": [
+        "p10.ATF.centre.ATF.cooler.supply",
+        "p10.ATF.centre.Transmission.hose.0"
+      ],
+      "center": [
+        288,
+        8,
+        502
+      ],
+      "obstructionMM3": 0.0,
+      "offsetMM3": 100.6237
+    },
+    {
+      "joint": [
+        "p10.ATF.centre.Transmission.hose.0",
+        "p10.ATF.centre.ATF.case.elbow.0"
+      ],
+      "center": [
+        178,
+        43,
+        567
+      ],
+      "obstructionMM3": 0.0,
+      "offsetMM3": 100.61215
+    },
+    {
+      "joint": [
+        "p07.LH.atf",
+        "p10.ATF.centre.Radiator.hose.1"
+      ],
+      "center": [
+        80.0,
+        -693.0,
+        463.5
+      ],
+      "obstructionMM3": 0.0,
+      "offsetMM3": 123.01553
+    },
+    {
+      "joint": [
+        "p10.ATF.centre.Radiator.hose.1",
+        "p10.ATF.centre.ATF.cooler.return"
+      ],
+      "center": [
+        365,
+        -567,
+        431
+      ],
+      "obstructionMM3": 0.0,
+      "offsetMM3": 100.61786
+    },
+    {
+      "joint": [
+        "p10.ATF.centre.ATF.cooler.return",
+        "p10.ATF.centre.Transmission.hose.1"
+      ],
+      "center": [
+        288,
+        8,
+        479
+      ],
+      "obstructionMM3": 0.0,
+      "offsetMM3": 100.62428
+    },
+    {
+      "joint": [
+        "p10.ATF.centre.Transmission.hose.1",
+        "p10.ATF.centre.ATF.case.elbow.1"
+      ],
+      "center": [
+        164,
+        131,
+        542
+      ],
+      "obstructionMM3": 0.0,
+      "offsetMM3": 100.61244
+    }
+  ],
+  "scope": "Estimated 5AT interfaces. Dry contacts, no pressure, service, stretch or fatigue approval.",
+  "neighbors": {
+    "nearby": {
+      "axis": "support",
+      "angle": -3.0,
+      "nearby": {
+        "mm": 3.7573,
+        "engine": "p10.ATF.centre.Case.pad.0",
+        "fixed": "p10.Pump.centre.Oil.pump.body",
+        "localMM": [
+          [
+            106.7969,
+            84.0035,
+            573.844
+          ],
+          [
+            103.0565,
+            84.0,
+            574.2002
+          ]
+        ],
+        "contacts": []
+      },
+      "between": {
+        "mm": 6.0,
+        "engine": "p10.ATF.centre.Hose.clip.01",
+        "fixed": "p10.ATF.centre.Hose.clip.11",
+        "localMM": [
+          [
+            365.0,
+            -570.0001,
+            445.5
+          ],
+          [
+            365.0,
+            -570.0001,
+            439.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    "between": {
+      "axis": "crank",
+      "angle": -3.0,
+      "nearby": {
+        "mm": 13.6846,
+        "engine": "p10.ATF.centre.Case.pad.0",
+        "fixed": "p10.Pump.centre.Oil.pump.body",
+        "localMM": [
+          [
+            116.4868,
+            71.5903,
+            571.5744
+          ],
+          [
+            103.0565,
+            71.5903,
+            574.2002
+          ]
+        ],
+        "contacts": []
+      },
+      "between": {
+        "mm": 6.0,
+        "engine": "p10.ATF.centre.Hose.clip.01",
+        "fixed": "p10.ATF.centre.Hose.clip.11",
+        "localMM": [
+          [
+            365.0,
+            -570.0001,
+            445.5
+          ],
+          [
+            365.0,
+            -570.0001,
+            439.5
+          ]
+        ],
+        "contacts": []
+      }
+    }
+  },
+  "wheels": {
+    "crank": {
+      "poses": 3640,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": -3,
+        "mm": 70.7801,
+        "source": "p10.ATF.centre.Rail.bracket.2",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            406.3206,
+            -227.0,
+            477.0
+          ],
+          [
+            476.1369,
+            -238.0735,
+            473.4116
+          ]
+        ],
+        "flex": 185.6428,
+        "spin": 32.933,
+        "contacts": []
+      },
+      "flex": 185.6428,
+      "spin": 32.933,
+      "contactPoses": 0,
+      "states": [
+        {
+          "degrees": -3,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": -3,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": -2,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": -2,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": -1,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": -1,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": 0,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": 0,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": 1,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": 1,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": 2,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": 2,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": 3,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": 3,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        }
+      ]
+    },
+    "support": {
+      "poses": 3640,
+      "closest": {
+        "side": "LH",
+        "z": 50,
+        "angle": -576,
+        "degrees": -3,
+        "mm": 70.7801,
+        "source": "p10.ATF.centre.Rail.bracket.2",
+        "target": "ref.front.LH.sipes",
+        "points": [
+          [
+            406.3206,
+            -227.0,
+            477.0
+          ],
+          [
+            476.1369,
+            -238.0735,
+            473.4116
+          ]
+        ],
+        "flex": 185.6428,
+        "spin": 32.933,
+        "contacts": []
+      },
+      "flex": 185.6428,
+      "spin": 32.933,
+      "contactPoses": 0,
+      "states": [
+        {
+          "degrees": -3,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": -3,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": -2,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": -2,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": -1,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": -1,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": 0,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": 0,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": 1,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": 1,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": 2,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": 2,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        },
+        {
+          "degrees": 3,
+          "poses": 520,
+          "closest": {
+            "side": "LH",
+            "z": 50,
+            "angle": -576,
+            "degrees": 3,
+            "mm": 70.7801,
+            "source": "p10.ATF.centre.Rail.bracket.2",
+            "target": "ref.front.LH.sipes",
+            "points": [
+              [
+                406.3206,
+                -227.0,
+                477.0
+              ],
+              [
+                476.1369,
+                -238.0735,
+                473.4116
+              ]
+            ],
+            "flex": 185.6428,
+            "spin": 32.933,
+            "contacts": []
+          },
+          "flex": 185.6428,
+          "spin": 32.933,
+          "contactPoses": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "scope": "ME-03440 order. 800408100 candidate. 40 mm nominal, smooth shank. Reconstructed seats and 10 mm driver envelope. No tightening or service approval.",
-  "installed": 8378,
+  "installed": 8404,
   "strokeMM": 45,
   "stepMM": 0.25,
   "positions": 2172,
@@ -133,8 +133,7 @@
         "ez.centre.cooler.connector",
         "ez.centre.heat.exchanger",
         "ez.centre.oil.cooler.plate.2",
-        "ez.centre.oil.cooler.plate.3",
-        "p10.ATF.centre.ATF.cooler.supply"
+        "ez.centre.oil.cooler.plate.3"
       ]
     },
     {
@@ -164,8 +163,7 @@
       "caseDepthMM": 17,
       "offAxisMM3": 51.1959,
       "installedObstacles": [
-        "ez.centre.lower.water.neck",
-        "p10.ATF.centre.ATF.cooler.return"
+        "ez.centre.lower.water.neck"
       ]
     },
     {

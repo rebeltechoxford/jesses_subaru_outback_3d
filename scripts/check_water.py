@@ -6,7 +6,7 @@ from check_installed_access import assembly
 from linked_sweep import build
 import fcl
 a=assembly()
-assert len(a)==8378
+assert len(a)==8404
 @lru_cache(None)
 def p(k):return solid(*a[k][:2])
 @lru_cache(None)
@@ -19,42 +19,11 @@ def near(m):
     return [keys[i] for i in np.flatnonzero(np.all((hi>start+.0001)&(lo<end-.0001),axis=1))]
 parts=[WALL,GAL,PAD,EDGE,N,C+'radiator.bead',K,SUP,RET,LH]+[k for k in keys if
        k.startswith((CLIP,T,C+'pipe.mount.',C+'pipe.clamp.',C+'pipe.foot.'))]
-"""Check the effect of holding both provisional ATF tubes fixed during engine roll."""
 def sensitivity():
-    from engine_motion import rot,radians,norm
-    ref=json.loads(Path('dist/engine-mounts.json').read_text())
-    crank,pivot,tail=[np.array(ref[key]) for key in ('crankMM','pinMM','tailMM')]
-    axis=(tail-pivot)/norm(tail-pivot)
-    hoses=[k for k in keys if k.startswith('p10.ATF.centre.ATF.cooler.')]
-    assert len(hoses)==2
-    results=[]
-    for label,ax,c in [('crank',np.array([0.,1.,0.]),np.zeros(3)),('support',axis,pivot-crank)]:
-        for deg in np.linspace(-3,3,25):
-            R=rot(ax,radians(deg))
-            # Use inverse motion of the lines to check against stationary engine geometry.
-            nearest=None
-            hits=[]
-            for k in hoses:
-                v,f,d=a[k]
-                moved=(v-c)@R+c
-                tube=build({k:(moved,f)})[0]
-                for i in np.flatnonzero(((lo<moved.max(0)+35)&(hi>moved.min(0)-35)).all(axis=1)):
-                    j=keys[i]
-                    if not j.startswith(('ez.','tm.','ezi.','oil.','vt.')):continue
-                    result=fcl.DistanceResult()
-                    gap=fcl.distance(tube,triangles(j),fcl.DistanceRequest(enable_nearest_points=True),result)
-                    if gap<=0:hits.append([k,j])
-                    elif not nearest or nearest['mm']>gap:nearest=dict(tube=k,part=j,mm=round(gap,6))
-            results.append(dict(axis=label,angle=deg,hits=hits,nearestClearPair=nearest))
-    for label in ('crank','support'):
-        d={}
-        for r in results:
-            if r['axis']==label:
-                for x,y in r['hits']:d.setdefault(y,[]).append(float(r['angle']))
-        print(label,[(k,min(v),max(v),len(v)) for k,v in d.items()])
-    assert len(results)==50 and not any(r['hits'] for r in results if r['angle']==0)
-    return dict(assumption='Hold the existing two ATF route proxies fixed. No flexible hose response. Angles are illustrative. Open sensitivity study, not an acceptance pass.',
-        affectedPoses=sum(bool(r['hits']) for r in results),samples=results)
+    from check_atf import sensitivity as compare,crank
+    vehicle={k:(v+crank,f,d) for k,(v,f,d) in a.items() if k.startswith('p10.ATF.')}
+    engine=build({k:(v+crank,f) for k,(v,f,d) in a.items() if k.startswith(('ez.','tm.','ezi.','oil.','vt.'))})
+    return compare(engine,vehicle)
 
 def check():
     assert len(parts)==39
@@ -113,7 +82,7 @@ def check():
         else:assert overlap<.001,t['part']
     clearances={}
     for k in (RET,SUP,LH,N,K):
-        for j in [COVER,'p10.ATF.centre.ATF.cooler.supply','p10.ATF.centre.ATF.cooler.return']:
+        for j in [COVER]+[n for n in keys if n.startswith('p10.ATF.')]:
             gap=fcl.distance(triangles(k),triangles(j))
             assert gap>.05,(k,j,gap)
             clearances[k+' / '+j]=round(gap,5)

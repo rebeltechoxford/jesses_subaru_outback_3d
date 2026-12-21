@@ -1694,6 +1694,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     const under = sel.value === "apron";
     const dims = ["dimensions", "case", "deck", "head"].includes(sel.value);
     const review = $("[data-review]");
+    review.setAttribute("download","");
     review.href = under
       ? "./engine-apron.csv"
       : dims
@@ -2201,7 +2202,7 @@ export function engineStudy({ scene, side, frame, draw }) {
       const water = ["hoses","thermostat"].includes(section);
       if (water) {
         if (!data) $(".frame-info span").textContent = section === "hoses"
-          ? "Estimated hose routes. The ATF lines touch the engine in some simulated roll positions."
+          ? "Estimated routing. The ATF lines clear all 50 modeled roll positions."
           : oilView.value === "slice" && split.value === "50"
             ? "Blue valve closed · Copper wax capsule · Yellow jiggle pin up · Estimated"
             : caption;
@@ -2214,8 +2215,9 @@ export function engineStudy({ scene, side, frame, draw }) {
         ? "?access=" + (section === "switch" ? "switch" : "filter") + "#anatomy"
         : water ? "./water-fit.json" : section === "saddle" ? "./cooler-fit.json" : "./oil-report.json";
       travel.textContent = access ? "Access ↗" : "Checks";
-      review.href = "./passage-ports.csv";
-      review.textContent = "Ports";
+      review.href = water ? "?system=5-speed%20automatic&section=ATF&atf=gap#anatomy" : "./passage-ports.csv";
+      if (water) review.removeAttribute("download");
+      review.textContent = water ? "ATF gap" : "Ports";
       finishes.href = "./lubrication.html";
       finishes.textContent = "Evidence";
       finishes.removeAttribute("download");

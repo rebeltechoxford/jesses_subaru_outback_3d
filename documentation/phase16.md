@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Transmission cooler line clearance · 20 December 2026
+
+The 2.196 mm clearance is a model result. Verify real roll, bracket dimensions, hose stiffness, bend limits, flow direction, case ports and the A/C clip before service use. A trial hose solution also reached the steering pressure line. Physical motion remains uncertain. The tiny oil cooler pad gap, pump connection, thermostat travel, mount and tool access issues, actual measurements, device checks and expert review remain open. Keep the Phase 03 watchlist and Phase 07 gate.
+
+See [ATF fit checks](phase06-atf.md).
+
 ## Phase 06 · Cooler water pipe and thermostat · 20 December 2026
 
 The separate fixed ATF line test found contacts in 19 of 50 simulated engine positions, eight about the crank and eleven about the support line. Both neutral positions clear by 3.249 mm. These provisional transmission routes omit the actual frame pipe and flexible ends. The contacts are a model warning. The 0.077 mm modeled pad gap, engine hose bends, passage and casting dimensions, mounting holes, thermostat dimensions, spring and travel, seal compression, full coolant circuit, physical tool access, device checks and expert review remain open. Keep Phase 03 on watch and Phase 07 gated.

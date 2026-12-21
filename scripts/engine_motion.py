@@ -88,7 +88,7 @@ def fixed_sweep(engine, parts, body, hydraulic, crank):
     return states
 
 
-def corner_sweep(side, engine, parts, body, hydraulic, crank, pivot=None, axis=Y):
+def corner_sweep(side, engine, parts, body, hydraulic, crank, pivot=None, axis=Y, pose_meshes=None):
     sign = 1 if side == 'LH' else -1
     corner = groups(body, 'front', side)
     del corner['structure']
@@ -113,6 +113,12 @@ def corner_sweep(side, engine, parts, body, hydraulic, crank, pivot=None, axis=Y
         edge = (sign * (cloud @ rotation[0] + offset[0])).max()
         transforms[degree] = fcl.Transform(rotation, offset), edge
 
+    # Optional already-posed vehicle meshes allow a fixed pipe, flexible
+    # hose and bolted gearbox elbow to share each wheel sample.
+    if pose_meshes is not None:
+        transforms = {deg: (fcl.Transform(), max((sign*v[:,0]).max() for v,f in pose_meshes[deg].values()))
+                      for deg in ANGLES}
+        posed = {deg:build(mesh) for deg,mesh in pose_meshes.items()}
     rows = []
     for sample in report[side]['front']['samples']:
         M = matrix(sample)
@@ -128,6 +134,7 @@ def corner_sweep(side, engine, parts, body, hydraulic, crank, pivot=None, axis=Y
         flex = build({n: tube(p, r) for n, (r, p) in spans('front', side, M).items()})
         rim = sign*at(h, center)[0] + min(lo*sign*h[0, 0], hi*sign*h[0, 0]) - radius*norm(h[0, 1:3])
         for degree, (transform, edge) in transforms.items():
+            if pose_meshes is not None:engine=posed[degree]
             engine[0].setTransform(transform)
             # Both meshes in vehicle coordinates, so localMM is now vehicle XYZ.
             rigid = [nearest(engine, mesh) for mesh in meshes.values()]

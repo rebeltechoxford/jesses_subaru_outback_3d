@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Transmission cooler line clearance · 20 December 2026
+
+Replaced two provisional transmission cooler routes with a 34-part assembly in the installed model. Four black hoses join the radiator and gearbox to two pipes along the LH rail. Three mounts, case elbows, sealing washers, hollow screws and hose bands are selectable. Clearance mode lets you switch the roll axis and measure the actual exported bracket against the timing cover.
+
+The previous fixed-line test flagged 19 of 50 poses. The revised geometry cleared all 50, including a second run with flexible ends. The closest modeled gap was 2.196 mm at +3° about the support line. A separate length-preserving hose check cleared the local obstacles in 50 poses. Checked 44 joints, eight open bores, both 3,640-pose wheel sweeps, 520 fixed poses, 3,250 shaft cases and 8,404 installed parts. All seven upper pan access restrictions remain, with the ATF lines now clear of positions 9 and 11.
+
+The 2.196 mm clearance is a model result. Verify real roll, bracket dimensions, hose stiffness, bend limits, flow direction, case ports and the A/C clip before service use. A trial hose solution also reached the steering pressure line. Physical motion remains uncertain. The tiny oil cooler pad gap, pump connection, thermostat travel, mount and tool access issues, actual measurements, device checks and expert review remain open. Keep the Phase 03 watchlist and Phase 07 gate.
+
+[Transmission cooler line checks](documentation/phase06-atf.md)
+
 ## Phase 06 · Cooler water pipe and thermostat · 20 December 2026
 
 The aft cooler elbow now meets a bored upper pan branch that reaches the jacket. The forward hose meets the transverse pipe, two brackets and the LH hose to the thermostat chamber. Removed the blind forward stub. Six clips, two pipe bolts and a cold thermostat are in the installed engine. The oil study adds a valve section. The hose view now spans both banks.

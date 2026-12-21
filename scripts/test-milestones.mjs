@@ -1719,10 +1719,10 @@ import { valvePose } from "../valvetrain.mjs";
     assert.equal(slices.length, 10);
     assert.equal(fit.boltPattern.drawing, 12);
     const water = JSON.parse(fs.readFileSync("dist/water-fit.json"));
-    assert.equal(water.installed,8378);
+    assert.equal(water.installed,8404);
     assert.equal(new Set(water.checked).size,39);
     assert.equal(water.contacts.length,43);
-    assert.ok(water.candidates>=400 && water.jacketIntersectionMM3>100);
+    assert.ok(water.candidates===381 && water.jacketIntersectionMM3>100);
     assert.ok(Math.max(...Object.values(water.residualMM3))<.02);
     assert.equal(Object.keys(water.gauges).length,5);
     assert.ok(Object.values(water.gauges).every(g=>g.obstructionMM3<.001 && g.offsetMM3>1));
@@ -1735,7 +1735,34 @@ import { valvePose } from "../valvetrain.mjs";
       assert.equal(states[12].hits.length,0);
       assert.ok(states[12].nearestClearPair.mm>3);
     }
-    assert.equal(Object.keys(water.gapsMM).length,15);
+    assert.equal(Object.keys(water.gapsMM).length,175);
+    const lineFit=JSON.parse(fs.readFileSync("dist/atf-fit.json"));
+    const lineGap=JSON.parse(fs.readFileSync("dist/atf-gap.json"));
+    const lengths=JSON.parse(fs.readFileSync("dist/atf-flex.json"));
+    assert.equal(lengths.poses.length,50);
+    assert.ok(lengths.poses.every(p=>p.closest.mm>0 && Math.min(...p.radiiMM)>7.5));
+    assert.equal(lineFit.installation,water.installed);
+    assert.equal(lineFit.joints.length,44);
+    assert.equal(lineFit.probes.length,8);
+    assert.ok(lineFit.probes.every(p=>p.obstructionMM3<.001 && p.offsetMM3>1));
+    assert.ok(lineFit.maxResidueMM3<.01 && lineFit.candidates===342);
+    assert.equal(water.fixedATF.affectedPoses,0);
+    assert.ok(rolls.every(r=>r.nearestClearPair.mm>2 && r.flexPair.mm>2));
+    for (const label of ["crank","support"]) {
+      const sweep=lineFit.wheels[label];
+      assert.equal(sweep.poses,3640);
+      assert.ok(sweep.contactPoses===0 && sweep.closest.mm>0 && sweep.flex>0 && sweep.spin>0);
+      const poses=lineGap.axes[label].frames;
+      assert.equal(poses.length,25);
+      for (const [i,p] of poses.entries()) {
+        assert.equal(p.deg,i/4-3);
+        assert.ok(Math.abs(Math.hypot(...p.points[0].map((v,j)=>v-p.points[1][j]))-p.gap)<.001);
+      }
+    }
+    const tight=rolls.reduce((a,b)=>a.flexPair.mm<b.flexPair.mm?a:b);
+    assert.equal(tight.flexPair.tube,lineGap.bracket);
+    assert.equal(tight.flexPair.part,lineGap.cover);
+    assert.equal(tight.flexPair.mm,lineGap.axes.support.frames[24].gap);
     assert.ok(Math.min(...Object.values(water.gapsMM))>.05);
     const cooler = JSON.parse(fs.readFileSync("dist/cooler-fit.json"));
     assert.equal(cooler.sections.length, 26);
@@ -1761,7 +1788,7 @@ import { valvePose } from "../valvetrain.mjs";
     }
     const sump = JSON.parse(fs.readFileSync("dist/sump-fit.json"));
     assert.equal(sump.sites.length, 13);
-    assert.equal(sump.installed, 8378);
+    assert.equal(sump.installed, 8404);
     assert.equal(sump.positions, 369);
     assert.equal(sump.moving.length, 10);
     assert.equal(sump.fixed.length, 82);

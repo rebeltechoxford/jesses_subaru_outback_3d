@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Transmission cooler line clearance · 20 December 2026
+
+[ATF routing](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=5-speed%20automatic&section=ATF#anatomy) · [Rail mounts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=5-speed%20automatic&section=ATF&atf=rail#anatomy) · [Gearbox ends](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=5-speed%20automatic&section=ATF&atf=case#anatomy) · [Adjust engine roll](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=5-speed%20automatic&section=ATF&atf=gap#anatomy) · [Fit results](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/atf-fit.json) · [Length check](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/atf-flex.json)
+
+Private preview published and verified. Replaced two provisional transmission cooler routes with a 34-part assembly in the installed model. Four black hoses join the radiator and gearbox to two pipes along the LH rail. Three mounts, case elbows, sealing washers, hollow screws and hose bands are selectable. Clearance mode lets you switch the roll axis and measure the actual exported bracket against the timing cover.
+
+The previous fixed-line test flagged 19 of 50 poses. The revised geometry cleared all 50, including a second run with flexible ends. The closest modeled gap was 2.196 mm at +3° about the support line. A separate length-preserving hose check cleared the local obstacles in 50 poses. Checked 44 joints, eight open bores, both 3,640-pose wheel sweeps, 520 fixed poses, 3,250 shaft cases and 8,404 installed parts. All seven upper pan access restrictions remain, with the ATF lines now clear of positions 9 and 11.
+
+The 2.196 mm clearance is a model result. Verify real roll, bracket dimensions, hose stiffness, bend limits, flow direction, case ports and the A/C clip before service use. A trial hose solution also reached the steering pressure line. Physical motion remains uncertain. The tiny oil cooler pad gap, pump connection, thermostat travel, mount and tool access issues, actual measurements, device checks and expert review remain open. Keep the Phase 03 watchlist and Phase 07 gate.
+
+Next in Phase 06, inspect the thermostat chamber, pump connection and separate heater return against CO-02659, CO-02613 and the cooling circuit diagrams. Check the cold and lifted valve against the housing, cage, stem and spring. Preserve the ATF and cooler port tests. See documentation/phase06-atf.md for rebuild order and motion limits.
+
+[Transmission cooler line checks](documentation/phase06-atf.md)
+
 ## Phase 06 · Cooler water pipe and thermostat · 20 December 2026
 
 [Cooler hoses](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=hoses#engine-oil) · [Thermostat section](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50#engine-oil) · [Spring and valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=ghost#engine-oil) · [Oil ports](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=saddle&display=slice&slice=50#engine-oil) · [Water and roll checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/water-fit.json)

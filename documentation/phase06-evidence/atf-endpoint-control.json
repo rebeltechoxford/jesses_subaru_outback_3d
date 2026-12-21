@@ -1,0 +1,86 @@
+{
+  "scope": "End position only. Possible alternate bends, no stiffness model.",
+  "samples": 50,
+  "flagged": [
+    {
+      "axis": "support",
+      "angle": -3.0,
+      "radiiMM": [
+        17.816,
+        10.9199
+      ],
+      "closest": {
+        "mm": 0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p06.lines.pressure.hose",
+        "localMM": null,
+        "contacts": [
+          [
+            "p10.ATF.centre.Transmission.hose.0",
+            "p06.lines.pressure.hose"
+          ]
+        ]
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -2.75,
+      "radiiMM": [
+        17.3197,
+        10.8898
+      ],
+      "closest": {
+        "mm": 0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p06.lines.pressure.hose",
+        "localMM": null,
+        "contacts": [
+          [
+            "p10.ATF.centre.Transmission.hose.0",
+            "p06.lines.pressure.hose"
+          ]
+        ]
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -2.5,
+      "radiiMM": [
+        16.8794,
+        10.8607
+      ],
+      "closest": {
+        "mm": 0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p06.lines.pressure.hose",
+        "localMM": null,
+        "contacts": [
+          [
+            "p10.ATF.centre.Transmission.hose.0",
+            "p06.lines.pressure.hose"
+          ]
+        ]
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -2.25,
+      "radiiMM": [
+        16.484,
+        10.8321
+      ],
+      "closest": {
+        "mm": 0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p06.lines.pressure.hose",
+        "localMM": null,
+        "contacts": [
+          [
+            "p10.ATF.centre.Transmission.hose.0",
+            "p06.lines.pressure.hose"
+          ]
+        ]
+      }
+    }
+  ]
+}

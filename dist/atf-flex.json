@@ -1,0 +1,1305 @@
+{
+  "scope": "Separate fixed segment length reconstruction. Unmeasured bends, no stress or kink prediction. Local hardware and hose pair only, excludes ATF end fittings and bands.",
+  "poses": [
+    {
+      "axis": "crank",
+      "angle": -3.0,
+      "radiiMM": [
+        12.8117,
+        10.6138
+      ],
+      "closest": {
+        "mm": 7.9999,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9838,
+            8.0,
+            494.5
+          ],
+          [
+            276.9653,
+            8.0001,
+            486.5001
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -2.75,
+      "radiiMM": [
+        12.7862,
+        10.6118
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9853,
+            8.0,
+            494.5
+          ],
+          [
+            276.9685,
+            8.0001,
+            486.5001
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -2.5,
+      "radiiMM": [
+        12.7634,
+        10.6102
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9867,
+            8.0,
+            494.5
+          ],
+          [
+            276.9716,
+            8.0001,
+            486.5001
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -2.25,
+      "radiiMM": [
+        12.743,
+        10.6088
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9882,
+            8.0,
+            494.5
+          ],
+          [
+            276.9747,
+            8.0001,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -2.0,
+      "radiiMM": [
+        12.725,
+        10.6076
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9896,
+            8.0,
+            494.5
+          ],
+          [
+            276.9778,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -1.75,
+      "radiiMM": [
+        12.7092,
+        10.6068
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.991,
+            8.0,
+            494.5
+          ],
+          [
+            276.9807,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -1.5,
+      "radiiMM": [
+        12.6955,
+        10.6061
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9923,
+            8.0,
+            494.5
+          ],
+          [
+            276.9836,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -1.25,
+      "radiiMM": [
+        12.6839,
+        10.6057
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9937,
+            8.0,
+            494.5
+          ],
+          [
+            276.9865,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -1.0,
+      "radiiMM": [
+        12.6742,
+        10.6056
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.995,
+            8.0,
+            494.5
+          ],
+          [
+            276.9893,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -0.75,
+      "radiiMM": [
+        12.6664,
+        10.6057
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9963,
+            8.0,
+            494.5
+          ],
+          [
+            276.992,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -0.5,
+      "radiiMM": [
+        12.6605,
+        10.606
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9975,
+            8.0,
+            494.5
+          ],
+          [
+            276.9947,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": -0.25,
+      "radiiMM": [
+        12.6563,
+        10.6065
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9988,
+            8.0,
+            494.5
+          ],
+          [
+            276.9974,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 0.0,
+      "radiiMM": [
+        12.6538,
+        10.6072
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            243.2483,
+            8.0,
+            494.5
+          ],
+          [
+            243.2483,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 0.25,
+      "radiiMM": [
+        12.6324,
+        10.6072
+      ],
+      "closest": {
+        "mm": 7.7274,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            241.2243,
+            7.8866,
+            494.1638
+          ],
+          [
+            241.2491,
+            7.9247,
+            486.4365
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 0.5,
+      "radiiMM": [
+        12.6135,
+        10.6073
+      ],
+      "closest": {
+        "mm": 7.4585,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            241.347,
+            7.774,
+            493.8331
+          ],
+          [
+            241.394,
+            7.852,
+            486.3752
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 0.75,
+      "radiiMM": [
+        12.5969,
+        10.6078
+      ],
+      "closest": {
+        "mm": 7.1867,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            238.469,
+            7.6792,
+            493.473
+          ],
+          [
+            238.5401,
+            7.7462,
+            486.2869
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 1.0,
+      "radiiMM": [
+        12.5827,
+        10.6084
+      ],
+      "closest": {
+        "mm": 6.8912,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            238.5995,
+            7.5555,
+            493.1105
+          ],
+          [
+            238.6887,
+            7.6672,
+            486.2209
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 1.25,
+      "radiiMM": [
+        12.5706,
+        10.6094
+      ],
+      "closest": {
+        "mm": 6.5997,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            238.7331,
+            7.4345,
+            492.7551
+          ],
+          [
+            238.8374,
+            7.5907,
+            486.158
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 1.5,
+      "radiiMM": [
+        12.5607,
+        10.6105
+      ],
+      "closest": {
+        "mm": 6.3139,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            238.8695,
+            7.3158,
+            492.4067
+          ],
+          [
+            238.9866,
+            7.5171,
+            486.0971
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 1.75,
+      "radiiMM": [
+        12.553,
+        10.6119
+      ],
+      "closest": {
+        "mm": 6.0332,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            239.0085,
+            7.1992,
+            492.0653
+          ],
+          [
+            239.1361,
+            7.4461,
+            486.0385
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 2.0,
+      "radiiMM": [
+        12.5473,
+        10.6135
+      ],
+      "closest": {
+        "mm": 5.7576,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            239.15,
+            7.0847,
+            491.7307
+          ],
+          [
+            239.2857,
+            7.3778,
+            485.9822
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 2.25,
+      "radiiMM": [
+        12.5436,
+        10.6153
+      ],
+      "closest": {
+        "mm": 5.4522,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.1596,
+            7.0172,
+            491.2865
+          ],
+          [
+            236.3129,
+            7.2021,
+            485.8396
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 2.5,
+      "radiiMM": [
+        12.542,
+        10.6174
+      ],
+      "closest": {
+        "mm": 5.1486,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.3095,
+            6.8923,
+            490.9201
+          ],
+          [
+            236.466,
+            7.1283,
+            485.7793
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 2.75,
+      "radiiMM": [
+        12.5423,
+        10.6197
+      ],
+      "closest": {
+        "mm": 4.8506,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.4622,
+            6.7695,
+            490.5608
+          ],
+          [
+            236.6195,
+            7.0574,
+            485.7214
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "crank",
+      "angle": 3.0,
+      "radiiMM": [
+        12.5446,
+        10.6222
+      ],
+      "closest": {
+        "mm": 4.5581,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.6173,
+            6.6488,
+            490.2087
+          ],
+          [
+            236.7752,
+            6.9508,
+            485.6633
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -3.0,
+      "radiiMM": [
+        14.1041,
+        10.9233
+      ],
+      "closest": {
+        "mm": 7.9999,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9739,
+            8.0,
+            494.5
+          ],
+          [
+            276.9468,
+            8.0003,
+            486.5002
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -2.75,
+      "radiiMM": [
+        13.9251,
+        10.8926
+      ],
+      "closest": {
+        "mm": 7.9999,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9767,
+            8.0,
+            494.5
+          ],
+          [
+            276.9522,
+            8.0002,
+            486.5002
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -2.5,
+      "radiiMM": [
+        13.7632,
+        10.8629
+      ],
+      "closest": {
+        "mm": 7.9999,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9793,
+            8.0,
+            494.5
+          ],
+          [
+            276.9574,
+            8.0002,
+            486.5001
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -2.25,
+      "radiiMM": [
+        13.6152,
+        10.8341
+      ],
+      "closest": {
+        "mm": 7.9999,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9817,
+            8.0,
+            494.5
+          ],
+          [
+            276.9623,
+            8.0001,
+            486.5001
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -2.0,
+      "radiiMM": [
+        13.4788,
+        10.8061
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9841,
+            8.0,
+            494.5
+          ],
+          [
+            276.9671,
+            8.0001,
+            486.5001
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -1.75,
+      "radiiMM": [
+        13.3522,
+        10.779
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9863,
+            8.0,
+            494.5
+          ],
+          [
+            276.9716,
+            8.0001,
+            486.5001
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -1.5,
+      "radiiMM": [
+        13.2341,
+        10.7525
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9885,
+            8.0,
+            494.5
+          ],
+          [
+            276.9761,
+            8.0001,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -1.25,
+      "radiiMM": [
+        13.1233,
+        10.7268
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9905,
+            8.0,
+            494.5
+          ],
+          [
+            276.9803,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -1.0,
+      "radiiMM": [
+        13.019,
+        10.7017
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9925,
+            8.0,
+            494.5
+          ],
+          [
+            276.9845,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -0.75,
+      "radiiMM": [
+        12.9204,
+        10.6773
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9945,
+            8.0,
+            494.5
+          ],
+          [
+            276.9885,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -0.5,
+      "radiiMM": [
+        12.827,
+        10.6534
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9964,
+            8.0,
+            494.5
+          ],
+          [
+            276.9924,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": -0.25,
+      "radiiMM": [
+        12.7383,
+        10.63
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            276.9982,
+            8.0,
+            494.5
+          ],
+          [
+            276.9963,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 0.0,
+      "radiiMM": [
+        12.6538,
+        10.6072
+      ],
+      "closest": {
+        "mm": 8.0,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            243.2483,
+            8.0,
+            494.5
+          ],
+          [
+            243.2483,
+            8.0,
+            486.5
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 0.25,
+      "radiiMM": [
+        12.5234,
+        10.582
+      ],
+      "closest": {
+        "mm": 7.6208,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            241.2606,
+            7.8139,
+            494.0331
+          ],
+          [
+            241.2933,
+            7.8771,
+            486.4126
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 0.5,
+      "radiiMM": [
+        12.3995,
+        10.5574
+      ],
+      "closest": {
+        "mm": 7.2502,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            241.4218,
+            7.632,
+            493.5781
+          ],
+          [
+            241.4825,
+            7.7592,
+            486.3293
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 0.75,
+      "radiiMM": [
+        12.2813,
+        10.5332
+      ],
+      "closest": {
+        "mm": 6.8527,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            238.5765,
+            7.4496,
+            493.0614
+          ],
+          [
+            238.665,
+            7.5904,
+            486.2108
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 1.0,
+      "radiiMM": [
+        12.1686,
+        10.5096
+      ],
+      "closest": {
+        "mm": 6.4544,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            238.7485,
+            7.2563,
+            492.5732
+          ],
+          [
+            238.8562,
+            7.4644,
+            486.123
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 1.25,
+      "radiiMM": [
+        12.0607,
+        10.4865
+      ],
+      "closest": {
+        "mm": 6.0644,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            238.9257,
+            7.067,
+            492.0974
+          ],
+          [
+            239.0475,
+            7.3427,
+            486.0405
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 1.5,
+      "radiiMM": [
+        11.9575,
+        10.4639
+      ],
+      "closest": {
+        "mm": 5.6835,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            239.1083,
+            6.8828,
+            491.6329
+          ],
+          [
+            239.24,
+            7.2262,
+            485.9613
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 1.75,
+      "radiiMM": [
+        11.8584,
+        10.4417
+      ],
+      "closest": {
+        "mm": 5.2947,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.1285,
+            6.7361,
+            491.0797
+          ],
+          [
+            236.2782,
+            6.9787,
+            485.7928
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 2.0,
+      "radiiMM": [
+        11.7634,
+        10.4199
+      ],
+      "closest": {
+        "mm": 4.883,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.3211,
+            6.54,
+            490.5802
+          ],
+          [
+            236.4719,
+            6.8537,
+            485.7097
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 2.25,
+      "radiiMM": [
+        11.672,
+        10.3986
+      ],
+      "closest": {
+        "mm": 4.4789,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.5194,
+            6.3476,
+            490.0913
+          ],
+          [
+            236.6722,
+            6.6451,
+            485.6249
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 2.5,
+      "radiiMM": [
+        11.5841,
+        10.3776
+      ],
+      "closest": {
+        "mm": 4.0811,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.7232,
+            6.1588,
+            489.6126
+          ],
+          [
+            236.8755,
+            6.4307,
+            485.5434
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 2.75,
+      "radiiMM": [
+        11.4994,
+        10.3571
+      ],
+      "closest": {
+        "mm": 3.6893,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            236.9322,
+            5.9732,
+            489.1437
+          ],
+          [
+            237.0762,
+            6.2195,
+            485.4654
+          ]
+        ],
+        "contacts": []
+      }
+    },
+    {
+      "axis": "support",
+      "angle": 3.0,
+      "radiiMM": [
+        11.4178,
+        10.3369
+      ],
+      "closest": {
+        "mm": 3.2906,
+        "engine": "p10.ATF.centre.Transmission.hose.0",
+        "fixed": "p10.ATF.centre.Transmission.hose.1",
+        "localMM": [
+          [
+            233.9553,
+            5.8658,
+            488.5379
+          ],
+          [
+            234.0982,
+            6.0865,
+            485.2578
+          ]
+        ],
+        "contacts": []
+      }
+    }
+  ]
+}

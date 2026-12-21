@@ -1,4 +1,5 @@
 import { Group, Box3, Vector3, Plane, DoubleSide } from "three";
+import { coolerLines } from "./atf-study.js";
 import { reviewModes } from "./tool-review.js";
 import { accessStudy } from "./oil-access.js";
 import { loadAnatomy } from "./anatomy-parts.js";
@@ -21,7 +22,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
  <div class="at-hits"></div><div class="at-layers"></div>`;
   panel.className = "brake-panel anatomy-panel";
   panel.innerHTML = `<div class="ref-title"><strong aria-live="polite"></strong><button data-all>Show hidden</button></div>
- <div class="at-note"></div><div data-powertrain hidden><a data-crank-link href="#engine-crank">Inspect crank &amp; pistons ↗</a> · <a data-timing-link href="#engine-timing">Chains &amp; oil pump ↗</a> · <a href="#engine-valves">Valves &amp; AVCS ↗</a> · <a href="#engine-passages">Block passages ↗</a> · <a href="#engine-oil">Oil system ↗</a> · <a href="?access=filter#anatomy" data-extract>Cover, filter &amp; switch ↗</a> · <a href="?system=Power%20steering&section=Pump#anatomy">Steering pump ↗</a></div>
+ <div class="at-note"></div><div data-powertrain hidden><a data-crank-link href="#engine-crank">Inspect crank &amp; pistons ↗</a> · <a data-timing-link href="#engine-timing">Chains &amp; oil pump ↗</a> · <a href="#engine-valves">Valves &amp; AVCS ↗</a> · <a href="#engine-passages">Block passages ↗</a> · <a href="#engine-oil">Oil system ↗</a> · <a href="?access=filter#anatomy" data-extract>Cover, filter &amp; switch ↗</a> · <a href="?system=Power%20steering&section=Pump#anatomy">Steering pump ↗</a> · <a href="?system=5-speed%20automatic&section=ATF#anatomy">ATF cooler ↗</a></div>
  <div class="ref-row"><button data-focus>Focus</button><button data-only>Isolate</button><button data-hide>Hide</button><button data-slice>Slice</button><button data-reset>Reset</button></div>
  <div data-cut hidden><div class="ref-row"><select aria-label="Slice axis"><option value="x">Across</option><option value="z">Length</option><option value="y">Height</option></select>
  <input type="range" aria-label="Slice depth" min="1" max="99" value="50"><button data-flip>Flip</button><button data-clear>Clear</button></div></div>`;
@@ -43,6 +44,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   panel.append(study);
   study.hidden = true;
   const section = study.querySelector("select");
+  const atf = coolerLines(panel,root,draw,(view)=>showGroup("5-speed automatic","ATF",view));
   section.onchange = () => showGroup(activeGroup, section.value);
   study.querySelector("input").oninput = (e) => {
     const axis = new Vector3(0, 0, -1),
@@ -137,11 +139,16 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
   }
   function fit(list = parts.filter((m) => m.visible), initial = false) {
     if (!list.length) return;
+    if (atf.closeup && list.length>1) {
+      span=.94;
+      frame(new Vector3(3.85,4.56,4.63),1.1,new Vector3(0,0,-78));
+      return;
+    }
     const box = new Box3();
     for (const m of list) box.expandByObject(m);
     const point = box.getCenter(new Vector3());
     const dir = initial
-      ? new Vector3(1, 0.45, 0.83).normalize()
+      ? (atf.direction || new Vector3(1, 0.45, 0.83)).normalize()
       : cam.getWorldDirection(new Vector3()).negate();
     const right = new Vector3().crossVectors(dir, cam.up).normalize(),
       up = new Vector3().crossVectors(right, dir);
@@ -163,6 +170,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     frame(point, Math.max(0.16, w * 1.23), dir.multiplyScalar(78));
   }
   function sync(refit = false, initial = false) {
+    if (atf.active && (activeGroup!=="5-speed automatic" || section.value!=="ATF")) atf.reset();
     for (const m of parts) m.visible = !hidden.has(m);
     if (selected && !selected.visible) setSelected(null);
     shadow.visible = contact.visible = !hidden.size && !cuts.size;
@@ -211,6 +219,17 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
           " parts visible · Tap a part or choose a system" +
           (cuts.size ? " · " + cuts.size + " sliced" : "")
         : "All parts hidden";
+    const note=atf.sync(cuts.size>0);
+    if(note){
+      const evidence=study.querySelector("a");
+      evidence.href="./atf-fit.json";
+      evidence.textContent="Fit checks";
+      evidence.hidden=false;
+      if(!selected){
+        $("strong").textContent="ATF cooler · Preview";
+        $(".at-note").textContent=note;
+      }
+    }
     $("[data-all]").hidden = !hidden.size;
     $("[data-all]").textContent = "Show hidden (" + hidden.size + ")";
     $("[data-only]").disabled = !selected && !activeGroup;
@@ -263,8 +282,15 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     e.preventDefault();
     inspectAccess("filter");
   };
-  function showGroup(name, sub = "") {
+  function showGroup(name, sub = "", view = "route") {
     access.close();
+    if(atf.active || (name==="5-speed automatic" && sub==="ATF")){
+      for(const m of [...cuts.keys()]){
+        cuts.delete(m);
+        style(m);
+      }
+      atf.reset();
+    }
     const members = new Set(groups.get(name) || []);
     const sectionOf = (m) =>
       m.userData.system === name
@@ -292,7 +318,10 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
     setSelected(null);
     cut = null;
     hidden.clear();
-    if (name)
+    if(name==="5-speed automatic" && section.value==="ATF"){
+      const list=new Set(atf.begin(parts,view));
+      for(const m of parts) if(!list.has(m)) hidden.add(m);
+    } else if (name)
       for (const m of parts)
         if (
           !members.has(m) ||
@@ -544,7 +573,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
         params.get("system") === "Steering"
           ? "Power steering"
           : params.get("system");
-      if (groups.has(group)) showGroup(group, params.get("section"));
+      if (groups.has(group)) showGroup(group, params.get("section"),params.get("atf"));
       const key = params.get("access");
       if (
         [
@@ -559,6 +588,7 @@ export function anatomyStudy({ scene, frame, side, draw, cam, floorShadow }) {
         inspectAccess(key);
     },
     close() {
+      atf.reset();
       access.close();
       root.visible = false;
       menu.hidden = true;

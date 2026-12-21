@@ -1,7 +1,7 @@
 """Phase 10 · US 2010 Outback H6 VTD five speed. Background Blender 4.5.
 See documentation/phase10.md for the fit limits and evidence register.
 """
-import bpy, bmesh, math, json
+import bpy, bmesh, math, json, sys
 from pathlib import Path
 from mathutils import Vector as V
 from math import sin,cos,pi,tau
@@ -388,15 +388,19 @@ def propeller():
         box('Carrier ear '+str(s),(s*58,1525,437),(42,30,5),'plate')
         cyl('Support bolt '+str(s),(s*73,1525,430),(s*86,1525,449),6,'bolt',0,6)
 def cooling():
-    start('ATF','5AT-3 · AT-05549')
-    for i,(x,route) in enumerate([(-245,[(-178,-420,370),(-185,-98,468),(-101,189,468)]),(80,[(179,-469,391),(186,-413,391),(186,-98,468),(102,182,468)])]):
-        s=1 if i else -1
-        path=[(87.5*s,230,468),(101*s,230,468),*route[::-1],(x,-672,463.5),(x,-693,463.5)]
-        polyline('ATF cooler '+('supply' if i==0 else 'return'),path,5.4,'bolt')
-        cyl('Radiator union '+str(i),(x,-693,463.5),(x,-672,463.5),9,'seal',5.41)
-        for j in range(2):
-            t=-690+j*14
-            cyl('Hose crimp '+str(i)+str(j),(x,t,463.5),(x,t+4,463.5),10,'bright',9)
+    # Generate from scripts/atf.py against the pre-revision case.
+    start('ATF','5AT-59 to 61 / A45001370')
+    data=json.loads((ROOT/'.work/atf06/atf.json').read_text())
+    assert len(data)==34
+    # 45522AJ00A photo. Reuse the enamel maps with a separate part finish.
+    labels['coated']='Black coated steel'
+    materials['coated']=materials['pan'].copy()
+    materials['coated'].name='EZ36 / '+labels['coated']
+    for name,row in data.items():
+        vertices,faces=row['mesh']
+        obj=emit(name,[V(p) for p in vertices],faces,row['material'],atfRole=row['kind'])
+        if row['circuit'] is not None:obj['atfCircuit']=row['circuit']
+        obj['basis']='5AT cooler layout. Estimated dimensions, terminal axes and brackets. No flow or motion approval.'
 converter();gears();housings()
 for rear in [False,True]:
     final(rear)
@@ -409,6 +413,8 @@ for row in json.loads((ROOT/'.work/drive10/fitted.json').read_text()):
     obj=emit(row['name'],[V(p) for p in row['vs']],row['fs'],row['finish'],replaces=row['source'])
     obj['groupID']=row['group']
 print('Drive meshes',len(scene.objects))
-bpy.ops.export_scene.gltf(filepath=str(ROOT/'.work/drive10/drive10.glb'),export_extras=True,export_yup=True,export_format='GLB')
+staging='--stage-atf' in sys.argv
+target=ROOT/'.work/atf06/new'
+bpy.ops.export_scene.gltf(filepath=str(target/'drive10.glb' if staging else ROOT/'.work/drive10/drive10.glb'),export_extras=True,export_yup=True,export_format='GLB')
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'blender/systems/Drive10.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(target/'Drive10.blend' if staging else ROOT/'blender/systems/Drive10.blend'),compress=True)

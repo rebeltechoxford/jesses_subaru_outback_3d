@@ -11,16 +11,18 @@ cooling07,CO / Polyamide,48,0,Factor,0.04,0.47,Estimated
 cooling07,CO / Safety orange,1,0,Factor,0,0.5,Estimated
 cooling07,CO / Yellow,1,0,Factor,0.01,0.43,Estimated
 cooling07,CO / Zinc,105,0,Factor,0.8,0.33,Estimated
-drive10,EZ36 / Black elastomer,32,512,Map,0.0118,0.7308,Estimated
-drive10,EZ36 / Bright steel,231,512,Map,0.8784,0.3244,Estimated
-drive10,EZ36 / Cast aluminium,129,512,Map,0.6834,0.5583,Estimated
+drive10,EZ36 / Black coated steel,5,512,Map,0.1608,0.3186,Estimated
+drive10,EZ36 / Black elastomer,36,512,Map,0.0118,0.7308,Estimated
+drive10,EZ36 / Bright steel,237,512,Map,0.8784,0.3244,Estimated
+drive10,EZ36 / Cast aluminium,131,512,Map,0.6834,0.5583,Estimated
 drive10,EZ36 / Composite gasket,33,512,Map,0.4588,0.6096,Estimated
 drive10,EZ36 / Connector polymer,27,512,Map,0.0196,0.4783,Estimated
 drive10,EZ36 / Ground steel,131,512,Map,0.8196,0.3669,Estimated
-drive10,EZ36 / Plated hardware,113,512,Map,0.7804,0.3971,Estimated
-drive10,EZ36 / Pressed steel,49,512,Map,0.8392,0.3446,Estimated
+drive10,EZ36 / Plated hardware,116,512,Map,0.7804,0.3971,Estimated
+drive10,EZ36 / Pressed steel,51,512,Map,0.8392,0.3446,Estimated
 drive10,EZ36 / Safety yellow nylon,2,512,Map,0.0196,0.4422,Estimated
 drive10,EZ36 / Sump enamel,23,512,Map,0.1608,0.3186,Estimated
+drive10,EZ36 / Winding copper,4,512,Map,0.7216,0.4284,Estimated
 electric11,Amber,23,0,Factor,0.06,0.29,Estimated
 electric11,Blade,20,0,Factor,0,0.31,Estimated
 electric11,Clip,2,0,Factor,0.08,0.32,Estimated
