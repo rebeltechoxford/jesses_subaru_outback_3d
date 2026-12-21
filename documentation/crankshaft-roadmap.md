@@ -25,7 +25,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Check all twelve bolt shanks at the installation endpoints](phase06-rod-bolts.md) separately from tool clearance during paired removal.
 - [x] [Verify interrupted practice and recovery](phase06-recovery.md) across both trays, the journal and installation views in the same browser profile.
 - [x] [Review and restore exported journal files](phase06-journal-restore.md) across browser profiles, verifying field and part identities before replacing readings.
-- [ ] Inspect independent crank placement in the LH shells and RH case approach, including shaft support assumptions, shell identity and rear seal timing.
+- [x] [Inspect independent crank placement, RH case approach and seal timing](phase06-crank-installation.md) with original shell identities and assumed support.
+- [ ] Validate transverse and upper fastener travel between RH closure and rear seal installation, including tool access and washer identities.
 - [ ] Verify the actual guide, free ring profiles, casting depth and oil seals on measured parts.
 - [ ] Measure actual reliefs, ring gaps, skirt and pin fit, clip profiles and valve clearances before making fit decisions.
 - [ ] Verify each lip, pocket, opening and feed against a marked loose set and the actual case.

@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Crank placement, case closure and rear seal · 20 December 2026
+
+[Crank install](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=0#engine-crank) · [LH web minimum](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=74.25#engine-crank) · [RH approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=case&travel=186.5#engine-crank) · [Rear seal contact](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=34.5#engine-crank) · [Seated model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=44#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crank-assembly.json)
+
+Private preview published and verified. Crank install uses three separate studies. The crank approaches seven LH shells with the RH bank and seal absent. The RH bank carries its seven shells to the joint. A new rear seal approaches the joined case after the assumed fastening stage. The seal was present during case separation in the earlier removal study. Simply replaying that sequence backwards would introduce it too early.
+
+All 1,619 assembly samples passed at 0.25 mm steps. The closest sampled web gap was 0.039994 mm from the rear web of throw 6 to each M7 shell. Both housing halves first contacted the rigid seal at 9.5 mm remaining, the outlet at 9.25 mm. All 15 deliberate offsets produced interference. Both 3,640-position coupled sweeps reran with zero wheel contacts and minimum gaps of 94.355 and 84.7503 mm. Build, milestone tests, Site checkout and 390, 1024 and 1350 px Chrome checks passed.
+
+Support, crank orientation, shell retention, liquid gasket, fastener installation, seal guide, driver and lip deformation remain outside this study. The 0.04 mm M7 gap is a modeled separation. Confirm thrust location, actual clearances, rear oil wall, rod tool paths, mount limits and sealing on physical parts in Phase 16. Physical device checks, synchronization, expert review and Phase 03 watchlist items remain open.
+
+Next in Phase 06, bring the fourteen transverse stacks and five upper bolts into the assembly study between case closure and seal placement. Verify the approach and washer identities against ME-03432 and ME-03433, probe the tool envelope and keep torque sign-off disabled. Jesse authorized moving to the existing Phase 07 cooling preview only after Phase 06 passes its acceptance checks with evidence. If only physical or review blockers remain, document them and pause.
+
+[Crank installation and test results](documentation/phase06-crank-installation.md)
+
 ## Phase 06 · Review and restore crankshaft readings · 20 December 2026
 
 [Pin 4 record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&sheet=1#engine-crank) · [Main 7 record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&sheet=1#engine-crank) · [Resume inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&resume=1#engine-crank)

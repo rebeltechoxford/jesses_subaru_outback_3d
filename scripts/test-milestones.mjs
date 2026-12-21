@@ -2318,6 +2318,57 @@ const kin = crankKinematics(crankRef);
   const report = JSON.parse(fs.readFileSync("dist/crank-lift.json"));
   const groups = liftGroups(report);
   assert.equal(groups.size, 84);
+  {
+    const { assemblyPose, assemblyVisible } = await import("../crank-assembly.mjs");
+    const fit = JSON.parse(fs.readFileSync("dist/crank-assembly.json"));
+    assert.equal(fit.shells.length, 14);
+    for (const shell of fit.shells) {
+      const src = report.shells.find(s => s.id === shell.id);
+      assert.equal(src.journal, shell.journal);
+      assert.equal(src.meshGapMM, shell.gapMM);
+    }
+    assert.equal(fit.controls.overlapMM3.length,14);
+    assert.ok(fit.controls.overlapMM3.every(v => v > 0.001));
+    assert.ok(fit.controls.sealOverlapMM3 > 0.001);
+    const rear = fit.stages.seal;
+    assert.ok(rear.peakPairOverlapMM3 < 0.001);
+    for (const [name,bank] of [["shaft","LH"],["case","RH"]]) {
+      const stage = fit.stages[name];
+      assert.equal(stage.surfaceHits,0);
+      assert.ok(stage.web.gapMM > 0);
+      assert.equal(groups.get(stage.web.web), "shaft");
+      assert.equal(groups.get(stage.web.target), name === "case" ? "case" : "fixed");
+      assert.equal(rear.firstContactRemainingMM["seam."+bank+".rear.main.housing"],9.5);
+    }
+    assert.equal(rear.firstContactRemainingMM["ez.centre.crank.outlet"],9.25);
+    assert.equal(assemblyPose(fit,"unknown",null).stage,"shaft");
+    assert.equal(assemblyPose(fit,"case",-1).travel,0);
+    assert.equal(assemblyPose(fit,"seal",90).remaining,0);
+    const axis = new Vector3(0,0,1);
+    let poses = 0;
+    for (const [name,count] of [["shaft",56],["case",83],["seal",84]]) {
+      const stage=fit.stages[name];
+      assert.equal((stage.samples-1)*fit.stepMM,stage.endMM);
+      for (let i=0;i<stage.samples;i++) {
+        const pose=assemblyPose(fit,name,i*fit.stepMM);
+        let visible=0;
+        for(const group of groups.values()){
+          if(!assemblyVisible(group,pose))continue;
+          visible++;
+          const p=new Vector3();
+          placeLift(p,group,pose);
+          p.applyAxisAngle(axis,-Math.PI/2).multiplyScalar(1000);
+          const remaining=group===name?stage.endMM-i*fit.stepMM:0;
+          const target=group==="seal"?new Vector3(0,0,-remaining):new Vector3(0,remaining,0);
+          assert.ok(p.distanceTo(target)<1e-8);
+        }
+        assert.equal(visible,count);
+        poses++;
+      }
+    }
+    assert.equal(poses,1619);
+    console.log("Crank installation · 1,619 positions, 14 shells, closed seal and 15 displaced controls.");
+  }
   assert.equal(report.shells.length, 14);
   const meshes = new Map([...inner, ...engine, ...section, ...seam]);
   for (const [id, group] of groups) {

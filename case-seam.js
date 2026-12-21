@@ -1,5 +1,6 @@
 import { MeshBasicMaterial, Vector3 } from "three";
 import { mainShells } from "./main-shells.js";
+import { crankAssembly } from "./crank-assembly.js";
 import { crankLift } from "./crank-lift.js";
 import fit from "./dist/seam-fit.json";
 
@@ -42,13 +43,14 @@ export function caseSeam(panel, shell, refresh, record) {
       <span data-mm></span>
     </div>`,
   );
+  const assembly = crankAssembly(panel, refresh);
   const lift = crankLift(panel, refresh);
   const bearings = mainShells(panel, refresh, record);
   const track = get("[data-track]"),
     owner = get("[data-owner]"),
     slider = get("#rh-travel");
   const active = () =>
-    ["seam", "parting", "web", "lift", "shells"].includes(shell.value);
+    ["seam", "parting", "web", "lift", "assemble", "shells"].includes(shell.value);
   const pigment = new MeshBasicMaterial({ color: 0xff710b });
   const narrow = new MeshBasicMaterial({ color: 0xe21e50 });
   const tone = new Map();
@@ -89,6 +91,7 @@ export function caseSeam(panel, shell, refresh, record) {
   slider.oninput = () => refresh(false);
   const printed = (b) => b.getAttribute("aria-pressed") === "true";
   function reset(params) {
+    assembly.reset(params);
     lift.reset(params);
     bearings.reset(params);
     for (const [control, param] of [
@@ -110,6 +113,11 @@ export function caseSeam(panel, shell, refresh, record) {
     if (orientation) o.quaternion.copy(orientation);
     o.visible = false;
     o.material = material;
+    if (shell.value === "assemble") {
+      assembly.place(o, id, tint);
+      if(o === selected) o.material = focus(material);
+      return;
+    }
     if (shell.value === "lift" || shell.value === "shells") {
       if (shell.value === "lift") lift.place(o, id, tint);
       else bearings.place(o, id);
@@ -149,6 +157,7 @@ export function caseSeam(panel, shell, refresh, record) {
     if (o === selected) o.material = tint(material);
   }
   function bounds(box, parts, root) {
+    if (shell.value === "assemble") assembly.bounds(box, root);
     if (shell.value === "lift") lift.bounds(box, root);
     if (shell.value === "shells") bearings.bounds(box, root);
     if (shell.value === "seam" && track.value) {
@@ -163,6 +172,7 @@ export function caseSeam(panel, shell, refresh, record) {
   }
   function controls(enabled) {
     bearings.el.hidden = !enabled || shell.value !== "shells";
+    assembly.el.hidden = !enabled || shell.value !== "assemble";
     lift.el.hidden = !enabled || shell.value !== "lift";
     get("[data-land]").hidden = !enabled || shell.value !== "seam";
     get("[data-division]").hidden = !enabled || shell.value !== "web";
@@ -175,6 +185,8 @@ export function caseSeam(panel, shell, refresh, record) {
     panel.dataset.seamCount = visible.length;
     if (shell.value === "shells")
       return bearings.describe(selected, manual, review, link);
+    if (shell.value === "assemble")
+      return assembly.describe(selected, manual, review, link);
     if (shell.value === "lift")
       return lift.describe(selected, manual, review, link);
     let title, caption;
@@ -231,8 +243,8 @@ export function caseSeam(panel, shell, refresh, record) {
   const bench = () =>
     shell.value === "shells"
       ? bearings.bench()
-      : shell.value === "lift"
+      : ["lift","assemble"].includes(shell.value)
         ? -Math.PI / 2
         : 0;
-  return { openTray: bearings.openTray, active, place, reset, bounds, controls, describe, bench, shellAngle: bearings.direction };
+  return { assemblyAngle: assembly.direction, openTray: bearings.openTray, active, place, reset, bounds, controls, describe, bench, shellAngle: bearings.direction };
 }

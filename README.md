@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Crank placement, case closure and rear seal · 20 December 2026
+
+[Crank install](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=0#engine-crank) · [LH web minimum](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=shaft&travel=74.25#engine-crank) · [RH approach](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=case&travel=186.5#engine-crank) · [Rear seal contact](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=34.5#engine-crank) · [Seated model](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&travel=44#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/crank-assembly.json)
+
+Crank install uses three separate studies. The crank approaches seven LH shells with the RH bank and seal absent. The RH bank carries its seven shells to the joint. A new rear seal approaches the joined case after the assumed fastening stage. The seal was present during case separation in the earlier removal study. Simply replaying that sequence backwards would introduce it too early.
+
+Support, crank orientation, shell retention, liquid gasket, fastener installation, seal guide, driver and lip deformation remain outside this study. The 0.04 mm M7 gap is a modeled separation. Confirm thrust location, actual clearances, rear oil wall, rod tool paths, mount limits and sealing on physical parts in Phase 16. Physical device checks, synchronization, expert review and Phase 03 watchlist items remain open.
+
+[Crank installation and test results](documentation/phase06-crank-installation.md)
+
 ## Phase 06 · Review and restore crankshaft readings · 20 December 2026
 
 [Pin 4 record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=p4&sheet=1#engine-crank) · [Main 7 record](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?journal=m7&sheet=1#engine-crank) · [Resume inspection](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=inspect&resume=1#engine-crank)

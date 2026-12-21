@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Crank placement, case closure and rear seal · 20 December 2026
+
+Support, crank orientation, shell retention, liquid gasket, fastener installation, seal guide, driver and lip deformation remain outside this study. The 0.04 mm M7 gap is a modeled separation. Confirm thrust location, actual clearances, rear oil wall, rod tool paths, mount limits and sealing on physical parts in Phase 16. Physical device checks, synchronization, expert review and Phase 03 watchlist items remain open.
+
+See [crank installation checks](phase06-crank-installation.md).
+
 ## Phase 06 · Review and restore crankshaft readings · 20 December 2026
 
 Only the 131-field EZ36 v1 export with matching hardware is supported. The original 113-field prototype omitted rod hardware and cannot establish that match. Files carry model identities only. Confirm the engine and session yourself. Automatic synchronization, offline launch and physical iPhone, iPad and Quest 2 tests remain open. Phase 16 retains tool access, real seal geometry, M7 thrust identification, measured clearances and expert review. Keep the Phase 03 watchlist open.

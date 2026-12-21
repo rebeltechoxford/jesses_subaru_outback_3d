@@ -1,0 +1,147 @@
+{
+  "scope": "Stripped model at 0 degrees. Independent fit studies only. Support and fastening assumed.",
+  "stepMM": 0.25,
+  "stages": {
+    "shaft": {
+      "endMM": 120,
+      "samples": 481,
+      "web": {
+        "gapMM": 0.039994,
+        "remainingMM": 45.75,
+        "web": "ezi.crank.web.6.rear",
+        "target": "ezi.main.7.LH"
+      },
+      "surfaceHits": 0
+    },
+    "case": {
+      "endMM": 240,
+      "samples": 961,
+      "web": {
+        "gapMM": 0.039994,
+        "remainingMM": 53.5,
+        "web": "ezi.crank.web.6.rear",
+        "target": "ezi.main.7.RH"
+      },
+      "surfaceHits": 0
+    },
+    "seal": {
+      "endMM": 44,
+      "samples": 177,
+      "firstContactRemainingMM": {
+        "seam.LH.rear.main.housing": 9.5,
+        "seam.RH.rear.main.housing": 9.5,
+        "ez.centre.crank.outlet": 9.25,
+        "case06.LH.casting": 3.5,
+        "case06.RH.casting": 3.5
+      },
+      "peakPairOverlapMM3": 2.88e-06,
+      "candidates": [
+        "case06.LH.casting",
+        "case06.RH.casting",
+        "ez.centre.crank.outlet",
+        "ez.centre.rear.rib.2",
+        "ez.centre.rear.rib.9",
+        "ezi.crank.tail",
+        "seam.LH.bellhousing.flange",
+        "seam.LH.machined.bell.face",
+        "seam.LH.rear.main.housing",
+        "seam.RH.bellhousing.flange",
+        "seam.RH.machined.bell.face",
+        "seam.RH.rear.main.housing"
+      ]
+    }
+  },
+  "shells": [
+    {
+      "id": "ezi.main.1.LH",
+      "journal": "ezi.crank.journal.1",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.1.RH",
+      "journal": "ezi.crank.journal.1",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.2.LH",
+      "journal": "ezi.crank.journal.2",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.2.RH",
+      "journal": "ezi.crank.journal.2",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.3.LH",
+      "journal": "ezi.crank.journal.3",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.3.RH",
+      "journal": "ezi.crank.journal.3",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.4.LH",
+      "journal": "ezi.crank.journal.4",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.4.RH",
+      "journal": "ezi.crank.journal.4",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.5.LH",
+      "journal": "ezi.crank.journal.5",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.5.RH",
+      "journal": "ezi.crank.journal.5",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.6.LH",
+      "journal": "ezi.crank.journal.6",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.6.RH",
+      "journal": "ezi.crank.journal.6",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.7.LH",
+      "journal": "ezi.crank.journal.7",
+      "gapMM": 0.011069
+    },
+    {
+      "id": "ezi.main.7.RH",
+      "journal": "ezi.crank.journal.7",
+      "gapMM": 0.011069
+    }
+  ],
+  "controls": {
+    "offsetJournalMM": 0.1,
+    "overlapMM3": [
+      50.435979,
+      50.435979,
+      64.115019,
+      64.115019,
+      50.43601,
+      50.43601,
+      64.115018,
+      64.115018,
+      50.43601,
+      50.43601,
+      64.115019,
+      64.115019,
+      54.457794,
+      54.457794
+    ],
+    "offsetSealMM": 0.5,
+    "sealOverlapMM3": 293.336343
+  }
+}
