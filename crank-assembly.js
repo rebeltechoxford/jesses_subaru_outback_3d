@@ -1,3 +1,4 @@
+import { sealTools } from "./seal-tools.js";
 import { caseInstall } from "./case-install.js";
 import { isFastenerStage } from "./case-install.mjs";
 import { Vector3 } from "three";
@@ -17,6 +18,10 @@ export function crankAssembly(panel, root, refresh) {
     .engine-panel[data-fit-site] .frame-info{min-height:44px;margin-top:5px;font-size:13px}
     .engine-panel[data-fit-site] [data-crank] select{max-width:100%;flex:1}
     .engine-panel[data-fit-site] [data-fasteners] select{padding-left:5px}
+    .engine-panel[data-seal-tool] .ref-row{margin-top:4px}
+    .engine-panel[data-seal-tool] .frame-info{min-height:44px;margin-top:5px;font-size:13px}
+    .engine-panel[data-seal-tool] [data-crank] select{max-width:100%;flex:1}
+    .engine-panel [data-seal-tools] button[aria-pressed=true]{border-color:#ffab58;color:#ffb977;background:#493222}
     </style><div class="ref-row frame-actions">
     <select aria-label="Assembly stage" style="min-width:0;flex:1">
       <option value="shaft">1 · Crank into LH</option>
@@ -37,6 +42,13 @@ export function crankAssembly(panel, root, refresh) {
     </select>
     <button type="button" data-fit-socket>Socket OD</button>
   </div>
+  <div class="ref-row frame-actions" data-seal-tools hidden>
+    <button data-tool-view="bare">Seal</button>
+    <button data-tool-view="guide">Guide</button>
+    <button data-tool-view="driver">Driver</button>
+    <button data-tool-view="section">Section</button>
+    <button data-tool-view="lip">Lip</button>
+  </div>
   <div class="ref-row">
     <label for="assembly-mm">Travel</label>
     <input id="assembly-mm" type="range" min="0" step="${report.stepMM}" style="min-width:32px;flex:1;accent-color:#ffa44c">
@@ -48,6 +60,7 @@ export function crankAssembly(panel, root, refresh) {
   const near = el.querySelector("[data-assembly-approach]"),
     advance = el.querySelector("[data-assembly-advance]");
   let pose;
+  const tools = sealTools(root, panel, el, refresh);
   const bolts = caseInstall(
     panel,
     root,
@@ -75,6 +88,7 @@ export function crankAssembly(panel, root, refresh) {
     near.textContent = pose.travel ? "Start" : "Near seat";
   }
   function reset(params) {
+    tools.reset(params);
     bolts.reset(params);
     set(
       params.get("stage"),
@@ -90,7 +104,7 @@ export function crankAssembly(panel, root, refresh) {
   };
   slider.oninput = () => {
     set(pose.stage, slider.value, pose.row?.site);
-    refresh(!!pose.row);
+    refresh(!!pose.row || tools.lip);
   };
   near.onclick = () => {
     set(
@@ -98,19 +112,23 @@ export function crankAssembly(panel, root, refresh) {
       pose.travel ? 0 : pose.max - (pose.showSeal ? 9.5 : 2),
       pose.row?.site,
     );
-    refresh(!!pose.row);
+    refresh(!!pose.row || tools.lip);
   };
   advance.onclick = () => {
     const next = !pose.remaining;
     if (!next) set(pose.stage, pose.max, pose.row?.site);
-    else if (pose.row) {
+    else if (tools.setup) {
+      tools.drive();
+      set("seal", 0);
+    } else if (pose.row) {
       const row = bolts.next();
       if (row) set(row.figure ? "main" : "upper", 0, row.site);
       else set("seal", 0);
     } else set({ shaft: "case", case: "main", seal: "shaft" }[pose.stage], 0);
-    refresh(next || !!pose.row);
+    refresh(next || !!pose.row || tools.lip);
   };
   function place(o, id, tint) {
+    if (tools.section || (tools.setup && id === layout.seal)) return;
     if (bolts.place(o, id, tint, pose)) return;
     const group = groups.get(id);
     o.visible = assemblyVisible(group, pose);
@@ -120,6 +138,7 @@ export function crankAssembly(panel, root, refresh) {
       o.material = tint(o.material);
   }
   function direction() {
+    if (tools.active) return tools.direction();
     if (pose.row) return bolts.direction();
     return pose.showSeal
       ? [0.68, 0.24, -1]
@@ -128,6 +147,7 @@ export function crankAssembly(panel, root, refresh) {
         : [1, 0.55, -0.34];
   }
   function bounds(box, root) {
+    if (tools.active) return tools.bounds(box);
     if (pose.row) return bolts.bounds(box, root);
     const point = (x, y, z) =>
       root.localToWorld(new Vector3(x, y, z).multiplyScalar(0.001));
@@ -156,6 +176,8 @@ export function crankAssembly(panel, root, refresh) {
         "Crank seated. Seven RH shells move with the case. Sealant omitted.";
     } else if (pose.row) {
       [title, caption] = bolts.caption();
+    } else if (tools.active) {
+      [title, caption] = tools.caption();
     } else {
       title = "Rear seal · " + offset;
       const state =
@@ -177,7 +199,7 @@ export function crankAssembly(panel, root, refresh) {
     } else if (id === layout.seal) {
       title = "Rear oil seal · 806786050";
       caption =
-        "New seal after case fastening. Rigid model. Guide and installer omitted.";
+        "New seal after case fastening. Rigid lip and estimated seating depth.";
     } else if (id) {
       title = data.feature || data.part || id;
       caption = id + " · " + offset;
@@ -188,7 +210,11 @@ export function crankAssembly(panel, root, refresh) {
       manual +
       "#page=" +
       { shaft: 209, case: 210, main: 210, upper: 212, seal: 212 }[stage];
-    review.href = pose.row ? "./case-install.json" : "./crank-assembly.json";
+    review.href = tools.active
+      ? "./seal-tools.json"
+      : pose.row
+        ? "./case-install.json"
+        : "./crank-assembly.json";
     review.textContent = "Fit checks";
     link.href = "./assets/ez36-internals.glb";
     link.download = "ez36-internals.glb";
@@ -196,6 +222,9 @@ export function crankAssembly(panel, root, refresh) {
   function controls(enabled) {
     el.hidden = !enabled;
     bolts.controls(enabled, pose);
+    tools.controls(enabled, pose);
+    if (pose.showSeal && !pose.remaining)
+      advance.textContent = tools.setup ? "Driver" : "Restart";
   }
   return { el, controls, reset, place, direction, bounds, describe };
 }

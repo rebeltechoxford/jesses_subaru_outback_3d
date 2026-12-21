@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Rear seal guide and installer · 20 December 2026
+
+Confirm both tools on measured parts, including the direction of the guide post, center relief, drive plate bolt engagement, driver stop and lip behavior. No verified photos of both exact tools were available. Phase 16 retains the M7 thrust discrepancy, pressure wall, mount contacts, rod tool access, hardware validation and expert review. Phase 03 watchlist stays open. This preview does not authorize service.
+
+See [rear seal tool checks](phase06-seal-tools.md).
+
 ## Phase 06 · Case bolt travel and socket access · 20 December 2026
 
 The straight rigid paths assume a supported bare case. Verify the actual socket, engagement, washer stack, inlay compression, thread profiles and tightening stages before service use. Installed accessories obstruct four upper paths in the earlier check. Phase 16 retains the M7 thrust discrepancy, seal and guide dimensions, pressure wall, mount contacts, six blocked rod tool paths, physical device validation and expert review. The Phase 03 watchlist remains open.

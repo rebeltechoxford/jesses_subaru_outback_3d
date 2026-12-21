@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Rear seal guide and installer · 20 December 2026
+
+Stage 5 of Crank install now shows the rear seal guide, two opposed fasteners, recessed installer and rigid seal. The cutaway follows the approach through the joined housing. The closest modeled seal-to-guide gap is 0.10 mm. The driver clears the casting by 0.78 mm. These are results for estimated tool shapes.
+
+The two 177-position studies found no unintended solid overlap at the tested interfaces. Four deliberately incorrect fits produced interference. Blender replayed 354 frames. The build, both regression suites and Chrome checks at 390, 1024 and 1350 px passed. Both 3,640-state coupled sweeps returned zero wheel contacts with minimum gaps of 94.355 and 84.7503 mm. The installed engine was unchanged.
+
+Confirm both tools on measured parts, including the direction of the guide post, center relief, drive plate bolt engagement, driver stop and lip behavior. No verified photos of both exact tools were available. Phase 16 retains the M7 thrust discrepancy, pressure wall, mount contacts, rod tool access, hardware validation and expert review. Phase 03 watchlist stays open. This preview does not authorize service.
+
+[Seal tooling and test results](documentation/phase06-seal-tools.md)
+
 ## Phase 06 · Case bolt travel and socket access · 20 December 2026
 
 Crank install now places fourteen transverse stacks and five upper bolts between RH case closure and the rear seal. Section follows each bolt along the bore. Head exposes the washer and rubber inlay or the plain M7 washer. Case shows the other seated stacks. Socket OD shows a translucent 18.5 mm outside envelope. Upper labels run front to rear and imply no tightening order.

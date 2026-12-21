@@ -2416,6 +2416,56 @@ const kin = crankKinematics(crankRef);
     }
     assert.equal(poses,1619);
     console.log("Crank installation · 1,619 positions, 14 shells, closed seal and 15 displaced controls.");
+    {
+      const { sealToolPose } = await import("../seal-tools.mjs");
+      const tools = JSON.parse(fs.readFileSync("dist/seal-tools.json"));
+      const model = JSON.parse(fs.readFileSync("dist/seal-tool-meshes.json"));
+      const rear = JSON.parse(fs.readFileSync("dist/rear-joint.json"));
+      assert.deepEqual(Object.keys(model.full).sort(), ["bolt0","bolt4","driver","guide"]);
+      assert.equal(Object.keys(model.section).length, 10);
+      for (const [i, index] of tools.driveHoles.entries()) {
+        const ref = rear.driveHoles[index];
+        const [x,z] = tools.seatAxes[i];
+        assert.ok(Math.hypot(x-ref.xMM,z-ref.zMM)<.001);
+        assert.ok(engine.has("ez.centre.drive.plate."+index+".hex"));
+      }
+      for (const data of [model.full,model.section]) {
+        for (const {xyz,indices} of Object.values(data)) {
+          assert.ok(xyz.length>0 && xyz.length%3===0 && xyz.every(Number.isInteger));
+          assert.ok(indices.length>0 && indices.length%3===0);
+          assert.ok(indices.every(i=>i>=0 && i<xyz.length/3));
+        }
+      }
+      assert.equal(tools.guidePoses+tools.driverPoses,354);
+      for (let i=0;i<177;i++) {
+        const t=i*.25;
+        const guide=sealToolPose("guide",t);
+        assert.equal(guide.guide,Math.max(0,24-t));
+        assert.equal(guide.bolt,44-t);
+        assert.equal(guide.driver,null);
+        assert.equal(guide.seal,null);
+        const seat=assemblyPose(fit,"seal",t);
+        for (const view of ["driver","section","lip"]) {
+          const p=sealToolPose(view,t);
+          assert.equal(p.guide,0);
+          assert.equal(p.bolt,0);
+          assert.equal(p.seal,seat.seal);
+          assert.equal(p.driver,seat.seal);
+          assert.equal(p.section,view!=="driver");
+        }
+      }
+      assert.equal(sealToolPose("unknown",0).name,"bare");
+      assert.equal(sealToolPose("driver",88).driver,0);
+      assert.equal(sealToolPose("guide",-1).guide,24);
+      assert.ok(tools.peakMM3<.001);
+      assert.equal(Object.keys(tools.negativeMM3).length,4);
+      assert.ok(Object.values(tools.negativeMM3).every(n=>n>.01));
+      for(const k of ["driverToGuide","driverToCasting","driverToOutlet",
+          "boltToOutlet","sealToGuide","driverToBolt","sealToBolt"])
+        assert.ok(tools.minimaMM[k]>.005);
+      assert.ok(tools.minimaMM.guideToOutlet<.001 && tools.minimaMM.boltToGuide<.001);
+      console.log("Seal tools · 354 sample poses, 2 opposed locations, 4 displaced controls.");
+    }
   }
   assert.equal(report.shells.length, 14);
   const meshes = new Map([...inner, ...engine, ...section, ...seam]);

@@ -1,5 +1,7 @@
 # Phase 06 · Crankshaft installation into the stripped case
 
+The [rear seal tool study](phase06-seal-tools.md) adds guide, fastener and installer travel to the final stage. Tool dimensions and lip behavior remain unverified.
+
 The [case bolt study](phase06-case-install.md) adds two stages between RH closure and seal installation. The original three-stage results below describe the stripped mechanism. The seal view now includes the fitted fasteners.
 
 20 December 2026 · February 2010 US Outback 3.6R Limited · Engineering preview

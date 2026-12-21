@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Rear seal guide and installer · 20 December 2026
+
+[Guide seated](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=guide&travel=24#engine-crank) · [Bolts seated](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=guide&travel=44#engine-crank) · [Driver](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=driver&travel=15#engine-crank) · [Section](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=section&travel=34.5#engine-crank) · [Lip detail](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=lip&travel=33#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/seal-tools.json)
+
+Stage 5 of Crank install now shows the rear seal guide, two opposed fasteners, recessed installer and rigid seal. The cutaway follows the approach through the joined housing. The closest modeled seal-to-guide gap is 0.10 mm. The driver clears the casting by 0.78 mm. These are results for estimated tool shapes.
+
+Confirm both tools on measured parts, including the direction of the guide post, center relief, drive plate bolt engagement, driver stop and lip behavior. No verified photos of both exact tools were available. Phase 16 retains the M7 thrust discrepancy, pressure wall, mount contacts, rod tool access, hardware validation and expert review. Phase 03 watchlist stays open. This preview does not authorize service.
+
+[Seal tooling and test results](documentation/phase06-seal-tools.md)
+
 ## Phase 06 · Case bolt travel and socket access · 20 December 2026
 
 [M4 inlay](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M4.high&view=head&travel=238#engine-crank) · [M7 plain washer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&view=head&travel=238#engine-crank) · [Socket envelope](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&socket=1#engine-crank) · [Upper bolt U5](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=upper&seat=U5&travel=180#engine-crank) · [Case overview](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&travel=99&view=block#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-install.json)

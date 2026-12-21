@@ -1,0 +1,61 @@
+{
+  "scope": "Estimated ME-00570 tooling study. Rigid bodies only. No approved dimensions or procedure.",
+  "stepMM": 0.25,
+  "travelMM": 44,
+  "guideMM": 24,
+  "boltMM": 20,
+  "guidePoses": 177,
+  "driverPoses": 177,
+  "exportCorrectionMM": [
+    1.049041748046875e-05,
+    6.4373016357421875e-06
+  ],
+  "seatAxes": [
+    [
+      33.90695,
+      2.5137
+    ],
+    [
+      -33.90695,
+      -2.5137
+    ]
+  ],
+  "driveHoles": [
+    0,
+    4
+  ],
+  "neighbors": [
+    "ez.centre.crank.outlet",
+    "ez.centre.rear.rib.2",
+    "ez.centre.rear.rib.9",
+    "seam.LH.bellhousing.flange",
+    "seam.LH.machined.bell.face",
+    "seam.LH.rear.main.housing",
+    "seam.RH.bellhousing.flange",
+    "seam.RH.machined.bell.face",
+    "seam.RH.rear.main.housing"
+  ],
+  "minimaMM": {
+    "guideToOutlet": 0.0,
+    "boltToOutlet": 0.309363,
+    "boltToGuide": 5e-06,
+    "driverToGuide": 1.299304,
+    "driverToOutlet": 1.176332,
+    "sealToGuide": 0.099986,
+    "driverToBolt": 1.609896,
+    "sealToBolt": 0.415156,
+    "driverToCasting": 0.78254
+  },
+  "peakMM3": 0.0,
+  "negativeMM3": {
+    "guideShifted1mm": 32.60352,
+    "driverOvertravel1mm": 1404.65645,
+    "guidePostInSolidOutlet": 2208.13014,
+    "sealOffAxisHalfMM": 31.63991
+  },
+  "testRegister": {
+    "radiusMM": 18,
+    "depthMM": 6,
+    "gapMM": 0.99946
+  }
+}

@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Rear seal guide and installer · 20 December 2026
+
+[Guide seated](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=guide&travel=24#engine-crank) · [Bolts seated](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=guide&travel=44#engine-crank) · [Driver](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=driver&travel=15#engine-crank) · [Section](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=section&travel=34.5#engine-crank) · [Lip detail](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=seal&tool=lip&travel=33#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/seal-tools.json)
+
+Private preview published and verified. Stage 5 of Crank install now shows the rear seal guide, two opposed fasteners, recessed installer and rigid seal. The cutaway follows the approach through the joined housing. The closest modeled seal-to-guide gap is 0.10 mm. The driver clears the casting by 0.78 mm. These are results for estimated tool shapes.
+
+The two 177-position studies found no unintended solid overlap at the tested interfaces. Four deliberately incorrect fits produced interference. Blender replayed 354 frames. The build, both regression suites and Chrome checks at 390, 1024 and 1350 px passed. Both 3,640-state coupled sweeps returned zero wheel contacts with minimum gaps of 94.355 and 84.7503 mm. The installed engine was unchanged.
+
+Confirm both tools on measured parts, including the direction of the guide post, center relief, drive plate bolt engagement, driver stop and lip behavior. No verified photos of both exact tools were available. Phase 16 retains the M7 thrust discrepancy, pressure wall, mount contacts, rod tool access, hardware validation and expert review. Phase 03 watchlist stays open. This preview does not authorize service.
+
+Next in Phase 06, check the upper pan approach after piston installation. Trace the block-to-pan O-rings, sealing lands and bolt pattern against ME-03422, ME-03438, ME-03440 and Subaru 104-H6 photos 209–210. Check the path against the closed case and rotating group. Keep Phase 07 on hold until the Phase 06 acceptance review passes.
+
+[Seal tooling and test results](documentation/phase06-seal-tools.md)
+
 ## Phase 06 · Case bolt travel and socket access · 20 December 2026
 
 [M4 inlay](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M4.high&view=head&travel=238#engine-crank) · [M7 plain washer](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&view=head&travel=238#engine-crank) · [Socket envelope](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&socket=1#engine-crank) · [Upper bolt U5](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=upper&seat=U5&travel=180#engine-crank) · [Case overview](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=main&seat=M7.low&travel=99&view=block#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/case-install.json)
