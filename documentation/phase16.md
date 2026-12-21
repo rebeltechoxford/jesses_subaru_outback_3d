@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Collector bracket and blow-by hose · 21 December 2026
+
+Phase 06 remains open. The 8,442-part installed assembly is unchanged. The E18 lead still terminates inside the reference actuator. Confirm the vent connection at the head, clip access, boot and cover attachment, hose deformation, wire slack, actual engine movement and steering return before promotion. The gaps and withdrawal distances describe the preview only.
+
+See [Collector and vent study](phase06-collector.md).
+
 ## Phase 06 · Throttle access and E57 release · 21 December 2026
 
 Phase 06 remains open. The path assumes released bands, bracket and blow-by hose. Both rigid coolant hoses intersect their beads during withdrawal. Verify hose deformation, wire slack, clip and socket reach, real bracket locations, sealing, return line routing and engine travel before promotion. The preview cannot establish safe service access or real clearances.

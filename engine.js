@@ -1076,6 +1076,10 @@ export function engineStudy({ scene, side, frame, draw }) {
     hotL:[.85,.46,.55],
     hotR:[-.86,.42,.65],
     releaseBoot:[-.28,1,-.66],
+    releaseBracket:[-.46,.65,.72],
+    releaseVent:[.36,.84,.57],
+    releaseBore:[.14,.59,.9],
+    releaseA1:[.79,.13,.58],
     releasePlug:[-.93,.4,-.6],
     releasePins:[-.92,.1,-.3],
     releaseBolts:[-.3,.24,-1],
@@ -2331,15 +2335,16 @@ export function engineStudy({ scene, side, frame, draw }) {
       if (releaseView) {
         release.caption(d);
         $("[data-ref]").href=manual+release.manual();
-        photo.href="https://brillbuy.co.uk/product/subaru-legacy-tribeca-outback-mk4-10-14-36-petrol-throttle--TFBHQkEwMDAwMDAzODIzNDM1NjU";
+        photo.href=release.photo()?"https://www.autoparts24.at/item/D_0122_2936184/?pos=24":"https://brillbuy.co.uk/product/subaru-legacy-tribeca-outback-mk4-10-14-36-petrol-throttle--TFBHQkEwMDAwMDAzODIzNDM1NjU";
         photo.textContent="Photo";
-        engineLink.href="./assets/release06.glb";
+        if(release.download())engineLink.href=release.download();
+        else engineLink.removeAttribute("href");
         engineLink.download="release06.glb";
         review.href="./release-fit.json";
         travel.href="?layer=preheat&preheat=clips#engine-timing";
         travel.removeAttribute("download");
         travel.textContent="Clips";
-        finishes.href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=140";
+        finishes.href="https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page="+release.wiringPage();
         finishes.removeAttribute("download");
         finishes.textContent="Wiring";
       }

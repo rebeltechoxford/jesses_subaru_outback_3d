@@ -55,7 +55,7 @@ branches=load(ASSETS,['loop06'])
 assert len(branches)==8 and len(parts.keys()&branches.keys())==2
 parts.update(branches)
 release=load(ASSETS,['release06'])
-assert len(release)==36 and len(parts.keys()&release.keys())==4
+assert len(release)==45 and len(parts.keys()&release.keys())==11
 parts.update(release)
 body=current_structure(ASSETS)
 hydraulic=load(ASSETS,['abs'])

@@ -24,6 +24,8 @@ def tool(i,r,reach):
     return bore(c+Y*12.62,c+Y*38,r,64)+bore(c+Y*36,c+Y*(38+reach),4.94,48)
 def neck(y0,y1,r):
     return bore([0,y0,242],[0,y1,242],r,144)
+def tube(v,r):
+    return merge([bore(a,b,r,28) for a,b in zip(v,v[1:])]+[M.sphere(r,28).translate(c) for c in v[1:-1]])
 def make():
     data={}
     def add(key,label,mat,m,role):
@@ -47,27 +49,27 @@ def make():
     actuator+=box([-75.4,204,270],[2,6.4,2.5])
     add(motor,'Throttle motor and socket','Connector polymer',actuator,'motor')
     add(bell,'Throttle inlet with land','Milled deck',(neck(231,240.5,39)+neck(239,257,36))-neck(229,258,34),'casting')
-    # Preserve both ends and the blow-by connection. Offset the bend to clear E57.
+    # Preserve both ends. Offset the bend to clear E57.
     start=np.array([-447.,-37.98,294.])
     stations=[start,[-447,17,294],[-328,127,344],[-271.206,147.324,352.795],[-118,247,307],[-52,287,296],[-22,301,283],[0,304,262],[0,297,242],[0,277,242],[0,240.52,242]]
-    def tube(v,r):
-        return merge([bore(a,b,r,28) for a,b in zip(v,v[1:])]+[M.sphere(r,28).translate(c) for c in v[1:-1]])
     skin=tube(stations,38)
     boot=skin
     boot-=neck(239,257.12,36.04)
-    for j in range(7):
-        o=np.array([-447,-24+j*5,294.])
-        boot+=ring(o-1.43*Y,o+1.43*Y,40,37,56)
-    # Trim the seventh rib where the bore starts curving toward the throttle.
-    boot-=tube([start-Y,*stations[1:-1],[0,239,242]],34)
+    for j in range(4):
+        o=np.array([-447,-21+j*8,294.])
+        boot+=ring(o-1.87*Y,o+1.87*Y,42,37,56)
+    # Trim the last rib where the bore starts curving toward the throttle.
+    inside=tube([start-Y,*stations[1:-1],[0,239,242]],34)
+    from collector import build_collector
+    boot=build_collector(add,boot,tube,inside)
     # A side branch couples the acoustic chamber to the main duct.
     def chamber(d):
-        return M.cube([26,58,76],True).minkowski_sum(M.sphere(9-d,16)).translate([58,296,242])
+        return M.cube([26,43,76],True).minkowski_sum(M.sphere(9-d,16)).translate([58,308,242])
     branch=bore([26,298,234],[61,298,234],8.65,48)
     volume=(chamber(0)+bore([25,298,234],[46,298,234],13,48))-chamber(3)-branch
     add(res,'Hollow side resonator','Moulded intake',volume-tube(stations,38.018),'boot')
     boot-=branch
-    add(duct,'Air boot with seven ribs','Black elastomer',boot,'boot')
+    add(duct,'Air boot · four ribs and vent','Black elastomer',boot,'boot')
     for i,o in enumerate(([-447,-32,294],[0,251,242])):
         v=np.array(o,float)
         collar=ring(v-4.5*Y,v+4.5*Y,40.5,38.06,64)

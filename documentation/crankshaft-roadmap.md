@@ -48,6 +48,8 @@ Jesse wants to inspect the complete EZ36D internally and follow a crankshaft rep
 - [x] [Trace the purge ports and compare the fixed and mounted hose](phase06-purge.md). The 0.39 mm control becomes 1.33 mm with both ends attached to the engine.
 - [x] [Trial both preheater takeoffs, clamp access and bore continuity](phase06-preheat.md). Two 85 mm approaches are obstructed by the boot assembly. All four clear in the stripped comparison.
 - [x] [Test the boot, E57 latch, four bolt pairs and throttle lift](phase06-release.md). The steering return blocks both straight lifts. Offset paths clear the local trial after prerequisites are suppressed.
+- [x] [Trial bolt B, the sleeved mounting ear and vent withdrawal](phase06-collector.md). The revised hose clears E18 over 25 samples. The resonator blocks the long A1 gauge until the boot is removed.
+- [ ] Resolve the E18 termination at the EGR actuator. Confirm the six positions, lead entry and loom branch against WI-25520 and photos. Recheck the vent in the updated assembly.
 - [ ] Verify the collector support, bracket bolt, blow-by connection, real harness slack and return line. Resolve coolant hose deformation over the beads. Check A1 and C1 access with real tools and validate refit and sealing.
 - [ ] Verify actual purge routing, the downstream vapor pipe, coolant hose pairing, clamps, linkage clearances and plate travel before replacing the installed throttle.
 - [ ] Confirm the actual E8 variant, latch travel, routing, bend radius, hot flex and hand access. Trace the heater preheat branches and the remaining access paths at the front of the engine.

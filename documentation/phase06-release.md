@@ -1,5 +1,7 @@
 # Phase 06 · Getting the throttle body clear
 
+> Historical comparison from [3476af4](https://github.com/rebeltechoxford/jesses_subaru_outback_3d/commit/3476af4). The live links now open the [collector bracket and vent revision](phase06-collector.md), which updates the boot, support and hose measurements below.
+
 February 2010 US Outback 3.6R Limited · EZ36D · engineering preview · 21 December 2026
 
 [Boot](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release#engine-timing) · [E57 release](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=plug&pose=end#engine-timing) · [Copper and contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=pins&cut=1#engine-timing) · [Original lower RH obstruction](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=bolts&bolt=3&tool=old#engine-timing) · [Straight lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=body&route=straight&pose=end#engine-timing) · [Offset lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=body&pose=end#engine-timing) · [Checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/release-fit.json)

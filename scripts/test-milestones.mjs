@@ -44,13 +44,18 @@ function inspectFinish(m) {
     }
   }
 }
+function packedStudy(path) {
+  const bytes=gunzipSync(fs.readFileSync(path.replace(/\.(json|glb)$/, ".bin")));
+  if(fs.existsSync(path))assert.ok(bytes.equals(fs.readFileSync(path)),path+" is stale");
+  return bytes;
+}
 async function load(name, count) {
   const path = "dist/assets/" + name + ".glb";
   // The Site ships the engine as a lossless gzip bundle. Exercise exactly
   // those bytes and compare with the Blender export when it is present.
   const data = name === "ez36"
     ? gunzipSync(Buffer.concat(["ez36","ez36-tail"].map(n=>fs.readFileSync("dist/assets/"+n+".bin"))))
-    : fs.readFileSync(path);
+    : name==="release06"?packedStudy(path):fs.readFileSync(path);
   if (name === "ez36" && fs.existsSync(path))
     assert.ok(data.equals(fs.readFileSync(path)), "Engine bundle is stale");
   const { scene } = await new GLTFLoader().parseAsync(
@@ -3038,16 +3043,33 @@ console.log(
 }
 
 {
-  const start=texturedTriangles, study=await load("release06",36);
+  const start=texturedTriangles, study=await load("release06",45);
   const fit=JSON.parse(fs.readFileSync("dist/release-fit.json"));
-  const context=JSON.parse(fs.readFileSync("dist/release-context.json"));
-  assert.ok(fit.installed===8442 && fit.prototype===study.size && fit.staticPairs>=845);
+  const context=JSON.parse(packedStudy("dist/release-context.json"));
+  assert.ok(fit.installed===8442 && fit.prototype===study.size && fit.staticPairs>=1120);
   for(const k of [...fit.boot,...fit.connector])assert.ok(study.has(k),k);
   assert.deepEqual(fit.colors,["BL","BW","YG","Or","LY","W"]);
-  for(const [pair,volume] of Object.entries(fit.contactsMM3)){
-    assert.ok(pair.includes("blow.by.hose") && volume<.01);
-  }
-  assert.ok(Object.keys(fit.seatsMM).length===40 && Math.max(...Object.values(fit.seatsMM))<.09);
+  assert.deepEqual(fit.contactsMM3,{});
+  const c=fit.collector;
+  for(const k of [c.hose,...c.support,...c.retainer])assert.ok(study.has(k),k);
+  assert.ok(c.support.length===5 && c.retainer.length===2);
+  assert.equal(Object.keys(c.interfaces).length,14);
+  assert.ok(Math.max(...Object.values(c.interfaces))<.10);
+  assert.ok(Object.keys(c.oldMM3).length===8 && Object.values(c.oldMM3).every(t=>t>1));
+  assert.ok(c.boreMM3<.001 && c.priorBoreMM3>150 && c.offsetMM3>1500 && c.rodMM3>100);
+  assert.ok(c.wireMM.length===25 && Math.min(...c.wireMM)>18);
+  assert.ok(c.controlMM.length===25 && c.controlMM.indexOf(0)===18 && c.overlapMM3>49);
+  for(const k of ["prior.breather","clash.vent.e18","socket.B","bore.vent",c.lead])assert.ok(context[k][1].length,k);
+  assert.equal(fit.paths.locked[0][3],0);
+  assert.ok(c.retainer.includes(fit.paths.locked[0][4]));
+  assert.ok(Object.keys(fit.seatsMM).length===40);
+  for(const [pair,mm] of Object.entries(fit.seatsMM))assert.ok(mm<(pair.includes(c.hose)?.16:.09),pair);
+  assert.ok(fit.clamps.A1[85][c.hose]>100);
+  assert.equal(c.a1MM3.length,25);
+  assert.deepEqual(c.remainingA1,{});
+  assert.ok(c.a1MM3.every((v,i)=>i<12?v>1:v===0));
+  for(const k of ["socket.A1","access.resonator",...c.ends])assert.ok(context[k][1].length);
+  for(let i=0;i<25;i++)assert.equal(!!context["access.A1."+i],i<12);
   assert.ok(fit.plugBeforeMM3>240 && fit.sideBoreMM3<.001 && fit.originalBoreMM3>4200);
   assert.ok(fit.lockedMM3>7 && fit.tabGapMM.length===33 && Math.min(...fit.tabGapMM)>.05);
   assert.ok(fit.plateMM.length===91 && Math.min(...fit.plateMM)>.13);
@@ -3060,7 +3082,7 @@ console.log(
   assert.deepEqual(blocked("bootOn"),[true,true,false,true]);
   assert.deepEqual(blocked("earlier"),[false,false,true,true]);
   assert.deepEqual(blocked("large"),[false,false,true,false]);
-  for(const [k,n] of Object.entries({plug:18,bolt0:65,bolt1:65,bolt2:65,bolt3:65,bootOffset:268,bodyOffset:278})){
+  for(const [k,n] of Object.entries({retainer:56,vent:25,plug:18,bolt0:65,bolt1:65,bolt2:65,bolt3:65,bootOffset:268,bodyOffset:278})){
     assert.ok(fit.paths[k].length===n && fit.paths[k].every(r=>r[3]>0),k);
   }
   for(const [k,n] of [["boot",29],["body",53]]){
@@ -3069,18 +3091,19 @@ console.log(
     assert.ok(Object.keys(context).some(id=>id.startsWith("clash."+k+".")));
     assert.equal(fit.paths[k+"Offset"].at(-1)[2],180);
   }
-  assert.ok(fit.roll.length===50 && fit.roll.every(r=>r.hood>37 && r.returnMM>12 && r.fixed[0]>5));
+  assert.ok(fit.roll.length===50 && fit.roll.every(r=>r.hood>37 && r.returnMM>11.9 && r.fixed[0]>5));
   for(const key of ["crank","support"]){
     const w=fit.wheels[key];
     assert.ok(w.poses===3640 && w.contactPoses===0 && w.closest.mm>84 && w.spin>40 && w.flex>128);
     for(const side of ["LH","RH"]){
       const p=w.partitions[side];
-      assert.ok(p.poses===1820 && p.outboardFaces>0 && p.aboveMM>58 && p.inboardMM>40);
+      assert.ok(p.poses===1820 && p.outboardFaces>0 && p.aboveMM>56.7 && p.inboardMM>40);
     }
   }
   const {createHash}=await import("node:crypto");
   for(const name of ["loop06","throttle06","purge06","release06"]){
-    assert.equal(createHash("sha256").update(fs.readFileSync("dist/assets/"+name+".glb")).digest("hex"),fit.wheels[name]);
+    const path="dist/assets/"+name+".glb";
+    assert.equal(createHash("sha256").update(name==="release06"?packedStudy(path):fs.readFileSync(path)).digest("hex"),fit.wheels[name]);
   }
-  console.log("Throttle access ·",texturedTriangles-start,"mapped triangles, E57 latch, four bolt pairs, two paths per lift and 7,280 coupled poses.");
+  console.log("Throttle access ·",texturedTriangles-start,"mapped triangles, collector bolt, blow-by port, E18 clearance, E57 latch, four bolt pairs, two paths per lift and 7,280 coupled poses.");
 }

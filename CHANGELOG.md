@@ -1,5 +1,17 @@
 # Change log
 
+## Phase 06 · Collector bracket and blow-by hose · 21 December 2026
+
+The 45-part throttle preview now includes the boot support, a sleeved mounting ear, two drilled bosses, bolt shanks, a cored pocket and a hollow blow-by hose. Eight interferences in the previous bracket assembly were resolved in the comparison. The earlier hose contacted the E18 wire at 18 mm of pull. The rerouted hose clears it through all 25 sampled positions. The A1 gauge clears the hose after 12 mm but still hits the resonator until the boot is removed.
+
+Checked 1,120 static candidate pairs, 54 interfaces, 56 bolt positions, 864 radial samples and 50 roll poses. The curved vent probe and the 64 mm main path cleared. Minimum fixed clearance was 5.15 mm at the E18 lead. Both coupled wheel sweeps passed all 7,280 poses. Blender opened the separate Collector scene while live MCP remained unavailable. The build, local and Site checkout tests and Chrome layouts at 390, 1024 and 1350 px passed. All 67,454 mapped triangles passed UV checks.
+
+The first upload exceeded the 256 MiB expanded limit. The verified private release uses lossless compression for the GLB and its context. The static files total 267,811,057 bytes. Free space for future models by sharing repeated engine textures.
+
+Phase 06 remains open. The 8,442-part installed assembly is unchanged. The E18 lead still terminates inside the reference actuator. Confirm the vent connection at the head, clip access, boot and cover attachment, hose deformation, wire slack, actual engine movement and steering return before promotion. The gaps and withdrawal distances describe the preview only.
+
+[Collector and vent study](documentation/phase06-collector.md)
+
 ## Phase 06 · Throttle access and E57 release · 21 December 2026
 
 The 36-part throttle access preview adds the intake boot, a hollow resonator, six E57 terminals with removable insulation and a moving latch. Compare both lower bolt obstructions with revised tool access. Straight lifts hit the modeled steering return at 29 mm for the boot and 53 mm for the throttle. Both offset paths reach 180 mm with the hood reference hidden. The installed assembly retains all 8,442 original occurrences.

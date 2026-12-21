@@ -1,16 +1,152 @@
 {
+  "collector": {
+    "rodMM3": 103.86185,
+    "interfaces": {
+      "ez.centre.plenum.tab.0 / ez.centre.throttle.stay": 0.04001,
+      "ez.centre.plenum.tab.0 / ez.RH.intake.runner.2": 0.0,
+      "ez.centre.stay.fastener.0.hex / ez.centre.plenum.tab.0": 0.099865,
+      "ez.centre.stay.fastener.0.seat / ez.centre.stay.fastener.0.hex": 0.039995,
+      "ez.centre.stay.fastener.0.seat / p08.intake.lug.sleeve": 0.039995,
+      "ez.centre.plenum.tab.1 / ez.centre.throttle.stay": 0.04001,
+      "ez.centre.plenum.tab.1 / ez.LH.intake.runner.2": 0.0,
+      "ez.centre.stay.fastener.1.hex / ez.centre.plenum.tab.1": 0.099865,
+      "ez.centre.stay.fastener.1.seat / ez.centre.stay.fastener.1.hex": 0.040025,
+      "ez.centre.stay.fastener.1.seat / ez.centre.throttle.stay": 0.039965,
+      "ez.centre.throttle.stay / p08.intake.lug.sleeve": 0.039965,
+      "p08.intake.lug.sleeve / p08.intake.intake.boot": 0.059916,
+      "ez.centre.throttle.stay / p08.emissions.purge.clip": 0.0,
+      "p08.emissions.blow.by.hose / ez.LH.cylinder.head": 0.049986
+    },
+    "oldMM3": {
+      "ez.centre.plenum.tab.0 / ez.centre.throttle.stay": 691.60743,
+      "ez.centre.plenum.tab.0 / ez.RH.intake.runner.2": 761.69754,
+      "ez.centre.plenum.tab.0 / ez.centre.stay.fastener.0.seat": 4.2976,
+      "ez.centre.stay.fastener.0.seat / ez.centre.stay.fastener.0.hex": 12.20232,
+      "ez.centre.plenum.tab.1 / ez.centre.throttle.stay": 658.21872,
+      "ez.centre.plenum.tab.1 / ez.LH.intake.runner.2": 747.50735,
+      "ez.centre.plenum.tab.1 / ez.centre.stay.fastener.1.seat": 1.9847,
+      "ez.centre.stay.fastener.1.seat / ez.centre.stay.fastener.1.hex": 12.20232
+    },
+    "priorBoreMM3": 152.813923,
+    "boreMM3": 0.0,
+    "offsetMM3": 1747.332947,
+    "wireMM": [
+      18.46248,
+      18.46345,
+      18.46442,
+      18.46539,
+      18.46636,
+      18.46734,
+      18.46831,
+      18.46929,
+      18.47027,
+      18.47125,
+      18.47223,
+      18.47321,
+      18.47419,
+      18.47517,
+      18.47616,
+      18.47715,
+      18.47813,
+      18.47912,
+      18.48011,
+      18.4811,
+      18.48208,
+      18.48307,
+      18.48406,
+      18.48505,
+      18.48604
+    ],
+    "controlMM": [
+      2.71273,
+      2.6643,
+      2.61561,
+      2.56667,
+      2.51746,
+      2.46799,
+      2.41825,
+      2.36825,
+      2.29504,
+      2.08345,
+      1.86783,
+      1.6481,
+      1.42418,
+      1.19597,
+      0.96338,
+      0.72632,
+      0.4847,
+      0.23535,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overlapMM3": 49.5493,
+    "lead": "p11.wiring.e18.valve.lead",
+    "retainer": [
+      "ez.centre.stay.fastener.0.hex",
+      "ez.centre.stay.fastener.0.seat"
+    ],
+    "support": [
+      "ez.centre.plenum.tab.0",
+      "ez.centre.plenum.tab.1",
+      "ez.centre.stay.fastener.1.hex",
+      "ez.centre.stay.fastener.1.seat",
+      "ez.centre.throttle.stay"
+    ],
+    "hose": "p08.emissions.blow.by.hose",
+    "a1MM3": [
+      171.30228,
+      171.30228,
+      171.30228,
+      171.30228,
+      170.09594,
+      145.96885,
+      121.84177,
+      97.71469,
+      73.58761,
+      49.46052,
+      25.33344,
+      1.20636,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "remainingA1": {},
+    "ends": [
+      "p08.emissions.egr.actuator",
+      "p08.emissions.egr.valve",
+      "p11.wiring.engine.loom.lh"
+    ],
+    "wireEndsMM3": {
+      "p08.emissions.egr.actuator": 113.82306,
+      "p08.emissions.egr.valve": 0.0,
+      "p11.wiring.engine.loom.lh": 195.21311
+    }
+  },
   "scope": "Estimated access study only. Paths assume prerequisites removed. No clamp force, thread, strain, hand access or service validation.",
   "installed": 8442,
-  "prototype": 36,
-  "staticPairs": 845,
-  "contactsMM3": {
-    "p08.intake.intake.boot / p08.emissions.blow.by.hose": 0.002975
-  },
+  "prototype": 45,
+  "staticPairs": 1120,
+  "contactsMM3": {},
   "seatsMM": {
     "p08.intake.intake.boot / ez.centre.intake.bell": 0.019997,
     "p08.intake.intake.boot / p08.intake.boot.resonator": 0.0,
     "p08.intake.intake.boot / p08.intake.air.flow.meter.tube": 0.020006,
-    "p08.intake.intake.boot / p08.emissions.blow.by.hose": 0.0,
+    "p08.intake.intake.boot / p08.emissions.blow.by.hose": 0.155406,
     "ez.centre.throttle.actuator / trial.e57.plug": 0.050008,
     "trial.e57.plug / trial.e57.tab": 0.059794,
     "p08.intake.intake.boot / p08.intake.boot.clamp.0": 0.015077,
@@ -61,6 +197,7 @@
     "p08.intake.boot.clamp.1",
     "p08.intake.boot.resonator",
     "p08.intake.intake.boot",
+    "p08.intake.lug.sleeve",
     "p08.intake.worm.drive.0",
     "p08.intake.worm.drive.1"
   ],
@@ -118,7 +255,7 @@
       ],
       "earlier": {},
       "bootOn": {
-        "p08.intake.boot.resonator": 2094.7342,
+        "p08.intake.boot.resonator": 1511.88279,
         "p08.intake.intake.boot": 13.8821
       },
       "large": {}
@@ -159,103 +296,683 @@
         "ez.centre.throttle.body": 40.56063
       },
       "bootOn": {
-        "p08.intake.boot.resonator": 2094.73459
+        "p08.intake.boot.resonator": 1511.88308
       },
       "large": {}
     }
   ],
   "paths": {
+    "retainer": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        2.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        3.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        4.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        5.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        6.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        7.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        8.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        9.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        10.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        11.0,
+        0.09987,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        12.0,
+        0.25995,
+        "ez.centre.plenum.tab.0"
+      ],
+      [
+        0.0,
+        0.0,
+        13.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        14.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        15.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        16.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        17.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        18.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        19.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        20.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        21.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        22.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        23.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        24.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        25.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        26.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        27.0,
+        0.36954,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        28.0,
+        0.38854,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        29.0,
+        1.17939,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        30.0,
+        2.15197,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        31.0,
+        3.14181,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        32.0,
+        4.13654,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        33.0,
+        5.13332,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        34.0,
+        6.13115,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        35.0,
+        7.12959,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        36.0,
+        8.12841,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        37.0,
+        9.12749,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        38.0,
+        10.12675,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        39.0,
+        11.12614,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        40.0,
+        12.12563,
+        "p08.intake.lug.sleeve"
+      ],
+      [
+        0.0,
+        0.0,
+        41.0,
+        13.08311,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        42.0,
+        13.5371,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        43.0,
+        13.45852,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        44.0,
+        13.27974,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        45.0,
+        13.10096,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        46.0,
+        12.92218,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        47.0,
+        12.7434,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        48.0,
+        12.56461,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        49.0,
+        12.38584,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        50.0,
+        12.20706,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        51.0,
+        12.03604,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        52.0,
+        11.91671,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        53.0,
+        11.87446,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        54.0,
+        11.87441,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        55.0,
+        11.88489,
+        "p08.intake.intake.boot"
+      ],
+      [
+        0.0,
+        0.0,
+        56.0,
+        11.92274,
+        "p08.intake.intake.boot"
+      ]
+    ],
+    "vent": [
+      [
+        0,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        1,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        2,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        3,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        4,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        5,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        6,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        7,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        8,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        9,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        10,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        11,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        12,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        13,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        14,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        15,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        16,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        17,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        18,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        19,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        20,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        21,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        22,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        23,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ],
+      [
+        24,
+        0,
+        0,
+        0.04999,
+        "ez.LH.cylinder.head"
+      ]
+    ],
+    "locked": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        "ez.centre.stay.fastener.0.hex"
+      ]
+    ],
     "boot": [
       [
         0.0,
         1.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         2.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         3.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         4.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         5.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         6.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         7.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         8.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         9.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         10.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         11.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         12.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         13.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
@@ -282,43 +999,43 @@
         0.0,
         17.0,
         0.0,
-        0.52154,
-        "ez.centre.intake.bell"
+        0.09999,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         18.0,
         0.0,
-        1.52053,
-        "ez.centre.intake.bell"
+        0.55901,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         19.0,
         0.0,
-        2.52032,
-        "ez.centre.intake.bell"
+        1.55322,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         20.0,
         0.0,
-        3.52023,
-        "ez.centre.intake.bell"
+        2.55195,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         20.0,
         1.0,
-        3.52,
-        "ez.centre.intake.bell"
+        2.77713,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         20.0,
         2.0,
-        3.52,
-        "ez.centre.intake.bell"
+        3.3034,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
@@ -1565,7 +2282,7 @@
         2.0,
         0.0,
         0.23988,
-        "ez.centre.throttle.body"
+        "ez.centre.throttle.flange"
       ],
       [
         0.0,
@@ -2681,43 +3398,43 @@
         0.0,
         30.0,
         1.0,
-        23.05422,
-        "p08.emissions.purge.manifold.hose"
+        23.03938,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         2.0,
-        23.90272,
-        "p08.emissions.purge.manifold.hose"
+        23.07085,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         3.0,
-        24.05402,
-        "p08.emissions.purge.vapor.hose"
+        23.13205,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         4.0,
-        23.82357,
-        "p08.emissions.purge.vapor.hose"
+        23.1961,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         5.0,
-        23.62591,
-        "p08.emissions.purge.vapor.hose"
+        23.26835,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         6.0,
-        23.43561,
-        "p08.emissions.purge.vapor.hose"
+        23.35502,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
@@ -2800,190 +3517,190 @@
         0.0,
         30.0,
         18.0,
-        23.41298,
-        "p08.emissions.purge.vapor.hose"
+        22.60567,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         19.0,
-        23.59974,
-        "p08.emissions.purge.vapor.hose"
+        21.71014,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         20.0,
-        23.79561,
-        "p08.emissions.purge.vapor.hose"
+        20.81889,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         21.0,
-        24.01954,
-        "p08.emissions.purge.vapor.hose"
+        19.93249,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         22.0,
-        24.27844,
-        "p08.emissions.purge.vapor.hose"
+        19.05161,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         23.0,
-        24.55084,
-        "p08.emissions.purge.vapor.hose"
+        18.17992,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         24.0,
-        24.8578,
-        "p08.emissions.purge.vapor.hose"
+        17.3221,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         25.0,
-        25.11657,
-        "p06.lines.return.hose"
+        16.48032,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         26.0,
-        24.14897,
-        "p06.lines.return.hose"
+        15.65715,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         27.0,
-        23.18408,
-        "p06.lines.return.hose"
+        14.85561,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         28.0,
-        22.22228,
-        "p06.lines.return.hose"
+        14.07089,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         29.0,
-        21.26397,
-        "p06.lines.return.hose"
+        13.30536,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         30.0,
-        20.30755,
-        "p06.lines.return.hose"
+        12.57255,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         31.0,
-        19.3514,
-        "p06.lines.return.hose"
+        11.87581,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         32.0,
-        18.39614,
-        "p06.lines.return.hose"
+        11.20294,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         33.0,
-        17.44319,
-        "p06.lines.return.hose"
+        10.55512,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         34.0,
-        16.49575,
-        "p06.lines.return.hose"
+        9.93751,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         35.0,
-        15.55472,
-        "p06.lines.return.hose"
+        9.3649,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         36.0,
-        14.61601,
-        "p06.lines.return.hose"
+        8.84386,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         37.0,
-        13.6773,
-        "p06.lines.return.hose"
+        8.40088,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         38.0,
-        12.73859,
-        "p06.lines.return.hose"
+        8.01981,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         39.0,
-        11.79987,
-        "p06.lines.return.hose"
+        7.69952,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         40.0,
-        10.86122,
-        "p06.lines.return.hose"
+        7.43288,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         41.0,
-        9.92968,
-        "p06.lines.return.hose"
+        7.23336,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         42.0,
-        9.01274,
-        "p06.lines.return.hose"
+        7.10697,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         43.0,
-        8.11459,
-        "p06.lines.return.hose"
+        7.03408,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
         30.0,
         44.0,
-        7.22284,
-        "p06.lines.return.hose"
+        7.00182,
+        "p08.emissions.blow.by.hose"
       ],
       [
         0.0,
@@ -3054,92 +3771,92 @@
         0.0,
         1.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         2.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         3.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         4.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         5.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         6.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         7.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         8.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         9.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         10.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         11.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         12.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         13.0,
         0.0,
-        0.03998,
-        "ez.centre.intake.bell"
+        0.03996,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
@@ -3166,441 +3883,441 @@
         0.0,
         17.0,
         0.0,
-        0.52154,
-        "ez.centre.intake.bell"
+        0.09999,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         18.0,
         0.0,
-        1.52053,
-        "ez.centre.intake.bell"
+        0.55901,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         19.0,
         0.0,
-        2.52032,
-        "ez.centre.intake.bell"
+        1.55322,
+        "ez.centre.throttle.stay"
       ],
       [
         0.0,
         20.0,
         0.0,
-        3.52023,
-        "ez.centre.intake.bell"
+        2.55195,
+        "ez.centre.throttle.stay"
       ],
       [
         -0.5,
         20.75,
         0.15,
-        4.27,
-        "ez.centre.intake.bell"
+        3.30945,
+        "ez.centre.throttle.stay"
       ],
       [
         -1.0,
         21.5,
         0.3,
-        5.02,
-        "ez.centre.intake.bell"
+        4.0697,
+        "ez.centre.throttle.stay"
       ],
       [
         -1.5,
         22.25,
         0.45,
-        5.77,
-        "ez.centre.intake.bell"
+        4.8314,
+        "ez.centre.throttle.stay"
       ],
       [
         -2.0,
         23.0,
         0.6,
-        6.52,
-        "ez.centre.intake.bell"
+        5.59396,
+        "ez.centre.throttle.stay"
       ],
       [
         -2.5,
         23.75,
         0.75,
-        7.27,
-        "ez.centre.intake.bell"
+        6.35708,
+        "ez.centre.throttle.stay"
       ],
       [
         -3.0,
         24.5,
         0.9,
-        8.02,
-        "ez.centre.intake.bell"
+        7.12056,
+        "ez.centre.throttle.stay"
       ],
       [
         -3.5,
         25.25,
         1.05,
-        8.77,
-        "ez.centre.intake.bell"
+        7.88431,
+        "ez.centre.throttle.stay"
       ],
       [
         -4.0,
         26.0,
         1.2,
-        9.52,
-        "ez.centre.intake.bell"
+        8.64826,
+        "ez.centre.throttle.stay"
       ],
       [
         -4.5,
         26.75,
         1.35,
-        10.27,
-        "ez.centre.intake.bell"
+        9.41235,
+        "ez.centre.throttle.stay"
       ],
       [
         -5.0,
         27.5,
         1.5,
-        11.02,
-        "ez.centre.intake.bell"
+        10.17656,
+        "ez.centre.throttle.stay"
       ],
       [
         -5.5,
         28.25,
         1.65,
-        11.77,
-        "ez.centre.intake.bell"
+        10.94086,
+        "ez.centre.throttle.stay"
       ],
       [
         -6.0,
         29.0,
         1.8,
-        12.52,
-        "ez.centre.intake.bell"
+        11.70523,
+        "ez.centre.throttle.stay"
       ],
       [
         -6.5,
         29.75,
         1.95,
-        13.27,
-        "ez.centre.intake.bell"
+        12.46966,
+        "ez.centre.throttle.stay"
       ],
       [
         -7.0,
         30.5,
         2.1,
-        14.02,
-        "ez.centre.intake.bell"
+        13.23413,
+        "ez.centre.throttle.stay"
       ],
       [
         -7.5,
         31.25,
         2.25,
-        14.77,
-        "ez.centre.intake.bell"
+        13.99865,
+        "ez.centre.throttle.stay"
       ],
       [
         -8.0,
         32.0,
         2.4,
-        15.52,
-        "ez.centre.intake.bell"
+        14.76321,
+        "ez.centre.throttle.stay"
       ],
       [
         -8.5,
         32.75,
         2.55,
-        16.27,
-        "ez.centre.intake.bell"
+        15.52779,
+        "ez.centre.throttle.stay"
       ],
       [
         -9.0,
         33.5,
         2.7,
-        17.02,
-        "ez.centre.intake.bell"
+        16.2924,
+        "ez.centre.throttle.stay"
       ],
       [
         -9.5,
         34.25,
         2.85,
-        17.77,
-        "ez.centre.intake.bell"
+        17.05703,
+        "ez.centre.throttle.stay"
       ],
       [
         -10.0,
         35.0,
         3.0,
-        18.52,
-        "ez.centre.intake.bell"
+        17.82168,
+        "ez.centre.throttle.stay"
       ],
       [
         -10.5,
         35.75,
         3.15,
-        19.27,
-        "ez.centre.intake.bell"
+        18.19198,
+        "p11.wiring.engine.loom.lh"
       ],
       [
         -11.0,
         36.5,
         3.3,
-        20.02,
-        "ez.centre.intake.bell"
+        17.77548,
+        "p11.wiring.engine.loom.lh"
       ],
       [
         -11.5,
         37.25,
         3.45,
-        20.3523,
-        "ez.centre.preheat.21204AB130"
+        17.35898,
+        "p11.wiring.engine.loom.lh"
       ],
       [
         -12.0,
         38.0,
         3.6,
-        20.13527,
+        16.94249,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -12.5,
         38.75,
         3.75,
-        19.70774,
+        16.52606,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -13.0,
         39.5,
         3.9,
-        19.29122,
+        16.12417,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -13.5,
         40.25,
         4.05,
-        18.87472,
+        15.74898,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -14.0,
         41.0,
         4.2,
-        18.45822,
+        15.40244,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -14.5,
         41.75,
         4.35,
-        18.04173,
+        15.08655,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -15.0,
         42.5,
         4.5,
-        17.62534,
+        14.79878,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -15.5,
         43.25,
         4.65,
-        17.22299,
+        14.51496,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -16.0,
         44.0,
         4.8,
-        16.84558,
+        14.23114,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -16.5,
         44.75,
         4.95,
-        16.49483,
+        13.94731,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -17.0,
         45.5,
         5.1,
-        16.17247,
+        13.66349,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -17.5,
         46.25,
         5.25,
-        15.87941,
+        13.38539,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -18.0,
         47.0,
         5.4,
-        15.59558,
+        13.14191,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -18.5,
         47.75,
         5.55,
-        15.31176,
+        12.93888,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -19.0,
         48.5,
         5.7,
-        15.02793,
+        12.77822,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -19.5,
         49.25,
         5.85,
-        14.74411,
+        12.66155,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -20.0,
         50.0,
         6.0,
-        14.46153,
+        12.59008,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -20.5,
         50.75,
         6.15,
-        14.20485,
+        12.54831,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -21.0,
         51.5,
         6.3,
-        13.98511,
+        12.50709,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -21.5,
         52.25,
         6.45,
-        13.80407,
+        12.46588,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -22.0,
         53.0,
         6.6,
-        13.66327,
+        12.42468,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -22.5,
         53.75,
         6.75,
-        13.56397,
+        12.39706,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -23.0,
         54.5,
         6.9,
-        13.50671,
+        12.4036,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -23.5,
         55.25,
         7.05,
-        13.4655,
+        12.41226,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -24.0,
         56.0,
         7.2,
-        13.42428,
+        12.42093,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -24.5,
         56.75,
         7.35,
-        13.38308,
+        12.4296,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -25.0,
         57.5,
         7.5,
-        13.34192,
+        12.43848,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -25.5,
         58.25,
         7.65,
-        13.32492,
+        12.47488,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -26.0,
         59.0,
         7.8,
-        13.33341,
+        12.55759,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -26.5,
         59.75,
         7.95,
-        13.34208,
+        12.6857,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -27.0,
         60.5,
         8.1,
-        13.35075,
+        12.84244,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -27.5,
         61.25,
         8.25,
-        13.35942,
+        12.99972,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -28.0,
         62.0,
         8.4,
-        13.37014,
+        13.157,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -28.5,
         62.75,
         8.55,
-        13.41387,
+        13.31429,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -29.0,
         63.5,
         8.7,
-        13.50061,
+        13.47157,
         "p11.wiring.engine.loom.lh"
       ],
       [
         -29.5,
         64.25,
         8.85,
-        13.62956,
+        13.62885,
         "p11.wiring.engine.loom.lh"
       ],
       [
@@ -3915,1015 +4632,1015 @@
         -40.0,
         80.0,
         36.0,
-        39.73786,
-        "p06.lines.return.hose"
+        40.49098,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         37.0,
-        39.53121,
-        "p06.lines.return.hose"
+        40.95465,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         38.0,
-        39.34265,
-        "p06.lines.return.hose"
+        41.41849,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         39.0,
-        39.15919,
-        "p06.lines.return.hose"
+        41.88249,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         40.0,
-        38.98083,
-        "p06.lines.return.hose"
+        42.34665,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         41.0,
-        38.81879,
-        "p06.lines.return.hose"
+        42.81097,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         42.0,
-        38.67696,
-        "p06.lines.return.hose"
+        43.27543,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         43.0,
-        38.55558,
-        "p06.lines.return.hose"
+        43.74004,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         44.0,
-        38.45484,
-        "p06.lines.return.hose"
+        44.20478,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         45.0,
-        38.3749,
-        "p06.lines.return.hose"
+        44.66966,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         46.0,
-        38.31588,
-        "p06.lines.return.hose"
+        45.13467,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         47.0,
-        38.27819,
-        "p06.lines.return.hose"
+        45.59981,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         48.0,
-        38.26548,
-        "p06.lines.return.hose"
+        46.06507,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         49.0,
-        38.26548,
-        "p06.lines.return.hose"
+        46.53045,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         50.0,
-        38.26548,
-        "p06.lines.return.hose"
+        46.99594,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         51.0,
-        38.26548,
-        "p06.lines.return.hose"
+        47.46155,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         52.0,
-        38.26548,
-        "p06.lines.return.hose"
+        47.92727,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         53.0,
-        38.26548,
-        "p06.lines.return.hose"
+        48.39309,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         54.0,
-        38.26548,
-        "p06.lines.return.hose"
+        48.85901,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         55.0,
-        38.26548,
-        "p06.lines.return.hose"
+        49.32503,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         56.0,
-        38.26548,
-        "p06.lines.return.hose"
+        49.79115,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         57.0,
-        38.26548,
-        "p06.lines.return.hose"
+        50.25737,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         58.0,
-        38.26548,
-        "p06.lines.return.hose"
+        50.72367,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         59.0,
-        38.26548,
-        "p06.lines.return.hose"
+        51.19187,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         60.0,
-        38.26548,
-        "p06.lines.return.hose"
+        51.66595,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         61.0,
-        38.26548,
-        "p06.lines.return.hose"
+        52.14013,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         62.0,
-        38.26548,
-        "p06.lines.return.hose"
+        52.6144,
+        "structure.ub.RH.wallReturn-1"
       ],
       [
         -40.0,
         80.0,
         63.0,
-        38.26548,
+        52.48346,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         64.0,
-        38.26548,
+        52.1511,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         65.0,
-        38.26548,
+        51.83151,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         66.0,
-        38.26548,
+        51.52561,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         67.0,
-        38.26548,
+        51.23367,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         68.0,
-        38.26548,
+        50.95236,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         69.0,
-        38.26548,
+        50.68084,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         70.0,
-        38.26548,
+        50.42404,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         71.0,
-        38.26548,
+        50.18483,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         72.0,
-        38.26548,
+        49.96079,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         73.0,
-        38.26548,
+        49.74526,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         74.0,
-        38.26548,
+        49.54521,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         75.0,
-        38.26548,
+        49.36093,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         76.0,
-        38.26548,
+        49.18672,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         77.0,
-        38.26548,
+        49.01274,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         78.0,
-        38.26548,
+        48.84481,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         79.0,
-        38.26548,
+        48.68585,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         80.0,
-        38.26548,
+        48.54503,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         81.0,
-        38.26548,
+        48.42228,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         82.0,
-        38.26548,
+        48.3163,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         83.0,
-        38.26548,
+        48.22012,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         84.0,
-        38.26548,
+        48.13949,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         85.0,
-        38.26548,
+        48.07597,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         86.0,
-        38.26548,
+        48.02962,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         87.0,
-        38.26548,
+        47.99592,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         88.0,
-        38.26548,
+        47.97548,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         89.0,
-        38.26548,
+        47.97337,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         90.0,
-        38.26548,
+        47.99172,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         91.0,
-        38.26548,
+        48.02509,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         92.0,
-        38.26548,
+        48.07054,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         93.0,
-        38.26548,
+        48.13339,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         94.0,
-        38.26548,
+        48.20592,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         95.0,
-        38.26548,
+        48.27855,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         96.0,
-        38.26548,
+        48.36016,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         97.0,
-        38.26548,
+        48.45896,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         98.0,
-        38.26548,
+        48.56876,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         99.0,
-        38.26548,
+        48.69407,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         100.0,
-        38.26548,
+        48.83913,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         101.0,
-        38.26548,
+        49.0027,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         102.0,
-        38.26548,
+        49.18195,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         103.0,
-        38.26548,
+        49.37136,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         104.0,
-        38.26548,
+        49.5771,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         105.0,
-        38.26548,
+        49.79905,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         106.0,
-        38.26548,
+        50.03699,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         107.0,
-        38.26548,
+        50.2907,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         108.0,
-        38.26548,
+        50.5559,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         109.0,
-        38.26548,
+        50.8336,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         110.0,
-        38.26548,
+        51.12679,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         111.0,
-        38.26548,
+        51.43711,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         112.0,
-        38.26548,
+        51.75438,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         113.0,
-        38.26548,
+        52.07202,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         114.0,
-        38.26548,
+        52.39932,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         115.0,
-        38.26548,
+        52.69609,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         116.0,
-        38.26548,
+        52.69609,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         117.0,
-        38.26548,
+        52.69609,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         118.0,
-        38.26548,
+        52.69609,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         119.0,
-        38.26548,
+        52.6961,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         120.0,
-        38.26548,
+        52.7041,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         121.0,
-        38.26548,
+        52.72685,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         122.0,
-        38.26548,
+        52.75869,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         123.0,
-        38.26548,
+        52.79113,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         124.0,
-        38.26548,
+        52.83299,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         125.0,
-        38.2759,
+        52.8933,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         126.0,
-        38.30769,
+        52.96913,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         127.0,
-        38.3607,
+        53.0597,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         128.0,
-        38.42237,
+        53.16495,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         129.0,
-        38.48436,
+        53.28477,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         130.0,
-        38.55997,
+        53.41907,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         131.0,
-        38.65662,
+        53.56775,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         132.0,
-        38.77556,
+        53.73122,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         133.0,
-        38.91928,
+        53.91228,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         134.0,
-        39.08437,
+        54.11102,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         135.0,
-        39.26986,
+        54.32289,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         136.0,
-        39.47549,
+        54.53656,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         137.0,
-        39.70093,
+        54.75023,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         138.0,
-        39.93997,
+        54.9639,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         139.0,
-        40.17948,
+        55.17757,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         140.0,
-        40.41953,
+        55.39137,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         141.0,
-        40.66462,
+        55.61578,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         142.0,
-        40.91162,
+        55.85719,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         143.0,
-        41.16038,
+        56.11404,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         144.0,
-        41.42485,
+        56.38406,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         145.0,
-        41.70777,
+        56.66649,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         146.0,
-        42.00842,
+        56.9521,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         147.0,
-        42.31491,
+        57.23816,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         148.0,
-        42.62165,
+        57.53322,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         149.0,
-        42.94109,
+        57.84074,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         150.0,
-        43.28112,
+        58.16126,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         151.0,
-        43.63892,
+        58.49693,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         152.0,
-        44.01312,
+        58.84758,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         153.0,
-        44.4033,
+        59.2108,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         154.0,
-        44.80903,
+        59.58554,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         155.0,
-        45.22992,
+        59.97159,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         156.0,
-        45.66552,
+        60.36873,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         157.0,
-        46.11544,
+        60.77674,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         158.0,
-        46.57929,
+        61.19541,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         159.0,
-        47.05871,
+        61.62451,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         160.0,
-        47.55422,
+        62.06488,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         161.0,
-        48.06328,
+        62.51811,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         162.0,
-        48.58471,
+        62.98389,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         163.0,
-        49.1159,
+        63.46014,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         164.0,
-        49.64797,
+        63.94581,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         165.0,
-        50.1806,
+        64.44068,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         166.0,
-        50.72189,
+        64.94455,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         167.0,
-        51.27423,
+        65.45595,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         168.0,
-        51.83727,
+        65.96832,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         169.0,
-        52.41171,
+        66.48088,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         170.0,
-        52.99878,
+        66.99967,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         171.0,
-        53.59755,
+        67.52906,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         172.0,
-        54.20589,
+        68.06902,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         173.0,
-        54.82335,
+        68.61875,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         174.0,
-        55.44963,
+        69.17635,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         175.0,
-        56.08442,
+        69.74152,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         176.0,
-        56.72745,
+        70.31408,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         177.0,
-        57.37843,
+        70.89386,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         178.0,
-        58.0371,
+        71.48067,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         179.0,
-        58.70022,
+        72.07435,
         "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         180.0,
-        59.36336,
+        72.67473,
         "p06.lines.return.hose"
       ]
     ],
@@ -5149,778 +5866,778 @@
         -1.0,
         31.25,
         0.3,
-        23.3103,
-        "p08.emissions.purge.manifold.hose"
+        23.19811,
+        "p08.emissions.blow.by.hose"
       ],
       [
         -1.5,
         31.875,
         0.45,
-        23.88069,
-        "p08.emissions.purge.manifold.hose"
+        23.32848,
+        "p08.emissions.blow.by.hose"
       ],
       [
         -2.0,
         32.5,
         0.6,
-        24.46331,
-        "p08.emissions.purge.manifold.hose"
+        23.48595,
+        "p08.emissions.blow.by.hose"
       ],
       [
         -2.5,
         33.125,
         0.75,
-        25.0573,
-        "p08.emissions.purge.manifold.hose"
+        23.66911,
+        "p08.emissions.blow.by.hose"
       ],
       [
         -3.0,
         33.75,
         0.9,
-        24.94901,
+        23.87733,
         "p08.emissions.blow.by.hose"
       ],
       [
         -3.5,
         34.375,
         1.05,
-        24.36458,
+        24.10996,
         "p08.emissions.blow.by.hose"
       ],
       [
         -4.0,
         35.0,
         1.2,
-        23.79077,
+        24.36632,
         "p08.emissions.blow.by.hose"
       ],
       [
         -4.5,
         35.625,
         1.35,
-        23.22757,
+        24.64614,
         "p08.emissions.blow.by.hose"
       ],
       [
         -5.0,
         36.25,
         1.5,
-        22.67576,
+        24.9494,
         "p08.emissions.blow.by.hose"
       ],
       [
         -5.5,
         36.875,
         1.65,
-        22.13619,
+        25.27513,
         "p08.emissions.blow.by.hose"
       ],
       [
         -6.0,
         37.5,
         1.8,
-        21.60979,
+        25.62109,
         "p08.emissions.blow.by.hose"
       ],
       [
         -6.5,
         38.125,
         1.95,
-        21.09892,
+        25.98613,
         "p08.emissions.blow.by.hose"
       ],
       [
         -7.0,
         38.75,
         2.1,
-        20.60533,
+        26.36945,
         "p08.emissions.blow.by.hose"
       ],
       [
         -7.5,
         39.375,
         2.25,
-        20.12878,
+        26.77027,
         "p08.emissions.blow.by.hose"
       ],
       [
         -8.0,
         40.0,
         2.4,
-        19.67051,
+        27.1878,
         "p08.emissions.blow.by.hose"
       ],
       [
         -8.5,
         40.625,
         2.55,
-        19.23181,
+        27.6213,
         "p08.emissions.blow.by.hose"
       ],
       [
         -9.0,
         41.25,
         2.7,
-        18.80866,
+        28.07003,
         "p08.emissions.blow.by.hose"
       ],
       [
         -9.5,
         41.875,
         2.85,
-        18.3923,
+        28.53329,
         "p08.emissions.blow.by.hose"
       ],
       [
         -10.0,
         42.5,
         3.0,
-        17.99058,
+        29.01043,
         "p08.emissions.blow.by.hose"
       ],
       [
         -10.5,
         43.125,
         3.15,
-        17.59685,
+        29.50054,
         "p08.emissions.blow.by.hose"
       ],
       [
         -11.0,
         43.75,
         3.3,
-        17.22043,
+        30.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -11.5,
         44.375,
         3.45,
-        16.86974,
+        30.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -12.0,
         45.0,
         3.6,
-        16.54452,
+        31.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -12.5,
         45.625,
         3.75,
-        16.22495,
+        31.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -13.0,
         46.25,
         3.9,
-        15.90538,
+        32.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -13.5,
         46.875,
         4.05,
-        15.58622,
+        32.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -14.0,
         47.5,
         4.2,
-        15.27059,
+        33.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -14.5,
         48.125,
         4.35,
-        14.96266,
+        33.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -15.0,
         48.75,
         4.5,
-        14.66493,
+        34.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -15.5,
         49.375,
         4.65,
-        14.36834,
+        34.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -16.0,
         50.0,
         4.8,
-        14.07228,
+        35.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -16.5,
         50.625,
         4.95,
-        13.77622,
+        35.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -17.0,
         51.25,
         5.1,
-        13.48015,
+        36.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -17.5,
         51.875,
         5.25,
-        13.18771,
+        36.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -18.0,
         52.5,
         5.4,
-        12.91122,
+        37.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -18.5,
         53.125,
         5.55,
-        12.66359,
+        37.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -19.0,
         53.75,
         5.7,
-        12.45758,
+        38.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -19.5,
         54.375,
         5.85,
-        12.30027,
+        38.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -20.0,
         55.0,
         6.0,
-        12.19227,
+        39.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -20.5,
         55.625,
         6.15,
-        12.13173,
+        39.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -21.0,
         56.25,
         6.3,
-        12.11936,
+        40.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -21.5,
         56.875,
         6.45,
-        12.15426,
+        40.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -22.0,
         57.5,
         6.6,
-        12.19372,
+        41.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -22.5,
         58.125,
         6.75,
-        12.23566,
+        41.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -23.0,
         58.75,
         6.9,
-        12.27028,
+        42.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -23.5,
         59.375,
         7.05,
-        12.2755,
+        42.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -24.0,
         60.0,
         7.2,
-        12.31494,
+        43.0,
         "p08.emissions.blow.by.hose"
       ],
       [
         -24.5,
         60.625,
         7.35,
-        12.32536,
+        43.5,
         "p08.emissions.blow.by.hose"
       ],
       [
         -25.0,
         61.25,
         7.5,
-        12.35748,
-        "p08.emissions.blow.by.hose"
+        43.89996,
+        "p10.Case.centre.Bell.perimeter.boss.4"
       ],
       [
         -25.5,
         61.875,
         7.65,
-        12.40949,
-        "p08.emissions.blow.by.hose"
+        44.02523,
+        "p06.lines.return.hose"
       ],
       [
         -26.0,
         62.5,
         7.8,
-        12.51047,
-        "p08.emissions.blow.by.hose"
+        43.86691,
+        "p06.lines.return.hose"
       ],
       [
         -26.5,
         63.125,
         7.95,
-        12.66216,
-        "p08.emissions.blow.by.hose"
+        43.70737,
+        "p06.lines.return.hose"
       ],
       [
         -27.0,
         63.75,
         8.1,
-        12.86371,
-        "p08.emissions.blow.by.hose"
+        43.54783,
+        "p06.lines.return.hose"
       ],
       [
         -27.5,
         64.375,
         8.25,
-        13.11175,
-        "p08.emissions.blow.by.hose"
+        43.38508,
+        "p06.lines.return.hose"
       ],
       [
         -28.0,
         65.0,
         8.4,
-        13.4019,
-        "p08.emissions.blow.by.hose"
+        43.23216,
+        "p06.lines.return.hose"
       ],
       [
         -28.5,
         65.625,
         8.55,
-        13.73148,
-        "p08.emissions.blow.by.hose"
+        43.09392,
+        "p06.lines.return.hose"
       ],
       [
         -29.0,
         66.25,
         8.7,
-        14.09771,
-        "p08.emissions.blow.by.hose"
+        42.9705,
+        "p06.lines.return.hose"
       ],
       [
         -29.5,
         66.875,
         8.85,
-        14.49782,
-        "p08.emissions.blow.by.hose"
+        42.86204,
+        "p06.lines.return.hose"
       ],
       [
         -30.0,
         67.5,
         9.0,
-        14.92909,
-        "p08.emissions.blow.by.hose"
+        42.76831,
+        "p06.lines.return.hose"
       ],
       [
         -30.5,
         68.125,
         9.15,
-        15.38889,
-        "p08.emissions.blow.by.hose"
+        42.6883,
+        "p06.lines.return.hose"
       ],
       [
         -31.0,
         68.75,
         9.3,
-        15.34754,
-        "p08.emissions.blow.by.hose"
+        42.61131,
+        "p06.lines.return.hose"
       ],
       [
         -31.5,
         69.375,
         9.45,
-        14.94698,
-        "p08.emissions.blow.by.hose"
+        42.53462,
+        "p06.lines.return.hose"
       ],
       [
         -32.0,
         70.0,
         9.6,
-        14.54642,
-        "p08.emissions.blow.by.hose"
+        42.46765,
+        "p06.lines.return.hose"
       ],
       [
         -32.5,
         70.625,
         9.75,
-        14.14586,
-        "p08.emissions.blow.by.hose"
+        42.4052,
+        "p06.lines.return.hose"
       ],
       [
         -33.0,
         71.25,
         9.9,
-        13.74529,
-        "p08.emissions.blow.by.hose"
+        42.35457,
+        "p06.lines.return.hose"
       ],
       [
         -33.5,
         71.875,
         10.05,
-        13.34473,
-        "p08.emissions.blow.by.hose"
+        42.31938,
+        "p06.lines.return.hose"
       ],
       [
         -34.0,
         72.5,
         10.2,
-        12.96278,
-        "p08.emissions.blow.by.hose"
+        42.29967,
+        "p06.lines.return.hose"
       ],
       [
         -34.5,
         73.125,
         10.35,
-        12.62009,
-        "p08.emissions.blow.by.hose"
+        42.29546,
+        "p06.lines.return.hose"
       ],
       [
         -35.0,
         73.75,
         10.5,
-        12.31994,
-        "p08.emissions.blow.by.hose"
+        42.30675,
+        "p06.lines.return.hose"
       ],
       [
         -35.5,
         74.375,
         10.65,
-        12.06551,
-        "p08.emissions.blow.by.hose"
+        42.33354,
+        "p06.lines.return.hose"
       ],
       [
         -36.0,
         75.0,
         10.8,
-        11.54257,
-        "p08.emissions.blow.by.hose"
+        42.37578,
+        "p06.lines.return.hose"
       ],
       [
         -36.5,
         75.625,
         10.95,
-        10.88178,
-        "p08.emissions.blow.by.hose"
+        42.43345,
+        "p06.lines.return.hose"
       ],
       [
         -37.0,
         76.25,
         11.1,
-        10.22111,
-        "p08.emissions.blow.by.hose"
+        42.50647,
+        "p06.lines.return.hose"
       ],
       [
         -37.5,
         76.875,
         11.25,
-        9.56057,
-        "p08.emissions.blow.by.hose"
+        42.58691,
+        "p06.lines.return.hose"
       ],
       [
         -38.0,
         77.5,
         11.4,
-        8.90491,
-        "p08.emissions.blow.by.hose"
+        42.67429,
+        "p06.lines.return.hose"
       ],
       [
         -38.5,
         78.125,
         11.55,
-        8.27052,
-        "p08.emissions.blow.by.hose"
+        42.77682,
+        "p06.lines.return.hose"
       ],
       [
         -39.0,
         78.75,
         11.7,
-        7.66151,
-        "p08.emissions.blow.by.hose"
+        42.89439,
+        "p06.lines.return.hose"
       ],
       [
         -39.5,
         79.375,
         11.85,
-        7.06159,
-        "p08.emissions.blow.by.hose"
+        43.02549,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         12.0,
-        6.46989,
-        "p08.emissions.blow.by.hose"
+        43.15896,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         13.0,
-        5.89993,
-        "p08.emissions.blow.by.hose"
+        42.22009,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         14.0,
-        5.37506,
-        "p08.emissions.blow.by.hose"
+        41.28131,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         15.0,
-        4.93246,
-        "p08.emissions.blow.by.hose"
+        40.34465,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         16.0,
-        4.58198,
-        "p08.emissions.blow.by.hose"
+        39.41109,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         17.0,
-        4.27645,
-        "p08.emissions.blow.by.hose"
+        38.48088,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         18.0,
-        4.03046,
-        "p08.emissions.blow.by.hose"
+        37.55424,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         19.0,
-        3.86985,
-        "p08.emissions.blow.by.hose"
+        36.63147,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         20.0,
-        3.81487,
-        "p08.emissions.blow.by.hose"
+        35.71286,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         21.0,
-        3.87116,
-        "p08.emissions.blow.by.hose"
+        34.79873,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         22.0,
-        4.03201,
-        "p08.emissions.blow.by.hose"
+        33.88946,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         23.0,
-        4.27981,
-        "p08.emissions.blow.by.hose"
+        32.98543,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         24.0,
-        4.60626,
-        "p08.emissions.blow.by.hose"
+        32.08572,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         25.0,
-        5.01296,
-        "p08.emissions.blow.by.hose"
+        31.1863,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         26.0,
-        5.33038,
-        "p08.emissions.blow.by.hose"
+        30.28876,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         27.0,
-        5.68846,
-        "p08.emissions.blow.by.hose"
+        29.39767,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         28.0,
-        6.09987,
-        "p08.emissions.blow.by.hose"
+        28.5138,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         29.0,
-        6.53524,
-        "p08.emissions.blow.by.hose"
+        27.63784,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         30.0,
-        6.98884,
-        "p08.emissions.blow.by.hose"
+        26.77058,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         31.0,
-        7.44332,
-        "p08.emissions.blow.by.hose"
+        25.91288,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         32.0,
-        7.89853,
-        "p08.emissions.blow.by.hose"
+        25.06573,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         33.0,
-        8.35435,
-        "p08.emissions.blow.by.hose"
+        24.23024,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         34.0,
-        8.81282,
-        "p08.emissions.blow.by.hose"
+        23.4075,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         35.0,
-        9.28537,
-        "p08.emissions.blow.by.hose"
+        22.58973,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         36.0,
-        9.77174,
-        "p08.emissions.blow.by.hose"
+        21.77197,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         37.0,
-        10.26995,
-        "p08.emissions.blow.by.hose"
+        20.9542,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         38.0,
-        10.77838,
-        "p08.emissions.blow.by.hose"
+        20.13655,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         39.0,
-        11.30027,
-        "p08.emissions.blow.by.hose"
+        19.32189,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         40.0,
-        11.85192,
-        "p08.emissions.blow.by.hose"
+        18.52389,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         41.0,
-        12.44209,
-        "p08.emissions.blow.by.hose"
+        17.74636,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         42.0,
-        13.07866,
-        "p08.emissions.blow.by.hose"
+        16.99212,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         43.0,
-        13.72384,
-        "p08.emissions.blow.by.hose"
+        16.26243,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
         80.0,
         44.0,
-        14.37205,
-        "p08.emissions.blow.by.hose"
+        15.53449,
+        "p06.lines.return.hose"
       ],
       [
         -40.0,
@@ -6939,7 +7656,8 @@
     "A1": {
       "8": {},
       "85": {
-        "p08.intake.boot.resonator": 468.60328
+        "p08.emissions.blow.by.hose": 171.30228,
+        "p08.intake.boot.resonator": 68.38535
       }
     },
     "A2": {
@@ -6949,7 +7667,7 @@
     "C1": {
       "8": {},
       "85": {
-        "p08.intake.boot.resonator": 404.77792,
+        "p08.intake.boot.resonator": 307.53796,
         "p08.intake.intake.boot": 39.18874
       }
     },
@@ -7058,8 +7776,8 @@
       "hood": 64.67216,
       "returnMM": 28.60984,
       "fixed": [
-        7.96145,
-        "abs.secondary.brake.pipe"
+        7.40042,
+        "p11.wiring.e18.valve.lead"
       ]
     },
     {
@@ -7068,8 +7786,8 @@
       "hood": 63.4426,
       "returnMM": 28.0948,
       "fixed": [
-        9.05182,
-        "abs.secondary.brake.pipe"
+        8.35363,
+        "p11.wiring.e18.valve.lead"
       ]
     },
     {
@@ -7078,8 +7796,8 @@
       "hood": 62.21981,
       "returnMM": 27.5842,
       "fixed": [
-        10.02003,
-        "p08.intake.air.flow.meter"
+        9.30447,
+        "p11.wiring.e18.valve.lead"
       ]
     },
     {
@@ -7126,7 +7844,7 @@
       "axis": "crank",
       "deg": -1.25,
       "hood": 56.21487,
-      "returnMM": 25.10629,
+      "returnMM": 25.10445,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7136,7 +7854,7 @@
       "axis": "crank",
       "deg": -1.0,
       "hood": 55.03585,
-      "returnMM": 24.63691,
+      "returnMM": 24.6227,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7146,7 +7864,7 @@
       "axis": "crank",
       "deg": -0.75,
       "hood": 53.86419,
-      "returnMM": 24.1837,
+      "returnMM": 24.14602,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7156,7 +7874,7 @@
       "axis": "crank",
       "deg": -0.5,
       "hood": 52.69994,
-      "returnMM": 23.74778,
+      "returnMM": 23.67272,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7166,7 +7884,7 @@
       "axis": "crank",
       "deg": -0.25,
       "hood": 51.5431,
-      "returnMM": 23.32394,
+      "returnMM": 23.20341,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7176,7 +7894,7 @@
       "axis": "crank",
       "deg": 0.0,
       "hood": 50.3937,
-      "returnMM": 22.90733,
+      "returnMM": 22.73778,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7186,7 +7904,7 @@
       "axis": "crank",
       "deg": 0.25,
       "hood": 49.25176,
-      "returnMM": 22.4869,
+      "returnMM": 22.27418,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7196,7 +7914,7 @@
       "axis": "crank",
       "deg": 0.5,
       "hood": 48.11616,
-      "returnMM": 22.06512,
+      "returnMM": 21.8154,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7206,7 +7924,7 @@
       "axis": "crank",
       "deg": 0.75,
       "hood": 46.98759,
-      "returnMM": 21.64928,
+      "returnMM": 21.35649,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7216,7 +7934,7 @@
       "axis": "crank",
       "deg": 1.0,
       "hood": 45.86649,
-      "returnMM": 21.23638,
+      "returnMM": 20.91032,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7226,7 +7944,7 @@
       "axis": "crank",
       "deg": 1.25,
       "hood": 44.75293,
-      "returnMM": 20.82568,
+      "returnMM": 20.47442,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7236,7 +7954,7 @@
       "axis": "crank",
       "deg": 1.5,
       "hood": 43.64694,
-      "returnMM": 20.43036,
+      "returnMM": 20.04991,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7246,7 +7964,7 @@
       "axis": "crank",
       "deg": 1.75,
       "hood": 42.54853,
-      "returnMM": 20.04607,
+      "returnMM": 19.63465,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7256,7 +7974,7 @@
       "axis": "crank",
       "deg": 2.0,
       "hood": 41.45773,
-      "returnMM": 19.67816,
+      "returnMM": 19.21133,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7266,7 +7984,7 @@
       "axis": "crank",
       "deg": 2.25,
       "hood": 40.37148,
-      "returnMM": 19.32551,
+      "returnMM": 18.79053,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7276,9 +7994,9 @@
       "axis": "crank",
       "deg": 2.5,
       "hood": 39.28498,
-      "returnMM": 18.97951,
+      "returnMM": 18.38382,
       "fixed": [
-        9.72631,
+        9.74878,
         "p11.wiring.maf.and.temperature.branch"
       ]
     },
@@ -7286,20 +8004,20 @@
       "axis": "crank",
       "deg": 2.75,
       "hood": 38.2052,
-      "returnMM": 18.63511,
+      "returnMM": 17.97601,
       "fixed": [
-        9.39587,
-        "p11.wiring.maf.and.temperature.branch"
+        9.06331,
+        "p11.wiring.engine.loom.lh"
       ]
     },
     {
       "axis": "crank",
       "deg": 3.0,
       "hood": 37.12148,
-      "returnMM": 18.28522,
+      "returnMM": 17.57362,
       "fixed": [
-        9.06916,
-        "p11.wiring.maf.and.temperature.branch"
+        7.93641,
+        "p11.wiring.engine.loom.lh"
       ]
     },
     {
@@ -7308,8 +8026,8 @@
       "hood": 64.71846,
       "returnMM": 34.64459,
       "fixed": [
-        9.58924,
-        "abs.secondary.brake.pipe"
+        5.14997,
+        "p11.wiring.e18.valve.lead"
       ]
     },
     {
@@ -7318,8 +8036,8 @@
       "hood": 63.46635,
       "returnMM": 33.62582,
       "fixed": [
-        10.02003,
-        "p08.intake.air.flow.meter"
+        6.30367,
+        "p11.wiring.e18.valve.lead"
       ]
     },
     {
@@ -7328,8 +8046,8 @@
       "hood": 62.22465,
       "returnMM": 32.60938,
       "fixed": [
-        10.02003,
-        "p08.intake.air.flow.meter"
+        7.45264,
+        "p11.wiring.e18.valve.lead"
       ]
     },
     {
@@ -7338,8 +8056,8 @@
       "hood": 60.99346,
       "returnMM": 31.59528,
       "fixed": [
-        10.02003,
-        "p08.intake.air.flow.meter"
+        8.59686,
+        "p11.wiring.e18.valve.lead"
       ]
     },
     {
@@ -7348,8 +8066,8 @@
       "hood": 59.77308,
       "returnMM": 30.58539,
       "fixed": [
-        10.02003,
-        "p08.intake.air.flow.meter"
+        9.73633,
+        "p11.wiring.e18.valve.lead"
       ]
     },
     {
@@ -7396,7 +8114,7 @@
       "axis": "support",
       "deg": -0.75,
       "hood": 53.82918,
-      "returnMM": 25.63662,
+      "returnMM": 25.6324,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7406,7 +8124,7 @@
       "axis": "support",
       "deg": -0.5,
       "hood": 52.67305,
-      "returnMM": 24.69547,
+      "returnMM": 24.66265,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7416,7 +8134,7 @@
       "axis": "support",
       "deg": -0.25,
       "hood": 51.52788,
-      "returnMM": 23.79039,
+      "returnMM": 23.69777,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7426,7 +8144,7 @@
       "axis": "support",
       "deg": 0.0,
       "hood": 50.3937,
-      "returnMM": 22.90733,
+      "returnMM": 22.73778,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7436,7 +8154,7 @@
       "axis": "support",
       "deg": 0.25,
       "hood": 49.27021,
-      "returnMM": 22.02321,
+      "returnMM": 21.77998,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7446,7 +8164,7 @@
       "axis": "support",
       "deg": 0.5,
       "hood": 48.15568,
-      "returnMM": 21.14196,
+      "returnMM": 20.8239,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7456,7 +8174,7 @@
       "axis": "support",
       "deg": 0.75,
       "hood": 47.05212,
-      "returnMM": 20.26267,
+      "returnMM": 19.89036,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7466,7 +8184,7 @@
       "axis": "support",
       "deg": 1.0,
       "hood": 45.95961,
-      "returnMM": 19.40962,
+      "returnMM": 18.97986,
       "fixed": [
         10.02003,
         "p08.intake.air.flow.meter"
@@ -7476,9 +8194,9 @@
       "axis": "support",
       "deg": 1.25,
       "hood": 44.87819,
-      "returnMM": 18.58741,
+      "returnMM": 18.09101,
       "fixed": [
-        9.67345,
+        9.67937,
         "p11.wiring.maf.and.temperature.branch"
       ]
     },
@@ -7486,9 +8204,9 @@
       "axis": "support",
       "deg": 1.5,
       "hood": 43.80788,
-      "returnMM": 17.799,
+      "returnMM": 17.20442,
       "fixed": [
-        9.00276,
+        9.0102,
         "p11.wiring.maf.and.temperature.branch"
       ]
     },
@@ -7496,9 +8214,9 @@
       "axis": "support",
       "deg": 1.75,
       "hood": 42.7487,
-      "returnMM": 17.00642,
+      "returnMM": 16.30864,
       "fixed": [
-        8.34631,
+        8.35537,
         "p11.wiring.maf.and.temperature.branch"
       ]
     },
@@ -7506,9 +8224,9 @@
       "axis": "support",
       "deg": 2.0,
       "hood": 41.70066,
-      "returnMM": 16.20199,
+      "returnMM": 15.43025,
       "fixed": [
-        7.70361,
+        7.71441,
         "p11.wiring.maf.and.temperature.branch"
       ]
     },
@@ -7516,9 +8234,9 @@
       "axis": "support",
       "deg": 2.25,
       "hood": 40.66092,
-      "returnMM": 15.38076,
+      "returnMM": 14.54724,
       "fixed": [
-        7.07421,
+        7.08685,
         "p11.wiring.maf.and.temperature.branch"
       ]
     },
@@ -7526,9 +8244,9 @@
       "axis": "support",
       "deg": 2.5,
       "hood": 39.62429,
-      "returnMM": 14.55211,
+      "returnMM": 13.68346,
       "fixed": [
-        6.45767,
+        6.47226,
         "p11.wiring.maf.and.temperature.branch"
       ]
     },
@@ -7536,9 +8254,9 @@
       "axis": "support",
       "deg": 2.75,
       "hood": 38.59665,
-      "returnMM": 13.75496,
+      "returnMM": 12.84168,
       "fixed": [
-        5.85358,
+        5.87022,
         "p11.wiring.maf.and.temperature.branch"
       ]
     },
@@ -7546,9 +8264,9 @@
       "axis": "support",
       "deg": 3.0,
       "hood": 37.56984,
-      "returnMM": 12.99222,
+      "returnMM": 11.9745,
       "fixed": [
-        5.26153,
+        5.28033,
         "p11.wiring.maf.and.temperature.branch"
       ]
     }
@@ -7582,18 +8300,18 @@
       },
       "flex": 132.8828,
       "contactPoses": 0,
-      "wholeLateralMM": -50.146,
+      "wholeLateralMM": -51.631,
       "partitions": {
         "LH": {
           "poses": 1820,
-          "outboardFaces": 4569,
-          "aboveMM": 58.5254,
+          "outboardFaces": 3613,
+          "aboveMM": 57.0405,
           "inboardMM": 49.4975
         },
         "RH": {
           "poses": 1820,
-          "outboardFaces": 4569,
-          "aboveMM": 58.5254,
+          "outboardFaces": 3613,
+          "aboveMM": 57.0404,
           "inboardMM": 49.4975
         }
       },
@@ -7627,18 +8345,18 @@
       },
       "flex": 128.4305,
       "contactPoses": 0,
-      "wholeLateralMM": -59.869,
+      "wholeLateralMM": -61.385,
       "partitions": {
         "LH": {
           "poses": 1820,
-          "outboardFaces": 4569,
-          "aboveMM": 58.2747,
+          "outboardFaces": 3613,
+          "aboveMM": 56.7889,
           "inboardMM": 40.0715
         },
         "RH": {
           "poses": 1820,
-          "outboardFaces": 4569,
-          "aboveMM": 58.2747,
+          "outboardFaces": 3613,
+          "aboveMM": 56.7889,
           "inboardMM": 40.1761
         }
       },
@@ -7647,6 +8365,6 @@
     "purge06": "1e55723f2111270abcb53ae0c7cb3cfb1eeec0e84b749e53bda86750405c2498",
     "throttle06": "0cfc0a86e2c9f26ce683d2115419db27f17f19a30f4c641194448c5558ac5654",
     "loop06": "7d6781d2c091586c0932f584492ed430aa17d45316c63b0de52a8605f2db2e8a",
-    "release06": "88380b243fd91c528eba05343558b26c0250d2517ee61b9a17841d19a9e8c0d9"
+    "release06": "e190bc056fc5c49ca8d90ea177799e3d8b25e4aa502fef216cc41446c57a1ab7"
   }
 }

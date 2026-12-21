@@ -6,10 +6,10 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 work=root/'.work/release06'
 layout=json.loads((work/'release.json').read_text())
-assert bpy.app.background and len(layout)==36
+assert bpy.app.background and len(layout)==45
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.name='EZ36D | Release study'
+scene.name='EZ36D | Collector support'
 with bpy.data.libraries.load(str(root/'blender/systems/EngineExterior.blend')) as (src,dst):
     dst.materials=sorted({'EZ36 / '+v['mat'] for v in layout.values() if not v['mat'].startswith('Wire ')})
 def color(name,base,stripe=None):
@@ -45,7 +45,7 @@ for key,r in layout.items():
     o['part']=r['label']
     o['studyRole']=r['role']
     o['confidence']='E'
-    o['drawing']='IN-02774 / FU-05047 / WI-25519'
+    o['drawing']='IN-02774 / IN-02761 / FU-05047 / WI-25519'
     mat=bpy.data.materials['EZ36 / '+r['mat']]
     m.materials.append(mat)
     v,f=r['mesh']
@@ -87,4 +87,4 @@ for area in bpy.context.screen.areas:
         region.view_distance=.87
         region.view_location=(-.197,.144,.263)
         region.view_perspective='ORTHO'
-bpy.ops.wm.save_as_mainfile(filepath=str(work/'Release.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(work/'Collector.blend'),compress=True)

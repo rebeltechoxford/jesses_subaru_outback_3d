@@ -19,3 +19,18 @@ if (fs.existsSync(raw)) {
   // A Sites checkout ships only the lossless distribution file.
   assert.equal(read().toString("ascii", 0, 4), "glTF");
 }
+
+// Keep the exact Blender export for offline analysis. Only the compressed
+// versions ship in the Sites checkout. A build in that checkout verifies them.
+for (const [source,target] of [["assets/release06.glb","assets/release06.bin"],["release-context.json","release-context.bin"]]) {
+  const path="dist/"+source, packedPath="dist/"+target;
+  if(fs.existsSync(path)){
+    const bytes=fs.readFileSync(path);
+    fs.writeFileSync(packedPath,zlib.gzipSync(bytes,{level:9}));
+    assert.ok(zlib.gunzipSync(fs.readFileSync(packedPath)).equals(bytes));
+  }else{
+    const bytes=zlib.gunzipSync(fs.readFileSync(packedPath));
+    if(source.endsWith(".json")) JSON.parse(bytes);
+    else assert.equal(bytes.toString("ascii",0,4),"glTF");
+  }
+}

@@ -1,5 +1,21 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Collector bracket and blow-by hose · 21 December 2026
+
+[Bracket and bolt B](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=retainer#engine-timing) · [Sleeve and shank](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=retainer&section=1&pose=14#engine-timing) · [Blow-by hose](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=vent#engine-timing) · [Vent section](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=vent&vent=bore#engine-timing) · [Earlier wiring collision](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=vent&vent=control&pose=end#engine-timing) · [A1 interference](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=vent&vent=a1#engine-timing) · [A1 with boot removed](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=vent&vent=a1&pose=end#engine-timing) · [Audit](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/release-fit.json)
+
+Private preview published and verified. The 45-part throttle preview now includes the boot support, a sleeved mounting ear, two drilled bosses, bolt shanks, a cored pocket and a hollow blow-by hose. Eight interferences in the previous bracket assembly were resolved in the comparison. The earlier hose contacted the E18 wire at 18 mm of pull. The rerouted hose clears it through all 25 sampled positions. The A1 gauge clears the hose after 12 mm but still hits the resonator until the boot is removed.
+
+Checked 1,120 static candidate pairs, 54 interfaces, 56 bolt positions, 864 radial samples and 50 roll poses. The curved vent probe and the 64 mm main path cleared. Minimum fixed clearance was 5.15 mm at the E18 lead. Both coupled wheel sweeps passed all 7,280 poses. Blender opened the separate Collector scene while live MCP remained unavailable. The build, local and Site checkout tests and Chrome layouts at 390, 1024 and 1350 px passed. All 67,454 mapped triangles passed UV checks.
+
+The first upload exceeded the 256 MiB expanded limit. The verified private release uses lossless compression for the GLB and its context. The static files total 267,811,057 bytes. Free space for future models by sharing repeated engine textures.
+
+Phase 06 remains open. The 8,442-part installed assembly is unchanged. The E18 lead still terminates inside the reference actuator. Confirm the vent connection at the head, clip access, boot and cover attachment, hose deformation, wire slack, actual engine movement and steering return before promotion. The gaps and withdrawal distances describe the preview only.
+
+Next in Phase 06, use WI-25520 and the EGR drawings to reconstruct E18 and audit the actuator, connector and loom interfaces in the installed export. Recheck the vent against the corrected termination. Keep the steering return, coolant hose bead release, crankshaft checklist and Phase 03 watchlist open.
+
+[Collector and vent study](documentation/phase06-collector.md)
+
 ## Phase 06 · Throttle access and E57 release · 21 December 2026
 
 [Boot](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release#engine-timing) · [E57 release](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=plug&pose=end#engine-timing) · [Copper and contacts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=pins&cut=1#engine-timing) · [Original lower RH obstruction](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=bolts&bolt=3&tool=old#engine-timing) · [Straight lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=body&route=straight&pose=end#engine-timing) · [Offset lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=release&inspect=body&pose=end#engine-timing) · [Checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/release-fit.json)

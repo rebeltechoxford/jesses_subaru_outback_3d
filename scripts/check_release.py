@@ -22,7 +22,7 @@ plate={k for k,v in throttle.items() if v[2]['studyRole']=='moving'}
 cast=set(throttle)-mounts-fixed
 hoses={k for k in model if k.startswith(C+'preheat.')}
 blow='p08.emissions.blow.by.hose'
-assert len(a)==8442 and len(trial)==36 and len(boot)==6 and len(connector)==26 and len(cast)==15
+assert len(a)==8442 and len(trial)==45 and len(boot)==7 and len(connector)==26 and len(cast)==15
 @lru_cache(None)
 def m(k):return solid(*model[k][:2])
 @lru_cache(None)
@@ -50,7 +50,7 @@ for k in trial:
         paired[k+' / '+j]=v
         if v>.001:flags[k+' / '+j]=round(v,6)
 print('static',len(paired),flags,flush=True)
-assert all(blow in pair and v<.01 for pair,v in flags.items())
+assert not flags
 seats={}
 for k,j in [(duct,bell),(duct,res),(duct,I+'air.flow.meter.tube'),(duct,blow),(motor,P+'plug'),(P+'plug',P+'tab')]:
     seats[k+' / '+j]=round(m(k).min_gap(m(j),2),6)
@@ -107,7 +107,7 @@ def region(group,margin):
     hi=np.max([bounds[k][1] for k in group],axis=0)+margin
     return {k for k,(v,w) in bounds.items() if (v<hi).all() and (w>lo).all()}-group
 def travel(ids,hidden,poses,deflect=False):
-    rest=mesh(region(ids,240)-hidden)
+    rest=mesh(region(ids,240)-hidden-(retainer if boot<=hidden else set()))
     movingParts=mesh(ids)
     if deflect:
         movingParts=build({k:tuple(map(np.array,serialize(rock(8)))) if k==tab else model[k][:2] for k in sorted(ids)})
@@ -120,7 +120,86 @@ def travel(ids,hidden,poses,deflect=False):
     return result
 def axial(axis,n):return [axis*i for i in range(1,n+1)]
 paths={}
-paths['boot']=travel(boot,{blow},axial(Y,20)+[Y*20+d for d in axial(Z,90)])
+from collector import stay,bolts,tabs,sleeve,runners,vertical,side,rounded,hose as prototype_hose
+retainer={k for k in trial if k.startswith(bolts[0])}
+support={k for k,v in trial.items() if v[2]['studyRole']=='support'}
+assert len(retainer)==2 and len(support)==5
+# Open hood assumed for tool entry. Confirm both the shaft and the drive envelope.
+access=vertical(-125,262.65,287,9)+vertical(-125,286,411,5.2)
+entry=check(access,retainer)
+print('access',entry,flush=True)
+controls['socket.B']=serialize(access-vertical(-125,261,271,5.93,6))
+paths['retainer']=travel(retainer,{'ref.front.deck'},axial(Z,56))
+print('B',paths['retainer'][-1],flush=True)
+def retract(v,mm):
+    # Schematic change in reach over the free end, fixed at the head.
+    w=v.copy()
+    w[:,0]+=mm*np.clip((170-v[:,0])/126,0,1)
+    return w
+v,f,_=model[blow]
+hoseRest=mesh(region({blow},60))
+paths['vent']=[]
+for step in range(25):
+    delta=retract(v,step)
+    gap,j=closest(build({blow:(delta,f)})[0],hoseRest)
+    paths['vent'].append([step,0,0,gap,j])
+print('hose',min(paths['vent'],key=lambda t:t[3]),flush=True)
+# Independent bent passage test. The old long straight rod runs through
+# the new elbow. Retain that interference as an explicit sensitivity check.
+probePath=rounded([[44,268,242],[94,268,242],[120,285,215],[159,294,204],[217,250,215],[272,180,206],[319,113,153],[319,98,99.04]])
+port=tube([[15,268,242],*probePath[1:-1],[319,99,101]],3.49)
+rodMM3=vol(side(15,99,3.49),m(blow))
+assert rodMM3>100
+plugged=vol(side(15,99,3.49),old(duct))
+leak=vol(port,m(duct))+vol(port,m(blow))
+miss=vol(port.translate(3*Z),m(duct))+vol(port.translate(3*Z),m(blow))
+print('vent',plugged,leak,miss,flush=True)
+controls['bore.vent']=serialize(port)
+
+lead='p11.wiring.e18.valve.lead'
+oldClashes={}
+for i in range(2):
+    for k,j in [(tabs[i],stay),(tabs[i],runners[i]),(tabs[i],bolts[i]+'.seat'),(bolts[i]+'.seat',bolts[i]+'.hex')]:
+        oldClashes[k+' / '+j]=round(vol(old(k),old(j)),5)
+interfaces={}
+for i in range(2):
+    h=bolts[i]+'.hex'
+    w=bolts[i]+'.seat'
+    for k,j in [(tabs[i],stay),(tabs[i],runners[i]),(h,tabs[i]),(w,h),(w,sleeve if not i else stay)]:
+        interfaces[k+' / '+j]=round(m(k).min_gap(m(j),4),6)
+for k,j in [(stay,sleeve),(sleeve,duct),(stay,'p08.emissions.purge.clip'),(blow,'ez.LH.cylinder.head')]:
+    interfaces[k+' / '+j]=round(m(k).min_gap(m(j),4),6)
+# A pressure-seated hose is not simulated. Compare two end-displacement fields.
+# The earlier routing carries the full shift to the first bend and drives it into E18.
+controls['prior.breather']=serialize(prototype_hose(tube,True).simplify(.00008))
+earlier,earlyFaces=map(np.array,controls['prior.breather'])
+def controlPull(mm):
+    w=earlier.copy()
+    w[:,0]+=mm*np.clip((195-earlier[:,0])/90,0,1)
+    return w
+def hoseGap(w,faces=f):
+    return closest(build({blow:(w,faces)})[0],mesh({lead}))[0]
+wireMM=[hoseGap(retract(v,i)) for i in range(25)]
+oldWireMM=[hoseGap(controlPull(i),earlyFaces) for i in range(25)]
+bad=solid(controlPull(24),earlyFaces)^m(lead)
+controls['clash.vent.e18']=serialize(bad)
+print('interface',max(interfaces.values()),'old',oldClashes,flush=True)
+print('E18',min(wireMM),oldWireMM.index(0.),abs(bad.volume()),flush=True)
+assert min(wireMM)>2 and min(oldWireMM)==0 and abs(bad.volume())>40
+assert not entry and len(paths['retainer'])==56 and min(r[3] for r in paths['retainer'])>0
+assert max(interfaces.values())<.17 and min(r[3] for r in paths['vent'])>0
+assert plugged>100 and leak<.001 and miss>500
+collector=dict(rodMM3=round(rodMM3,5),interfaces=interfaces,oldMM3=oldClashes,priorBoreMM3=round(plugged,6),boreMM3=round(leak,6),
+    offsetMM3=round(miss,6),wireMM=wireMM,controlMM=oldWireMM,overlapMM3=round(abs(bad.volume()),4),
+    lead=lead,retainer=sorted(retainer),support=sorted(support),hose=blow)
+
+# Retain the retracted vent line as a real obstacle in the lift tests.
+attached=model[blow]
+model[blow]=(delta,f,{})
+bounds[blow]=(delta.min(0),delta.max(0))
+paths['locked']=travel(boot,set(),axial(Y,4))
+assert paths['locked'][-1][4] in retainer and paths['locked'][-1][3]==0
+paths['boot']=travel(boot,retainer,axial(Y,20)+[Y*20+d for d in axial(Z,90)])
 paths['plug']=travel(connector,boot,axial(Z,18),True)
 for i in range(4):
     group={T+str(i)+'.'+k for k in ['hex','seat']}
@@ -128,13 +207,15 @@ for i in range(4):
 paths['body']=travel(cast,boot|connector|hoses|mounts,axial(Y,30)+[Y*30+d for d in axial(Z,95)])
 # The hood skin is the closed-pose reference. Its removal here models open
 # access only, not hinge travel. The straight control retains the hood.
-for key,ids,ignore,w in [('boot',boot,{blow},20),('body',cast,boot|connector|hoses|mounts,30)]:
+for key,ids,ignore,w in [('boot',boot,retainer,20),('body',cast,boot|connector|hoses|mounts,30)]:
     end=np.array([-40.,80.,12.])
     poses=axial(Y,w)+[w*Y+(end-w*Y)*i/80 for i in range(1,81)]+[end+d for d in axial(Z,168)]
     paths[key+'Offset']=travel(ids,ignore|{'ref.front.deck'},poses)
 for k,q in paths.items():print(k,len(q),q[-1],min(t[3] for t in q),flush=True)
 assert len(paths['plug'])==18 and paths['plug'][-1][3]>0
 assert all(len(paths['bolt'+str(i)])==65 and paths['bolt'+str(i)][-1][3]>0 for i in range(4))
+model[blow]=attached
+bounds[blow]=(v.min(0),v.max(0))
 # Plate rotation at the revised lower casting.
 rest=mesh(cast-plate)
 position=np.array([0,207,242.])
@@ -157,10 +238,30 @@ for k,letter in [(short,'A'),(long,'C')]:
         w=clocked(k,i,c,v,w)
         clips[letter+str(i+1)]={r:check(jaws(c,v,w,r),set()) for r in (8,85)}
 print('clips',clips,flush=True)
+# Compare the same 85 mm A1 gauge before and after the vent hose is released.
+# The final reading removes the boot, sleeve, bands and bracket bolt only.
+a1=jaws(*clamp_axes(short)[0],85)
+controls['socket.A1']=serialize(a1)
+a1Volumes=[]
+for i in range(25):
+    hit=solid(retract(attached[0],i),attached[1])^a1
+    overlap=round(abs(hit.volume()),5)
+    if overlap>.001:controls['access.A1.'+str(i)]=serialize(hit)
+    a1Volumes.append(overlap)
+remainder=check(a1,boot|retainer|{blow})
+assert not remainder and min(a1Volumes[:12])>1 and max(a1Volumes[12:])<.001
+hit=m(res)^a1
+assert abs(hit.volume())>60
+controls['access.resonator']=serialize(hit)
+ends=['p08.emissions.egr.actuator','p08.emissions.egr.valve','p11.wiring.engine.loom.lh']
+wireEnds={k:round(vol(m(lead),m(k)),5) for k in ends}
+collector.update(a1MM3=a1Volumes,remainingA1=remainder,ends=ends,wireEndsMM3=wireEnds)
+print('A1',a1Volumes,'existing E18 end volumes',wireEnds,flush=True)
+
 # Meter fixed, deflect the duct across its ribbed region. Use the complete
 # opening assemblies for a hood and steering return clearance screen.
 fixedTargets={'ref.front.deck','p06.lines.return.hose',I+'air.flow.meter.tube'}
-others=region(boot|connector|cast,70)-fixedTargets-boot-connector-cast-mounts-fixed-hoses-{blow}
+others=region(boot|connector|cast|support|{blow},70)-fixedTargets-boot-connector-cast-mounts-fixed-hoses-{blow}-support-retainer
 external=mesh({k for k in others if not k.startswith(('ez.','ezi.','tm.','oil.','vt.','p08.emissions.purge','p08.emissions.egr'))})
 shield=mesh({'ref.front.deck'})
 steering=mesh({'p06.lines.return.hose'})
@@ -168,7 +269,7 @@ roll=[]
 for label,(o,axis) in axes.items():
     for angle in np.linspace(-3,3,25):
         g={}
-        for k in sorted(boot|connector|cast|mounts):
+        for k in sorted(boot|connector|cast|mounts|support|retainer|{blow}):
             v,f,_=model[k]
             x=moving(v,o-crank,rot(axis,radians(angle)))
             if k==duct:
@@ -183,7 +284,7 @@ print('roll',min(r['hood'] for r in roll),min(r['returnMM'] for r in roll),min((
 # Viewer references only. The installed view keeps all its original identities.
 assert all(r['hood']>0 and r['returnMM']>0 and r['fixed'][0]>0 for r in roll)
 context={}
-for k in ['p06.lines.return.hose',I+'air.flow.meter.tube',blow,I+'air.flow.meter']:
+for k in [lead,*ends,*runners,'p06.lines.return.hose',I+'air.flow.meter.tube',I+'air.flow.meter']:
     v,f,_=model[k]
     context[k]=[np.round(v,5).tolist(),f.tolist()]
 for k,v in controls.items():context[k]=v
@@ -193,7 +294,7 @@ for k,ids in [('boot',boot),('body',cast)]:
         hit=m(j).translate(last[:3])^m(last[4])
         if abs(hit.volume())>.00001:context['clash.'+k+'.'+j]=serialize(hit)
 Path('dist/release-context.json').write_text(json.dumps(context,separators=(',',':'))+'\n',newline='\n')
-report=dict(scope='Estimated access study only. Paths assume prerequisites removed. No clamp force, thread, strain, hand access or service validation.',
+report=dict(collector=collector,scope='Estimated access study only. Paths assume prerequisites removed. No clamp force, thread, strain, hand access or service validation.',
     installed=len(a),prototype=len(trial),staticPairs=len(paired),contactsMM3=flags,seatsMM=seats,colors=colors,
     boot=sorted(boot),connector=sorted(connector),casting=sorted(cast),tools=tools,paths=paths,
     sideBoreMM3=round(passage,7),originalBoreMM3=round(closed,4),oldSeatMM3=legacySeat,plugBeforeMM3=round(legacyPlug,5),
