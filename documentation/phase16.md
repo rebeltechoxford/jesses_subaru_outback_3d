@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Thermostat travel · 20 December 2026
+
+The valve geometry is estimated. A probe still meets a 3 mm blind wall behind the thermostat. The pump body, water passage and return pipe require a separate fit check. Verify actual lift, pin engagement, spring and cage sizes on a loose part. Keep the seven upper pan access restrictions, cooler pad clearance, mount motion, hose uncertainty, crankshaft measurements, physical device testing and expert review open. Phase 07 stays locked.
+
+See [Thermostat travel checks](phase06-thermostat.md).
+
 ## Phase 06 · Transmission cooler line clearance · 20 December 2026
 
 The 2.196 mm clearance is a model result. Verify real roll, bracket dimensions, hose stiffness, bend limits, flow direction, case ports and the A/C clip before service use. A trial hose solution also reached the steering pressure line. Physical motion remains uncertain. The tiny oil cooler pad gap, pump connection, thermostat travel, mount and tool access issues, actual measurements, device checks and expert review remain open. Keep the Phase 03 watchlist and Phase 07 gate.

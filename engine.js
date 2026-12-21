@@ -7,6 +7,7 @@ import { caseSeam } from "./case-seam.js";
 import { journalStudy } from "./journals.js";
 import { gunzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import { valvePose } from "./valvetrain.mjs";
+import { valveMotion } from "./thermostat.mjs";
 import { coolerStudy } from "./cooler-study.js";
 import oilAudit from "./dist/oil-report.json";
 import valveConfig from "./dist/valvetrain.json";
@@ -327,6 +328,17 @@ export function engineStudy({ scene, side, frame, draw }) {
     '<label for="eng-relief">Valve lift</label><input type="range" id="eng-relief" style="flex:1;min-width:42px;accent-color:#ffa44c" min="0" max="7" step=".1" value="0"><span style="font-size:13px;min-width:112px;text-align:right" data-window></span>';
   const stroke = strokeRow.querySelector("input");
   stroke.oninput = () => update(false);
+  const valveRow = document.createElement("div");
+  valveRow.className = "ref-row frame-actions";
+  valveRow.innerHTML =
+    '<button type="button">Cold</button><input type="range" aria-label="Thermostat lift" style="flex:1;min-width:40px;accent-color:#ffa44c" min="0" max="9" step=".25" value="0"><output style="font-size:13px;min-width:56px;text-align:center"></output><button type="button">95 °C min</button>';
+  const liftControl = valveRow.querySelector("input");
+  liftControl.oninput = () => update(false);
+  for (const [i,b] of Array.from(valveRow.querySelectorAll("button")).entries())
+    b.onclick = () => {
+      liftControl.value = String(i * 9);
+      update(false);
+    };
   const feedRow = document.createElement("div");
   feedRow.className = "ref-row";
   feedRow.innerHTML =
@@ -388,6 +400,7 @@ export function engineStudy({ scene, side, frame, draw }) {
   // Local Z points toward the front bumper in the glTF frame.
   const showCooler = coolerStudy(root, panel, (stage, value) => {
     selected = null;
+    if (stage !== oilStage.value) liftControl.value = "0";
     oilStage.value = stage;
     setOilView("slice",value);
     update();
@@ -395,7 +408,7 @@ export function engineStudy({ scene, side, frame, draw }) {
   const oilViews = {
     saddle: [0.222, 0.14, 287, 70, "Inspect the cast joint, pump feed and filtered return"],
     hoses: [0.27, 0.19, 274, 70, "Three hoses, six clips and a two-bolt water pipe"],
-    thermostat: [0.24, 0.19, 259, 70, "Cold valve · Jiggle pin up · Estimated dimensions"],
+    thermostat: [0.24, 0.19, 259, 70, "Opens at 80–84 °C · Estimated geometry"],
     relief: [
       0.123,
       0.038,
@@ -1193,7 +1206,15 @@ export function engineStudy({ scene, side, frame, draw }) {
     const flow = sel.value === "passages",
       lube = sel.value === "lube";
     $("[data-oil]").hidden = !lube;
-    showCooler(lube && oilStage.value,oilView.value,split.valueAsNumber);
+    const thermal = lube && oilStage.value === "thermostat";
+    const travelMM = thermal ? liftControl.valueAsNumber : 0;
+    showCooler(lube && oilStage.value,oilView.value,split.valueAsNumber,travelMM);
+    if (thermal) {
+      if (!valveRow.parentNode) $("[data-oil]").after(valveRow);
+      valveRow.querySelector("output").textContent = travelMM.toFixed(2) + " mm";
+      valveRow.firstChild.setAttribute("aria-pressed",travelMM === 0);
+      valveRow.lastChild.setAttribute("aria-pressed",travelMM === 9);
+    } else valveRow.remove();
     const switchStudy =
       lube && oilStage.value === "switch" && oilView.value !== "paths";
     const pressurized = switchStudy && contact.value === "open";
@@ -1281,6 +1302,8 @@ export function engineStudy({ scene, side, frame, draw }) {
     for (const p of parts) {
       const { o, base, move, key, orientation } = p;
       p.material ??= o.material;
+      if (o.userData.occurrence?.startsWith("ez.centre.thermostat."))
+        valveMotion(o,o.userData.occurrence,travelMM);
       if (!piston.el.hidden || !extraction.el.hidden || !install.el.hidden) {
         // A previous crank lift can leave a translation on the shaft,
         // and a shell inspection can leave individual main halves rotated.
@@ -2201,10 +2224,12 @@ export function engineStudy({ scene, side, frame, draw }) {
         oilView.value === "paths" ? "Paths GLB" : "Parts GLB";
       const water = ["hoses","thermostat"].includes(section);
       if (water) {
+        if (thermal) photo.href = "https://www.subarupartsdeal.com/parts/subaru-thermo-assembly~21200aa170.html";
         if (!data) $(".frame-info span").textContent = section === "hoses"
           ? "Estimated routing. The ATF lines clear all 50 modeled roll positions."
           : oilView.value === "slice" && split.value === "50"
-            ? "Blue valve closed · Copper wax capsule · Yellow jiggle pin up · Estimated"
+            ? (travelMM === 0 ? "Valve seated · Opens at 80–84 °C" : travelMM === 9
+                ? "Minimum full lift at 95 °C" : "Valve open · Spring compressed") + " · Estimated fit"
             : caption;
         engineLink.href = engineBlob;
         engineLink.download = "ez36.glb";
@@ -2213,11 +2238,11 @@ export function engineStudy({ scene, side, frame, draw }) {
       const access = ["cartridge", "switch"].includes(section);
       travel.href = access
         ? "?access=" + (section === "switch" ? "switch" : "filter") + "#anatomy"
-        : water ? "./water-fit.json" : section === "saddle" ? "./cooler-fit.json" : "./oil-report.json";
+        : thermal ? "./thermostat-fit.json" : water ? "./water-fit.json" : section === "saddle" ? "./cooler-fit.json" : "./oil-report.json";
       travel.textContent = access ? "Access ↗" : "Checks";
-      review.href = water ? "?system=5-speed%20automatic&section=ATF&atf=gap#anatomy" : "./passage-ports.csv";
+      review.href = thermal ? "./water-fit.json" : water ? "?system=5-speed%20automatic&section=ATF&atf=gap#anatomy" : "./passage-ports.csv";
       if (water) review.removeAttribute("download");
-      review.textContent = water ? "ATF gap" : "Ports";
+      review.textContent = thermal ? "Hoses" : water ? "ATF gap" : "Ports";
       finishes.href = "./lubrication.html";
       finishes.textContent = "Evidence";
       finishes.removeAttribute("download");
@@ -2310,9 +2335,9 @@ export function engineStudy({ scene, side, frame, draw }) {
       if (feed.selectedIndex < 0) feed.selectedIndex = 0;
       feedAngle.value = String(Number(params.get("turn")) || 0);
       stroke.max = oilStage.value === "bypass" ? "3" : "7";
-      stroke.value = String(
-        Math.min(7, Math.max(0, Number(params.get("lift")) || 0)),
-      );
+      const liftParam = String(Math.max(0, Number(params.get("lift")) || 0));
+      liftControl.value = oilStage.value === "thermostat" ? liftParam : "0";
+      stroke.value = oilStage.value === "thermostat" ? "0" : liftParam;
       if (oilStage.selectedIndex < 0) oilStage.selectedIndex = 0;
       setOilView(params.get("display"), params.get("slice"));
     }
@@ -2388,6 +2413,7 @@ export function engineStudy({ scene, side, frame, draw }) {
     rail.value = "all";
     stroke.max = oilStage.value === "bypass" ? "3" : "7";
     stroke.value = "0";
+    liftControl.value = "0";
     setOilView();
     update();
   };

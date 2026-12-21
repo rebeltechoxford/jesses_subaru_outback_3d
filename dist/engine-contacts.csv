@@ -2181,11 +2181,9 @@ ez.centre.thermostat.1.hex,ez.centre.thermostat.1.seat,cooling,cooling,fastener 
 ez.centre.thermostat.1.seat,ez.centre.thermostat.ear.1,cooling,cooling,fastener or seat
 ez.centre.thermostat.bridge,ez.centre.thermostat.housing,cooling,cooling,plumbing or switch
 ez.centre.thermostat.bridge,ez.centre.thermostat.stem,cooling,cooling,plumbing or switch
-ez.centre.thermostat.cage,ez.centre.thermostat.capsule,cooling,cooling,plumbing or switch
 ez.centre.thermostat.cage,ez.centre.thermostat.flange,cooling,cooling,plumbing or switch
 ez.centre.thermostat.cage,ez.centre.thermostat.spring,cooling,cooling,plumbing or switch
 ez.centre.thermostat.capsule,ez.centre.thermostat.poppet,cooling,cooling,plumbing or switch
-ez.centre.thermostat.capsule,ez.centre.thermostat.stem,cooling,cooling,plumbing or switch
 ez.centre.thermostat.ear.0,ez.centre.thermostat.gasket,cooling,cooling,sealing interface
 ez.centre.thermostat.ear.0,ez.centre.thermostat.housing,cooling,cooling,plumbing or switch
 ez.centre.thermostat.ear.0,ez.centre.thermostat.seat,cooling,cooling,fastener or seat

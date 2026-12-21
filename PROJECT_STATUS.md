@@ -1,5 +1,19 @@
 # Outback digital twin • engineering status
 
+## Phase 06 · Thermostat travel · 20 December 2026
+
+[Cold valve](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50&lift=0#engine-oil) · [Half travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50&lift=4.5#engine-oil) · [Minimum full lift](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=slice&slice=50&lift=9#engine-oil) · [See inside](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?oil=thermostat&display=ghost&lift=9#engine-oil) · [Travel checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/thermostat-fit.json)
+
+Private preview published and verified. The old thermostat looked seated but its 8 mm cage opening blocked the 12 mm capsule as soon as the valve moved. Rebuilt the guide, capsule and spindle in the installed engine. In Oil system → Thermostat, drag the lift control or switch between Cold and 95 °C min. The spring, poppet, capsule and section faces move together.
+
+Checked 37 lift positions against 33 installed candidate pairs. Both spring seats stayed engaged. At 9 mm lift the modeled spindle still engages by 6 mm. A 2.7 mm gauge stops at the cold poppet and clears its edge at full test lift. Both 3,640-pose coupled wheel sweeps and the 50-position ATF check passed without new contacts. Rechecked 8,404 installed parts, 42 static water joints, five port gauges, 369 upper pan positions, timing, bearings, crank, valve motion and 1,966,748 textured triangles. Chrome tests passed at 390, 1024 and 1350 pixels.
+
+The valve geometry is estimated. A probe still meets a 3 mm blind wall behind the thermostat. The pump body, water passage and return pipe require a separate fit check. Verify actual lift, pin engagement, spring and cage sizes on a loose part. Keep the seven upper pan access restrictions, cooler pad clearance, mount motion, hose uncertainty, crankshaft measurements, physical device testing and expert review open. Phase 07 stays locked.
+
+Next in Phase 06, use CO-02659, the pump mounting view and Subaru bulletin 09-83-21R to build and check the pump, seal groove and isolated water chamber around the existing driven spindle. Preserve the oil pan and chain cover sealing surfaces. Trace the separate return pipe and hose against the installed engine and chassis.
+
+[Thermostat travel checks](documentation/phase06-thermostat.md)
+
 ## Phase 06 · Transmission cooler line clearance · 20 December 2026
 
 [ATF routing](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=5-speed%20automatic&section=ATF#anatomy) · [Rail mounts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=5-speed%20automatic&section=ATF&atf=rail#anatomy) · [Gearbox ends](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=5-speed%20automatic&section=ATF&atf=case#anatomy) · [Adjust engine roll](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?system=5-speed%20automatic&section=ATF&atf=gap#anatomy) · [Fit results](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/atf-fit.json) · [Length check](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/atf-flex.json)

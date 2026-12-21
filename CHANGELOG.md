@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Thermostat travel · 20 December 2026
+
+The old thermostat looked seated but its 8 mm cage opening blocked the 12 mm capsule as soon as the valve moved. Rebuilt the guide, capsule and spindle in the installed engine. In Oil system → Thermostat, drag the lift control or switch between Cold and 95 °C min. The spring, poppet, capsule and section faces move together.
+
+Checked 37 lift positions against 33 installed candidate pairs. Both spring seats stayed engaged. At 9 mm lift the modeled spindle still engages by 6 mm. A 2.7 mm gauge stops at the cold poppet and clears its edge at full test lift. Both 3,640-pose coupled wheel sweeps and the 50-position ATF check passed without new contacts. Rechecked 8,404 installed parts, 42 static water joints, five port gauges, 369 upper pan positions, timing, bearings, crank, valve motion and 1,966,748 textured triangles. Chrome tests passed at 390, 1024 and 1350 pixels.
+
+The valve geometry is estimated. A probe still meets a 3 mm blind wall behind the thermostat. The pump body, water passage and return pipe require a separate fit check. Verify actual lift, pin engagement, spring and cage sizes on a loose part. Keep the seven upper pan access restrictions, cooler pad clearance, mount motion, hose uncertainty, crankshaft measurements, physical device testing and expert review open. Phase 07 stays locked.
+
+[Thermostat travel checks](documentation/phase06-thermostat.md)
+
 ## Phase 06 · Transmission cooler line clearance · 20 December 2026
 
 Replaced two provisional transmission cooler routes with a 34-part assembly in the installed model. Four black hoses join the radiator and gearbox to two pipes along the LH rail. Three mounts, case elbows, sealing washers, hollow screws and hose bands are selectable. Clearance mode lets you switch the roll axis and measure the actual exported bracket against the timing cover.

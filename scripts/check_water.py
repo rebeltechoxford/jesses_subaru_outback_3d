@@ -52,11 +52,12 @@ def check():
                        (T+i+'.hex',T+i+'.seat'),(T+i+'.seat',T+'ear.'+i),(T+'ear.'+i,T+'seat')])
     for k,j in [('gasket','seat'),('gasket','housing'),('flange','gasket'),('poppet','flange'),
                 ('spring','poppet'),('spring','cage'),('cage','flange'),('capsule','poppet'),
-                ('stem','capsule'),('stem','bridge'),('bridge','housing'),('flange','jiggle.pin')]:
+                ('stem','bridge'),('bridge','housing'),('flange','jiggle.pin')]:
         joints.append((T+k,T+j))
     for k,j in joints:
         gap=p(k).min_gap(p(j),3)
         assert gap<.0001,(k,j,gap)
+    assert .099 < p(T+'stem').min_gap(p(T+'capsule'),1) < .101
     # Nonzero probes pass each joint and stop within the corresponding
     # receiver. Offset probes must encounter metal or hose wall.
     probes={}

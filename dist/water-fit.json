@@ -42,7 +42,7 @@
     "ez.centre.thermostat.spring",
     "ez.centre.thermostat.jiggle.pin"
   ],
-  "candidates": 381,
+  "candidates": 389,
   "residualMM3": {
     "ez.centre.upper.oil.pan / ez.centre.upper.pan.flange": 0.0051795,
     "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.0": 0.0004755,
@@ -234,10 +234,6 @@
     [
       "ez.centre.thermostat.capsule",
       "ez.centre.thermostat.poppet"
-    ],
-    [
-      "ez.centre.thermostat.stem",
-      "ez.centre.thermostat.capsule"
     ],
     [
       "ez.centre.thermostat.stem",

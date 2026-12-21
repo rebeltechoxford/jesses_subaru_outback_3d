@@ -128,6 +128,15 @@ def wire(points):
         f.extend([[0,j+1,j],[last,last+j,last+j+1]])
     return solid(vs,f)+M.sphere(1,16).translate(points[0])+M.sphere(1,16).translate(points[-1])
 
+def valve_fit():
+    # CO-02420 specifies >=9 mm at 95 C. Guide sizes and the stepped
+    # capsule are estimates from 21200AA170 photos, not service dimensions.
+    def cyl(x,t,r):return circle(x,-145,-156,t,r)
+    cage=cyl(136,138,20.4)-cyl(135,139,6.65)
+    arms=merge([M.cube([27,2,5]).translate([137,-145+r,-158.5]) for r in [-20,18]])
+    capsule=(cyl(138,164,6)+cyl(164,170,4.4))-cyl(153,171,2.3)
+    return {T+'cage':cage+arms,T+'capsule':capsule,T+'stem':cyl(155,173,2.2)}
+
 def thermostat(d,g,orig):
     # CO-02659 housing. Axis points outward on the vehicle LH side.
     y,z=-145.,-156.
@@ -176,11 +185,9 @@ def thermostat(d,g,orig):
     d[T+'flange']=rim(164,166,24,15)
     # Static cold study. Seat ring and poppet face touch at X=164.
     d[T+'poppet']=cyl(162,164,17.5)-cyl(161,165,6)
-    d[T+'capsule']=cyl(138,164,6)
-    d[T+'stem']=cyl(164,173,2.2)
+    d.update(valve_fit())
     d[T+'bridge']=M.cube([2,35,3]).translate([173,y-17.5,z-1.5])
     d[T+'housing']-=d[T+'bridge']
-    d[T+'cage']=rim(136,138,20.4,4)+merge([M.cube([27,2,5]).translate([137,y+r,z-2.5]) for r in [-20,18]])
     turn=np.linspace(0,10*pi,351)
     points=np.column_stack((139+22*turn/(10*pi),y+9*np.cos(turn),z+9*np.sin(turn)))
     spring=wire(points)
@@ -189,15 +196,19 @@ def thermostat(d,g,orig):
     d[T+'flange']-=bore(peg-X,peg+3*X,1.25,32)
     d[T+'jiggle.pin']=bore(peg-X,peg,1.9,32)+bore(peg,peg+2.7*X,.78,32)+bore(peg+2.7*X,peg+3.5*X,1.7,32)
 
-def build():
+def build(valve_only=False):
     data={}
-    for k,m in make().items():
+    target=Path('.work/thermo06') if valve_only else ROOT
+    target.mkdir(parents=True,exist_ok=True)
+    for k,m in (valve_fit() if valve_only else make()).items():
         m=m.simplify(.00015)
         pieces=[q for q in m.decompose() if abs(q.volume())>.00005]
         assert len(pieces)==1 and pieces[0].volume()>0,(k,[q.volume() for q in pieces])
         data[k]=serialize(pieces[0])
         try:solid(*data[k])
         except AssertionError:raise AssertionError(k)
-    (ROOT/'water.json').write_text(json.dumps(data,separators=(',',':')))
+    (target/'water.json').write_text(json.dumps(data,separators=(',',':')))
     print('changed',len(data))
-if __name__=='__main__':build()
+if __name__=='__main__':
+    import sys
+    build('--thermostat' in sys.argv)

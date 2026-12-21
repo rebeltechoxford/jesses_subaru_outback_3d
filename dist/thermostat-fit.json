@@ -1,0 +1,640 @@
+{
+  "scope": "Section study of minimum travel. Estimated fit, no thermal curve, pressure or flow validation.",
+  "drawing": "2010 H6 CO-02613 / CO-02420",
+  "openingC": [
+    80,
+    84
+  ],
+  "minimumLiftAt95C_MM": 9,
+  "throughValve": {
+    "pathMM": [
+      [
+        176,
+        -145,
+        -168
+      ],
+      [
+        159,
+        -145,
+        -168
+      ],
+      [
+        159,
+        -145,
+        -175.5
+      ],
+      [
+        145,
+        -145,
+        -175.5
+      ]
+    ],
+    "radiusMM": 1.35,
+    "coldMM3": {
+      "ez.centre.thermostat.poppet": 11.263692
+    },
+    "at9MM3": {}
+  },
+  "pumpStudy": {
+    "unresolved": true,
+    "trialPathMM": [
+      [
+        128,
+        -145,
+        -156
+      ],
+      [
+        98.9999994635582,
+        -145,
+        -156
+      ],
+      [
+        98.9999994635582,
+        -145,
+        -162.887305021286
+      ],
+      [
+        98.9999994635582,
+        -190.50000607967377,
+        -162.887305021286
+      ]
+    ],
+    "radiusMM": 3,
+    "blockedMM3": {
+      "ez.centre.upper.oil.pan": 196.717709,
+      "ez.centre.thermostat.seat": 83.43455,
+      "ez.centre.upper.oil.pan.chain.land": 91.739909
+    },
+    "envelopeEndY_MM": -152,
+    "spindleSurvey": [
+      {
+        "radiusMM": 15,
+        "overlapMM3": {
+          "ez.centre.upper.oil.pan": 4991.753852,
+          "ez.centre.upper.oil.pan.chain.land": 2327.919321
+        }
+      },
+      {
+        "radiusMM": 20,
+        "overlapMM3": {
+          "ez.centre.upper.oil.pan": 8874.192501,
+          "ez.centre.upper.oil.pan.chain.land": 4138.511171
+        }
+      },
+      {
+        "radiusMM": 25,
+        "overlapMM3": {
+          "ez.centre.upper.oil.pan": 13863.476029,
+          "ez.centre.thermostat.seat": 976.562558,
+          "ez.centre.upper.oil.pan.chain.land": 6463.957413
+        }
+      }
+    ]
+  },
+  "installed": 8404,
+  "pairs": [
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.cooler.crossover.elbow"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.bridge"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.cage"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.flange"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.gasket"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.housing"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.jiggle.pin"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.poppet"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.seat"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.spring"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.thermostat.stem"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "ez.centre.upper.oil.pan"
+    ],
+    [
+      "ez.centre.thermostat.capsule",
+      "p06.lines.pressure.hose"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.cooler.crossover.elbow"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.bridge"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.cage"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.flange"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.gasket"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.jiggle.pin"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.seat"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.spring"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.thermostat.stem"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "ez.centre.upper.oil.pan"
+    ],
+    [
+      "ez.centre.thermostat.poppet",
+      "p06.lines.pressure.hose"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.cooler.crossover.elbow"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.bridge"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.cage"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.flange"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.jiggle.pin"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.seat"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.thermostat.stem"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "ez.centre.upper.oil.pan"
+    ],
+    [
+      "ez.centre.thermostat.spring",
+      "p06.lines.pressure.hose"
+    ]
+  ],
+  "states": [
+    {
+      "liftMM": 0.0,
+      "faceGapMM": 0.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 15.000001,
+      "axialTurnGapMM": 2.393926,
+      "chamberMM": 15.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 0.25,
+      "faceGapMM": 0.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 14.750001,
+      "axialTurnGapMM": 2.343926,
+      "chamberMM": 14.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 0.5,
+      "faceGapMM": 0.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 14.500001,
+      "axialTurnGapMM": 2.293926,
+      "chamberMM": 14.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 0.75,
+      "faceGapMM": 0.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 14.250001,
+      "axialTurnGapMM": 2.243926,
+      "chamberMM": 14.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 1.0,
+      "faceGapMM": 1.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 14.000001,
+      "axialTurnGapMM": 2.193926,
+      "chamberMM": 14.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 1.25,
+      "faceGapMM": 1.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 13.750001,
+      "axialTurnGapMM": 2.143926,
+      "chamberMM": 13.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 1.5,
+      "faceGapMM": 1.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 13.500001,
+      "axialTurnGapMM": 2.093926,
+      "chamberMM": 13.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 1.75,
+      "faceGapMM": 1.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 13.250001,
+      "axialTurnGapMM": 2.043926,
+      "chamberMM": 13.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 2.0,
+      "faceGapMM": 2.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 13.000001,
+      "axialTurnGapMM": 1.993926,
+      "chamberMM": 13.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 2.25,
+      "faceGapMM": 2.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 12.750001,
+      "axialTurnGapMM": 1.943926,
+      "chamberMM": 12.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 2.5,
+      "faceGapMM": 2.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 12.500001,
+      "axialTurnGapMM": 1.893926,
+      "chamberMM": 12.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 2.75,
+      "faceGapMM": 2.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 12.250001,
+      "axialTurnGapMM": 1.843926,
+      "chamberMM": 12.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 3.0,
+      "faceGapMM": 3.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 12.000001,
+      "axialTurnGapMM": 1.793926,
+      "chamberMM": 12.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 3.25,
+      "faceGapMM": 3.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 11.750001,
+      "axialTurnGapMM": 1.743926,
+      "chamberMM": 11.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 3.5,
+      "faceGapMM": 3.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 11.500001,
+      "axialTurnGapMM": 1.693926,
+      "chamberMM": 11.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 3.75,
+      "faceGapMM": 3.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 11.250001,
+      "axialTurnGapMM": 1.643926,
+      "chamberMM": 11.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 4.0,
+      "faceGapMM": 4.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 11.000001,
+      "axialTurnGapMM": 1.593926,
+      "chamberMM": 11.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 4.25,
+      "faceGapMM": 4.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 10.750001,
+      "axialTurnGapMM": 1.543926,
+      "chamberMM": 10.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 4.5,
+      "faceGapMM": 4.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 10.500001,
+      "axialTurnGapMM": 1.493926,
+      "chamberMM": 10.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 4.75,
+      "faceGapMM": 4.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 10.250001,
+      "axialTurnGapMM": 1.443926,
+      "chamberMM": 10.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 5.0,
+      "faceGapMM": 5.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 10.000001,
+      "axialTurnGapMM": 1.393926,
+      "chamberMM": 10.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 5.25,
+      "faceGapMM": 5.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 9.750001,
+      "axialTurnGapMM": 1.343926,
+      "chamberMM": 9.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 5.5,
+      "faceGapMM": 5.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 9.500001,
+      "axialTurnGapMM": 1.293926,
+      "chamberMM": 9.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 5.75,
+      "faceGapMM": 5.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 9.250001,
+      "axialTurnGapMM": 1.243926,
+      "chamberMM": 9.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 6.0,
+      "faceGapMM": 6.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 9.000001,
+      "axialTurnGapMM": 1.193926,
+      "chamberMM": 9.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 6.25,
+      "faceGapMM": 6.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 8.750001,
+      "axialTurnGapMM": 1.143926,
+      "chamberMM": 8.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 6.5,
+      "faceGapMM": 6.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 8.500001,
+      "axialTurnGapMM": 1.093926,
+      "chamberMM": 8.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 6.75,
+      "faceGapMM": 6.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 8.250001,
+      "axialTurnGapMM": 1.043926,
+      "chamberMM": 8.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 7.0,
+      "faceGapMM": 7.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 8.000001,
+      "axialTurnGapMM": 0.993926,
+      "chamberMM": 8.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 7.25,
+      "faceGapMM": 7.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 7.750001,
+      "axialTurnGapMM": 0.943926,
+      "chamberMM": 7.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 7.5,
+      "faceGapMM": 7.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 7.500001,
+      "axialTurnGapMM": 0.893926,
+      "chamberMM": 7.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 7.75,
+      "faceGapMM": 7.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 7.250001,
+      "axialTurnGapMM": 0.843926,
+      "chamberMM": 7.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 8.0,
+      "faceGapMM": 8.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 7.000001,
+      "axialTurnGapMM": 0.793926,
+      "chamberMM": 7.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 8.25,
+      "faceGapMM": 8.25,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 6.750001,
+      "axialTurnGapMM": 0.743926,
+      "chamberMM": 6.750008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 8.5,
+      "faceGapMM": 8.5,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 6.500001,
+      "axialTurnGapMM": 0.693926,
+      "chamberMM": 6.500008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 8.75,
+      "faceGapMM": 8.75,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 6.250001,
+      "axialTurnGapMM": 0.643926,
+      "chamberMM": 6.250008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    },
+    {
+      "liftMM": 9.0,
+      "faceGapMM": 9.0,
+      "guideMM": 0.649367,
+      "stemGapMM": 0.099882,
+      "engagedMM": 6.000001,
+      "axialTurnGapMM": 0.593926,
+      "chamberMM": 6.000008,
+      "largestContactGapMM": 0.0,
+      "maxOverlapMM3": 0.0
+    }
+  ],
+  "oldWebMM3": 125.5043,
+  "offsetStemMM3": 9.4999
+}

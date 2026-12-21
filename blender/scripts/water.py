@@ -4,11 +4,13 @@ from pathlib import Path
 from mathutils import Vector
 assert bpy.app.background
 root=Path(__file__).resolve().parents[2]
-stage=root/'.work/water06'
+valve_only='--thermostat' in sys.argv
+stage=root/('.work/thermo06' if valve_only else '.work/water06')
 dest=stage/'new'
 dest.mkdir(exist_ok=True)
 layout=json.loads((stage/'water.json').read_text())
 for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
+    if valve_only and source!='EngineExterior':continue
     if '--oil-only' in sys.argv and source!='EngineOil':continue
     bpy.ops.wm.open_mainfile(filepath=str(root/('blender/systems/'+source+'.blend')))
     scene=bpy.context.scene
@@ -78,6 +80,8 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
                                   ((c-a).dot(u)/.003,1-max(height/.003,.00001))]):
                         uv.data[j].uv=t
         tag=' LU-02562 / CO-02659. Ports, routes and fastening dimensions estimated.'
+        if key.startswith('ez.centre.thermostat.') and valve_only:
+            tag=' CO-02420. Minimum 9 mm lift at 95 C. Guide, stem and cage dimensions estimated.'
         for suffix,label in [('cooler.return','Aft cooler elbow'),('cooler.supply','Front cooler hose'),
                              ('cooler.crossover','Cooler water pipe')]:
             if key=='ez.centre.'+suffix:o['part']=label
@@ -85,7 +89,7 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
         m.update()
         count+=1
     print(source,'revised',count,'objects',len(scene.objects),flush=True)
-    assert count==(37 if exterior else 1)
+    assert count==(3 if valve_only else 37 if exterior else 1)
     bpy.context.view_layer.update()
     bpy.ops.export_scene.gltf(filepath=str(dest/(output+'.glb')),use_active_scene=True,export_extras=True,export_yup=True,export_format='GLB')
     bpy.ops.wm.save_as_mainfile(filepath=str(dest/(source+'.blend')),compress=True,copy=True,relative_remap=False)

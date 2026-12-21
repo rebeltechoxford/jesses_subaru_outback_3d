@@ -1,6 +1,7 @@
 import {
   BufferGeometry, CircleGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshBasicMaterial,
 } from "three";
+import { valveMotion } from "./thermostat.mjs";
 import cuts from "./dist/cooler-cuts.json";
 
 // Caps are sampled from the installed GLBs at the three inspection planes.
@@ -69,7 +70,7 @@ export function coolerStudy(root, panel, choose) {
     button.onclick = () => choose(stage,value);
     row.append(button);
   }
-  return function show(section, mode, at) {
+  return function show(section, mode, at, lift) {
     const active = ["saddle","hoses","thermostat"].includes(section);
     if (active && !row.parentNode) panel.querySelector("[data-oil]").after(row);
     if (!active) row.remove();
@@ -78,6 +79,9 @@ export function coolerStudy(root, panel, choose) {
       : section === "saddle" ? ({50:"152",45:"159"})[at] : null;
     group.visible = !!plane;
     for (const layer of group.children) layer.visible = layer.name === plane;
+    if (plane === "145")
+      for (const mesh of group.getObjectByName(plane).children)
+        valveMotion(mesh,mesh.name,lift,true);
     for (const b of row.children) {
       const value = Number(b.dataset.plane);
       b.setAttribute("aria-pressed",section === b.dataset.stage && (section !== "saddle" || (!!plane && value===at)));

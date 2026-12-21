@@ -1269,7 +1269,7 @@ const contacts = fs
   .split(/\r?\n/)
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2229);
+assert.equal(contacts.length, 2227);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1721,8 +1721,8 @@ import { valvePose } from "../valvetrain.mjs";
     const water = JSON.parse(fs.readFileSync("dist/water-fit.json"));
     assert.equal(water.installed,8404);
     assert.equal(new Set(water.checked).size,39);
-    assert.equal(water.contacts.length,43);
-    assert.ok(water.candidates===381 && water.jacketIntersectionMM3>100);
+    assert.equal(water.contacts.length,42);
+    assert.ok(water.candidates===389 && water.jacketIntersectionMM3>100);
     assert.ok(Math.max(...Object.values(water.residualMM3))<.02);
     assert.equal(Object.keys(water.gauges).length,5);
     assert.ok(Object.values(water.gauges).every(g=>g.obstructionMM3<.001 && g.offsetMM3>1));
@@ -1775,6 +1775,36 @@ import { valvePose } from "../valvetrain.mjs";
     assert.ok(cooler.ports.every(p => p.missingMM3<.001 && p.offsetOverlapMM3>30));
     assert.ok(cooler.pumpPort.offsetOverlapMM3>10);
     assert.ok(Math.min(...Object.values(cooler.coverGapsMM))>.05);
+    const valve=JSON.parse(fs.readFileSync("dist/thermostat-fit.json"));
+    assert.equal(valve.installed,water.installed);
+    assert.equal(valve.pairs.length,33);
+    assert.equal(valve.states.length,37);
+    assert.ok(valve.oldWebMM3>120 && valve.offsetStemMM3>5);
+    assert.ok(valve.throughValve.coldMM3["ez.centre.thermostat.poppet"]>10);
+    assert.deepEqual(valve.throughValve.at9MM3,{});
+    assert.ok(valve.pumpStudy.unresolved && valve.pumpStudy.blockedMM3["ez.centre.thermostat.seat"]>80);
+    const { valveMotion }=await import("../thermostat.mjs");
+    const thermo=k=>engine.get("ez.centre.thermostat."+k);
+    const coldMesh=["poppet","spring","capsule","stem","cage"].map(thermo);
+    const original=coldMesh.map(m=>m.geometry.attributes.position.array.slice());
+    // The two arms extend past the seating face. Sample the annular web.
+    const cage=thermo("cage").geometry.attributes.position;
+    const web=Math.max(...Array.from({length:cage.count},(_,i)=>
+      Math.hypot(cage.getY(i)+.156,cage.getZ(i)-.145)<.014 ? cage.getX(i) : -Infinity));
+    const stops=[...valve.states,...valve.states.slice().reverse()];
+    for(const [i,r] of stops.entries()){
+      assert.equal(r.liftMM,Math.min(i,73-i)/4);
+      assert.ok(r.stemGapMM>.099 && r.stemGapMM<.101 && r.engagedMM>=5.999);
+      assert.ok(r.chamberMM>5.99 && r.guideMM>.64 && r.axialTurnGapMM>.54);
+      assert.ok(r.maxOverlapMM3<.001 && r.largestContactGapMM<.0001);
+      for(const m of coldMesh)valveMotion(m,m.userData.occurrence,r.liftMM);
+      const extent=k=>bounds(thermo(k));
+      close(1000*(extent("flange").min.x-extent("poppet").max.x),r.liftMM);
+      close(1000*(extent("spring").max.x-extent("poppet").min.x),0);
+      close(1000*(extent("spring").min.x-web),0);
+      close(1000*(extent("capsule").max.x-extent("stem").min.x),r.engagedMM);
+    }
+    coldMesh.forEach((m,i)=>assert.deepEqual(m.geometry.attributes.position.array,original[i]));
     const cuts=JSON.parse(fs.readFileSync("dist/cooler-cuts.json"));
     for (const tag of ["valve","wax","pin","seal","casting","union"])
       assert.ok(cuts[145].some(c=>c.tag===tag && c.triangles.length>0));
@@ -1895,7 +1925,7 @@ import { valvePose } from "../valvetrain.mjs";
 }
 assert.equal(checkedGeometries.size, 1908);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1966172);
+assert.equal(texturedTriangles, 1966748);
 const lands = [...engine.values()].filter(o=>o.userData.chainLand);
 assert.equal(lands.length, 5);
 for (const land of lands) {
