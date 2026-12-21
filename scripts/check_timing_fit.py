@@ -31,7 +31,7 @@ assert report['ez36-internals']['count']==0
 # For each connected shell whose bounds fit inside the other mesh, evaluate
 # the oriented solid angle from a representative vertex in both directions.
 outside=load(assets,['ez36'])
-assert len(outside)==1192
+assert len(outside)==1193
 def containment(a,b):
     keys=list(b)
     boxes=np.array([[v.min(0),v.max(0)] for v,f,m in b.values()])

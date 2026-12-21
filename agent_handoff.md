@@ -1,5 +1,19 @@
 # Raven handoff • 2010 Outback 3.6R Limited AWD
 
+## Phase 06 · Lower pan, pickup and drain · 20 December 2026
+
+[Lower pan travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=sump&travel=0#engine-crank) · [Inside the sump](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=inside&travel=22#engine-crank) · [13 lower bolts](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=lower&bolt=1&travel=22#engine-crank) · [Open drain](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=drain&travel=0#engine-crank) · [Fit report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/sump-fit.json)
+
+Private preview published and verified. Rebuilt the lower oil pan with a continuous inboard seal, a formed bowl, three pressed ribs, a ring magnet, a through drain and a separate washer and plug. The thirteen fasteners now pass through the lip into blind receivers. Split the upper casting at the land and trimmed its ribs, cooler interface and return beds. In Crank install choose Oil pans to follow the pickup into the bowl, inspect the bead or move the plug from either side.
+
+The 8,362-part assembly cleared all 369 lower pan positions. The closest pump clearance was 2.409 mm and the screen-to-bowl minimum was 7.447 mm. All thirteen straight probe envelopes cleared and thirteen displaced controls caught interference. The twelve upper mounts retained their previous access results. Both 3,640-position coupled sweeps, 4,326 crank samples, the 360-angle installed case check, material audit, browser checks at 390, 1024 and 1350 px, local tests and staged Site tests passed.
+
+A separate upper casting check found a 0.02002 mm modeled split at the cooler pad on two rays and no facing wall on a third. The saddle and ports need a section review. The stamping, seated seal, holes, magnet, tool access and threads are estimated. The largest lower bolt deviation from the normalized drawing is 8.15 mm. Seven upper approaches remain obstructed. Actual sealing, support, device and expert review remain open. Preserve the Phase 03 watchlist.
+
+Next in Phase 06, trace the upper pan to cooler interface on both sides of the pad with the gallery and shaft openings visible. Start with scripts/oil_layout.py and the three probes in scripts/check_sump.py. Resolve any unintended openings while retaining flow paths, rebuild the staged sources and rerun installed checks. Then continue the repair prerequisite review. Read documentation/phase06-sump.md before rebuilding. Phase 07 remains gated on independent acceptance.
+
+[Lower pan and pickup checks](documentation/phase06-sump.md)
+
 ## Phase 06 · Twelve upper pan mounts · 20 December 2026
 
 [Bolt map](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=bolts&bolt=1&travel=45#engine-crank) · [Bolt travel](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=seat&bolt=1&travel=18.25#engine-crank) · [Rear well](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=seat&bolt=2&travel=45#engine-crank) · [Cooler interference](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=bolts&bolt=9&travel=45#engine-crank) · [Gasket](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?case=assemble&stage=pan&pan=land&bolt=1&travel=0#engine-crank) · [Access report](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/pan-mounts.json)

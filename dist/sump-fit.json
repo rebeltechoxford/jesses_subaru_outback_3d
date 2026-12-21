@@ -1,0 +1,275 @@
+{
+  "scope": "Lower pan rigid preview. Reconstructed dimensions, clearances and installed bead. No sealing, service or tool approval.",
+  "installed": 8362,
+  "changed": 50,
+  "withdrawalMM": 22,
+  "strokeMM": 92,
+  "stepMM": 0.25,
+  "positions": 369,
+  "moving": [
+    "ez.centre.drain.boss",
+    "ez.centre.drain.plug.hex",
+    "ez.centre.drain.plug.seat",
+    "ez.centre.lower.oil.pan",
+    "ez.centre.stamped.lip",
+    "ez.centre.sump.magnet",
+    "ez.centre.sump.pressing.0",
+    "ez.centre.sump.pressing.1",
+    "ez.centre.sump.pressing.2",
+    "ez.centre.sump.seal"
+  ],
+  "fixed": [
+    "ez.centre.bell.seat.8",
+    "ez.centre.bell.seat.9",
+    "ez.centre.cooler.mount",
+    "ez.centre.lower.pan.land",
+    "ez.centre.pan.mount.1.boss",
+    "ez.centre.pan.mount.10.boss",
+    "ez.centre.pan.mount.11.boss",
+    "ez.centre.pan.mount.12.boss",
+    "ez.centre.pan.mount.2.boss",
+    "ez.centre.pan.mount.3.boss",
+    "ez.centre.pan.mount.4.boss",
+    "ez.centre.pan.mount.5.boss",
+    "ez.centre.pan.mount.6.boss",
+    "ez.centre.pan.mount.7.boss",
+    "ez.centre.pan.mount.8.boss",
+    "ez.centre.pan.mount.9.boss",
+    "ez.centre.pan.rib.-1.0",
+    "ez.centre.pan.rib.-1.1",
+    "ez.centre.pan.rib.-1.2",
+    "ez.centre.pan.rib.-1.3",
+    "ez.centre.pan.rib.-1.4",
+    "ez.centre.pan.rib.1.0",
+    "ez.centre.pan.rib.1.1",
+    "ez.centre.pan.rib.1.2",
+    "ez.centre.pan.rib.1.3",
+    "ez.centre.pan.rib.1.4",
+    "ez.centre.pressure.boss",
+    "ez.centre.pressure.port",
+    "ez.centre.upper.oil.pan",
+    "ez.centre.upper.oil.pan.chain.land",
+    "ez.centre.upper.pan.flange",
+    "oil.bed.LH",
+    "oil.bed.RH",
+    "oil.gallery.0",
+    "oil.panSeal",
+    "oil.strainerSeal",
+    "oil.valve.body",
+    "oil.valve.piston",
+    "oil.valve.plug",
+    "oil.valve.spring",
+    "oil.valve.washer",
+    "seam.pan.bell.seat.10",
+    "seam.pan.bell.seat.7",
+    "seam.pan.bellhousing.flange",
+    "seam.pan.machined.bell.face",
+    "seam.pan.rear.rib.5",
+    "seam.pan.rear.rib.6",
+    "tm.pump.annulus",
+    "tm.pump.back",
+    "tm.pump.bend",
+    "tm.pump.bolt.0",
+    "tm.pump.bolt.1",
+    "tm.pump.bolt.2",
+    "tm.pump.bolt.3",
+    "tm.pump.bolt.4",
+    "tm.pump.bolt.5",
+    "tm.pump.coupling",
+    "tm.pump.ear.0",
+    "tm.pump.ear.1",
+    "tm.pump.ear.2",
+    "tm.pump.ear.3",
+    "tm.pump.ear.4",
+    "tm.pump.ear.5",
+    "tm.pump.grate.-1",
+    "tm.pump.grate.-2",
+    "tm.pump.grate.-3",
+    "tm.pump.grate.0",
+    "tm.pump.grate.1",
+    "tm.pump.grate.2",
+    "tm.pump.grate.3",
+    "tm.pump.housing",
+    "tm.pump.lid",
+    "tm.pump.oring.-1",
+    "tm.pump.oring.1",
+    "tm.pump.pickup",
+    "tm.pump.pin",
+    "tm.pump.port.-1",
+    "tm.pump.port.1",
+    "tm.pump.rotor",
+    "tm.pump.screen",
+    "tm.pump.seal",
+    "tm.pump.shaft"
+  ],
+  "sites": [
+    {
+      "site": 1,
+      "id": "ez.centre.sump.0.hex",
+      "washer": "ez.centre.sump.0.seat",
+      "centerMM": [
+        0,
+        76
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 3.53
+    },
+    {
+      "site": 2,
+      "id": "ez.centre.sump.1.hex",
+      "washer": "ez.centre.sump.1.seat",
+      "centerMM": [
+        -51,
+        71
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 1.57
+    },
+    {
+      "site": 3,
+      "id": "ez.centre.sump.2.hex",
+      "washer": "ez.centre.sump.2.seat",
+      "centerMM": [
+        -76,
+        19
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 1.49
+    },
+    {
+      "site": 4,
+      "id": "ez.centre.sump.3.hex",
+      "washer": "ez.centre.sump.3.seat",
+      "centerMM": [
+        -93,
+        -40
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 3.26
+    },
+    {
+      "site": 5,
+      "id": "ez.centre.sump.4.hex",
+      "washer": "ez.centre.sump.4.seat",
+      "centerMM": [
+        -93,
+        -91
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 4.74
+    },
+    {
+      "site": 6,
+      "id": "ez.centre.sump.5.hex",
+      "washer": "ez.centre.sump.5.seat",
+      "centerMM": [
+        -87,
+        -144
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 2.79
+    },
+    {
+      "site": 7,
+      "id": "ez.centre.sump.6.hex",
+      "washer": "ez.centre.sump.6.seat",
+      "centerMM": [
+        -47,
+        -169
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 8.15
+    },
+    {
+      "site": 8,
+      "id": "ez.centre.sump.7.hex",
+      "washer": "ez.centre.sump.7.seat",
+      "centerMM": [
+        47,
+        -169
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 6.97
+    },
+    {
+      "site": 9,
+      "id": "ez.centre.sump.8.hex",
+      "washer": "ez.centre.sump.8.seat",
+      "centerMM": [
+        92,
+        -126
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 2.99
+    },
+    {
+      "site": 10,
+      "id": "ez.centre.sump.9.hex",
+      "washer": "ez.centre.sump.9.seat",
+      "centerMM": [
+        93,
+        -74
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 1.67
+    },
+    {
+      "site": 11,
+      "id": "ez.centre.sump.10.hex",
+      "washer": "ez.centre.sump.10.seat",
+      "centerMM": [
+        93,
+        -23
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 1.43
+    },
+    {
+      "site": 12,
+      "id": "ez.centre.sump.11.hex",
+      "washer": "ez.centre.sump.11.seat",
+      "centerMM": [
+        78,
+        25
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 0.9
+    },
+    {
+      "site": 13,
+      "id": "ez.centre.sump.12.hex",
+      "washer": "ez.centre.sump.12.seat",
+      "centerMM": [
+        52,
+        71
+      ],
+      "probeHits": [],
+      "projectionDeltaMM": 2.16
+    }
+  ],
+  "beadAreaMM2": 2473.642,
+  "pumpMinMM": 2.40856,
+  "screenFloorMM": 7.44733,
+  "coolerReview": {
+    "yMM": -159,
+    "sections": [
+      {
+        "zMM": -188,
+        "plateEndMM": -129.00002,
+        "splitMM": 0.02002
+      },
+      {
+        "zMM": -184,
+        "plateEndMM": -129.00002,
+        "splitMM": 0.02002
+      },
+      {
+        "zMM": -181,
+        "plateEndMM": -129.00002,
+        "splitMM": null
+      }
+    ],
+    "scope": "Separate upper casting interface. A null split has no facing RH wall on that ray. Review the pad and transfer bores before signoff."
+  },
+  "maxJoinResidueMM3": 0.012688
+}

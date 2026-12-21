@@ -6,6 +6,7 @@ import {
   MeshStandardMaterial,
   Vector3,
 } from "three";
+import sump from "./dist/sump-fit.json";
 import mounts from "./dist/pan-mounts.json";
 import report from "./dist/pan-install.json";
 import slices from "./dist/pan-sections.json";
@@ -56,6 +57,17 @@ export function panInstall(root, panel, el, refresh, move) {
     ring.add(new window.Option(s.label, String(ring.length + 1)));
   const site = controls.querySelector("[data-pan-site]");
   const bolts = new Set(mounts.sites.map((s) => s.id));
+  const lower = controls.querySelector("[data-sump-site]");
+  for (const s of sump.sites)
+    lower.add(new window.Option("Bolt " + s.site, String(s.site)));
+  lower.onchange = () => refresh(true);
+  const assembly = new Set(sump.moving);
+  const support = new Set(sump.fixed);
+  const hardware = new Set(sump.sites.flatMap(s => [s.id, s.washer]));
+  const lowerView = () => ["sump","inside","lower","drain"].includes(view.value);
+  const lowerSite = () => sump.sites[lower.selectedIndex];
+  const stroke = () => ["lower", "drain", "inside"].includes(view.value) ? sump.withdrawalMM :
+    fitting() ? mounts.strokeMM : lowerView() ? sump.strokeMM : report.travelMM;
   const fitting = () => view.value === "bolts" || view.value === "seat";
   const current = () => mounts.sites[site.selectedIndex];
   for (const s of mounts.sites)
@@ -74,12 +86,14 @@ export function panInstall(root, panel, el, refresh, move) {
   const row = () => report.seals[ring.selectedIndex];
   const section = () => view.value === "section" || view.value === "detail";
   view.onchange = () => {
-    if (fitting() !== pose.bolting)
-      move(fitting() ? mounts.strokeMM : report.travelMM);
+    if (stroke() !== pose.max || pose.lowerView !== lowerView())
+      move(stroke());
     refresh(true);
   };
   ring.onchange = () => refresh(true);
   function reset(params) {
+    lower.value = params.get("bolt") || "1";
+    if (lower.selectedIndex < 0) lower.selectedIndex = 0;
     site.value = params.get("bolt") || "1";
     if (site.selectedIndex < 0) site.selectedIndex = 0;
     view.value = params.get("pan") || "joint";
@@ -88,7 +102,7 @@ export function panInstall(root, panel, el, refresh, move) {
     if (ring.selectedIndex < 0) ring.selectedIndex = 0;
   }
   function set(value) {
-    const max = fitting() ? mounts.strokeMM : report.travelMM;
+    const max = stroke();
     const travel = Math.min(
       max,
       Math.max(
@@ -98,7 +112,7 @@ export function panInstall(root, panel, el, refresh, move) {
     );
     return {
       stage: "pan",
-      bolting: fitting(),
+      lowerView: lowerView(),
       travel,
       max,
       remaining: max - travel,
@@ -114,6 +128,7 @@ export function panInstall(root, panel, el, refresh, move) {
     }
     panel.dataset.panView = view.value;
     site.hidden = !fitting();
+    lower.hidden = view.value !== "lower";
     ring.hidden = !section() && view.value !== "block";
     if (!section()) return;
     if (!cache.has(ring.value)) {
@@ -133,6 +148,27 @@ export function panInstall(root, panel, el, refresh, move) {
   }
   function place(o, id) {
     if (section()) return;
+    if (lowerView()) {
+      const mode = view.value;
+      const lid = assembly.has(id);
+      o.visible = lid || ((mode === "sump" || mode === "lower") && support.has(id))
+        || (mode === "lower" && hardware.has(id));
+      if (!o.visible) return;
+      if (id === "ez.centre.sump.seal") o.material = bead;
+      if (id === "ez.centre.sump.magnet") o.material = colors.gallery;
+      if (mode === "lower") {
+        if (id === lowerSite().id || id === lowerSite().washer) {
+          o.material = colors.ring;
+          o.position.y -= pose.remaining / 1000;
+        } else if (hardware.has(id)) o.material = bead;
+      } else if (mode === "drain" || mode === "inside") {
+        if (id.endsWith("drain.plug.hex")) {
+          o.material = colors.ring;
+          o.position.y -= pose.remaining / 1000;
+        } else if (id.endsWith("drain.plug.seat")) o.material = bead;
+      } else if (lid) o.position.y -= pose.remaining / 1000;
+      return;
+    }
     if (fitting() && bolts.has(id)) {
       o.visible = true;
       if (id === current().id) {
@@ -161,7 +197,21 @@ export function panInstall(root, panel, el, refresh, move) {
         root.localToWorld(new Vector3(x, y, z).multiplyScalar(0.001)),
       );
     }
-    if (fitting()) {
+    if (lowerView()) {
+      if (view.value === "drain") {
+        point(-69, -275 - pose.remaining, -60);
+        point(1, -247, 10);
+      } else if (view.value === "inside") {
+        point(-103, -265, -86);
+        point(103, -196, 179);
+      } else if (view.value === "lower") {
+        point(-134, -268, -100);
+        point(134, -185, 183);
+      } else {
+        point(-172, -270 - pose.remaining, -183);
+        point(172, -106, 184);
+      }
+    } else if (fitting()) {
       if (view.value === "bolts") {
         point(-211, -206, -211);
         point(211, -106, 224);
@@ -192,6 +242,10 @@ export function panInstall(root, panel, el, refresh, move) {
   }
   function direction() {
     return {
+      sump: [-0.86, -0.23, -0.58],
+      inside: [0.05, 1, 0.28],
+      lower: [0, -1, 0.006],
+      drain: [-0.68, -1, -0.3],
       bolts: [0, -1, 0.006],
       seat:
         current().seatMM === -135
@@ -231,6 +285,14 @@ export function panInstall(root, panel, el, refresh, move) {
       "ME-03440 · " + note + " Estimated fit.",
     ];
     const [name, text] = {
+      sump: ["Lower pan · " + gap,
+        "Gold marks the liquid gasket. The pickup clears the pan during travel. Bolts removed."],
+      inside: ["Sump · " + (pose.remaining ? "plug out " + pose.remaining + " mm" : "plug seated"),
+        "Gold traces the bead inside all 13 holes. The blue ring is the magnet. Move the slider to withdraw the plug."],
+      lower: ["Lower bolt " + lowerSite().site + " of 13 · " + gap,
+        "Orange marks the selected bolt and washer. View from below in ME-03441 order. Dimensions estimated."],
+      drain: ["Drain plug · " + (pose.remaining ? pose.remaining + " mm out" : "Seated"),
+        "807020010 plug in orange, 11126AA000 washer in gold. Smooth thread envelope. Fit estimated."],
       bolts: caption,
       seat: caption,
       joint: [
@@ -258,8 +320,8 @@ export function panInstall(root, panel, el, refresh, move) {
       id && selected.visible ? selected.userData.part || id : name;
     info.querySelector("span").textContent = text;
     panel.querySelector("[data-ref]").href =
-      manual + "#page=" + (view.value === "joint" || fitting() ? 215 : 214);
-    review.href = fitting() ? "./pan-mounts.json" : "./pan-install.json";
+      manual + "#page=" + (lowerView() ? 216 : view.value === "joint" || fitting() ? 215 : 214);
+    review.href = lowerView() ? "./sump-fit.json" : fitting() ? "./pan-mounts.json" : "./pan-install.json";
     review.textContent = "Fit checks";
     link.href = "./assets/ez36-oil.glb";
     link.download = "ez36-oil.glb";
@@ -273,16 +335,17 @@ export function panInstall(root, panel, el, refresh, move) {
     direction,
     describe,
     get canAdvance() {
-      return fitting() && site.selectedIndex < 11;
+      return view.value === "lower" ? lower.selectedIndex < 12 : fitting() && site.selectedIndex < 11;
     },
     next() {
+      if (view.value === "lower") lower.selectedIndex = (lower.selectedIndex + 1) % 13;
       if (fitting()) site.selectedIndex = (site.selectedIndex + 1) % 12;
     },
     get active() {
       return pose?.stage === "pan";
     },
     get follow() {
-      return section() || view.value === "land" || view.value === "seat";
+      return lowerView() || section() || view.value === "land" || view.value === "seat";
     },
   };
 }

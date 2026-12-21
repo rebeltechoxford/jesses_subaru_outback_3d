@@ -117,7 +117,23 @@ def export(source, output):
         pieces=[s.simplify(.00009) for s in m.decompose() if s.bounding_box()[1]<-180.999]
         s=merge(pieces).to_mesh64()
         xyz=(s.vert_properties*.001).astype('float32').astype(float)*1000
-        g=trimesh.Trimesh(xyz,s.tri_verts,process=False)
+        # Exact boolean seams can collapse onto a line at glTF precision.
+        # Retriangulate across the longest edge without moving the samples.
+        xyz,key=np.unique(xyz,axis=0,return_inverse=True)
+        faces=key[s.tri_verts]
+        faces=faces[(np.diff(np.sort(faces),axis=1)>0).all(1)]
+        for attempt in range(40):
+            g=trimesh.Trimesh(xyz,faces,process=False)
+            bad=np.flatnonzero(~g.nondegenerate_faces())
+            if not len(bad):break
+            i=bad[0]
+            tri=faces[i]
+            edge=np.argmax(np.linalg.norm(xyz[tri]-xyz[np.roll(tri,-1)],axis=1))
+            a,b,c=np.roll(tri,-edge)
+            j,=np.flatnonzero((faces==a).any(1)&(faces==b).any(1)&(np.arange(len(faces))!=i))
+            d,=set(faces[j])-{a,b}
+            faces[i],faces[j]=[a,d,c],[d,b,c]
+        assert abs(g.volume-sum(q.volume() for q in pieces))<.5
         assert g.is_volume and g.nondegenerate_faces().all()
         tri=g.triangles
         # Flat normals and face-local UVs avoid stretching the rough cast

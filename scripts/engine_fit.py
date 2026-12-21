@@ -50,7 +50,7 @@ old=build({'ref.shield01':(wall,faces)})
 previous={}
 hits(exterior,old,previous,0)
 d.update(load('dist/assets',['ez36-internals','ez36-timing','ez36-valves','ez36-oil']))
-assert len(d)==2767
+assert len(d)==2768
 summary['installedMeshes']=len(d)
 base=build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()})
 # Keep the 26 original IDs as a regression fixture. Repositioned thermostat

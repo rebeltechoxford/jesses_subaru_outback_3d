@@ -1161,7 +1161,7 @@ for (const key of ["thermal", "pulley"]) {
     if (m.isMesh) inspectFinish(m);
   });
 }
-const engine = await load("ez36", 1192);
+const engine = await load("ez36", 1193);
 const finishes = new Set();
 for (const [id, mesh] of engine) {
   const data = mesh.userData;
@@ -1260,7 +1260,7 @@ for (const name of [
 ])
   assert.ok(engine.has("ez.centre." + name), name);
 console.log(
-  "Phase 05 · 1192 exterior parts, six 92 mm bores, 17 mapped finishes.",
+  "Phase 05 · 1193 exterior parts, six 92 mm bores, 17 mapped finishes.",
 );
 
 const contacts = fs
@@ -1269,7 +1269,7 @@ const contacts = fs
   .split(/\r?\n/)
   .slice(1)
   .map((r) => r.split(","));
-assert.equal(contacts.length, 2238);
+assert.equal(contacts.length, 2227);
 for (const pair of contacts) {
   const ids = pair.slice(0, 2);
   if (ids.includes("ez.RH.intake.runner.0"))
@@ -1316,7 +1316,7 @@ const coverRows = fs
   .map((line) => line.split(","));
 assert.equal(new Set(coverRows.map((row) => row[0])).size, 28);
 assert.equal(coverRows.length, 28);
-assert.equal(engineFit.installedMeshes, 2767);
+assert.equal(engineFit.installedMeshes, 2768);
 for (const [n, old, part, gap, hits] of coverRows)
   assert.ok(
     engine.has(n) &&
@@ -1672,7 +1672,7 @@ import { valvePose } from "../valvetrain.mjs";
   const cavities = await load("ez36-passages", 3);
   const audit = JSON.parse(fs.readFileSync("dist/passage-report.json"));
   assert.equal(Object.keys(audit.castings).length, 8);
-  assert.equal(audit.installed.otherMeshes, 2757);
+  assert.equal(audit.installed.otherMeshes, 2758);
   assert.equal(audit.installed.otherSurfaceContacts, 0);
   for (const [name, info] of Object.entries(audit.castings)) {
     assert.ok(engine.has(name) && info.removedMM3 > 0);
@@ -1718,6 +1718,26 @@ import { valvePose } from "../valvetrain.mjs";
     assert.equal(fit.seals.length, 10);
     assert.equal(slices.length, 10);
     assert.equal(fit.boltPattern.drawing, 12);
+    const sump = JSON.parse(fs.readFileSync("dist/sump-fit.json"));
+    assert.equal(sump.sites.length, 13);
+    assert.equal(sump.installed, 8362);
+    assert.equal(sump.positions, 369);
+    assert.equal(sump.moving.length, 10);
+    assert.equal(sump.fixed.length, 82);
+    assert.ok(sump.pumpMinMM > 2 && sump.screenFloorMM > 7);
+    assert.ok(sump.maxJoinResidueMM3 < .02);
+    const lower = [...sump.moving, ...sump.sites.flatMap(s=>[s.id,s.washer])].map(k=>engine.get(k));
+    for (const m of lower) m.updateMatrixWorld(true);
+    for (const [i,s] of sump.sites.entries()) {
+      assert.equal(s.site, i+1);
+      assert.deepEqual(s.probeHits, []);
+      assert.equal(engine.get(s.id).userData.sumpSite, s.site);
+      assert.equal(engine.get(s.washer).userData.sumpSite, s.site);
+      const [x,y]=s.centerMM;
+      const ray=new Raycaster(new Vector3((x+.6)*.001,-.292,-(y+.5)*.001),new Vector3(0,1,0));
+      assert.equal(ray.intersectObjects(lower,false)[0]?.object.userData.occurrence,s.id);
+    }
+    assert.equal(engine.get("ez.centre.sump.magnet").userData.catalogue, "31392AA030");
     const mounts=JSON.parse(fs.readFileSync("dist/pan-mounts.json"));
     assert.equal(mounts.positions,2172);
     assert.equal(mounts.sites.length,12);
@@ -1805,9 +1825,9 @@ import { valvePose } from "../valvetrain.mjs";
   assert.equal(audit.relief.liftMMAndExposedWidth.at(-1)[1], 1);
   assert.equal(oil.get("oil.valve.spring").userData.section, "relief");
 }
-assert.equal(checkedGeometries.size, 1891);
+assert.equal(checkedGeometries.size, 1892);
 // Reconciled with audit_materials.py after boring both case exports.
-assert.equal(texturedTriangles, 1896312);
+assert.equal(texturedTriangles, 1928696);
 const lands = [...engine.values()].filter(o=>o.userData.chainLand);
 assert.equal(lands.length, 5);
 for (const land of lands) {
@@ -2664,7 +2684,7 @@ console.log(
   "Phase 06 · 179 internal meshes, 7 mains, 6 stations, 4,326 kinematic rows and 0 contacts in 180 frames.",
 );
 const caseFit = JSON.parse(fs.readFileSync("dist/case-fit.json"));
-assert.equal(caseFit.installedMeshes, 1226);
+assert.equal(caseFit.installedMeshes, 1227);
 assert.deepEqual(caseFit.installedContacts, []);
 assert.deepEqual(
   caseFit.shaftJoints.map((j) => j.planeMM),

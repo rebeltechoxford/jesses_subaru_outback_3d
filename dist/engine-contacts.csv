@@ -1901,24 +1901,15 @@ ez.centre.lever.pivot.1,ez.centre.pivot.fixing.1.seat,accessories,accessories,fa
 ez.centre.lever.pivot.1,ez.centre.tension.arm,accessories,accessories,accessory or mount
 ez.centre.lever.pivot.1,ez.centre.timing.cover,accessories,timing,accessory or mount
 ez.centre.lower.oil.pan,ez.centre.stamped.lip,sump,sump,casting or fitted detail
+ez.centre.lower.oil.pan,ez.centre.sump.magnet,sump,sump,casting or fitted detail
 ez.centre.lower.oil.pan,ez.centre.sump.pressing.0,sump,sump,casting or fitted detail
 ez.centre.lower.oil.pan,ez.centre.sump.pressing.1,sump,sump,casting or fitted detail
 ez.centre.lower.oil.pan,ez.centre.sump.pressing.2,sump,sump,casting or fitted detail
-ez.centre.lower.oil.pan,ez.centre.upper.oil.pan.chain.land,sump,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.pan.mount.2.boss,oil,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.pan.mount.4.boss,oil,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.pan.mount.6.boss,oil,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.pan.mount.8.boss,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.-1.0,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.-1.1,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.-1.2,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.-1.3,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.-1.4,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.1.0,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.1.1,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.1.2,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.1.3,oil,oil,casting or fitted detail
-ez.centre.lower.pan.land,ez.centre.pan.rib.1.4,oil,oil,casting or fitted detail
+ez.centre.lower.pan.land,ez.centre.stamped.lip,oil,sump,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.sump.seal,oil,oil,sealing interface
 ez.centre.lower.pan.land,ez.centre.upper.oil.pan,oil,oil,casting or fitted detail
 ez.centre.lower.pan.land,ez.centre.upper.oil.pan.chain.land,oil,oil,casting or fitted detail
@@ -2092,7 +2083,6 @@ ez.centre.stamped.lip,ez.centre.sump.7.seat,sump,sump,fastener or seat
 ez.centre.stamped.lip,ez.centre.sump.8.seat,sump,sump,fastener or seat
 ez.centre.stamped.lip,ez.centre.sump.9.seat,sump,sump,fastener or seat
 ez.centre.stamped.lip,ez.centre.sump.seal,sump,oil,sealing interface
-ez.centre.stamped.lip,ez.centre.upper.oil.pan.chain.land,sump,oil,casting or fitted detail
 ez.centre.stator.bar.0,ez.centre.stator.winding,accessories,accessories,accessory or mount
 ez.centre.stator.bar.0,ez.centre.upper.ear.1,accessories,accessories,accessory or mount
 ez.centre.stator.bar.0,ez.centre.vent.spoke.0,accessories,accessories,accessory or mount
@@ -2183,7 +2173,6 @@ ez.centre.sump.6.hex,ez.centre.sump.6.seat,sump,sump,fastener or seat
 ez.centre.sump.7.hex,ez.centre.sump.7.seat,sump,sump,fastener or seat
 ez.centre.sump.8.hex,ez.centre.sump.8.seat,sump,sump,fastener or seat
 ez.centre.sump.9.hex,ez.centre.sump.9.seat,sump,sump,fastener or seat
-ez.centre.sump.seal,ez.centre.upper.oil.pan.chain.land,oil,oil,sealing interface
 ez.centre.tension.arm,ez.centre.tensioner.shaft,accessories,drive,shaft interface
 ez.centre.tension.arm,ez.centre.timing.cover,accessories,timing,accessory or mount
 ez.centre.tensioner.hub,ez.centre.tensioner.nut.seat,drive,drive,fastener or seat

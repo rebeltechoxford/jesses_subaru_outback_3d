@@ -27,7 +27,7 @@ contacts={}
 hits(build({n:(v+np.array([0,-267,590]),f) for n,(v,f,m) in d.items()}),build({n:(v,f) for n,(v,f,m) in h.items()}),contacts,0)
 print(len(contacts),sorted(contacts)[:17])
 
-assert not bad and len(seen)==len(d)==1192
+assert not bad and len(seen)==len(d)==1193
 assert set(contacts)=={('ez.'+side+'.exhaust.mounting.face','h6.'+side+'.port.'+str(j)+'.fire.ring') for side in ['LH','RH'] for j in [1,2,3]}
 for side in ['LH','RH']:
     for j in [1,2,3]:
@@ -91,7 +91,8 @@ assert np.allclose(flats,39.6,atol=.001)
 assert np.all((abs(projection-flats)<.001).sum(axis=0)>=2)
 assert 79<flats.min()*2<80
 front,rear=(b[1] for b in bounds[lip])
-assert .10<(axis[0]-front)/(rear-front)<.18
+# Registered to the new rounded ME-03441 lip, 24.65 mm aft of its nose.
+assert abs(axis[0]+152)<.001 and abs(axis[0]-front-24.65)<.005 and rear>83
 assert center('drain.plug.hex')[0]<0 and center('drain.plug.hex')[1]>0
 assert sum(n.startswith(key('sump.')) and n.endswith('.hex') for n in d)==13
 assert adj[key('filter.gasket')]=={key('filter.base'),key('heat.exchanger')}

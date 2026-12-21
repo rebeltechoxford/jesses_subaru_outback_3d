@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Lower pan, pickup and drain · 20 December 2026
+
+Rebuilt the lower oil pan with a continuous inboard seal, a formed bowl, three pressed ribs, a ring magnet, a through drain and a separate washer and plug. The thirteen fasteners now pass through the lip into blind receivers. Split the upper casting at the land and trimmed its ribs, cooler interface and return beds. In Crank install choose Oil pans to follow the pickup into the bowl, inspect the bead or move the plug from either side.
+
+The 8,362-part assembly cleared all 369 lower pan positions. The closest pump clearance was 2.409 mm and the screen-to-bowl minimum was 7.447 mm. All thirteen straight probe envelopes cleared and thirteen displaced controls caught interference. The twelve upper mounts retained their previous access results. Both 3,640-position coupled sweeps, 4,326 crank samples, the 360-angle installed case check, material audit, browser checks at 390, 1024 and 1350 px, local tests and staged Site tests passed.
+
+A separate upper casting check found a 0.02002 mm modeled split at the cooler pad on two rays and no facing wall on a third. The saddle and ports need a section review. The stamping, seated seal, holes, magnet, tool access and threads are estimated. The largest lower bolt deviation from the normalized drawing is 8.15 mm. Seven upper approaches remain obstructed. Actual sealing, support, device and expert review remain open. Preserve the Phase 03 watchlist.
+
+[Lower pan and pickup checks](documentation/phase06-sump.md)
+
 ## Phase 06 · Twelve upper pan mounts · 20 December 2026
 
 The installed engine now has all twelve upper pan sites in ME-03440 order. Replaced the fourteen side stacks with hollow supports and socket bolts. Added matching case receivers, four rear access wells and a revised sealing path. In Crank install choose Upper pan, then Bolt map or Bolt detail. Select a site to see its access warning.

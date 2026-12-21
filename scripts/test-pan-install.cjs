@@ -123,11 +123,39 @@ server.listen(8361, "127.0.0.1");
       await snap("rearLink", 330);
       assert.equal(await bolt.inputValue(), "4");
       assert.equal(await range.inputValue(), "24");
+      await load("pan=sump&travel=0");
+      await snap("sump", 92);
+      await click(next);
+      await snap("sumpOn", 92);
+      await view.selectOption("inside");
+      await snap("inside", 10);
+      await click(next);
+      assert.equal(await range.inputValue(), "0");
+      await snap("insideOpen", 10);
+      await click(next);
+      await view.selectOption("lower");
+      const lower = panel.getByLabel("Lower pan bolt");
+      for (let j = 1; j <= 13; j++) {
+        assert.equal(await lower.inputValue(), String(j));
+        if (j > 1) await click(next);
+        if (j === 1 || j === 8) await snap("lower" + j, 118);
+        assert.ok((await title.innerText()).includes("Lower bolt " + j + " of 13"));
+        await click(next);
+      }
+      await view.selectOption("drain");
+      await snap("drain", 10);
+      await click(next);
+      await snap("plugged", 10);
+      await load("pan=lower&bolt=9&travel=22");
+      assert.equal(await lower.inputValue(), "9");
+      await snap("lowerLink", 118);
+      await view.selectOption("joint");
+      await snap("return", 318);
       assert.deepEqual(errors, []);
       await page.close();
       console.log(
         width,
-        "upper pan, land, 10 ring sections, twelve bolt sites, travel and direct links passed",
+        "upper pan, land, 10 ring sections, 12 upper and 13 lower sites, sump and plug, travel and direct links passed",
       );
     }
   } finally {

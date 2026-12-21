@@ -34,7 +34,7 @@ export function crankAssembly(panel, root, refresh) {
       <option value="main">3 · Main bolts</option>
       <option value="upper">4 · Upper bolts</option>
       <option value="seal">5 · Rear seal</option>
-      <option value="pan">Upper pan</option>
+      <option value="pan">Oil pans</option>
     </select>
     <button type="button" data-assembly-approach>Near seat</button>
     <button type="button" data-assembly-advance>Seat</button>
@@ -48,7 +48,12 @@ export function crankAssembly(panel, root, refresh) {
      <option value="detail">Groove</option>
      <option value="bolts">Bolt map</option>
      <option value="seat">Bolt detail</option>
+     <option value="sump">Lower pan fit</option>
+     <option value="inside">Inside sump</option>
+     <option value="lower">Lower bolt map</option>
+     <option value="drain">Drain plug</option>
     </select>
+    <select data-sump-site aria-label="Lower pan bolt" hidden></select>
     <select data-pan-ring aria-label="Transfer ring"></select>
     <select data-pan-site aria-label="Upper pan bolt" hidden></select>
   </div>

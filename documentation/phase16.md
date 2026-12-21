@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Lower pan, pickup and drain · 20 December 2026
+
+A separate upper casting check found a 0.02002 mm modeled split at the cooler pad on two rays and no facing wall on a third. The saddle and ports need a section review. The stamping, seated seal, holes, magnet, tool access and threads are estimated. The largest lower bolt deviation from the normalized drawing is 8.15 mm. Seven upper approaches remain obstructed. Actual sealing, support, device and expert review remain open. Preserve the Phase 03 watchlist.
+
+See [lower pan checks](phase06-sump.md).
+
 ## Phase 06 · Twelve upper pan mounts · 20 December 2026
 
 Straight approaches to sites 3, 5, 7 and 9–12 meet the level switch hardware, exhaust, cooler, water neck or ATF lines with the engine installed. The largest projection discrepancy is 15 mm at site 9. Coordinates, seat depths, drive recesses, smooth shanks and a 10 mm tool envelope are estimates. The lower land overlaps the wall within the segmented casting. Sealing, thread engagement, physical access and expert review remain open. Phase 03 watchlist retained.

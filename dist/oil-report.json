@@ -708,7 +708,7 @@
     "method": "M20 \u00d7 1.5 lead, 10 illustrative turns in 15\u00b0 steps then straight to 84 mm. 86 mm OD \u00d7 31 mm cup proxy. Engine and headers only. Filter gap excludes the mating adapter and exchanger, checked separately during disengagement."
   },
   "transferRings": 10,
-  "installedParts": 2767,
+  "installedParts": 2768,
   "hardware": 34,
   "recut": 54,
   "inspectionVolumes": 28,
@@ -733,6 +733,6 @@
     "Pickup to pump": 3.2e-05
   },
   "hardOverlaps": 0,
-  "boundsCandidates": 218,
+  "boundsCandidates": 222,
   "method": "As-exported oil hardware at crank zero against the installed engine and itself. Boolean intersection above 0.01 cubic mm after bounding-box screening. Physical pairs exclude display volumes. maxObstructionMM3 independently checks each non-crank passage against physical parts. No hydraulic seal or pressure test."
 }
