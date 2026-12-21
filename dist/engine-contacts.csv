@@ -235,6 +235,7 @@ ez.LH.cylinder.head,ez.LH.rail.bracket.0,head,intake,air or fuel system
 ez.LH.cylinder.head,ez.LH.rail.bracket.1,head,intake,air or fuel system
 ez.LH.cylinder.head,ez.LH.rear.carrier,head,head,casting or fitted detail
 ez.LH.cylinder.head,ez.centre.chain.case.seal,head,timing,sealing interface
+ez.LH.cylinder.head,ez.centre.heater.pipe.pad.1,head,cooling,plumbing or switch
 ez.LH.cylinder.head.chain.land,ez.LH.deck,head,case,casting or fitted detail
 ez.LH.cylinder.head.chain.land,ez.LH.head.gasket,head,gasket,sealing interface
 ez.LH.cylinder.head.chain.land,ez.LH.valve.cover,head,valve,casting or fitted detail
@@ -1685,7 +1686,17 @@ ez.centre.heat.exchanger,ez.centre.oil.cooler.plate.5,cooling,cooling,plumbing o
 ez.centre.heat.exchanger,ez.centre.oil.cooler.plate.6,cooling,cooling,plumbing or switch
 ez.centre.heat.exchanger,ez.centre.oil.cooler.plate.7,cooling,cooling,plumbing or switch
 ez.centre.heater.bead,ez.centre.heater.return,cooling,cooling,plumbing or switch
-ez.centre.heater.return,ez.centre.water.outlet,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.clamp.0,ez.centre.heater.pipe.jumper,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.clamp.1,ez.centre.heater.pipe.jumper,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.jumper,ez.centre.heater.return,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.jumper,ez.centre.thermostat.seat,cooling,cooling,fastener or seat
+ez.centre.heater.pipe.mount.0,ez.centre.heater.pipe.tab.0,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.mount.1,ez.centre.heater.pipe.tab.1,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.pad.0,ez.centre.heater.pipe.tab.0,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.pad.0,ez.centre.upper.oil.pan,cooling,oil,plumbing or switch
+ez.centre.heater.pipe.pad.1,ez.centre.heater.pipe.tab.1,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.tab.0,ez.centre.heater.return,cooling,cooling,plumbing or switch
+ez.centre.heater.pipe.tab.1,ez.centre.heater.return,cooling,cooling,plumbing or switch
 ez.centre.hose.bead,ez.centre.water.outlet,cooling,cooling,plumbing or switch
 ez.centre.hydraulic.pump,ez.centre.pump.fitting,accessories,accessories,accessory or mount
 ez.centre.hydraulic.pump,ez.centre.pump.inlet,accessories,accessories,accessory or mount

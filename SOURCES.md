@@ -1,5 +1,11 @@
 # Evidence for the 2010 Outback 3.6R
 
+## Phase 06 · Heater return and mounts · 21 December 2026
+
+[Subaru 2010 US H6DO, CO-02659, items 7–9](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=247) shows the separate hose, paired clamps and return pipe. The [36D catalog](https://www.subarupartsdeal.com/parts-list/2010-subaru-outback/engine_main/water_pump.html), [14165AA090 pipe photos](https://www.subarupartsdeal.com/parts/subaru-pipe-assembly-water-return~14165aa090.html), [14165AA091 replacement](https://www.subarupartsdeal.com/parts/subaru-pipe-assembly-water-retur~14165aa091.html) and [99078AA700 hose listing](https://www.subarupartsshop.com/oem-parts/subaru-connector-hose-99078aa700) support the part selection and general shape. The drawings and photos do not establish coordinates or dimensions.
+
+[Heater return checks](documentation/phase06-heater-return.md)
+
 ## Phase 06 · Pump discharge to both banks · 20 December 2026
 
 [Subaru 104-H6, December 2009, 3.6 L pump photos 223–225](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=74) · [3.6 L parallel cooling diagram 232](https://www.submariner.org/thepno95/Documents/Subaru%20H6%20Technician%20Reference%20Manual.pdf#page=80) · [2010 US H6 CO-02659](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/BM%20BR%20Legacy%20Outback%20%282010-2014%29/2010%20Legacy%20Outback%20BM%20BR%20Service%20Manual%20USDM/4.%20Engine%20Section%20%28H6DO%29.pdf#page=247) · [Subaru pump bulletin 09-83-21R](https://static.nhtsa.gov/odi/tsbs/2022/MC-10209924-0001.pdf#page=3)

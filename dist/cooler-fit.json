@@ -1,6 +1,6 @@
 {
   "scope": "Rigid installed estimate. Nominally joined castings. No pressure, leak, flow or service approval.",
-  "installed": 8420,
+  "installed": 8429,
   "changed": 14,
   "frontToBackMM": [
     -129.02,
@@ -182,7 +182,8 @@
     "ez.centre.upper.oil.pan / ez.centre.pressure.port": 8e-05,
     "ez.centre.upper.oil.pan / ez.centre.pressure.boss": 0.000381,
     "ez.centre.upper.oil.pan / ez.centre.level.switch": 0.000459,
-    "ez.centre.upper.oil.pan / ez.centre.thermostat.seat": 0.001033,
+    "ez.centre.upper.oil.pan / ez.centre.thermostat.seat": 0.001087,
+    "ez.centre.upper.oil.pan / ez.centre.heater.pipe.pad.0": 6.2e-05,
     "ez.centre.upper.oil.pan / ez.centre.upper.oil.pan.chain.land": 0.002655,
     "ez.centre.upper.oil.pan / oil.gallery.0": 0.000318,
     "ez.centre.cooler.mount / ez.centre.upper.oil.pan": 0.001647,

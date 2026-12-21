@@ -1,6 +1,6 @@
 {
   "scope": "Installed cold preview. Rigid nominal contacts only. Ports and bends estimated. No pressure, leak, flow or service approval.",
-  "installed": 8420,
+  "installed": 8429,
   "checked": [
     "ez.centre.upper.oil.pan",
     "oil.gallery.0",
@@ -42,7 +42,7 @@
     "ez.centre.thermostat.spring",
     "ez.centre.thermostat.jiggle.pin"
   ],
-  "candidates": 416,
+  "candidates": 429,
   "residualMM3": {
     "ez.centre.upper.oil.pan / ez.centre.upper.pan.flange": 0.0051795,
     "ez.centre.upper.oil.pan / ez.centre.pan.rib.-1.0": 0.0004755,
@@ -60,7 +60,8 @@
     "ez.centre.upper.oil.pan / ez.centre.pressure.port": 7.98e-05,
     "ez.centre.upper.oil.pan / ez.centre.pressure.boss": 0.0003815,
     "ez.centre.upper.oil.pan / ez.centre.level.switch": 0.0004594,
-    "ez.centre.upper.oil.pan / ez.centre.thermostat.seat": 0.0010329,
+    "ez.centre.upper.oil.pan / ez.centre.thermostat.seat": 0.0010872,
+    "ez.centre.upper.oil.pan / ez.centre.heater.pipe.pad.0": 6.22e-05,
     "ez.centre.upper.oil.pan / ez.centre.upper.oil.pan.chain.land": 0.0026551,
     "ez.centre.upper.oil.pan / oil.gallery.0": 0.0003175,
     "oil.gallery.0 / ez.centre.upper.pan.flange": 0.0009133,
@@ -76,6 +77,7 @@
     "ez.centre.cooler.return / oil.nipple.1": 8.82e-05,
     "ez.centre.cooler.crossover.elbow / ez.centre.cooler.clip.4": 0.0004716,
     "ez.centre.cooler.crossover.elbow / ez.centre.cooler.clip.5": 0.0006563,
+    "ez.centre.thermostat.seat / ez.centre.heater.pipe.jumper": 0.0003884,
     "ez.centre.thermostat.ear.1 / ez.centre.thermostat.gasket": 1.97e-05
   },
   "contacts": [

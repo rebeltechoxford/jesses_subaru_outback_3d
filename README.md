@@ -1,5 +1,15 @@
 # 2010 Subaru Outback 3.6R • Full vehicle model
 
+## Phase 06 · Heater return and mounts · 21 December 2026
+
+[Heater return](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater#engine-timing) · [Connector hose](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater&returnView=inlet#engine-timing) · [Front mount](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater&returnView=front#engine-timing) · [Rear mount](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater&returnView=rear#engine-timing) · [Bore probe](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=heater&returnView=probe#engine-timing) · [Fit data](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/heater-return.json)
+
+Replaced the shortcut into the hot water outlet with a separate bent heater return pipe to the thermostat chamber. Added the rubber connector, two spring clamps and two bolted supports to the installed engine. The timing viewer now offers five views of the route, hose, supports and bore.
+
+Phase 06 remains open. The LH exhaust and starter obstruct straight access to the front and rear pipe bolts respectively. The new hose, clamp and pipe also block the already restricted pan bolt 7. Confirm installed access, steering hose travel, bulkhead hose flex, actual pipe bends, attachment points, port walls, sealing and hot clearance on the car. Keep the crank, mount and other review items open.
+
+[Heater return checks](documentation/phase06-heater-return.md)
+
 ## Phase 06 · Pump discharge to both banks · 20 December 2026
 
 [Trace the split](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=outlet#engine-timing) · [Inspect the recess](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=pocket#engine-timing) · [Impeller](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/?layer=impeller#engine-timing) · [Outlet checks](https://outback-h6-steering-2010.jesselsullivan.chatgpt.site/water-pump.json)

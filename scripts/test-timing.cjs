@@ -51,6 +51,14 @@ server.listen(8352, "127.0.0.1");
         }
         await shot(layer);
       }
+      await panel.locator("[data-plane]").selectOption("heater");
+      assert.ok(!(await panel.locator("[data-spin]").isVisible()));
+      for(const view of ["route","inlet","front","rear","probe"]){
+        await panel.locator('[data-return-mode="'+view+'"]').click();
+        assert.equal(+(await panel.getAttribute("data-visible-count")),["front","rear"].includes(view)?13:12);
+        assert.equal(await panel.getByText("Checks",{exact:true}).getAttribute("href"),"./heater-return.json");
+        await shot("return-"+view);
+      }
       await p.goto("http://127.0.0.1:8352/?cycle=60#engine-timing");
       await panel.locator("[data-plane]").waitFor();
       assert.equal(await panel.getAttribute("data-timing-count"), "940");
@@ -83,7 +91,7 @@ server.listen(8352, "127.0.0.1");
         const total = +(await panel.getAttribute("data-visible-count"));
         // Exterior, crank, valvetrain, timing drive and oil assemblies.
         // Exclude the split case, section replacements and seal tracks.
-        const installed = 1225 + 179 + 422 + 940 + 34;
+        const installed = 1234 + 179 + 422 + 940 + 34;
         if (mode === "installed") assert.equal(total, installed);
         if (mode === "open" || mode === "well")
           assert.ok(total > 1107 && total < installed);

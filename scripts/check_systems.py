@@ -46,7 +46,7 @@ for i,k in enumerate(keys):
         if fcl.collide(obj(k),obj(keys[j]),fcl.CollisionRequest(),fcl.CollisionResult()):
             pairs.append([k,keys[j]])
 Path('.work/system-contacts.json').write_text(json.dumps(pairs,indent=2))
-print(len(items),'meshes',len(retire),'superseded',(3847+2800)+len(items)-len(retire),'total',len(pairs),'cross-system contacts')
+print(len(items),'meshes',len(retire),'superseded',(3847+2809)+len(items)-len(retire),'total',len(pairs),'cross-system contacts')
 for k,j in pairs:print(k,j)
 review=json.loads(Path('documentation/system-contacts.json').read_text())
 assert {tuple(sorted(r)) for r in pairs}=={tuple(sorted(r)) for r in review},'Review changed cross-system contacts'

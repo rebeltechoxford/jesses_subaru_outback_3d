@@ -1,5 +1,15 @@
 # Change log
 
+## Phase 06 · Heater return and mounts · 21 December 2026
+
+Replaced the shortcut into the hot water outlet with a separate bent heater return pipe to the thermostat chamber. Added the rubber connector, two spring clamps and two bolted supports to the installed engine. The timing viewer now offers five views of the route, hose, supports and bore.
+
+Screened 219 nearby pairs, 14 interfaces and 350 rigid roll trials. A 4 mm radius probe cleared the pipe and a 0.49 mm radius probe reached the pump side across 37 thermostat positions. The smallest gap in the roll trials was 1.65 mm to the steering pressure hose at +3° about the support axis. The engine, support and ATF sweeps each passed 3,640 coupled poses. Pump and timing passed 721 crank angles. The independent case check found no contact in 360 poses. Local and Site checkout tests passed. Chrome checks covered the timing and cooler views at 390, 1,024 and 1,350 px, the full assembly at 390 and 1,350 px, and alternator, compressor and belt service at 390 and 1,050 px. Blender replayed all three inspection frames. The live MCP scene query timed out, so the inspection opened in a separate Blender window and the original session was preserved.
+
+Phase 06 remains open. The LH exhaust and starter obstruct straight access to the front and rear pipe bolts respectively. The new hose, clamp and pipe also block the already restricted pan bolt 7. Confirm installed access, steering hose travel, bulkhead hose flex, actual pipe bends, attachment points, port walls, sealing and hot clearance on the car. Keep the crank, mount and other review items open.
+
+[Heater return checks](documentation/phase06-heater-return.md)
+
 ## Phase 06 · Pump discharge to both banks · 20 December 2026
 
 Connected the pump pocket to the coolant bridge in the installed upper pan and its gallery casting. The new timing view shows the clearance probe through the two bank ports. Tap Turn to follow the route. The direction markers illustrate the branch split.

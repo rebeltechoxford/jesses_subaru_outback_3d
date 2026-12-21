@@ -1,6 +1,6 @@
 {
   "scope": "ME-03440 order. 800408100 candidate. 40 mm nominal, smooth shank. Reconstructed seats and 10 mm driver envelope. No tightening or service approval.",
-  "installed": 8420,
+  "installed": 8429,
   "strokeMM": 45,
   "stepMM": 0.25,
   "positions": 2172,
@@ -101,6 +101,9 @@
       "caseDepthMM": 17,
       "offAxisMM3": 51.1955,
       "installedObstacles": [
+        "ez.centre.heater.pipe.clamp.1",
+        "ez.centre.heater.pipe.jumper",
+        "ez.centre.heater.return",
         "h6.LH.collector",
         "h6.LH.collector.lower"
       ]

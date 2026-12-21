@@ -7,12 +7,13 @@ root=Path(__file__).resolve().parents[2]
 valve_only='--thermostat' in sys.argv
 pump_only='--water-pump' in sys.argv
 outlet='--outlet' in sys.argv
-stage=root/('.work/outlet06' if outlet else '.work/pump06' if pump_only else '.work/thermo06' if valve_only else '.work/water06')
+return_only='--return-pipe' in sys.argv
+stage=root/('.work/return06' if return_only else '.work/outlet06' if outlet else '.work/pump06' if pump_only else '.work/thermo06' if valve_only else '.work/water06')
 dest=stage/'new'
 dest.mkdir(exist_ok=True)
 layout=json.loads((stage/'water.json').read_text())
 for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
-    if (valve_only or pump_only) and source!='EngineExterior':continue
+    if (valve_only or pump_only or return_only) and source!='EngineExterior':continue
     if '--oil-only' in sys.argv and source!='EngineOil':continue
     bpy.ops.wm.open_mainfile(filepath=str(root/('blender/systems/'+source+'.blend')))
     scene=bpy.context.scene
@@ -25,6 +26,13 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
         if key not in objects:
             k=key.removeprefix('ez.centre.')
             label,finish={
+                'heater.pipe.jumper':('Return connector hose','Black elastomer'),
+                **{f'heater.pipe.{item}.{i}':(label+(' · rear' if i else ' · front'),finish)
+                    for i in (0,1) for item,label,finish in [
+                        ('clamp','Heater hose spring clamp','Plated hardware'),
+                        ('tab','Water return bracket','Sump enamel'),
+                        ('pad','Water return boss','Cast aluminium'),
+                        ('mount','Water return bolt','Plated hardware')]},
                 'water.pump.body':('Water pump housing','Cast aluminium'),
                 'water.pump.gasket':('Water pump gasket','Black elastomer'),
                 'water.pump.bearing':('Pump bearing sleeve','Ground steel'),
@@ -53,6 +61,14 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
                 moveMM=[68.,-49.,-26.] if k.startswith('thermostat') else [0.,-95.,-25.]).items():obj[attr]=value
             objects[key]=obj
         o=objects[key]
+        if return_only and '.heater.' in key:
+            o['drawing']='CO-02659'
+            o['confidence']='E'
+            o['basis']='Return pipe and connector. Estimated bends and supports.'
+            if key in ('ez.centre.heater.return','ez.centre.heater.bead'):
+                o.data.materials[0]=bpy.data.materials['EZ36 / Sump enamel']
+                o['finish']=o.active_material.name
+                o['part']='Heater return pipe' if key.endswith('return') else 'Heater return lip'
         if key=='ez.centre.water.pump.gasket':
             # 09-83-21R, p.3. Retain the rubber normal and roughness maps.
             import numpy as np
@@ -130,7 +146,7 @@ for source,output in [('EngineExterior','ez36'),('EngineOil','ez36-oil')]:
         m.update()
         count+=1
     print(source,'revised',count,'objects',len(scene.objects),flush=True)
-    assert count==(1 if outlet else 13 if pump_only else 3 if valve_only else 37 if exterior else 1)
+    assert count==(12 if return_only else 1 if outlet else 13 if pump_only else 3 if valve_only else 37 if exterior else 1)
     bpy.context.view_layer.update()
     bpy.ops.export_scene.gltf(filepath=str(dest/(output+'.glb')),use_active_scene=True,export_extras=True,export_yup=True,export_format='GLB')
     bpy.ops.wm.save_as_mainfile(filepath=str(dest/(source+'.blend')),compress=True,copy=True,relative_remap=False)

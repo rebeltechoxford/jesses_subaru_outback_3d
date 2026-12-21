@@ -320,7 +320,7 @@
     "nearestOil": "Pickup to pump"
   },
   "source": "CO-02659, CO-02377, Subaru 09-83-21R and 104-H6 figs 223-225, 232",
-  "installed": 8420,
+  "installed": 8429,
   "parts": [
     "ez.centre.water.pump.bearing",
     "ez.centre.water.pump.body",

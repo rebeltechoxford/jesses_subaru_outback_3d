@@ -1,5 +1,11 @@
 # Phase 16 · Vehicle verification and corrections
 
+## Phase 06 · Heater return and mounts · 21 December 2026
+
+Phase 06 remains open. The LH exhaust and starter obstruct straight access to the front and rear pipe bolts respectively. The new hose, clamp and pipe also block the already restricted pan bolt 7. Confirm installed access, steering hose travel, bulkhead hose flex, actual pipe bends, attachment points, port walls, sealing and hot clearance on the car. Keep the crank, mount and other review items open.
+
+See [Heater return checks](phase06-heater-return.md).
+
 ## Phase 06 · Pump discharge to both banks · 20 December 2026
 
 The pump to bridge centerline, bore, casting stock and wall allowance remain estimates. Verify against a sectioned 3.6 L pan. Trace the actual separator, both head paths, block restrictions and the return pipe. No coolant flow, pressure, thermal, sealing or service validation. Keep the crank, mount, access and accessory watchlists open. Phase 07 stays locked.
