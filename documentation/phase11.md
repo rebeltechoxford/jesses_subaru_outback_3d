@@ -10,6 +10,8 @@ The driver’s lower panel follows WI-16. Twenty-five rated positions have feed 
 
 [Subaru 5-21 to 5-24](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/9.%20New%20Car%20Information.pdf#page=149) · [Front wiring](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=149) · [Rear wiring](https://jdmfsm.info/Auto/Japan/Subaru/Legacy_Outback/2010/USDM%20Legacy%20FSM%202010%20%28BM-BR%29/8.%20Wiring%20System%20Section.pdf#page=194)
 
+The viewer projects the moving blades onto the registered glass triangles. Each of 361 sampled positions per blade kept the lowest lip vertex 0.05 mm above the modeled surface. This visual offset avoids flicker. It does not establish rubber compression, contact pressure or mounting clearance. The original Blender park shapes use fitted surfaces.
+
 ## Owner photo review
 
 Photos 1 and 2 identify the [Duralast 26-DL](https://www.autozone.com/p/duralast-battery-26-dl/249474). Its catalog envelope is 220.6625 × 173.0375 × 195.2625 mm including posts. The model uses that nominal size, an inboard post row and the positive terminal toward the fuse box. The replacement battery is distinct from the Subaru catalog specification. A red positive cover and metal retainer represent the requested restored configuration. The photographed restraints are omitted. The modeled handle is folded. Verify actual mounting points and battery compatibility separately.
@@ -61,6 +63,7 @@ $env:PYTHONPATH="$PWD/.work/motion/lib;$PWD/scripts"
 python -B blender/scripts/electric11.py
 blender -b --factory-startup --python-exit-code 1 -P blender/scripts/electric11.py
 python -B scripts/check_electric11.py
+python -B scripts/check_wiper_glass.py
 python -B scripts/check_battery_motion.py
 python -B scripts/register_system.py electric11 '["ref.floor","structure.ub.heelPan","ref.wiper0","ref.wiper1","ref.rear.wiper","ref.hatch.pivot"]'
 node scripts/test-electrical.mjs
